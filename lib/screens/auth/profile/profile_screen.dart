@@ -67,26 +67,35 @@ class _CreateProfileState extends State<CreateProfile> {
   Widget build(BuildContext context) {
     // Get.lazyPut(() => ImageController());
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('Lynx'),
+      ),
       body: Center(
         child: Container(
           margin: const EdgeInsets.all(10),
           child: Column(
             children: [
-              Text("Choose a profile photo"),
+              const Text("Choose a profile photo"),
               Button(chooseImage, "Upload photo"),
               TextInput("Enter your age", nameController),
               TextInput("Enter your hometown", ageController),
               TextInput("Enter your occupation", occupationController),
               TextInput("Enter your preferences", preferencesController),
               image != null
-                  ? Container(
-                      child: Image.file(
-                        File(image!.path),
-                      ),
-                    )
-                  : Text(
-                      "No image selected",
-                    ),
+                  ? Image.file(File(image!.path))
+                  : const Text("No image selected"),
+              Expanded(
+                child: Align(
+                  alignment: Alignment.bottomCenter,
+                  child: OutlinedButton(
+                    onPressed: () {
+                      // TODO: API call to register the user profile
+                      // TODO: Then navigate to the user's home screen
+                    },
+                    child: const Text("Get Started"),
+                  ),
+                ),
+              ),
             ],
           ),
         ),

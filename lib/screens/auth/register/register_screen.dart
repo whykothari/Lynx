@@ -1,15 +1,68 @@
 import 'package:flutter/material.dart';
+import 'package:lynx/screens/auth/profile/profile_screen.dart';
+
+import 'package:lynx/widgets/text_input.dart';
 
 class RegisterScreen extends StatefulWidget {
-  const RegisterScreen({Key? key}) : super(key: key);
+  const RegisterScreen({super.key});
 
   @override
-  _RegisterScreenState createState() => _RegisterScreenState();
+  State<RegisterScreen> createState() => _RegisterScreenState();
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
+  final TextEditingController nameController = TextEditingController();
+  final TextEditingController numberController = TextEditingController();
+  final TextEditingController codeConfirmController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
-    return const Text("Register here");
+    // Get.lazyPut(() => ImageController());
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Lynx'),
+      ),
+      body: SafeArea(
+        child: Center(
+          child: Container(
+            margin: const EdgeInsets.all(10),
+            child: Column(
+              children: [
+                Column(
+                  children: const [
+                    Text("Welcome to LYNX"),
+                    SizedBox(
+                      // TODO: This should be proportionate to the screen size.
+                      height: 20,
+                    ),
+                    Text("Here to help you meet new people"),
+                  ],
+                ),
+                TextInput("Enter your name", nameController),
+                TextInput("Enter your phone number", numberController),
+                TextInput("Enter the 6 digit code we texted you",
+                    codeConfirmController),
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.bottomCenter,
+                    child: OutlinedButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const CreateProfile()),
+                        );
+                      },
+                      child: const Text("Register"),
+                    ),
+                  ),
+                ),
+                const Text("Already have an account? Sign In"),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
