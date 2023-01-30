@@ -17,49 +17,51 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Get.lazyPut(() => ImageController());
     return Scaffold(
       appBar: AppBar(
         title: const Text('Lynx'),
       ),
       body: SafeArea(
         child: Center(
-          child: Container(
-            margin: const EdgeInsets.all(10),
-            child: Column(
-              children: [
-                Column(
-                  children: const [
-                    Text("Welcome to LYNX"),
-                    SizedBox(
-                      // TODO: This should be proportionate to the screen size.
-                      height: 20,
-                    ),
-                    Text("Here to help you meet new people"),
-                  ],
-                ),
-                TextInput("Enter your name", nameController),
-                TextInput("Enter your phone number", numberController),
-                TextInput("Enter the 6 digit code we texted you",
-                    codeConfirmController),
-                Expanded(
-                  child: Align(
-                    alignment: Alignment.bottomCenter,
-                    child: OutlinedButton(
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => const CreateProfile()),
-                        );
-                      },
-                      child: const Text("Register"),
-                    ),
+          child: Column(
+            children: [
+              Column(
+                children: const [
+                  Text(
+                    "Welcome to LYNX",
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
+                  ),
+                  SizedBox(
+                    // TODO: This should be proportionate to the screen size.
+                    height: 20,
+                  ),
+                  Text(
+                    "Here to help you meet new people",
+                    style: TextStyle(fontSize: 16),
+                  ),
+                ],
+              ),
+              TextInput("Enter your name", nameController),
+              TextInput("Enter your phone number", numberController),
+              TextInput("Enter the 6 digit code we texted you",
+                  codeConfirmController),
+              Expanded(
+                child: Align(
+                  alignment: Alignment.bottomCenter,
+                  child: OutlinedButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const CreateProfile()),
+                      );
+                    },
+                    child: const Text("Register"),
                   ),
                 ),
-                const Text("Already have an account? Sign In"),
-              ],
-            ),
+              ),
+              const Text("Already have an account? Sign In"),
+            ],
           ),
         ),
       ),
