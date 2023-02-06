@@ -13,7 +13,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Lynx'),
+        title: const Text("LYNX"),
       ),
       body: SafeArea(
         child: Column(
@@ -21,7 +21,11 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
             const Expanded(
               child: Align(
                 alignment: Alignment.bottomCenter,
-                child: Text("Group meetups. Simplified."),
+                child: Text(
+                  "Group meetups. Simplified.",
+                  // TODO: fontSize should be proportional to screen size
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+                ),
               ),
             ),
             const Expanded(
