@@ -68,7 +68,10 @@ class _CreateProfileState extends State<CreateProfile> {
     // Get.lazyPut(() => ImageController());
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Lynx'),
+        // title: const Text("LYNX"),
+        title: Image.asset('asset/images/placeholder.png'),
+        backgroundColor: Color(0x00000000),
+        elevation: 0,
       ),
       body: Center(
         child: Container(

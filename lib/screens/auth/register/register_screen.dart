@@ -19,7 +19,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Lynx'),
+        // title: const Text("LYNX"),
+        title: Image.asset('asset/images/placeholder.png'),
+        backgroundColor: Color(0x00000000),
+        elevation: 0,
       ),
       body: SafeArea(
         child: Center(
