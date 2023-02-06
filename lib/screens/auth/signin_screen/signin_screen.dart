@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:lynx/widgets/text_input.dart';
 
 class SignIn extends StatefulWidget {
@@ -19,39 +20,24 @@ class _SignInState extends State<SignIn> {
         title: const Text('Lynx'),
       ),
       body: SafeArea(
-        child: Column(
-          children: [
-            const Text(
-              "LYNX",
-              style: TextStyle(fontSize: 40),
+        child: Center(
+          child: Container(
+            margin: const EdgeInsets.all(10),
+            child: Column(
+              children: [
+                TextInput("Enter your phone number", phoneController),
+
+                //TODO: create pop-up for verification code
+                TextInput("Enter your phone number", codeController),
+
+                //TODO: onPressed: forgot password screen
+                TextButton(
+                  onPressed: () => {},
+                  child: const Text("Forgot password"),
+                ),
+              ],
             ),
-            // TODO: Put dummy image here
-            Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  TextInput("Enter your phone number", phoneController),
-                  //TODO: create pop-up for verification code
-                  TextInput("Enter your phone number", codeController),
-                  //TODO: onPressed: forgot password screen
-                  TextButton(
-                    onPressed: () => {},
-                    child: const Text("Forgot password"),
-                  ),
-                ],
-              ),
-            ),
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: OutlinedButton(
-                onPressed: () {
-                  // TODO: API call to load the user's details
-                  // TODO: Then navigate to the user's home screen
-                },
-                child: const Text("Sign In"),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
