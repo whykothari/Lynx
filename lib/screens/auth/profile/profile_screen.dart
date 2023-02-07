@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:lynx/screens/auth/signin_screen/signin_screen.dart';
 import 'dart:io';
 
 import 'package:lynx/widgets/text_input.dart';
@@ -67,19 +68,33 @@ class _CreateProfileState extends State<CreateProfile> {
   Widget build(BuildContext context) {
     // Get.lazyPut(() => ImageController());
     return Scaffold(
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back, color: Colors.black),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
         // title: const Text("LYNX"),
-        title: Image.asset('asset/images/placeholder.png'),
+        title: Container(
+          child: Image.asset('assets/images/logo.png'),
+        ),
         backgroundColor: Color(0x00000000),
         elevation: 0,
+        centerTitle: true,
       ),
       body: Center(
         child: Container(
           margin: const EdgeInsets.all(10),
           child: Column(
             children: [
+              SizedBox(height: 50),
+              IconButton(
+                icon: Image.asset('assets/images/placeholder.png'),
+                iconSize: 250,
+                onPressed: chooseImage,
+              ),
               const Text("Choose a profile photo"),
-              Button(chooseImage, "Upload photo"),
+              // Button(chooseImage, "Upload photo"),
               TextInput("Enter your age", nameController),
               TextInput("Enter your hometown", ageController),
               TextInput("Enter your occupation", occupationController),
@@ -87,18 +102,31 @@ class _CreateProfileState extends State<CreateProfile> {
               image != null
                   ? Image.file(File(image!.path))
                   : const Text("No image selected"),
-              Expanded(
-                child: Align(
-                  alignment: Alignment.bottomCenter,
-                  child: OutlinedButton(
-                    onPressed: () {
-                      // TODO: API call to register the user profile
-                      // TODO: Then navigate to the user's home screen
-                    },
-                    child: const Text("Get Started"),
-                  ),
-                ),
-              ),
+              Button(
+                  // TODO: API call to register the user profile
+                  // TODO: Then navigate to the user's home screen
+                  () => {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const SignIn(),
+                          ),
+                        ),
+                      },
+                  "Get Started"),
+              // Expanded(
+              //   child: Align(
+              //     alignment: Alignment.bottomCenter,
+              //     child: OutlinedButton(
+              //       onPressed: () {
+              //         // TODO: API call to register the user profile
+              //         // TODO: Then navigate to the user's home screen
+              //       },
+              //       child: const Text("Get Started"),
+              //     ),
+              //   ),
+              // ),
+              SizedBox(height: 50),
             ],
           ),
         ),

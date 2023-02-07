@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lynx/screens/auth/register/register_screen.dart';
+import 'package:lynx/widgets/button.dart';
 
 class GetStartedScreen extends StatefulWidget {
   const GetStartedScreen({Key? key}) : super(key: key);
@@ -9,23 +10,32 @@ class GetStartedScreen extends StatefulWidget {
 }
 
 class _GetStartedScreenState extends State<GetStartedScreen> {
+  // void navigate(){
+  // }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         // title: const Text("LYNX"),
-        title: Image.asset('asset/images/placeholder.png'),
+        title: Container(
+          child: Image.asset('assets/images/logo.png'),
+        ),
         backgroundColor: Color(0x00000000),
         elevation: 0,
+        centerTitle: true,
       ),
       body: SafeArea(
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            Image.asset('assets/images/placeholder.png'),
+            Container(
+              margin: EdgeInsets.only(top: 100),
+              child: Image.asset('assets/images/placeholder.png'),
+            ),
             const Expanded(
               child: Align(
-                alignment: Alignment.bottomCenter,
+                // alignment: Alignment.bottomCenter,
                 child: Text(
                   "Group meetups. Simplified.",
                   // TODO: fontSize should be proportional to screen size
@@ -35,27 +45,38 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
             ),
             const Expanded(
               child: Align(
-                alignment: Alignment.bottomCenter,
+                // alignment: Alignment.bottomCenter,
                 child:
                     Text("LYNX creates in person connections between groups."),
               ),
             ),
             // const Text("LYNX creates in person connections between groups."),
-            Expanded(
-              child: Align(
-                alignment: Alignment.bottomCenter,
-                child: OutlinedButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => const RegisterScreen()),
-                    );
-                  },
-                  child: const Text("Get Started"),
-                ),
-              ),
-            ),
+            Button(
+                () => {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const RegisterScreen(),
+                        ),
+                      ),
+                    },
+                "Get Started"),
+            // Expanded(
+            //   child: Align(
+            //     alignment: Alignment.bottomCenter,
+            //     child: OutlinedButton(
+            //       onPressed: () {
+            //         Navigator.push(
+            //           context,
+            //           MaterialPageRoute(
+            //               builder: (context) => const RegisterScreen()),
+            //         );
+            //       },
+            //       child: const Text("Get Started"),
+            //     ),
+            //   ),
+            // ),
+            SizedBox(height: 50),
           ],
         ),
       ),
