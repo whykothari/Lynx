@@ -39,6 +39,8 @@ dependencies:
   image_picker: any
   get: any
   http: any
+  firebase_auth: ^4.2.6
+  firebase_core: ^2.5.0
 
 dev_dependencies:
   flutter_test:

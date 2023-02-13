@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:lynx/screens/auth/register/get_started_screen.dart';
 import 'package:lynx/screens/auth/signin_screen/signin_screen.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
-void main() {
+void main() async {
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
   runApp(const LynxApp());
 }
 
