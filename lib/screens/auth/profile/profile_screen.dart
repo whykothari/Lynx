@@ -77,6 +77,7 @@ class _CreateProfileState extends State<CreateProfile> {
         // title: const Text("LYNX"),
         title: Container(
           child: Image.asset('assets/images/logo.png'),
+          width: 50,
         ),
         backgroundColor: Color(0x00000000),
         elevation: 0,

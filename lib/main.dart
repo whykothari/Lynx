@@ -17,6 +17,7 @@ class _LynxAppState extends State<LynxApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       title: 'Lynx',
       theme: ThemeData(
         primarySwatch: Colors.blue,
