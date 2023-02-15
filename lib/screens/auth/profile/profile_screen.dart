@@ -1,5 +1,8 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:lynx/screens/auth/register/get_started_screen.dart';
+import 'package:lynx/screens/auth/register/register_screen.dart';
 import 'package:lynx/screens/auth/signin_screen/signin_screen.dart';
 import 'dart:io';
 
@@ -78,6 +81,18 @@ class _CreateProfileState extends State<CreateProfile> {
         title: Container(
           child: Image.asset('assets/images/logo.png'),
         ),
+        actions: [
+          IconButton(
+              icon: Icon(Icons.logout, color: Colors.black),
+              onPressed: () {
+                FirebaseAuth.instance.signOut();
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => const RegisterScreen()),
+                );
+              })
+        ],
         backgroundColor: Color(0x00000000),
         elevation: 0,
         centerTitle: true,

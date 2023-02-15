@@ -1,6 +1,9 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:lynx/screens/auth/register/register_screen.dart';
 import 'package:lynx/widgets/button.dart';
+
+import '../profile/profile_screen.dart';
 
 class GetStartedScreen extends StatefulWidget {
   const GetStartedScreen({Key? key}) : super(key: key);
@@ -56,8 +59,17 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => const RegisterScreen(),
-                        ),
+                            builder: (context) => StreamBuilder(
+                                  stream:
+                                      FirebaseAuth.instance.authStateChanges(),
+                                  builder: (context, snapshot) {
+                                    if (snapshot.hasData) {
+                                      return const CreateProfile();
+                                    } else {
+                                      return const RegisterScreen();
+                                    }
+                                  },
+                                )),
                       ),
                     },
                 "Get Started"),

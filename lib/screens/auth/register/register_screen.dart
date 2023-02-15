@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:lynx/screens/auth/register/get_started_screen.dart';
 
 import '../profile/profile_screen.dart';
 import 'package:lynx/widgets/text_input.dart';
@@ -71,11 +72,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           smsCode: codeConfirmController.text))
                       .then((value) async {
                     if (value.user != null) {
-                      Navigator.pushAndRemoveUntil(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => const CreateProfile()),
-                          (route) => false);
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const CreateProfile()),
+                      );
                     }
                   });
                 } catch (e) {
@@ -117,34 +118,36 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   _verifyPhone() async {
-    await FirebaseAuth.instance.verifyPhoneNumber(
-        phoneNumber: '+1${numberController.text}',
-        verificationCompleted: (PhoneAuthCredential credential) async {
-          await FirebaseAuth.instance
-              .signInWithCredential(credential)
-              .then((value) async {
-            if (value.user != null) {
-              Navigator.pushAndRemoveUntil(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => const CreateProfile()),
-                  (route) => false);
-            }
-          });
-        },
-        verificationFailed: (FirebaseAuthException e) {
-          print(e.message);
-        },
-        codeSent: (String? verficationID, int? resendToken) {
-          setState(() {
-            _verificationCode = verficationID;
-          });
-        },
-        codeAutoRetrievalTimeout: (String verificationID) {
-          setState(() {
-            _verificationCode = verificationID;
-          });
-        },
-        timeout: Duration(seconds: 120));
+    if (numberController.text.isNotEmpty) {
+      await FirebaseAuth.instance.verifyPhoneNumber(
+          phoneNumber: '+1${numberController.text}',
+          verificationCompleted: (PhoneAuthCredential credential) async {
+            await FirebaseAuth.instance
+                .signInWithCredential(credential)
+                .then((value) async {
+              if (value.user != null) {
+                Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => const CreateProfile()),
+                    (route) => false);
+              }
+            });
+          },
+          verificationFailed: (FirebaseAuthException e) {
+            print(e.message);
+          },
+          codeSent: (String? verficationID, int? resendToken) {
+            setState(() {
+              _verificationCode = verficationID;
+            });
+          },
+          codeAutoRetrievalTimeout: (String verificationID) {
+            setState(() {
+              _verificationCode = verificationID;
+            });
+          },
+          timeout: Duration(seconds: 120));
+    }
   }
 }
