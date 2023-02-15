@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:lynx/screens/auth/profile/profile_screen.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
+import '../profile/profile_screen.dart';
 import 'package:lynx/widgets/text_input.dart';
 import 'package:lynx/widgets/button.dart';
 
@@ -13,6 +14,7 @@ class RegisterScreen extends StatefulWidget {
 
 class _RegisterScreenState extends State<RegisterScreen> {
   final TextEditingController nameController = TextEditingController();
+  String? _verificationCode;
   final TextEditingController numberController = TextEditingController();
   final TextEditingController codeConfirmController = TextEditingController();
 
@@ -59,17 +61,28 @@ class _RegisterScreenState extends State<RegisterScreen> {
               TextInput("Enter your phone number", numberController),
               TextInput("Enter the 6 digit code we texted you",
                   codeConfirmController),
-              SizedBox(height: 250),
-              Button(
-                  () => {
-                        Navigator.push(
+              SizedBox(height: 100),
+              Button(_verifyPhone, "Send Code"),
+              Button(() async {
+                try {
+                  await FirebaseAuth.instance
+                      .signInWithCredential(PhoneAuthProvider.credential(
+                          verificationId: _verificationCode!,
+                          smsCode: codeConfirmController.text))
+                      .then((value) async {
+                    if (value.user != null) {
+                      Navigator.pushAndRemoveUntil(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => const CreateProfile(),
-                          ),
-                        ),
-                      },
-                  "Register"),
+                              builder: (context) => const CreateProfile()),
+                          (route) => false);
+                    }
+                  });
+                } catch (e) {
+                  ScaffoldMessenger.of(context)
+                      .showSnackBar(SnackBar(content: Text(e.toString())));
+                }
+              }, "Register"),
               // Expanded(
               //   child: Align(
               //     alignment: Alignment.bottomCenter,
@@ -101,5 +114,37 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ),
       ),
     );
+  }
+
+  _verifyPhone() async {
+    await FirebaseAuth.instance.verifyPhoneNumber(
+        phoneNumber: '+1${numberController.text}',
+        verificationCompleted: (PhoneAuthCredential credential) async {
+          await FirebaseAuth.instance
+              .signInWithCredential(credential)
+              .then((value) async {
+            if (value.user != null) {
+              Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => const CreateProfile()),
+                  (route) => false);
+            }
+          });
+        },
+        verificationFailed: (FirebaseAuthException e) {
+          print(e.message);
+        },
+        codeSent: (String? verficationID, int? resendToken) {
+          setState(() {
+            _verificationCode = verficationID;
+          });
+        },
+        codeAutoRetrievalTimeout: (String verificationID) {
+          setState(() {
+            _verificationCode = verificationID;
+          });
+        },
+        timeout: Duration(seconds: 120));
   }
 }
