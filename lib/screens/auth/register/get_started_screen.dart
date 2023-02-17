@@ -1,5 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lynx/blocs/auth/auth_bloc.dart';
+import 'package:lynx/cubits/signin/signin_cubit.dart';
+import 'package:lynx/repositories/auth/auth_repository.dart';
 import 'package:lynx/screens/auth/register/register_screen.dart';
 import 'package:lynx/widgets/button.dart';
 
@@ -7,6 +11,19 @@ import '../profile/profile_screen.dart';
 
 class GetStartedScreen extends StatefulWidget {
   const GetStartedScreen({Key? key}) : super(key: key);
+  static const String routeName = '/getStarted';
+
+  static Route route() {
+    return MaterialPageRoute(
+        settings: RouteSettings(name: routeName),
+        builder: (context) {
+          print(BlocProvider.of<AuthBloc>(context).state.status);
+          return BlocProvider.of<AuthBloc>(context).state.status !=
+                  AuthStatus.authenticated
+              ? RegisterScreen()
+              : GetStartedScreen();
+        });
+  }
 
   @override
   _GetStartedScreenState createState() => _GetStartedScreenState();
@@ -59,17 +76,22 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                            builder: (context) => StreamBuilder(
-                                  stream:
-                                      FirebaseAuth.instance.authStateChanges(),
-                                  builder: (context, snapshot) {
-                                    if (snapshot.hasData) {
-                                      return const CreateProfile();
-                                    } else {
-                                      return const RegisterScreen();
-                                    }
-                                  },
-                                )),
+                          builder: (context) =>
+                              BlocProvider.of<AuthBloc>(context).state.status ==
+                                      AuthStatus.unauthenticated
+                                  ? RegisterScreen()
+                                  : CreateProfile(),
+                          // StreamBuilder(
+                          //   stream: FirebaseAuth.instance.authStateChanges(),
+                          //   builder: (context, snapshot) {
+                          //     if (snapshot.hasData) {
+                          //       return const CreateProfile();
+                          //     } else {
+                          //       return const RegisterScreen();
+                          //     }
+                          //   },
+                          // ),
+                        ),
                       ),
                     },
                 "Get Started"),

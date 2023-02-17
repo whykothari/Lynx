@@ -1,6 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:lynx/blocs/auth/auth_bloc.dart';
+import 'package:lynx/repositories/auth/auth_repository.dart';
 import 'package:lynx/screens/auth/register/get_started_screen.dart';
 import 'package:lynx/screens/auth/register/register_screen.dart';
 import 'package:lynx/screens/auth/signin_screen/signin_screen.dart';
@@ -11,6 +14,16 @@ import 'package:lynx/widgets/button.dart';
 
 class CreateProfile extends StatefulWidget {
   const CreateProfile({super.key});
+  static const String routeName = '/createProfile';
+
+  static Route route() {
+    return MaterialPageRoute(
+        settings: RouteSettings(name: routeName),
+        builder: (context) {
+          print(BlocProvider.of<AuthBloc>(context).state.status);
+          return CreateProfile();
+        });
+  }
 
   @override
   State<CreateProfile> createState() => _CreateProfileState();
@@ -85,12 +98,14 @@ class _CreateProfileState extends State<CreateProfile> {
           IconButton(
               icon: Icon(Icons.logout, color: Colors.black),
               onPressed: () {
-                FirebaseAuth.instance.signOut();
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => const RegisterScreen()),
-                );
+                // FirebaseAuth.instance.signOut();
+                RepositoryProvider.of<AuthRepository>(context).signOut().then(
+                      (value) => Navigator.pushNamedAndRemoveUntil(
+                        context,
+                        '/register',
+                        ModalRoute.withName('/getStarted'),
+                      ),
+                    );
               })
         ],
         backgroundColor: Color(0x00000000),
@@ -110,10 +125,18 @@ class _CreateProfileState extends State<CreateProfile> {
               ),
               const Text("Choose a profile photo"),
               // Button(chooseImage, "Upload photo"),
-              TextInput("Enter your age", nameController),
-              TextInput("Enter your hometown", ageController),
-              TextInput("Enter your occupation", occupationController),
-              TextInput("Enter your preferences", preferencesController),
+              TextInput(
+                  inputLabel: "Enter your age",
+                  textEditController: nameController),
+              TextInput(
+                  inputLabel: "Enter your hometown",
+                  textEditController: ageController),
+              TextInput(
+                  inputLabel: "Enter your occupation",
+                  textEditController: occupationController),
+              TextInput(
+                  inputLabel: "Enter your preferences",
+                  textEditController: preferencesController),
               image != null
                   ? Image.file(File(image!.path))
                   : const Text("No image selected"),

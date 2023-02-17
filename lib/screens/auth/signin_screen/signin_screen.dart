@@ -44,9 +44,13 @@ class _SignInState extends State<SignIn> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  TextInput("Enter your phone number", phoneController),
+                  TextInput(
+                      inputLabel: "Enter your phone number",
+                      textEditController: phoneController),
                   //TODO: create pop-up for verification code
-                  TextInput("Enter your phone number", codeController),
+                  TextInput(
+                      inputLabel: "Enter your phone number",
+                      textEditController: codeController),
                   //TODO: onPressed: forgot password screen
                 ],
               ),
