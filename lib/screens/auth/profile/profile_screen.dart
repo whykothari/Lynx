@@ -3,10 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:lynx/blocs/auth/auth_bloc.dart';
+import 'package:lynx/cubits/auth/auth_cubit.dart';
+import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/repositories/auth/auth_repository.dart';
 import 'package:lynx/screens/auth/register/get_started_screen.dart';
 import 'package:lynx/screens/auth/register/register_screen.dart';
 import 'package:lynx/screens/auth/signin_screen/signin_screen.dart';
+import 'package:lynx/screens/screens.dart';
 import 'dart:io';
 
 import 'package:lynx/widgets/text_input.dart';
@@ -20,8 +23,11 @@ class CreateProfile extends StatefulWidget {
     return MaterialPageRoute(
         settings: RouteSettings(name: routeName),
         builder: (context) {
-          print(BlocProvider.of<AuthBloc>(context).state.status);
-          return CreateProfile();
+          print(BlocProvider.of<AuthCubit>(context).state);
+
+          return BlocProvider.of<AuthCubit>(context).state is AuthLoggedOutState
+              ? RegisterScreen()
+              : HomeScreen();
         });
   }
 
@@ -80,6 +86,19 @@ class _CreateProfileState extends State<CreateProfile> {
     );
   }
 
+  void _signOut() async {
+    try {
+      // Sign out the user
+      RepositoryProvider.of<AuthRepository>(context).signOut();
+
+      // Navigate to the signin screen
+      Navigator.pushNamedAndRemoveUntil(
+          context, RegisterScreen.routeName, (route) => false);
+    } on FirebaseAuthException catch (e) {
+      print("Sign out error: ${e.message}");
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     // Get.lazyPut(() => ImageController());
@@ -96,17 +115,11 @@ class _CreateProfileState extends State<CreateProfile> {
         ),
         actions: [
           IconButton(
-              icon: Icon(Icons.logout, color: Colors.black),
-              onPressed: () {
-                // FirebaseAuth.instance.signOut();
-                RepositoryProvider.of<AuthRepository>(context).signOut().then(
-                      (value) => Navigator.pushNamedAndRemoveUntil(
-                        context,
-                        '/register',
-                        ModalRoute.withName('/getStarted'),
-                      ),
-                    );
-              })
+            icon: Icon(Icons.logout, color: Colors.black),
+            onPressed: _signOut,
+            // FirebaseAuth.instance.signOut(),
+            // RepositoryProvider.of<AuthRepository>(context).signOut(),
+          )
         ],
         backgroundColor: Color(0x00000000),
         elevation: 0,

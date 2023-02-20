@@ -2,14 +2,10 @@ import 'package:flutter/material.dart';
 
 class TextInput extends StatefulWidget {
   const TextInput(
-      {required this.inputLabel,
-      this.textEditController,
-      this.onChanged,
-      super.key});
+      {required this.inputLabel, this.textEditController, super.key});
 
   final String inputLabel;
   final TextEditingController? textEditController;
-  final Function(String)? onChanged;
 
   @override
   State<TextInput> createState() => _TextInputState();
@@ -39,7 +35,6 @@ class _TextInputState extends State<TextInput> {
           hintText: widget.inputLabel,
           hintStyle: TextStyle(color: Colors.grey),
         ),
-        onChanged: widget.onChanged,
       ),
     );
   }

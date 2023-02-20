@@ -21,7 +21,7 @@ class AuthRepository extends BaseAuthRepository {
   }
 
   @override
-  Future<User?> signInWithCode({required String verificationCode}) async {
+  Future<User?> verifyCode({required String verificationCode}) async {
     try {
       final userCredential =
           await _firebaseAuth.signInWithCredential(PhoneAuthProvider.credential(
@@ -56,9 +56,7 @@ class AuthRepository extends BaseAuthRepository {
 
   @override
   Stream<User?> get user {
-    final user = _firebaseAuth.userChanges();
-    print(user);
-    return user;
+    return _firebaseAuth.userChanges();
   }
 
   @override

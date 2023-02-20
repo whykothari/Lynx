@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lynx/blocs/auth/auth_bloc.dart';
-import 'package:lynx/cubits/signin/signin_cubit.dart';
-import 'package:lynx/screens/auth/register/get_started_screen.dart';
+import 'package:lynx/cubits/auth/auth_cubit.dart';
+import 'package:lynx/cubits/auth/auth_state.dart';
+import 'package:lynx/screens/screens.dart';
 
-import '../profile/profile_screen.dart';
 import 'package:lynx/widgets/text_input.dart';
 import 'package:lynx/widgets/button.dart';
 
@@ -15,11 +13,9 @@ class RegisterScreen extends StatefulWidget {
 
   static Route route() {
     return MaterialPageRoute(
-        settings: RouteSettings(name: routeName),
-        builder: (context) {
-          print(BlocProvider.of<AuthBloc>(context).state.status);
-          return RegisterScreen();
-        });
+      settings: RouteSettings(name: routeName),
+      builder: (context) => RegisterScreen(),
+    );
   }
 
   @override
@@ -34,7 +30,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<SigninCubit, SigninState>(
+    return BlocConsumer<AuthCubit, AuthState>(
+      listener: (context, state) {
+        if (BlocProvider.of<AuthCubit>(context).state is AuthLoggedInState) {
+          Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
+        } else if (BlocProvider.of<AuthCubit>(context).state
+            is AuthLoggedOutState) {
+          Navigator.of(context).pushReplacementNamed(RegisterScreen.routeName);
+        }
+      },
       builder: (context, state) {
         return Scaffold(
           extendBodyBehindAppBar: true,
@@ -79,31 +83,25 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       textEditController: nameController),
                   TextInput(
                       inputLabel: "Enter your phone number",
-                      onChanged: (value) {
-                        context.read<SigninCubit>().numberChanged(value);
-                        print(value);
-                      }),
+                      textEditController: numberController),
                   TextInput(
                       inputLabel: "Enter the 6 digit code we texted you",
-                      onChanged: (value) {
-                        context
-                            .read<SigninCubit>()
-                            .verificationCodeChanged(value);
-                        print(value);
-                      }),
+                      textEditController: codeConfirmController),
                   SizedBox(height: 100),
-                  Button(context.read<SigninCubit>().sendCode, "Send Code"),
+                  Button(
+                      () => BlocProvider.of<AuthCubit>(context)
+                          .sendCode(numberController.text),
+                      "Send Code"),
                   Button(() async {
                     try {
-                      print("Here");
-                      await context.read<SigninCubit>().signIn();
-                      if (BlocProvider.of<AuthBloc>(context).state.status ==
-                          AuthStatus.authenticated) {
-                        print("Here");
-                        (value) => Navigator.pushNamedAndRemoveUntil(
+                      BlocProvider.of<AuthCubit>(context)
+                          .verifyCode(codeConfirmController.text);
+                      if (context.read<AuthCubit>().state
+                          is AuthLoggedInState) {
+                        Navigator.pushNamedAndRemoveUntil(
                             context,
                             '/createProfile',
-                            ModalRoute.withName('/getStarted'));
+                            ModalRoute.withName('/createProfile'));
                       }
                     } catch (e) {
                       ScaffoldMessenger.of(context)
@@ -167,37 +165,37 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
   }
 
-  _verifyPhone() async {
-    if (numberController.text.isNotEmpty) {
-      await FirebaseAuth.instance.verifyPhoneNumber(
-          phoneNumber: '+1${numberController.text}',
-          verificationCompleted: (PhoneAuthCredential credential) async {
-            await FirebaseAuth.instance
-                .signInWithCredential(credential)
-                .then((value) async {
-              if (value.user != null) {
-                Navigator.pushAndRemoveUntil(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => const CreateProfile()),
-                    (route) => false);
-              }
-            });
-          },
-          verificationFailed: (FirebaseAuthException e) {
-            print(e.message);
-          },
-          codeSent: (String? verficationID, int? resendToken) {
-            setState(() {
-              _verificationCode = verficationID;
-            });
-          },
-          codeAutoRetrievalTimeout: (String verificationID) {
-            setState(() {
-              _verificationCode = verificationID;
-            });
-          },
-          timeout: Duration(seconds: 120));
-    }
-  }
+//   _verifyPhone() async {
+//     if (numberController.text.isNotEmpty) {
+//       await FirebaseAuth.instance.verifyPhoneNumber(
+//           phoneNumber: '+1${numberController.text}',
+//           verificationCompleted: (PhoneAuthCredential credential) async {
+//             await FirebaseAuth.instance
+//                 .signInWithCredential(credential)
+//                 .then((value) async {
+//               if (value.user != null) {
+//                 Navigator.pushAndRemoveUntil(
+//                     context,
+//                     MaterialPageRoute(
+//                         builder: (context) => const CreateProfile()),
+//                     (route) => false);
+//               }
+//             });
+//           },
+//           verificationFailed: (FirebaseAuthException e) {
+//             print(e.message);
+//           },
+//           codeSent: (String? verficationID, int? resendToken) {
+//             setState(() {
+//               _verificationCode = verficationID;
+//             });
+//           },
+//           codeAutoRetrievalTimeout: (String verificationID) {
+//             setState(() {
+//               _verificationCode = verificationID;
+//             });
+//           },
+//           timeout: Duration(seconds: 120));
+//     }
+//   }
 }

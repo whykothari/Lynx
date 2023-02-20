@@ -8,7 +8,7 @@ abstract class BaseAuthRepository {
   Future<User?> signInWithCredential({
     required PhoneAuthCredential credential,
   });
-  Future<User?> signInWithCode({
+  Future<User?> verifyCode({
     required String verificationCode,
   });
   Future<void> signOut();

@@ -1,10 +1,11 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lynx/blocs/auth/auth_bloc.dart';
-import 'package:lynx/cubits/signin/signin_cubit.dart';
-import 'package:lynx/repositories/auth/auth_repository.dart';
+import 'package:lynx/cubits/auth/auth_cubit.dart';
+import 'package:lynx/cubits/auth/auth_state.dart';
+import 'package:lynx/repositories/repositories.dart';
+import 'package:lynx/screens/auth/login/login_screen.dart';
 import 'package:lynx/screens/auth/register/register_screen.dart';
+import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/button.dart';
 
 import '../profile/profile_screen.dart';
@@ -13,17 +14,10 @@ class GetStartedScreen extends StatefulWidget {
   const GetStartedScreen({Key? key}) : super(key: key);
   static const String routeName = '/getStarted';
 
-  static Route route() {
-    return MaterialPageRoute(
-        settings: RouteSettings(name: routeName),
-        builder: (context) {
-          print(BlocProvider.of<AuthBloc>(context).state.status);
-          return BlocProvider.of<AuthBloc>(context).state.status !=
-                  AuthStatus.authenticated
-              ? RegisterScreen()
-              : GetStartedScreen();
-        });
-  }
+  static Route route() => MaterialPageRoute(
+        settings: const RouteSettings(name: routeName),
+        builder: (context) => GetStartedScreen(),
+      );
 
   @override
   _GetStartedScreenState createState() => _GetStartedScreenState();
@@ -77,10 +71,10 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
                         context,
                         MaterialPageRoute(
                           builder: (context) =>
-                              BlocProvider.of<AuthBloc>(context).state.status ==
-                                      AuthStatus.unauthenticated
-                                  ? RegisterScreen()
-                                  : CreateProfile(),
+                              BlocProvider.of<AuthCubit>(context).state
+                                      is AuthLoggedOutState
+                                  ? LoginScreen()
+                                  : HomeScreen(),
                           // StreamBuilder(
                           //   stream: FirebaseAuth.instance.authStateChanges(),
                           //   builder: (context, snapshot) {
@@ -95,6 +89,9 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
                       ),
                     },
                 "Get Started"),
+            Button(
+                () => RepositoryProvider.of<AuthRepository>(context).signOut(),
+                "Sign Out"),
             // Expanded(
             //   child: Align(
             //     alignment: Alignment.bottomCenter,

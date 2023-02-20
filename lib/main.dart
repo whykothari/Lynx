@@ -2,20 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:lynx/config/app_router.dart';
 import 'package:lynx/repositories/auth/auth_repository.dart';
 import 'package:lynx/screens/auth/register/get_started_screen.dart';
-import 'package:lynx/screens/auth/register/register_screen.dart';
-import 'package:lynx/screens/auth/signin_screen/signin_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'cubits/signin/signin_cubit.dart';
-import 'firebase_options.dart';
-
-import 'blocs/blocs.dart';
+import 'cubits/auth/auth_cubit.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp();
   runApp(const LynxApp());
 }
 
@@ -37,13 +30,13 @@ class _LynxAppState extends State<LynxApp> {
       ],
       child: MultiBlocProvider(
         providers: [
-          BlocProvider(
-              create: (context) => AuthBloc(
-                    authRepository: context.read<AuthRepository>(),
-                  )),
+          // BlocProvider(
+          //     create: (context) => AuthBloc(
+          //           authRepository: context.read<AuthRepository>(),
+          //         )),
           BlocProvider(
             create: (context) =>
-                SigninCubit(authRepository: context.read<AuthRepository>()),
+                AuthCubit(authRepository: context.read<AuthRepository>()),
           ),
         ],
         child: MaterialApp(
