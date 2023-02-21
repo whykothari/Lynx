@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
 class TextInput extends StatefulWidget {
-  const TextInput(this.inputLabel, this.textEditController, {super.key});
+  const TextInput(
+      {required this.inputLabel, this.textEditController, super.key});
 
   final String inputLabel;
-  final TextEditingController textEditController;
+  final TextEditingController? textEditController;
 
   @override
   State<TextInput> createState() => _TextInputState();
