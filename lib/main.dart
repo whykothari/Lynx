@@ -40,6 +40,7 @@ class _LynxAppState extends State<LynxApp> {
           ),
         ],
         child: MaterialApp(
+      debugShowCheckedModeBanner: false,
           title: 'Lynx',
           theme: ThemeData(
             primarySwatch: Colors.blue,
