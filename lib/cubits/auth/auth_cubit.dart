@@ -7,13 +7,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class AuthCubit extends Cubit<AuthState> {
   final AuthRepository _authRepository;
   final FirebaseAuth _auth = FirebaseAuth.instance;
-  String? _verificationId;
+  // String? _verificationId;
 
   AuthCubit({required AuthRepository authRepository})
       : _authRepository = authRepository,
         super(AuthInitialState()) {
     User? currentUser = _auth.currentUser;
-    print(_auth.currentUser);
     if (currentUser != null) {
       emit(AuthLoggedInState(currentUser));
     } else {
@@ -72,8 +71,9 @@ class AuthCubit extends Cubit<AuthState> {
   //   }
   // }
 
-  Future<void> logOut() async {
-    await _auth.signOut();
+  Future<void> signOut() async {
+    if (state is AuthLoggedOutState) throw Exception('Already logged out');
+    await _authRepository.signOut();
     emit(AuthLoggedOutState());
   }
 }

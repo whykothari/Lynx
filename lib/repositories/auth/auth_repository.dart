@@ -30,7 +30,9 @@ class AuthRepository extends BaseAuthRepository {
       ));
       final user = userCredential.user;
       return user;
-    } catch (_) {}
+    } on FirebaseAuthException {
+      rethrow;
+    }
   }
 
   @override

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lynx/config/app_router.dart';
 import 'package:lynx/repositories/auth/auth_repository.dart';
-import 'package:lynx/screens/auth/register/get_started_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'cubits/auth/auth_cubit.dart';
@@ -40,14 +39,14 @@ class _LynxAppState extends State<LynxApp> {
           ),
         ],
         child: MaterialApp(
-      debugShowCheckedModeBanner: false,
+          debugShowCheckedModeBanner: false,
           title: 'Lynx',
           theme: ThemeData(
             primarySwatch: Colors.blue,
           ),
           // home: const GetStartedScreen(),
           onGenerateRoute: AppRouter.onGenerateRoute,
-          initialRoute: GetStartedScreen.routeName,
+          // initialRoute: GetStartedScreen.routeName,
           // home: SignIn(),
         ),
       ),
