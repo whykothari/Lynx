@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:lynx/screens/auth/profile/profile_screen.dart';
-
 class Button extends StatefulWidget {
   const Button(this.selectHandler, this.buttonLabel, {super.key});
 

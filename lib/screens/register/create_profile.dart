@@ -2,18 +2,14 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:lynx/blocs/auth/auth_bloc.dart';
-import 'package:lynx/cubits/auth/auth_cubit.dart';
-import 'package:lynx/cubits/auth/auth_state.dart';
-import 'package:lynx/repositories/auth/auth_repository.dart';
-import 'package:lynx/screens/auth/login/login_screen.dart';
-import 'package:lynx/screens/auth/register/get_started_screen.dart';
-import 'package:lynx/screens/auth/register/register_screen.dart';
-import 'package:lynx/screens/auth/signin_screen/signin_screen.dart';
 import 'dart:io';
 
 import 'package:lynx/widgets/text_input.dart';
 import 'package:lynx/widgets/button.dart';
+import 'package:lynx/cubits/auth/auth_cubit.dart';
+import 'package:lynx/cubits/auth/auth_state.dart';
+import 'package:lynx/repositories/repositories.dart';
+import 'package:lynx/screens/screens.dart';
 
 class CreateProfile extends StatefulWidget {
   const CreateProfile({super.key});
@@ -93,7 +89,7 @@ class _CreateProfileState extends State<CreateProfile> {
 
       // Navigate to the signin screen
       Navigator.pushNamedAndRemoveUntil(
-          context, RegisterScreen.routeName, (route) => false);
+          context, LoginScreen.routeName, (route) => false);
     } on FirebaseAuthException catch (e) {
       print("Sign out error: ${e.message}");
     }
@@ -160,7 +156,7 @@ class _CreateProfileState extends State<CreateProfile> {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => const SignIn(),
+                            builder: (context) => const LoginScreen(),
                           ),
                         ),
                       },
