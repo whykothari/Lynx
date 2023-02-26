@@ -1,15 +1,12 @@
 import 'package:firebase_auth/firebase_auth.dart';
 
-import 'base_auth_repository.dart';
-
-class AuthRepository extends BaseAuthRepository {
+class AuthRepository {
   final FirebaseAuth _firebaseAuth;
   String? _verificationId;
 
   AuthRepository({FirebaseAuth? firebaseAuth})
       : _firebaseAuth = firebaseAuth ?? FirebaseAuth.instance;
 
-  @override
   Future<User?> signInWithCredential(
       {required PhoneAuthCredential credential}) async {
     try {
@@ -20,7 +17,6 @@ class AuthRepository extends BaseAuthRepository {
     } catch (_) {}
   }
 
-  @override
   Future<User?> verifyCode({required String verificationCode}) async {
     try {
       final userCredential =
@@ -35,11 +31,10 @@ class AuthRepository extends BaseAuthRepository {
     }
   }
 
-  @override
-  Future<void> sendCode({required String number}) async {
+  Future<void> sendCode({required String phoneNumber}) async {
     try {
       await _firebaseAuth.verifyPhoneNumber(
-          phoneNumber: '+1$number',
+          phoneNumber: '+1$phoneNumber',
           codeSent: (verificationId, forceResendingToken) {
             _verificationId = verificationId;
           },
@@ -56,12 +51,10 @@ class AuthRepository extends BaseAuthRepository {
     } catch (_) {}
   }
 
-  @override
   Stream<User?> get user {
     return _firebaseAuth.userChanges();
   }
 
-  @override
   Future<void> signOut() async {
     await _firebaseAuth.signOut();
   }

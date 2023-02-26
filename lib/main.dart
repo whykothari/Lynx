@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:lynx/config/app_router.dart';
-import 'package:lynx/repositories/auth/auth_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:firebase_core/firebase_core.dart';
+
+import 'config/app_router.dart';
+import 'repositories/repositories.dart';
 import 'cubits/auth/auth_cubit.dart';
 
 void main() async {
@@ -26,6 +27,12 @@ class _LynxAppState extends State<LynxApp> {
         RepositoryProvider(
           create: (_) => AuthRepository(),
         ),
+        RepositoryProvider(
+          create: (_) => DatabaseRepository(),
+        ),
+        RepositoryProvider(
+          create: (_) => StorageRepository(),
+        ),
       ],
       child: MultiBlocProvider(
         providers: [
@@ -34,8 +41,10 @@ class _LynxAppState extends State<LynxApp> {
           //           authRepository: context.read<AuthRepository>(),
           //         )),
           BlocProvider(
-            create: (context) =>
-                AuthCubit(authRepository: context.read<AuthRepository>()),
+            create: (context) => AuthCubit(
+              authRepository: context.read<AuthRepository>(),
+              databaseRepository: context.read<DatabaseRepository>(),
+            ),
           ),
         ],
         child: MaterialApp(

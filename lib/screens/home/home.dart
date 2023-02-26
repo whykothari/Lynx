@@ -17,7 +17,10 @@ class HomeScreen extends StatelessWidget {
 
         return BlocProvider.of<AuthCubit>(context).state is AuthLoggedOutState
             ? GetStartedScreen()
-            : HomeScreen();
+            : BlocProvider.of<AuthCubit>(context).state
+                    is AuthNewUserRegistrationState
+                ? CreateProfile()
+                : HomeScreen();
       },
     );
   }

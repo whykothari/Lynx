@@ -11,10 +11,7 @@ class ProfileScreen extends StatelessWidget {
 
   static Route route() => MaterialPageRoute(
         settings: RouteSettings(name: routeName),
-        builder: (context) =>
-            BlocProvider.of<AuthCubit>(context).state is AuthLoggedOutState
-                ? GetStartedScreen()
-                : ProfileScreen(),
+        builder: (context) => ProfileScreen(),
       );
 
   @override

@@ -6,15 +6,22 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AuthCubit extends Cubit<AuthState> {
   final AuthRepository _authRepository;
+  final DatabaseRepository _databaseRepository;
+  bool _isUserRegistered = false;
   final FirebaseAuth _auth = FirebaseAuth.instance;
   // String? _verificationId;
 
-  AuthCubit({required AuthRepository authRepository})
+  AuthCubit(
+      {required AuthRepository authRepository,
+      required DatabaseRepository databaseRepository})
       : _authRepository = authRepository,
+        _databaseRepository = databaseRepository,
         super(AuthInitialState()) {
     User? currentUser = _auth.currentUser;
     if (currentUser != null) {
-      emit(AuthLoggedInState(currentUser));
+      emit(AuthNewUserRegistrationState());
+    } else if (_isUserRegistered) {
+      emit(AuthLoggedInState(currentUser!));
     } else {
       emit(AuthLoggedOutState());
     }
@@ -22,7 +29,9 @@ class AuthCubit extends Cubit<AuthState> {
 
   Future<void> sendCode(String phoneNumber) async {
     emit(AuthLoadingState());
-    await _authRepository.sendCode(number: phoneNumber);
+    await _authRepository.sendCode(phoneNumber: phoneNumber);
+    _isUserRegistered =
+        await _databaseRepository.checkIfUserRegistered(phoneNumber);
     emit(AuthCodeSentState());
     // await _auth.verifyPhoneNumber(
     //   phoneNumber: phoneNumber,
@@ -47,7 +56,10 @@ class AuthCubit extends Cubit<AuthState> {
     try {
       User? user = await _authRepository.verifyCode(verificationCode: code);
       if (user != null) {
-        emit(AuthLoggedInState(user));
+        emit(AuthNewUserRegistrationState());
+      }
+      if (_isUserRegistered) {
+        emit(AuthLoggedInState(user!));
       }
     } on FirebaseAuthException catch (ex) {
       emit(AuthErrorState(ex.message.toString()));

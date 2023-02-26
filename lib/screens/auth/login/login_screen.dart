@@ -34,16 +34,16 @@ class _LoginScreenState extends State<LoginScreen> {
     return BlocConsumer<AuthCubit, AuthState>(
       listener: (context, state) {
         print(state);
-        if (state is AuthLoggedInState) {
-          Navigator.of(context).pushNamedAndRemoveUntil(
-            HomeScreen.routeName,
-            (route) => false,
-          );
-        } else if (state is AuthLoggedOutState) {
+        if (state is AuthLoggedOutState) {
           Navigator.of(context).pushNamedAndRemoveUntil(LoginScreen.routeName,
               ModalRoute.withName(GetStartedScreen.routeName));
         } else if (state is AuthCodeSentState) {
           Navigator.of(context).pushNamed(CodeScreen.routeName);
+        } else if (state is AuthNewUserRegistrationState) {
+          Navigator.of(context).pushNamed(CreateProfile.routeName);
+        } else if (state is AuthLoggedInState) {
+          Navigator.of(context)
+              .pushNamedAndRemoveUntil(HomeScreen.routeName, (route) => false);
         }
       },
       builder: (context, state) {

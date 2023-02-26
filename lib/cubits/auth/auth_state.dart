@@ -8,7 +8,9 @@ class AuthLoadingState extends AuthState {}
 
 class AuthCodeSentState extends AuthState {}
 
-// class AuthCodeVerifiedState extends AuthState {}
+class AuthCodeVerifiedState extends AuthState {}
+
+class AuthNewUserRegistrationState extends AuthState {}
 
 class AuthLoggedInState extends AuthState {
   final User firebaseUser;

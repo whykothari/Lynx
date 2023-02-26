@@ -27,12 +27,14 @@ class _CodeScreenState extends State<CodeScreen> {
   Widget build(BuildContext context) {
     return BlocConsumer<AuthCubit, AuthState>(
       listener: (context, state) {
-        if (state is AuthLoggedInState) {
-          Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
-        } else if (state is AuthLoggedOutState) {
+        if (state is AuthLoggedOutState) {
           Navigator.of(context).pushReplacementNamed(LoginScreen.routeName);
         } else if (state is AuthCodeSentState) {
           Navigator.of(context).pushReplacementNamed(CodeScreen.routeName);
+        } else if (state is AuthNewUserRegistrationState) {
+          Navigator.of(context).pushReplacementNamed(CreateProfile.routeName);
+        } else if (state is AuthLoggedInState) {
+          Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
         }
       },
       builder: (context, state) {

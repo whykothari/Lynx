@@ -21,9 +21,7 @@ class CreateProfile extends StatefulWidget {
         builder: (context) {
           print(BlocProvider.of<AuthCubit>(context).state);
 
-          return BlocProvider.of<AuthCubit>(context).state is AuthLoggedOutState
-              ? LoginScreen()
-              : CreateProfile();
+          return CreateProfile();
         });
   }
 
@@ -153,14 +151,20 @@ class _CreateProfileState extends State<CreateProfile> {
                   // TODO: API call to register the user profile
                   // TODO: Then navigate to the user's home screen
                   () => {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const LoginScreen(),
-                          ),
+                        Navigator.of(context).pushNamedAndRemoveUntil(
+                          HomeScreen.routeName,
+                          (route) => false,
                         ),
                       },
-                  "Get Started"),
+                  "Does Nothing"),
+              Button(
+                  () => BlocProvider.of<AuthCubit>(context).signOut().then(
+                        (ctx) => Navigator.of(context).pushNamedAndRemoveUntil(
+                          GetStartedScreen.routeName,
+                          (route) => false,
+                        ),
+                      ),
+                  "Sign Out"),
               // Expanded(
               //   child: Align(
               //     alignment: Alignment.bottomCenter,
