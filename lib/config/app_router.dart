@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/bottom_nav.dart';
 import '/screens/screens.dart';
 
 class AppRouter {
@@ -26,6 +27,8 @@ class AppRouter {
         return NotificationsScreen.route();
       case ProfileScreen.routeName:
         return ProfileScreen.route();
+      case BottomNav.routeName:
+        return BottomNav.route();
       default:
         return _errorRoute();
     }

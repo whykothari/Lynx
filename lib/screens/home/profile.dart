@@ -3,10 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
+import 'package:lynx/widgets/bottom_nav.dart';
 import 'package:lynx/widgets/button.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
+
   static const String routeName = '/profile';
 
   static Route route() => MaterialPageRoute(
@@ -72,8 +74,8 @@ class ProfileScreen extends StatelessWidget {
                           builder: (context) =>
                               BlocProvider.of<AuthCubit>(context).state
                                       is AuthLoggedOutState
-                                  ? LoginScreen()
-                                  : HomeScreen(),
+                                  ? const LoginScreen()
+                                  : const BottomNav(),
                           // StreamBuilder(
                           //   stream: FirebaseAuth.instance.authStateChanges(),
                           //   builder: (context, snapshot) {
@@ -96,9 +98,9 @@ class ProfileScreen extends StatelessWidget {
                 "Sign Out"),
             Button(
                 () => Navigator.of(context).pushNamedAndRemoveUntil(
-                    HomeScreen.routeName, (route) => false),
+                    BottomNav.routeName, (route) => false),
                 "Next"),
-            Button(() => Navigator.of(context).pop(), "Back"),
+            // Button(() => Navigator.of(context).pop(), "Back"),
             // Expanded(
             //   child: Align(
             //     alignment: Alignment.bottomCenter,
@@ -114,7 +116,7 @@ class ProfileScreen extends StatelessWidget {
             //     ),
             //   ),
             // ),
-            SizedBox(height: 50),
+            const SizedBox(height: 50),
           ],
         ),
       ),

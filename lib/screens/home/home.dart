@@ -5,6 +5,8 @@ import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/button.dart';
 
+import '../../widgets/bottom_nav.dart';
+
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
   static const String routeName = '/home';
@@ -73,8 +75,8 @@ class HomeScreen extends StatelessWidget {
                           builder: (context) =>
                               BlocProvider.of<AuthCubit>(context).state
                                       is AuthLoggedOutState
-                                  ? GetStartedScreen()
-                                  : HomeScreen(),
+                                  ? const GetStartedScreen()
+                                  : const BottomNav(),
                           // StreamBuilder(
                           //   stream: FirebaseAuth.instance.authStateChanges(),
                           //   builder: (context, snapshot) {
@@ -91,10 +93,10 @@ class HomeScreen extends StatelessWidget {
                 "Home"),
             // Button(() => BlocProvider.of<AuthCubit>(context).signOut(),
             // Button(() => FirebaseAuth.instance.signOut(), "Sign Out"),
-            Button(
-                () => Navigator.of(context)
-                    .pushNamed(NotificationsScreen.routeName),
-                "Next"),
+            // Button(
+            //     () => Navigator.of(context)
+            //         .pushNamed(NotificationsScreen.routeName),
+            //     "Next"),
             // Button(
             //     () =>
             //         Navigator.of(context).pop(),

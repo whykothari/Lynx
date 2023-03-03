@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
+import 'package:lynx/widgets/bottom_nav.dart';
 import 'package:lynx/widgets/button.dart';
 
 class ChatsScreen extends StatelessWidget {
@@ -62,8 +63,8 @@ class ChatsScreen extends StatelessWidget {
                           builder: (context) =>
                               BlocProvider.of<AuthCubit>(context).state
                                       is AuthLoggedOutState
-                                  ? LoginScreen()
-                                  : HomeScreen(),
+                                  ? const LoginScreen()
+                                  : const BottomNav(),
                           // StreamBuilder(
                           //   stream: FirebaseAuth.instance.authStateChanges(),
                           //   builder: (context, snapshot) {
@@ -78,10 +79,10 @@ class ChatsScreen extends StatelessWidget {
                       ),
                     },
                 "Chats"),
-            Button(
-                () => Navigator.of(context).pushNamed(ProfileScreen.routeName),
-                "Next"),
-            Button(() => Navigator.of(context).pop(), "Back"),
+            // Button(
+            //     () => Navigator.of(context).pushNamed(ProfileScreen.routeName),
+            //     "Next"),
+            // Button(() => Navigator.of(context).pop(), "Back"),
             // Expanded(
             //   child: Align(
             //     alignment: Alignment.bottomCenter,
@@ -97,7 +98,7 @@ class ChatsScreen extends StatelessWidget {
             //     ),
             //   ),
             // ),
-            SizedBox(height: 50),
+            const SizedBox(height: 50),
           ],
         ),
       ),

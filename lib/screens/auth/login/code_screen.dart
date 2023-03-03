@@ -3,12 +3,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
+import 'package:lynx/widgets/bottom_nav.dart';
 
 import 'package:lynx/widgets/text_input.dart';
 import 'package:lynx/widgets/button.dart';
 
 class CodeScreen extends StatefulWidget {
   const CodeScreen({super.key});
+
   static const String routeName = '/code';
 
   static Route route() => MaterialPageRoute(
@@ -34,7 +36,7 @@ class _CodeScreenState extends State<CodeScreen> {
         } else if (state is AuthNewUserRegistrationState) {
           Navigator.of(context).pushReplacementNamed(CreateProfile.routeName);
         } else if (state is AuthLoggedInState) {
-          Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
+          Navigator.of(context).pushReplacementNamed(BottomNav.routeName);
         }
       },
       builder: (context, state) {
@@ -60,7 +62,7 @@ class _CodeScreenState extends State<CodeScreen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      SizedBox(height: 50),
+                      const SizedBox(height: 50),
                       Column(
                         children: const [
                           Text(
@@ -81,7 +83,7 @@ class _CodeScreenState extends State<CodeScreen> {
                       TextInput(
                           inputLabel: "Enter the 6 digit code we texted you",
                           textEditController: codeConfirmController),
-                      SizedBox(height: 100),
+                      const SizedBox(height: 100),
                       Button(
                           () => BlocProvider.of<AuthCubit>(context)
                               .verifyCode(codeConfirmController.text),

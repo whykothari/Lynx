@@ -3,12 +3,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
+import 'package:lynx/widgets/bottom_nav.dart';
 
 import 'package:lynx/widgets/text_input.dart';
 import 'package:lynx/widgets/button.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
+
   static const String routeName = '/login';
 
   static Route route() {
@@ -16,7 +18,7 @@ class LoginScreen extends StatefulWidget {
         settings: const RouteSettings(name: routeName),
         builder: (context) {
           print(BlocProvider.of<AuthCubit>(context).state);
-          return LoginScreen();
+          return const LoginScreen();
         });
   }
 
@@ -27,6 +29,7 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   // final TextEditingController nameController = TextEditingController();
   final TextEditingController numberController = TextEditingController();
+
   // final TextEditingController codeConfirmController = TextEditingController();
 
   @override
@@ -42,8 +45,10 @@ class _LoginScreenState extends State<LoginScreen> {
         } else if (state is AuthNewUserRegistrationState) {
           Navigator.of(context).pushNamed(CreateProfile.routeName);
         } else if (state is AuthLoggedInState) {
+          // Navigator.of(context)
+          //     .pushNamedAndRemoveUntil(HomeScreen.routeName, (route) => false);
           Navigator.of(context)
-              .pushNamedAndRemoveUntil(HomeScreen.routeName, (route) => false);
+              .pushNamedAndRemoveUntil(BottomNav.routeName, (route) => false);
         }
       },
       builder: (context, state) {
@@ -69,7 +74,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  SizedBox(height: 50),
+                  const SizedBox(height: 50),
                   Column(
                     children: const [
                       Text(
@@ -96,7 +101,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   // TextInput(
                   //     inputLabel: "Enter the 6 digit code we texted you",
                   //     textEditController: codeConfirmController),
-                  SizedBox(height: 100),
+                  const SizedBox(height: 100),
                   Button(
                       () => BlocProvider.of<AuthCubit>(context)
                           .sendCode(numberController.text),
