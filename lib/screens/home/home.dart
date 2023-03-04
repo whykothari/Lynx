@@ -3,9 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
-import 'package:lynx/widgets/button.dart';
-
-import '../../widgets/bottom_nav.dart';
+import 'package:lynx/widgets/widgets.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -13,17 +11,16 @@ class HomeScreen extends StatelessWidget {
 
   static Route route() {
     return MaterialPageRoute(
-      settings: RouteSettings(name: routeName),
+      settings: const RouteSettings(name: routeName),
       builder: (context) {
         print(BlocProvider.of<AuthCubit>(context).state);
 
         return BlocProvider.of<AuthCubit>(context).state is AuthLoggedOutState
-            ? GetStartedScreen()
+            ? const SplashScreen()
             : BlocProvider.of<AuthCubit>(context).state
                     is AuthNewUserRegistrationState
-                ? RegisterName()
-                // ? RegisterBirthday()
-                : HomeScreen();
+                ? const RegisterName()
+                : const BottomNav();
       },
     );
   }
@@ -35,10 +32,10 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         // title: const Text("LYNX"),
         title: Container(
-          child: Image.asset('assets/images/logo.png'),
           width: 50,
+          child: Image.asset('assets/images/logo.png'),
         ),
-        backgroundColor: Color(0x00000000),
+        backgroundColor: const Color(0x00000000),
         elevation: 0,
         centerTitle: true,
       ),
@@ -47,7 +44,7 @@ class HomeScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Container(
-              margin: EdgeInsets.only(top: 100),
+              margin: const EdgeInsets.only(top: 100),
               child: Image.asset('assets/images/placeholder.png'),
             ),
             const Expanded(
@@ -76,7 +73,7 @@ class HomeScreen extends StatelessWidget {
                           builder: (context) =>
                               BlocProvider.of<AuthCubit>(context).state
                                       is AuthLoggedOutState
-                                  ? const GetStartedScreen()
+                                  ? const SplashScreen()
                                   : const BottomNav(),
                           // StreamBuilder(
                           //   stream: FirebaseAuth.instance.authStateChanges(),

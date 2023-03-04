@@ -15,6 +15,7 @@ class AuthRepository {
       final user = userCredential.user;
       return user;
     } catch (_) {}
+    return null;
   }
 
   Future<User?> verifyCode({required String verificationCode}) async {

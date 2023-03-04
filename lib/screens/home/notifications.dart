@@ -3,15 +3,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
-import 'package:lynx/widgets/button.dart';
+import 'package:lynx/widgets/widgets.dart';
 
 class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});
   static const String routeName = '/notifications';
 
   static Route route() => MaterialPageRoute(
-        settings: RouteSettings(name: routeName),
-        builder: (context) => NotificationsScreen(),
+        settings: const RouteSettings(name: routeName),
+        builder: (context) => const NotificationsScreen(),
       );
 
   @override
@@ -21,10 +21,10 @@ class NotificationsScreen extends StatelessWidget {
       appBar: AppBar(
         // title: const Text("LYNX"),
         title: Container(
-          child: Image.asset('assets/images/logo_black.png'),
           width: 50,
+          child: Image.asset('assets/images/logo_black.png'),
         ),
-        backgroundColor: Color(0x00000000),
+        backgroundColor: const Color(0x00000000),
         elevation: 0,
         centerTitle: true,
       ),
@@ -33,7 +33,7 @@ class NotificationsScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Container(
-              margin: EdgeInsets.only(top: 100),
+              margin: const EdgeInsets.only(top: 100),
               child: Image.asset('assets/images/placeholder.png'),
             ),
             const Expanded(
@@ -62,8 +62,8 @@ class NotificationsScreen extends StatelessWidget {
                           builder: (context) =>
                               BlocProvider.of<AuthCubit>(context).state
                                       is AuthLoggedOutState
-                                  ? LoginScreen()
-                                  : HomeScreen(),
+                                  ? SplashScreen()
+                                  : BottomNav(),
                           // StreamBuilder(
                           //   stream: FirebaseAuth.instance.authStateChanges(),
                           //   builder: (context, snapshot) {

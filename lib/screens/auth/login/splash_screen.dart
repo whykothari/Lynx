@@ -5,8 +5,10 @@ import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
 
-class GetStartedScreen extends StatefulWidget {
-  const GetStartedScreen({Key? key}) : super(key: key);
+import '../../../widgets/bottom_nav.dart';
+
+class SplashScreen extends StatelessWidget {
+  const SplashScreen({Key? key}) : super(key: key);
   static const String routeName = '/getStarted';
 
   static Route route() => MaterialPageRoute(
@@ -15,20 +17,15 @@ class GetStartedScreen extends StatefulWidget {
           print(BlocProvider.of<AuthCubit>(context).state);
 
           return BlocProvider.of<AuthCubit>(context).state is AuthLoggedOutState
-              ? GetStartedScreen()
+              ? const SplashScreen()
               : BlocProvider.of<AuthCubit>(context).state
                       is AuthNewUserRegistrationState
-                  ? RegisterName()
-                  // ? RegisterBirthday()
-                  : HomeScreen();
+                  ? const RegisterName()
+                  : const BottomNav();
         },
       );
 
-  @override
-  State<GetStartedScreen> createState() => _GetStartedScreenState();
-}
-
-class _GetStartedScreenState extends State<GetStartedScreen> {
+  // void navigate(){
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
@@ -74,6 +71,22 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
             // Button(
             //     () => RepositoryProvider.of<AuthRepository>(context).signOut(),
             //     "Sign Out"),
+            // Expanded(
+            //   child: Align(
+            //     alignment: Alignment.bottomCenter,
+            //     child: OutlinedButton(
+            //       onPressed: () {
+            //         Navigator.push(
+            //           context,
+            //           MaterialPageRoute(
+            //               builder: (context) => const RegisterScreen()),
+            //         );
+            //       },
+            //       child: const Text("Get Started"),
+            //     ),
+            //   ),
+            // ),
+            const SizedBox(height: 50),
           ],
         ),
       ),

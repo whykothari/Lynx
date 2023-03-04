@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:lynx/screens/home/chats.dart';
-import 'package:lynx/screens/home/groups.dart';
-import 'package:lynx/screens/home/home.dart';
-import 'package:lynx/screens/home/profile.dart';
+import 'package:lynx/screens/screens.dart';
 
 class BottomNav extends StatefulWidget {
   const BottomNav({super.key});

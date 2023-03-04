@@ -1,4 +1,4 @@
-export 'auth/login/get_started_screen.dart';
+export 'auth/login/splash_screen.dart';
 export 'auth/login/login_screen.dart';
 export 'auth/login/code_screen.dart';
 export 'home/home.dart';

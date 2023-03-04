@@ -3,8 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
-import 'package:lynx/widgets/bottom_nav.dart';
-import 'package:lynx/widgets/button.dart';
+import 'package:lynx/widgets/widgets.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -12,8 +11,8 @@ class ProfileScreen extends StatelessWidget {
   static const String routeName = '/profile';
 
   static Route route() => MaterialPageRoute(
-        settings: RouteSettings(name: routeName),
-        builder: (context) => ProfileScreen(),
+        settings: const RouteSettings(name: routeName),
+        builder: (context) => const ProfileScreen(),
       );
 
   @override
@@ -33,10 +32,10 @@ class ProfileScreen extends StatelessWidget {
       appBar: AppBar(
         // title: const Text("LYNX"),
         title: Container(
-          child: Image.asset('assets/images/logo_black.png'),
           width: 50,
+          child: Image.asset('assets/images/logo_black.png'),
         ),
-        backgroundColor: Color(0x00000000),
+        backgroundColor: const Color(0x00000000),
         elevation: 0,
         centerTitle: true,
       ),
@@ -45,7 +44,7 @@ class ProfileScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Container(
-              margin: EdgeInsets.only(top: 100),
+              margin: const EdgeInsets.only(top: 100),
               child: Image.asset('assets/images/placeholder.png'),
             ),
             const Expanded(
@@ -74,7 +73,7 @@ class ProfileScreen extends StatelessWidget {
                           builder: (context) =>
                               BlocProvider.of<AuthCubit>(context).state
                                       is AuthLoggedOutState
-                                  ? const LoginScreen()
+                                  ? const SplashScreen()
                                   : const BottomNav(),
                           // StreamBuilder(
                           //   stream: FirebaseAuth.instance.authStateChanges(),
@@ -93,13 +92,9 @@ class ProfileScreen extends StatelessWidget {
             Button(
                 () => BlocProvider.of<AuthCubit>(context).signOut().then(
                       (ctx) => Navigator.of(context).pushNamedAndRemoveUntil(
-                          GetStartedScreen.routeName, (route) => false),
+                          SplashScreen.routeName, (route) => false),
                     ),
                 "Sign Out"),
-            Button(
-                () => Navigator.of(context).pushNamedAndRemoveUntil(
-                    BottomNav.routeName, (route) => false),
-                "Next"),
             // Button(() => Navigator.of(context).pop(), "Back"),
             // Expanded(
             //   child: Align(

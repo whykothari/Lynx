@@ -11,8 +11,8 @@ class ChatsScreen extends StatelessWidget {
   static const String routeName = '/chats';
 
   static Route route() => MaterialPageRoute(
-        settings: RouteSettings(name: routeName),
-        builder: (context) => ChatsScreen(),
+        settings: const RouteSettings(name: routeName),
+        builder: (context) => const ChatsScreen(),
       );
 
   @override
@@ -25,7 +25,7 @@ class ChatsScreen extends StatelessWidget {
           child: Image.asset('assets/images/logo_black.png'),
           width: 50,
         ),
-        backgroundColor: Color(0x00000000),
+        backgroundColor: const Color(0x00000000),
         elevation: 0,
         centerTitle: true,
       ),
@@ -34,7 +34,7 @@ class ChatsScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Container(
-              margin: EdgeInsets.only(top: 100),
+              margin: const EdgeInsets.only(top: 100),
               child: Image.asset('assets/images/placeholder.png'),
             ),
             const Expanded(

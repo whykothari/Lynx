@@ -108,7 +108,7 @@ class _RegisterGenderState extends State<RegisterGender> {
               Button(
                   () => BlocProvider.of<AuthCubit>(context).signOut().then(
                         (ctx) => Navigator.of(context).pushNamedAndRemoveUntil(
-                          GetStartedScreen.routeName,
+                          SplashScreen.routeName,
                           (route) => false,
                         ),
                       ),
