@@ -5,8 +5,10 @@ import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/button.dart';
 
-class GetStartedScreen extends StatefulWidget {
-  const GetStartedScreen({Key? key}) : super(key: key);
+import '../../../widgets/bottom_nav.dart';
+
+class SplashScreen extends StatelessWidget {
+  const SplashScreen({Key? key}) : super(key: key);
   static const String routeName = '/getStarted';
 
   static Route route() => MaterialPageRoute(
@@ -15,21 +17,15 @@ class GetStartedScreen extends StatefulWidget {
           print(BlocProvider.of<AuthCubit>(context).state);
 
           return BlocProvider.of<AuthCubit>(context).state is AuthLoggedOutState
-              ? GetStartedScreen()
+              ? const SplashScreen()
               : BlocProvider.of<AuthCubit>(context).state
                       is AuthNewUserRegistrationState
-                  ? CreateProfile()
-                  : HomeScreen();
+                  ? const CreateProfile()
+                  : const BottomNav();
         },
       );
 
-  @override
-  State<GetStartedScreen> createState() => _GetStartedScreenState();
-}
-
-class _GetStartedScreenState extends State<GetStartedScreen> {
   // void navigate(){
-  // }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -40,7 +36,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
           width: 50,
           child: Image.asset('assets/images/logo.png'),
         ),
-        backgroundColor: Color(0x00000000),
+        backgroundColor: const Color(0x00000000),
         elevation: 0,
         centerTitle: true,
       ),
@@ -113,7 +109,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
             //     ),
             //   ),
             // ),
-            SizedBox(height: 50),
+            const SizedBox(height: 50),
           ],
         ),
       ),

@@ -11,7 +11,7 @@ class User extends Equatable {
   final int age;
   final String sex;
   final String location;
-  final String? studiedAt;
+  final String? school;
   final String? sexualOrientation;
   final String? occupation;
   final String? profilePicture;
@@ -34,7 +34,7 @@ class User extends Equatable {
     required this.age,
     required this.sex,
     required this.location,
-    this.studiedAt,
+    this.school,
     this.sexualOrientation,
     this.occupation,
     this.profilePicture,
@@ -53,7 +53,7 @@ class User extends Equatable {
     age: 0,
     sex: '',
     location: '',
-    studiedAt: '',
+    school: '',
     sexualOrientation: '',
     occupation: '',
     profilePicture: '',
@@ -95,7 +95,7 @@ class User extends Equatable {
       age: snap['age'],
       sex: snap['sex'],
       location: snap['location'],
-      studiedAt: snap['studiedAt'],
+      school: snap['studiedAt'],
       sexualOrientation: snap['sexualOrientation'],
       occupation: snap['occupation'],
       profilePicture: snap['profilePicture'],
@@ -115,7 +115,7 @@ class User extends Equatable {
       'age': age,
       'sex': sex,
       'location': location,
-      'studiedAt': studiedAt,
+      'studiedAt': school,
       'sexualOrientation': sexualOrientation,
       'occupation': occupation,
       'profilePicture': profilePicture,
@@ -135,7 +135,7 @@ class User extends Equatable {
     int? age,
     String? sex,
     String? location,
-    String? studiedAt,
+    String? school,
     String? sexualOrientation,
     String? occupation,
     String? profilePicture,
@@ -152,7 +152,7 @@ class User extends Equatable {
       age: age ?? this.age,
       sex: sex ?? this.sex,
       location: location ?? this.location,
-      studiedAt: studiedAt ?? this.studiedAt,
+      school: school ?? this.school,
       sexualOrientation: sexualOrientation ?? this.sexualOrientation,
       occupation: occupation ?? this.occupation,
       profilePicture: profilePicture ?? this.profilePicture,
@@ -174,7 +174,7 @@ class User extends Equatable {
         age,
         sex,
         location,
-        studiedAt,
+        school,
         sexualOrientation,
         occupation,
         profilePicture,

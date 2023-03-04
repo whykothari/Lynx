@@ -25,7 +25,7 @@ class _ButtonState extends State<Button> {
             alignment: Alignment.center,
             child: Text(
               widget.buttonLabel,
-              style: TextStyle(color: Colors.black),
+              style: const TextStyle(color: Colors.black),
               textAlign: TextAlign.center,
             ),
           ),

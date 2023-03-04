@@ -12,8 +12,8 @@ class GroupsScreen extends StatelessWidget {
   static const String routeName = '/groups';
 
   static Route route() => MaterialPageRoute(
-        settings: RouteSettings(name: routeName),
-        builder: (context) => GroupsScreen(),
+        settings: const RouteSettings(name: routeName),
+        builder: (context) => const GroupsScreen(),
       );
 
   @override
@@ -23,10 +23,10 @@ class GroupsScreen extends StatelessWidget {
       appBar: AppBar(
         // title: const Text("LYNX"),
         title: Container(
-          child: Image.asset('assets/images/logo.png'),
           width: 50,
+          child: Image.asset('assets/images/logo.png'),
         ),
-        backgroundColor: Color(0x00000000),
+        backgroundColor: const Color(0x00000000),
         elevation: 0,
         centerTitle: true,
       ),
@@ -35,7 +35,7 @@ class GroupsScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Container(
-              margin: EdgeInsets.only(top: 100),
+              margin: const EdgeInsets.only(top: 100),
               child: Image.asset('assets/images/placeholder.png'),
             ),
             const Expanded(
@@ -55,31 +55,31 @@ class GroupsScreen extends StatelessWidget {
                     Text("LYNX creates in person connections between groups."),
               ),
             ),
-            // const Text("LYNX creates in person connections between groups."),
-            Button(
-                () => {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              BlocProvider.of<AuthCubit>(context).state
-                                      is AuthLoggedOutState
-                                  ? const LoginScreen()
-                                  : const BottomNav(),
-                          // StreamBuilder(
-                          //   stream: FirebaseAuth.instance.authStateChanges(),
-                          //   builder: (context, snapshot) {
-                          //     if (snapshot.hasData) {
-                          //       return const CreateProfile();
-                          //     } else {
-                          //       return const RegisterScreen();
-                          //     }
-                          //   },
-                          // ),
-                        ),
-                      ),
-                    },
-                "Groups"),
+            // // const Text("LYNX creates in person connections between groups."),
+            // Button(
+            //     () => {
+            //           Navigator.push(
+            //             context,
+            //             MaterialPageRoute(
+            //               builder: (context) =>
+            //                   BlocProvider.of<AuthCubit>(context).state
+            //                           is AuthLoggedOutState
+            //                       ? const LoginScreen()
+            //                       : const BottomNav(),
+            //               // StreamBuilder(
+            //               //   stream: FirebaseAuth.instance.authStateChanges(),
+            //               //   builder: (context, snapshot) {
+            //               //     if (snapshot.hasData) {
+            //               //       return const CreateProfile();
+            //               //     } else {
+            //               //       return const RegisterScreen();
+            //               //     }
+            //               //   },
+            //               // ),
+            //             ),
+            //           ),
+            //         },
+            //     "Groups"),
             // Button(() => Navigator.of(context).pushNamed(ChatsScreen.routeName),
             //     "Next"),
             // Button(() => Navigator.of(context).pop(), "Back"),
@@ -98,7 +98,7 @@ class GroupsScreen extends StatelessWidget {
             //     ),
             //   ),
             // ),
-            const SizedBox(height: 50),
+            // const SizedBox(height: 50),
           ],
         ),
       ),
