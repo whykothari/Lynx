@@ -14,26 +14,35 @@ class TextInput extends StatefulWidget {
 class _TextInputState extends State<TextInput> {
   @override
   Widget build(BuildContext context) {
+    final boxHeight = MediaQuery.of(context).size.height;
+    final boxWidth = MediaQuery.of(context).size.width;
+    final textSize = MediaQuery.of(context).size.height / 40;
     return Container(
-      padding: const EdgeInsets.all(10),
-      child: TextField(
-        //User text input
-        controller: widget.textEditController,
+      child: SizedBox(
+        height: boxHeight / 15,
+        width: boxWidth / 1.2,
+        child: TextField(
+          //User text input
+          controller: widget.textEditController,
 
-        //Text style
-        style: TextStyle(color: Colors.black),
+          //Text style
+          style: TextStyle(color: Colors.black),
 
-        //Input field style
-        decoration: InputDecoration(
-          contentPadding: EdgeInsets.all(20),
-          filled: true,
-          fillColor: Colors.white,
-          border: OutlineInputBorder(
-            borderSide: BorderSide.none,
-            borderRadius: BorderRadius.circular(50),
+          //Input field style
+          decoration: InputDecoration(
+            contentPadding: EdgeInsets.fromLTRB(boxHeight / 50, 0, 0, 0),
+            filled: true,
+            fillColor: Colors.white,
+            enabledBorder: OutlineInputBorder(
+              borderSide: BorderSide(
+                width: 2,
+                color: Color(0xFFA89686),
+              ),
+              borderRadius: BorderRadius.circular(50),
+            ),
+            hintText: widget.inputLabel,
+            hintStyle: TextStyle(color: Colors.grey),
           ),
-          hintText: widget.inputLabel,
-          hintStyle: TextStyle(color: Colors.grey),
         ),
       ),
     );

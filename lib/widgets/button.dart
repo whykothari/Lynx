@@ -13,19 +13,27 @@ class Button extends StatefulWidget {
 class _ButtonState extends State<Button> {
   @override
   Widget build(BuildContext context) {
+    final buttonHeight = MediaQuery.of(context).size.height;
+    final buttonWidth = MediaQuery.of(context).size.width;
+    final textSize = MediaQuery.of(context).size.height / 40;
+
     return Container(
-      padding: const EdgeInsets.all(10),
-      child: Center(
+      child: SizedBox(
+        height: buttonHeight / 15,
+        width: buttonWidth / 2,
         child: ElevatedButton(
           onPressed: widget.selectHandler,
           style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.yellow.shade100,
+            backgroundColor: Color(0xFFA89686),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(50),
+            ),
           ),
           child: Align(
             alignment: Alignment.center,
             child: Text(
               widget.buttonLabel,
-              style: TextStyle(color: Colors.black),
+              style: TextStyle(color: Colors.white, fontSize: textSize),
               textAlign: TextAlign.center,
             ),
           ),
