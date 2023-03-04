@@ -23,7 +23,7 @@ class GroupsScreen extends StatelessWidget {
       appBar: AppBar(
         // title: const Text("LYNX"),
         title: Container(
-          child: Image.asset('assets/images/logo_black.png'),
+          child: Image.asset('assets/images/logo.png'),
           width: 50,
         ),
         backgroundColor: Color(0x00000000),

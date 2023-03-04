@@ -3,7 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
-import 'package:lynx/widgets/widgets.dart';
+import 'package:lynx/widgets/bottom_nav.dart';
+
+import 'package:lynx/widgets/text_input.dart';
+import 'package:lynx/widgets/button.dart';
 
 class CodeScreen extends StatefulWidget {
   const CodeScreen({super.key});
@@ -24,10 +27,6 @@ class _CodeScreenState extends State<CodeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
-    final screenWidth = MediaQuery.of(context).size.width;
-    final textSize = MediaQuery.of(context).size.height;
-    final margin = MediaQuery.of(context).size.height / 50;
     return BlocConsumer<AuthCubit, AuthState>(
       listener: (context, state) {
         if (state is AuthLoggedOutState) {
@@ -35,8 +34,7 @@ class _CodeScreenState extends State<CodeScreen> {
         } else if (state is AuthCodeSentState) {
           Navigator.of(context).pushReplacementNamed(CodeScreen.routeName);
         } else if (state is AuthNewUserRegistrationState) {
-          Navigator.of(context).pushReplacementNamed(RegisterName.routeName);
-          // Navigator.of(context).pushReplacementNamed(RegisterBirthday.routeName);
+          Navigator.of(context).pushReplacementNamed(CreateProfile.routeName);
         } else if (state is AuthLoggedInState) {
           Navigator.of(context).pushReplacementNamed(BottomNav.routeName);
         }
@@ -51,54 +49,45 @@ class _CodeScreenState extends State<CodeScreen> {
                   icon: const Icon(Icons.arrow_back, color: Colors.black),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
-                centerTitle: true,
-                title: SizedBox(
-                  height: screenHeight / 15,
-                  child: Image.asset(
-                    'assets/images/logo_black.png',
-                    fit: BoxFit.fitHeight,
-                  ),
+                // title: const Text("LYNX"),
+                title: Container(
+                  child: Image.asset('assets/images/logo.png'),
                 ),
-                backgroundColor: Color(0x00000000),
+                backgroundColor: const Color(0x00000000),
                 elevation: 0,
+                centerTitle: true,
               ),
               body: SafeArea(
                 child: Center(
                   child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      SizedBox(height: margin),
-                      SizedBox(height: margin),
-                      SizedBox(height: margin),
-                      SizedBox(height: margin),
-                      SizedBox(height: margin),
-                      Text(
-                        "6 Digit Code",
-                        style: TextStyle(
-                          fontSize: textSize / 30,
-                          fontWeight: FontWeight.bold,
-                        ),
+                      const SizedBox(height: 50),
+                      Column(
+                        children: const [
+                          Text(
+                            "Welcome to LYNX",
+                            style: TextStyle(
+                                fontSize: 20, fontWeight: FontWeight.w500),
+                          ),
+                          SizedBox(
+                            // TODO: This should be proportionate to the screen size.
+                            height: 20,
+                          ),
+                          Text(
+                            "Here to help you meet new people",
+                            style: TextStyle(fontSize: 16),
+                          ),
+                        ],
                       ),
-                      SizedBox(height: margin),
-                      SizedBox(height: margin),
-                      // TextInput(
-                      //   inputLabel: "Enter the 6 digit code we texted you",
-                      //   textEditController: codeConfirmController,
-                      // ),
-                      RestrictedInput(
-                        length: 6,
-                        textEditController: codeConfirmController,
-                      ),
-                      SizedBox(height: margin),
-                      SizedBox(height: margin),
-                      SizedBox(height: margin),
-                      SizedBox(height: margin),
-                      SizedBox(height: margin),
+                      TextInput(
+                          inputLabel: "Enter the 6 digit code we texted you",
+                          textEditController: codeConfirmController),
+                      const SizedBox(height: 100),
                       Button(
-                        () => BlocProvider.of<AuthCubit>(context)
-                            .verifyCode(codeConfirmController.text),
-                        // () => print(codeConfirmController.text),
-                        "CONTINUE",
-                      ),
+                          () => BlocProvider.of<AuthCubit>(context)
+                              .verifyCode(codeConfirmController.text),
+                          "Sign In"),
                     ],
                   ),
                 ),

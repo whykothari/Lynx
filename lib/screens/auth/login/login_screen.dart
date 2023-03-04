@@ -3,7 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
-import 'package:lynx/widgets/widgets.dart';
+import 'package:lynx/widgets/bottom_nav.dart';
+
+import 'package:lynx/widgets/text_input.dart';
+import 'package:lynx/widgets/button.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -24,15 +27,13 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  // final TextEditingController nameController = TextEditingController();
   final TextEditingController numberController = TextEditingController();
+
+  // final TextEditingController codeConfirmController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
-    final screenWidth = MediaQuery.of(context).size.width;
-    final textSize = MediaQuery.of(context).size.height;
-    final margin = MediaQuery.of(context).size.height / 50;
-
     return BlocConsumer<AuthCubit, AuthState>(
       listener: (context, state) {
         print(state);
@@ -42,8 +43,7 @@ class _LoginScreenState extends State<LoginScreen> {
         } else if (state is AuthCodeSentState) {
           Navigator.of(context).pushNamed(CodeScreen.routeName);
         } else if (state is AuthNewUserRegistrationState) {
-          Navigator.of(context).pushNamed(RegisterName.routeName);
-          // Navigator.of(context).pushNamed(RegisterBirthday.routeName);
+          Navigator.of(context).pushNamed(CreateProfile.routeName);
         } else if (state is AuthLoggedInState) {
           // Navigator.of(context)
           //     .pushNamedAndRemoveUntil(HomeScreen.routeName, (route) => false);
@@ -55,64 +55,57 @@ class _LoginScreenState extends State<LoginScreen> {
         // return BlocBuilder<AuthCubit, AuthState>(
         //   builder: (context, state) {
         return Scaffold(
-          backgroundColor: Color(0xFFFFFFFF),
           extendBodyBehindAppBar: true,
           appBar: AppBar(
             leading: IconButton(
               icon: const Icon(Icons.arrow_back, color: Colors.black),
               onPressed: () => Navigator.of(context).pop(),
             ),
-            centerTitle: true,
-            title: SizedBox(
-              height: screenHeight / 15,
-              child: Image.asset(
-                'assets/images/logo_black.png',
-                fit: BoxFit.fitHeight,
-              ),
+            // title: const Text("LYNX"),
+            title: Container(
+              child: Image.asset('assets/images/logo.png'),
             ),
             backgroundColor: Color(0x00000000),
             elevation: 0,
+            centerTitle: true,
           ),
           body: SafeArea(
             child: Center(
               child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  SizedBox(height: margin),
-                  SizedBox(height: margin),
-                  SizedBox(height: margin),
-                  SizedBox(height: margin),
-                  SizedBox(height: margin),
-                  Text(
-                    "Phone Number",
-                    style: TextStyle(
-                      fontSize: textSize / 30,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  SizedBox(height: margin),
-                  SizedBox(height: margin),
-                  TextInput(
-                    inputLabel: "Enter your phone number",
-                    textEditController: numberController,
-                  ),
-                  SizedBox(height: margin),
-                  SizedBox(
-                    height: screenHeight / 10,
-                    width: screenWidth / 1.2,
-                    child: Text(
-                      "We will send you a text with a verification code. Message and data rates may apply.",
-                      style: TextStyle(
-                        fontSize: textSize / 60,
-                        color: Colors.grey,
+                  const SizedBox(height: 50),
+                  Column(
+                    children: const [
+                      Text(
+                        "Welcome to LYNX",
+                        style: TextStyle(
+                            fontSize: 20, fontWeight: FontWeight.w500),
                       ),
-                      textAlign: TextAlign.center,
-                    ),
+                      SizedBox(
+                        // TODO: This should be proportionate to the screen size.
+                        height: 20,
+                      ),
+                      Text(
+                        "Here to help you meet new people",
+                        style: TextStyle(fontSize: 16),
+                      ),
+                    ],
                   ),
+                  // TextInput(
+                  //     inputLabel: "Enter your name",
+                  //     textEditController: nameController),
+                  TextInput(
+                      inputLabel: "Enter your phone number",
+                      textEditController: numberController),
+                  // TextInput(
+                  //     inputLabel: "Enter the 6 digit code we texted you",
+                  //     textEditController: codeConfirmController),
+                  const SizedBox(height: 100),
                   Button(
-                    () => BlocProvider.of<AuthCubit>(context)
-                        .sendCode(numberController.text),
-                    "SEND CODE",
-                  ),
+                      () => BlocProvider.of<AuthCubit>(context)
+                          .sendCode(numberController.text),
+                      "Send Code"),
                   // Button(
                   //     () => BlocProvider.of<AuthCubit>(context)
                   //         .verifyCode(codeConfirmController.text),
@@ -154,11 +147,39 @@ class _LoginScreenState extends State<LoginScreen> {
                   //     }
                   //   }
                   // "Login"),
+                  // Expanded(
+                  //   child: Align(
+                  //     alignment: Alignment.bottomCenter,
+                  //     child: OutlinedButton(
+                  //       onPressed: () {
+                  //         Navigator.push(
+                  //           context,
+                  //           MaterialPageRoute(
+                  //               builder: (context) => const CreateProfile()),
+                  //         );
+                  //       },
+                  //       child: const Text("Login"),
+                  //     ),
+                  //   ),
+                  // ),
+                  // const Text("Already have an account? Sign In"),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Text("Already have an account?"),
+                      TextButton(
+                        onPressed: () => {},
+                        child: const Text("Forgot password"),
+                      ),
+                    ],
+                  ),
                 ],
               ),
             ),
           ),
         );
+        //   },
+        // );
       },
     );
   }

@@ -15,6 +15,8 @@ class AppRouter {
         return LoginScreen.route();
       case CodeScreen.routeName:
         return CodeScreen.route();
+      case CreateProfile.routeName:
+        return CreateProfile.route();
       case HomeScreen.routeName:
         return HomeScreen.route();
       case ChatsScreen.routeName:

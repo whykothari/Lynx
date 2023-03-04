@@ -6,6 +6,4 @@ export 'home/chats.dart';
 export 'home/profile.dart';
 export 'home/groups.dart';
 export 'home/notifications.dart';
-// export 'register/create_profile.dart';
-export 'register/register_name.dart';
-export 'register/register_birthday.dart';
+export 'register/create_profile.dart';
