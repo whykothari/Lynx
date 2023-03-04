@@ -10,8 +10,8 @@ class NotificationsScreen extends StatelessWidget {
   static const String routeName = '/notifications';
 
   static Route route() => MaterialPageRoute(
-        settings: RouteSettings(name: routeName),
-        builder: (context) => NotificationsScreen(),
+        settings: const RouteSettings(name: routeName),
+        builder: (context) => const NotificationsScreen(),
       );
 
   @override
@@ -21,10 +21,10 @@ class NotificationsScreen extends StatelessWidget {
       appBar: AppBar(
         // title: const Text("LYNX"),
         title: Container(
-          child: Image.asset('assets/images/logo.png'),
           width: 50,
+          child: Image.asset('assets/images/logo.png'),
         ),
-        backgroundColor: Color(0x00000000),
+        backgroundColor: const Color(0x00000000),
         elevation: 0,
         centerTitle: true,
       ),
@@ -33,7 +33,7 @@ class NotificationsScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Container(
-              margin: EdgeInsets.only(top: 100),
+              margin: const EdgeInsets.only(top: 100),
               child: Image.asset('assets/images/placeholder.png'),
             ),
             const Expanded(
@@ -53,35 +53,35 @@ class NotificationsScreen extends StatelessWidget {
                     Text("LYNX creates in person connections between groups."),
               ),
             ),
-            // const Text("LYNX creates in person connections between groups."),
-            Button(
-                () => {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              BlocProvider.of<AuthCubit>(context).state
-                                      is AuthLoggedOutState
-                                  ? LoginScreen()
-                                  : HomeScreen(),
-                          // StreamBuilder(
-                          //   stream: FirebaseAuth.instance.authStateChanges(),
-                          //   builder: (context, snapshot) {
-                          //     if (snapshot.hasData) {
-                          //       return const CreateProfile();
-                          //     } else {
-                          //       return const RegisterScreen();
-                          //     }
-                          //   },
-                          // ),
-                        ),
-                      ),
-                    },
-                "Notifications"),
-            Button(
-                () => Navigator.of(context).pushNamed(GroupsScreen.routeName),
-                "Next"),
-            Button(() => Navigator.of(context).pop(), "Back"),
+            // // const Text("LYNX creates in person connections between groups."),
+            // Button(
+            //     () => {
+            //           Navigator.push(
+            //             context,
+            //             MaterialPageRoute(
+            //               builder: (context) =>
+            //                   BlocProvider.of<AuthCubit>(context).state
+            //                           is AuthLoggedOutState
+            //                       ? const LoginScreen()
+            //                       : const HomeScreen(),
+            //               // StreamBuilder(
+            //               //   stream: FirebaseAuth.instance.authStateChanges(),
+            //               //   builder: (context, snapshot) {
+            //               //     if (snapshot.hasData) {
+            //               //       return const CreateProfile();
+            //               //     } else {
+            //               //       return const RegisterScreen();
+            //               //     }
+            //               //   },
+            //               // ),
+            //             ),
+            //           ),
+            //         },
+            //     "Notifications"),
+            // Button(
+            //     () => Navigator.of(context).pushNamed(GroupsScreen.routeName),
+            //     "Next"),
+            // Button(() => Navigator.of(context).pop(), "Back"),
             // Expanded(
             //   child: Align(
             //     alignment: Alignment.bottomCenter,
@@ -97,7 +97,7 @@ class NotificationsScreen extends StatelessWidget {
             //     ),
             //   ),
             // ),
-            SizedBox(height: 50),
+            // const SizedBox(height: 50),
           ],
         ),
       ),
