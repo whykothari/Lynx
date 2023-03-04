@@ -1,15 +1,15 @@
+import 'dart:io';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-import 'dart:io';
 
-import 'package:lynx/widgets/text_input.dart';
-import 'package:lynx/widgets/button.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
-import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/screens/screens.dart';
+import 'package:lynx/widgets/button.dart';
+import 'package:lynx/widgets/text_input.dart';
 
 class CreateProfile extends StatefulWidget {
   const CreateProfile({super.key});
@@ -17,11 +17,11 @@ class CreateProfile extends StatefulWidget {
 
   static Route route() {
     return MaterialPageRoute(
-        settings: RouteSettings(name: routeName),
+        settings: const RouteSettings(name: routeName),
         builder: (context) {
           print(BlocProvider.of<AuthCubit>(context).state);
 
-          return CreateProfile();
+          return const CreateProfile();
         });
   }
 
@@ -100,7 +100,7 @@ class _CreateProfileState extends State<CreateProfile> {
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: Colors.black),
+          icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () => Navigator.of(context).pop(),
         ),
         // title: const Text("LYNX"),
@@ -109,13 +109,13 @@ class _CreateProfileState extends State<CreateProfile> {
         ),
         actions: [
           IconButton(
-            icon: Icon(Icons.logout, color: Colors.black),
+            icon: const Icon(Icons.logout, color: Colors.black),
             onPressed: _signOut,
             // FirebaseAuth.instance.signOut(),
             // RepositoryProvider.of<AuthRepository>(context).signOut(),
           )
         ],
-        backgroundColor: Color(0x00000000),
+        backgroundColor: const Color(0x00000000),
         elevation: 0,
         centerTitle: true,
       ),
@@ -124,7 +124,7 @@ class _CreateProfileState extends State<CreateProfile> {
           margin: const EdgeInsets.all(10),
           child: Column(
             children: [
-              SizedBox(height: 50),
+              const SizedBox(height: 50),
               IconButton(
                 icon: Image.asset('assets/images/placeholder.png'),
                 iconSize: 250,
@@ -177,7 +177,7 @@ class _CreateProfileState extends State<CreateProfile> {
               //     ),
               //   ),
               // ),
-              SizedBox(height: 50),
+              const SizedBox(height: 50),
             ],
           ),
         ),

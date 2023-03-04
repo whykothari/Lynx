@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lynx/screens/register/register_gender.dart';
 
 import '../widgets/bottom_nav.dart';
 import '/screens/screens.dart';
@@ -15,6 +16,12 @@ class AppRouter {
         return LoginScreen.route();
       case CodeScreen.routeName:
         return CodeScreen.route();
+      case RegisterName.routeName:
+        return RegisterName.route();
+      case RegisterBirthday.routeName:
+        return RegisterBirthday.route();
+      case RegisterGender.routeName:
+        return RegisterGender.route();
       case HomeScreen.routeName:
         return HomeScreen.route();
       case ChatsScreen.routeName:

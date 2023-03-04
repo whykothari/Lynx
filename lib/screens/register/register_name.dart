@@ -17,11 +17,11 @@ class RegisterName extends StatefulWidget {
 
   static Route route() {
     return MaterialPageRoute(
-        settings: RouteSettings(name: routeName),
+        settings: const RouteSettings(name: routeName),
         builder: (context) {
           print(BlocProvider.of<AuthCubit>(context).state);
 
-          return RegisterName();
+          return const RegisterName();
         });
   }
 
@@ -66,7 +66,7 @@ class _RegisterNameState extends State<RegisterName> {
             fit: BoxFit.fitHeight,
           ),
         ),
-        backgroundColor: Color(0x00000000),
+        backgroundColor: const Color(0x00000000),
         elevation: 0,
       ),
       body: SafeArea(
@@ -104,11 +104,8 @@ class _RegisterNameState extends State<RegisterName> {
                 ),
               ),
               Button(
-                  () => BlocProvider.of<AuthCubit>(context).signOut().then(
-                        (ctx) => Navigator.of(context).pushNamedAndRemoveUntil(
-                          GetStartedScreen.routeName,
-                          (route) => false,
-                        ),
+                  () => Navigator.of(context).pushNamed(
+                        RegisterBirthday.routeName,
                       ),
                   "CONTINUE"),
             ],

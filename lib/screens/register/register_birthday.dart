@@ -1,13 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:image_picker/image_picker.dart';
-import 'dart:io';
+import 'package:lynx/screens/register/register_gender.dart';
 
-import 'package:lynx/widgets/text_input.dart';
-import 'package:lynx/widgets/button.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
-import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
@@ -106,11 +102,8 @@ class _RegisterBirthdayState extends State<RegisterBirthday> {
                 ),
               ),
               Button(
-                  () => BlocProvider.of<AuthCubit>(context).signOut().then(
-                        (ctx) => Navigator.of(context).pushNamedAndRemoveUntil(
-                          GetStartedScreen.routeName,
-                          (route) => false,
-                        ),
+                  () => Navigator.of(context).pushNamed(
+                        RegisterGender.routeName,
                       ),
                   "CONTINUE"),
               SizedBox(height: 50),
