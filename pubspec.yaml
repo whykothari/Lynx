@@ -46,6 +46,7 @@ dependencies:
   flutter_bloc: ^8.1.2
   cloud_firestore: ^4.4.3
   firebase_storage: ^11.0.14
+  google_maps_flutter: ^2.1.5
 
 dev_dependencies:
   flutter_test:
