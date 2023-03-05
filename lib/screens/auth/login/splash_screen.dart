@@ -14,12 +14,12 @@ class SplashScreen extends StatelessWidget {
   static Route route() => MaterialPageRoute(
         settings: const RouteSettings(name: routeName),
         builder: (context) {
-          print(BlocProvider.of<AuthCubit>(context).state);
+          AuthState state = BlocProvider.of<AuthCubit>(context).state;
+          print(state);
 
-          return BlocProvider.of<AuthCubit>(context).state is AuthLoggedOutState
+          return state is AuthLoggedOutState
               ? const SplashScreen()
-              : BlocProvider.of<AuthCubit>(context).state
-                      is AuthNewUserRegistrationState
+              : state is AuthNewUserRegistrationState
                   ? const RegisterName()
                   : const BottomNav();
         },

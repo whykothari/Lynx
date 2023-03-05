@@ -36,6 +36,9 @@ class _LynxAppState extends State<LynxApp> {
         RepositoryProvider(
           create: (_) => StorageRepository(),
         ),
+        RepositoryProvider(
+          create: (_) => LocationRepository(),
+        ),
       ],
       child: MultiBlocProvider(
         providers: [

@@ -13,8 +13,8 @@ class AuthCodeVerifiedState extends AuthState {}
 class AuthNewUserRegistrationState extends AuthState {}
 
 class AuthLoggedInState extends AuthState {
-  final User firebaseUser;
-  AuthLoggedInState(this.firebaseUser);
+  final User user;
+  AuthLoggedInState(this.user);
 }
 
 class AuthLoggedOutState extends AuthState {}

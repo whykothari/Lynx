@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
+
+import '../../repositories/repositories.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -11,22 +14,36 @@ class ProfileScreen extends StatelessWidget {
   static const String routeName = '/profile';
 
   static Route route() => MaterialPageRoute(
-        settings: const RouteSettings(name: routeName),
-        builder: (context) => const ProfileScreen(),
+      settings: const RouteSettings(name: routeName),
+      builder: (context) {
+        print(BlocProvider.of<AuthCubit>(context).state);
+
+        return const ProfileScreen();
+      }
+      //   return BlocProvider.of<AuthCubit>(context).state is AuthLoggedOutState
+      //       ? const SplashScreen()
+      //       : BlocProvider.of<AuthCubit>(context).state
+      //               is AuthNewUserRegistrationState
+      //           ? const CreateProfile()
+      //           : BlocProvider<ProfileBloc>(
+      //               create: (context) => ProfileBloc(
+      //                 authCubit: BlocProvider.of<AuthCubit>(context),
+      //                 databaseRepository: context.read<DatabaseRepository>(),
+      //                 locationRepository: context.read<LocationRepository>(),
+      //               )..add(
+      //                   LoadProfile(
+      //                       userId: (BlocProvider.of<AuthCubit>(context).state
+      //                               as AuthLoggedInState)
+      //                           .user
+      //                           .uid),
+      //                 ),
+      //               child: const ProfileScreen(),
+      //             );
+      // },
       );
 
   @override
   Widget build(BuildContext context) {
-    // return BlocListener<AuthCubit, AuthState>(
-    //     listenWhen: (previous, current) => current is! AuthLoggedInState,
-    //     listener: (context, state) {
-    //       if (state is AuthLoggedOutState) {
-    //         Navigator.of(context).pushReplacementNamed(GetStartedScreen.routeName);
-    //       } else if (state is AuthCodeSentState) {
-    //         Navigator.of(context).pushReplacementNamed(CodeScreen.routeName);
-    //       }
-    //     },
-    // child:
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
@@ -40,79 +57,67 @@ class ProfileScreen extends StatelessWidget {
         centerTitle: true,
       ),
       body: SafeArea(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            Container(
-              margin: const EdgeInsets.only(top: 100),
-              child: Image.asset('assets/images/placeholder.png'),
-            ),
-            const Expanded(
-              child: Align(
-                // alignment: Alignment.bottomCenter,
-                child: Text(
-                  "Profile Screen",
-                  // TODO: fontSize should be proportional to screen size
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
-                ),
-              ),
-            ),
-            const Expanded(
-              child: Align(
-                // alignment: Alignment.bottomCenter,
-                child:
-                    Text("LYNX creates in person connections between groups."),
-              ),
-            ),
-            // const Text("LYNX creates in person connections between groups."),
-            Button(
-                () => {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              BlocProvider.of<AuthCubit>(context).state
-                                      is AuthLoggedOutState
-                                  ? const SplashScreen()
-                                  : const BottomNav(),
-                          // StreamBuilder(
-                          //   stream: FirebaseAuth.instance.authStateChanges(),
-                          //   builder: (context, snapshot) {
-                          //     if (snapshot.hasData) {
-                          //       return const CreateProfile();
-                          //     } else {
-                          //       return const RegisterScreen();
-                          //     }
-                          //   },
-                          // ),
-                        ),
+        child: BlocBuilder<ProfileBloc, ProfileState>(
+          builder: (context, state) {
+            if (state is ProfileLoading) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            if (state is ProfileLoaded) {
+              return Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Container(
+                    margin: const EdgeInsets.only(top: 100),
+                    child: Image.asset('assets/images/placeholder.png'),
+                  ),
+                  Expanded(
+                    child: Align(
+                      // alignment: Alignment.bottomCenter,
+                      child: Text(
+                        "Profile Screen of ${state.user.name}",
+                        // TODO: fontSize should be proportional to screen size
+                        style: const TextStyle(
+                            fontSize: 20, fontWeight: FontWeight.w700),
                       ),
-                    },
-                "Profile"),
-            Button(
-                () => BlocProvider.of<AuthCubit>(context).signOut().then(
-                      (ctx) => Navigator.of(context).pushNamedAndRemoveUntil(
-                          SplashScreen.routeName, (route) => false),
                     ),
-                "Sign Out"),
-            // Button(() => Navigator.of(context).pop(), "Back"),
-            // Expanded(
-            //   child: Align(
-            //     alignment: Alignment.bottomCenter,
-            //     child: OutlinedButton(
-            //       onPressed: () {
-            //         Navigator.push(
-            //           context,
-            //           MaterialPageRoute(
-            //               builder: (context) => const RegisterScreen()),
-            //         );
-            //       },
-            //       child: const Text("Get Started"),
-            //     ),
-            //   ),
-            // ),
-            const SizedBox(height: 50),
-          ],
+                  ),
+                  const Expanded(
+                    child: Align(
+                      // alignment: Alignment.bottomCenter,
+                      child: Text(
+                          "LYNX creates in person connections between groups."),
+                    ),
+                  ),
+                  Button(
+                      () => BlocProvider.of<AuthCubit>(context).signOut().then(
+                            (ctx) => Navigator.of(context)
+                                .pushNamedAndRemoveUntil(
+                                    SplashScreen.routeName, (route) => false),
+                          ),
+                      "Sign Out"),
+                  // Button(() => Navigator.of(context).pop(), "Back"),
+                  // Expanded(
+                  //   child: Align(
+                  //     alignment: Alignment.bottomCenter,
+                  //     child: OutlinedButton(
+                  //       onPressed: () {
+                  //         Navigator.push(
+                  //           context,
+                  //           MaterialPageRoute(
+                  //               builder: (context) => const RegisterScreen()),
+                  //         );
+                  //       },
+                  //       child: const Text("Get Started"),
+                  //     ),
+                  //   ),
+                  // ),
+                  const SizedBox(height: 50),
+                ],
+              );
+            } else {
+              return const Center(child: Text("Something went wrong"));
+            }
+          },
         ),
       ),
       // ),
