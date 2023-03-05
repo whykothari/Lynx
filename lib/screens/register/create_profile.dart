@@ -1,4 +1,3 @@
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -98,7 +97,8 @@ class _CreateProfileState extends State<CreateProfile> {
       name: nameController.text,
       age: int.parse(ageController.text == '' ? '0' : ageController.text),
       sex: sexController.text,
-      location: locationController.text,
+      // location: locationController.text,
+      hometown: locationController.text,
       school: schoolController.text,
       sexualOrientation: sexualOrientationController.text,
       occupation: occupationController.text,
