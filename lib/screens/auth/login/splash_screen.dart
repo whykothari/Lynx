@@ -17,13 +17,13 @@ class SplashScreen extends StatelessWidget {
           AuthState state = BlocProvider.of<AuthCubit>(context).state;
           print(state);
 
-          if (state is AuthLoggedOutState) {
-            return const SplashScreen();
-          } else if (state is AuthNewUserRegistrationState) {
-            return const CreateProfile();
-          } else {
-            return const BottomNav();
-          }
+          return state is AuthLoggedOutState
+              ? const SplashScreen()
+              : state is AuthNewUserRegistrationState
+                  ? const CreateProfile()
+                  : state is AuthLoggedInState
+                      ? const BottomNav()
+                      : const Center(child: CircularProgressIndicator());
         },
       );
 

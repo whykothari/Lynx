@@ -61,4 +61,8 @@ class AuthCubit extends Cubit<AuthState> {
     await _authRepository.signOut();
     emit(AuthLoggedOutState());
   }
+
+  void registerUser() {
+    emit(AuthLoggedInState(_auth.currentUser!));
+  }
 }
