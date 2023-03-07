@@ -4,8 +4,9 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/repositories/repositories.dart';
-import '../../models/models.dart' as models;
+import 'package:lynx/models/models.dart' as models;
 
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/screens/screens.dart';
@@ -21,7 +22,13 @@ class CreateProfile extends StatefulWidget {
         builder: (context) {
           print(BlocProvider.of<AuthCubit>(context).state);
 
-          return const CreateProfile();
+          return BlocProvider<RegisterBloc>(
+            create: (context) => RegisterBloc(
+              databaseRepository: context.read<DatabaseRepository>(),
+              storageRepository: context.read<StorageRepository>(),
+            ),
+            child: const CreateProfile(),
+          );
         });
   }
 
@@ -197,12 +204,11 @@ class _CreateProfileState extends State<CreateProfile> {
               models.User user = _createUser();
               await RepositoryProvider.of<DatabaseRepository>(context)
                   .createUser(user)
-                  .then(
-                    (_) => Navigator.of(context).pushNamedAndRemoveUntil(
-                      BottomNav.routeName,
-                      (route) => false,
-                    ),
-                  );
+                  .then((value) {
+                BlocProvider.of<AuthCubit>(context).registerUser();
+                Navigator.of(context).pushNamedAndRemoveUntil(
+                    BottomNav.routeName, (route) => false);
+              });
             }, "Submit"),
             Button(_signOut, "Sign Out"),
             // Expanded(

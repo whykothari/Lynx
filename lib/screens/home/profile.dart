@@ -67,19 +67,53 @@ class ProfileScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   Container(
-                    margin: const EdgeInsets.only(top: 100),
-                    child: Image.asset('assets/images/placeholder.png'),
+                    margin: const EdgeInsets.only(top: 50),
+                    // show image from url
+                    child: Image.network(state.user.profilePicture!,
+                        height: 300, width: 300),
+                    // Image.asset(state.user.profilePicture!),
                   ),
                   Expanded(
-                    child: Align(
-                      // alignment: Alignment.bottomCenter,
-                      child: Text(
-                        "Profile Screen of ${state.user.name}",
-                        // TODO: fontSize should be proportional to screen size
-                        style: const TextStyle(
-                            fontSize: 20, fontWeight: FontWeight.w700),
-                      ),
-                    ),
+                    child: Column(
+                        // alignment: Alignment.bottomCenter,
+                        children: [
+                          Text(
+                            "Profile Screen of ${state.user.name}",
+                            // TODO: fontSize should be proportional to screen size
+                            style: const TextStyle(
+                                fontSize: 20, fontWeight: FontWeight.w700),
+                          ),
+                          Text(
+                            "Age-${state.user.age}",
+                            // TODO: fontSize should be proportional to screen size
+                            style: const TextStyle(
+                                fontSize: 20, fontWeight: FontWeight.w700),
+                          ),
+                          Text(
+                            "Hometown-${state.user.hometown}",
+                            // TODO: fontSize should be proportional to screen size
+                            style: const TextStyle(
+                                fontSize: 20, fontWeight: FontWeight.w700),
+                          ),
+                          Text(
+                            "Occupation-${state.user.occupation}",
+                            // TODO: fontSize should be proportional to screen size
+                            style: const TextStyle(
+                                fontSize: 20, fontWeight: FontWeight.w700),
+                          ),
+                          Text(
+                            "School-${state.user.school}",
+                            // TODO: fontSize should be proportional to screen size
+                            style: const TextStyle(
+                                fontSize: 20, fontWeight: FontWeight.w700),
+                          ),
+                          Text(
+                            "Sex-${state.user.sex}",
+                            // TODO: fontSize should be proportional to screen size
+                            style: const TextStyle(
+                                fontSize: 20, fontWeight: FontWeight.w700),
+                          ),
+                        ]),
                   ),
                   const Expanded(
                     child: Align(
@@ -111,7 +145,7 @@ class ProfileScreen extends StatelessWidget {
                   //     ),
                   //   ),
                   // ),
-                  const SizedBox(height: 50),
+                  // const SizedBox(height: 50),
                 ],
               );
             } else {

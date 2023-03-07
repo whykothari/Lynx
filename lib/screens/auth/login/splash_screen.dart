@@ -21,7 +21,9 @@ class SplashScreen extends StatelessWidget {
               ? const SplashScreen()
               : state is AuthNewUserRegistrationState
                   ? const RegisterName()
-                  : const BottomNav();
+                  : state is AuthLoggedInState
+                      ? const BottomNav()
+                      : const Center(child: CircularProgressIndicator());
         },
       );
 
