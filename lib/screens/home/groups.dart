@@ -98,7 +98,7 @@ class GroupsScreen extends StatelessWidget {
             //     ),
             //   ),
             // ),
-            const SizedBox(height: 50),
+            // const SizedBox(height: 50),
           ],
         ),
       ),

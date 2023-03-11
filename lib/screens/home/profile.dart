@@ -8,6 +8,8 @@ import 'package:lynx/widgets/widgets.dart';
 
 import '../../repositories/repositories.dart';
 
+import '../../repositories/repositories.dart';
+
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 

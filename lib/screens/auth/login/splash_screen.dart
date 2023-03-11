@@ -5,8 +5,6 @@ import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
 
-import '../../../widgets/bottom_nav.dart';
-
 class SplashScreen extends StatelessWidget {
   const SplashScreen({Key? key}) : super(key: key);
   static const String routeName = '/getStarted';

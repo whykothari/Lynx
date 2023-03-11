@@ -12,6 +12,8 @@ import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
 
+import '../../widgets/bottom_nav.dart';
+
 class CreateProfile extends StatefulWidget {
   const CreateProfile({super.key});
   static const String routeName = '/createProfile';
