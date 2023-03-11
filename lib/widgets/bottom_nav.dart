@@ -22,7 +22,7 @@ class BottomNav extends StatefulWidget {
             ? const SplashScreen()
             : BlocProvider.of<AuthCubit>(context).state
                     is AuthNewUserRegistrationState
-                ? const CreateProfile()
+                ? const RegisterName()
                 : const BottomNav();
       },
       // {

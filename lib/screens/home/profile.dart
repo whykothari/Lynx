@@ -4,8 +4,9 @@ import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
-import 'package:lynx/widgets/bottom_nav.dart';
-import 'package:lynx/widgets/button.dart';
+import 'package:lynx/widgets/widgets.dart';
+
+import '../../repositories/repositories.dart';
 
 import '../../repositories/repositories.dart';
 
@@ -51,7 +52,7 @@ class ProfileScreen extends StatelessWidget {
         // title: const Text("LYNX"),
         title: Container(
           width: 50,
-          child: Image.asset('assets/images/logo.png'),
+          child: Image.asset('assets/images/logo_black.png'),
         ),
         backgroundColor: const Color(0x00000000),
         elevation: 0,

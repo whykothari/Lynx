@@ -3,8 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
-
-import '../../widgets/bottom_nav.dart';
+import 'package:lynx/widgets/widgets.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -20,8 +19,8 @@ class HomeScreen extends StatelessWidget {
             ? const SplashScreen()
             : BlocProvider.of<AuthCubit>(context).state
                     is AuthNewUserRegistrationState
-                ? const CreateProfile()
-                : const HomeScreen();
+                ? const RegisterName()
+                : const BottomNav();
       },
     );
   }
@@ -65,31 +64,31 @@ class HomeScreen extends StatelessWidget {
                     Text("LYNX creates in person connections between groups."),
               ),
             ),
-            // // const Text("LYNX creates in person connections between groups."),
-            // Button(
-            //     () => {
-            //           Navigator.push(
-            //             context,
-            //             MaterialPageRoute(
-            //               builder: (context) =>
-            //                   BlocProvider.of<AuthCubit>(context).state
-            //                           is AuthLoggedOutState
-            //                       ? const SplashScreen()
-            //                       : const BottomNav(),
-            //               // StreamBuilder(
-            //               //   stream: FirebaseAuth.instance.authStateChanges(),
-            //               //   builder: (context, snapshot) {
-            //               //     if (snapshot.hasData) {
-            //               //       return const CreateProfile();
-            //               //     } else {
-            //               //       return const RegisterScreen();
-            //               //     }
-            //               //   },
-            //               // ),
-            //             ),
-            //           ),
-            //         },
-            //     "Home"),
+            // const Text("LYNX creates in person connections between groups."),
+            Button(
+                () => {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              BlocProvider.of<AuthCubit>(context).state
+                                      is AuthLoggedOutState
+                                  ? const SplashScreen()
+                                  : const BottomNav(),
+                          // StreamBuilder(
+                          //   stream: FirebaseAuth.instance.authStateChanges(),
+                          //   builder: (context, snapshot) {
+                          //     if (snapshot.hasData) {
+                          //       return const CreateProfile();
+                          //     } else {
+                          //       return const RegisterScreen();
+                          //     }
+                          //   },
+                          // ),
+                        ),
+                      ),
+                    },
+                "Home"),
             // Button(() => BlocProvider.of<AuthCubit>(context).signOut(),
             // Button(() => FirebaseAuth.instance.signOut(), "Sign Out"),
             // Button(

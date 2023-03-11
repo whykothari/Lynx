@@ -24,7 +24,7 @@ class GroupsScreen extends StatelessWidget {
         // title: const Text("LYNX"),
         title: Container(
           width: 50,
-          child: Image.asset('assets/images/logo.png'),
+          child: Image.asset('assets/images/logo_black.png'),
         ),
         backgroundColor: const Color(0x00000000),
         elevation: 0,
@@ -55,31 +55,31 @@ class GroupsScreen extends StatelessWidget {
                     Text("LYNX creates in person connections between groups."),
               ),
             ),
-            // // const Text("LYNX creates in person connections between groups."),
-            // Button(
-            //     () => {
-            //           Navigator.push(
-            //             context,
-            //             MaterialPageRoute(
-            //               builder: (context) =>
-            //                   BlocProvider.of<AuthCubit>(context).state
-            //                           is AuthLoggedOutState
-            //                       ? const LoginScreen()
-            //                       : const BottomNav(),
-            //               // StreamBuilder(
-            //               //   stream: FirebaseAuth.instance.authStateChanges(),
-            //               //   builder: (context, snapshot) {
-            //               //     if (snapshot.hasData) {
-            //               //       return const CreateProfile();
-            //               //     } else {
-            //               //       return const RegisterScreen();
-            //               //     }
-            //               //   },
-            //               // ),
-            //             ),
-            //           ),
-            //         },
-            //     "Groups"),
+            // const Text("LYNX creates in person connections between groups."),
+            Button(
+                () => {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              BlocProvider.of<AuthCubit>(context).state
+                                      is AuthLoggedOutState
+                                  ? const SplashScreen()
+                                  : const BottomNav(),
+                          // StreamBuilder(
+                          //   stream: FirebaseAuth.instance.authStateChanges(),
+                          //   builder: (context, snapshot) {
+                          //     if (snapshot.hasData) {
+                          //       return const CreateProfile();
+                          //     } else {
+                          //       return const RegisterScreen();
+                          //     }
+                          //   },
+                          // ),
+                        ),
+                      ),
+                    },
+                "Groups"),
             // Button(() => Navigator.of(context).pushNamed(ChatsScreen.routeName),
             //     "Next"),
             // Button(() => Navigator.of(context).pop(), "Back"),

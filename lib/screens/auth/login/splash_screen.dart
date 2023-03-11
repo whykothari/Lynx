@@ -3,9 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
-import 'package:lynx/widgets/button.dart';
-
-import '../../../widgets/bottom_nav.dart';
+import 'package:lynx/widgets/widgets.dart';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({Key? key}) : super(key: key);
@@ -20,7 +18,7 @@ class SplashScreen extends StatelessWidget {
           return state is AuthLoggedOutState
               ? const SplashScreen()
               : state is AuthNewUserRegistrationState
-                  ? const CreateProfile()
+                  ? const RegisterName()
                   : state is AuthLoggedInState
                       ? const BottomNav()
                       : const Center(child: CircularProgressIndicator());
@@ -30,69 +28,46 @@ class SplashScreen extends StatelessWidget {
   // void navigate(){
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
+    final screenWidth = MediaQuery.of(context).size.width;
+
     return Scaffold(
-      extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        // title: const Text("LYNX"),
-        title: Container(
-          width: 50,
-          child: Image.asset('assets/images/logo.png'),
-        ),
-        backgroundColor: const Color(0x00000000),
-        elevation: 0,
-        centerTitle: true,
-      ),
+      backgroundColor: Color(0xFFD7CCB5),
       body: SafeArea(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            Container(
-              margin: const EdgeInsets.only(top: 100),
-              child: Image.asset('assets/images/placeholder.png'),
+            Padding(
+              padding:
+                  EdgeInsets.only(top: MediaQuery.of(context).size.height / 8),
+              child: Image.asset('assets/images/logo_and_name_white.png'),
             ),
-            const Expanded(
-              child: Align(
-                // alignment: Alignment.bottomCenter,
-                child: Text(
-                  "Group meetups. Simplified.",
-                  // TODO: fontSize should be proportional to screen size
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
-                ),
-              ),
-            ),
-            const Expanded(
-              child: Align(
-                // alignment: Alignment.bottomCenter,
-                child:
-                    Text("LYNX creates in person connections between groups."),
-              ),
-            ),
-            // const Text("LYNX creates in person connections between groups."),
+            SizedBox(height: screenHeight / 10),
             Button(
-                () => {
-                      Navigator.of(context).pushNamed(
-                        LoginScreen.routeName,
-                        // context,
-                        // MaterialPageRoute(
-                        //   builder: (context) =>
-                        //       BlocProvider.of<AuthCubit>(context).state
-                        //               is AuthLoggedOutState
-                        //           ? LoginScreen()
-                        //           : HomeScreen(),
-                        // StreamBuilder(
-                        //   stream: FirebaseAuth.instance.authStateChanges(),
-                        //   builder: (context, snapshot) {
-                        //     if (snapshot.hasData) {
-                        //       return const CreateProfile();
-                        //     } else {
-                        //       return const RegisterScreen();
-                        //     }
-                        //   },
-                        // ),
-                        // ),
-                      ),
-                    },
-                "Get Started"),
+              () => {
+                Navigator.of(context).pushNamed(
+                  LoginScreen.routeName,
+                  // context,
+                  // MaterialPageRoute(
+                  //   builder: (context) =>
+                  //       BlocProvider.of<AuthCubit>(context).state
+                  //               is AuthLoggedOutState
+                  //           ? LoginScreen()
+                  //           : HomeScreen(),
+                  // StreamBuilder(
+                  //   stream: FirebaseAuth.instance.authStateChanges(),
+                  //   builder: (context, snapshot) {
+                  //     if (snapshot.hasData) {
+                  //       return const CreateProfile();
+                  //     } else {
+                  //       return const RegisterScreen();
+                  //     }
+                  //   },
+                  // ),
+                  // ),
+                ),
+              },
+              "GET STARTED",
+            ),
             // Button(
             //     () => RepositoryProvider.of<AuthRepository>(context).signOut(),
             //     "Sign Out"),
