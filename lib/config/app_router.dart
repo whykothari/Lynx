@@ -9,7 +9,8 @@ class AppRouter {
     print('The Route is: ${settings.name}');
     switch (settings.name) {
       case '/':
-        return GetStartedScreen.route();
+        // return GetStartedScreen.route();
+        return RegisterName.route();
       case GetStartedScreen.routeName:
         return GetStartedScreen.route();
       case LoginScreen.routeName:
@@ -22,6 +23,12 @@ class AppRouter {
         return RegisterBirthday.route();
       case RegisterGender.routeName:
         return RegisterGender.route();
+      case RegisterLocation.routeName:
+        return RegisterLocation.route();
+      case RegisterOccupation.routeName:
+        return RegisterOccupation.route();
+      case RegisterSchool.routeName:
+        return RegisterSchool.route();
       case HomeScreen.routeName:
         return HomeScreen.route();
       case ChatsScreen.routeName:
