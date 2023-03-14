@@ -15,9 +15,7 @@ class AuthCubit extends Cubit<AuthState> {
       required DatabaseRepository databaseRepository})
       : _authRepository = authRepository,
         _databaseRepository = databaseRepository,
-        super(AuthInitialState());
-
-  Future<void> checkIfUserRegistered() async {
+        super(AuthInitialState()) {
     User? currentUser = _auth.currentUser;
     if (currentUser == null) {
       emit(AuthLoggedOutState());

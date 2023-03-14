@@ -22,6 +22,12 @@ class AppRouter {
         return RegisterBirthday.route();
       case RegisterGender.routeName:
         return RegisterGender.route();
+      case RegisterHometown.routeName:
+        return RegisterHometown.route();
+      case RegisterSchool.routeName:
+        return RegisterSchool.route();
+      case RegisterOccupation.routeName:
+        return RegisterOccupation.route();
       case HomeScreen.routeName:
         return HomeScreen.route();
       case ChatsScreen.routeName:
