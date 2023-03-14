@@ -14,7 +14,7 @@ import 'package:lynx/widgets/widgets.dart';
 
 class RegisterGender extends StatefulWidget {
   const RegisterGender({super.key});
-  static const String routeName = '/RegisterGender';
+  static const String routeName = '/registerGender';
 
   static Route route() {
     return MaterialPageRoute(
@@ -31,7 +31,7 @@ class RegisterGender extends StatefulWidget {
 }
 
 class _RegisterGenderState extends State<RegisterGender> {
-  final TextEditingController nameController = TextEditingController();
+  final TextEditingController genderController = TextEditingController();
 
   void _signOut() async {
     try {
@@ -80,7 +80,7 @@ class _RegisterGenderState extends State<RegisterGender> {
               SizedBox(height: margin),
               SizedBox(height: margin),
               Text(
-                "Birthday",
+                "Gender",
                 style: TextStyle(
                   fontSize: textSize / 30,
                   fontWeight: FontWeight.bold,
@@ -88,16 +88,17 @@ class _RegisterGenderState extends State<RegisterGender> {
               ),
               SizedBox(height: margin),
               SizedBox(height: margin),
+              // TODO: Make scroll_input.dart widget
               TextInput(
-                inputLabel: "Enter your birthday",
-                textEditController: nameController,
+                inputLabel: "Enter your gender",
+                textEditController: genderController,
               ),
-              // RestrictedInput(length: 8, textEditController: nameController,),
+              // RestrictedInput(length: 8, textEditController: genderController,),
               SizedBox(
                 height: screenHeight / 10,
                 width: screenWidth / 1.2,
                 child: Text(
-                  "Your age will be public.",
+                  "Your gender will be public.",
                   style: TextStyle(
                     fontSize: textSize / 60,
                     color: Colors.grey,
@@ -106,11 +107,10 @@ class _RegisterGenderState extends State<RegisterGender> {
                 ),
               ),
               Button(
-                  () => BlocProvider.of<AuthCubit>(context).signOut().then(
-                        (ctx) => Navigator.of(context).pushNamedAndRemoveUntil(
-                          RegisterHometown.routeName,
-                          (route) => false,
-                        ),
+
+                  () => Navigator.of(context).pushNamed(
+                        RegisterLocation.routeName,
+
                       ),
                   "CONTINUE"),
               SizedBox(height: 50),

@@ -27,7 +27,7 @@ class RegisterBirthday extends StatefulWidget {
 }
 
 class _RegisterBirthdayState extends State<RegisterBirthday> {
-  final TextEditingController nameController = TextEditingController();
+  final TextEditingController birthController = TextEditingController();
 
   void _signOut() async {
     try {
@@ -84,11 +84,11 @@ class _RegisterBirthdayState extends State<RegisterBirthday> {
               ),
               SizedBox(height: margin),
               SizedBox(height: margin),
-              TextInput(
-                inputLabel: "Enter your birthday",
-                textEditController: nameController,
+              // TODO: Make scroll_input.dart widget
+              RestrictedInput(
+                length: 8,
+                textEditController: birthController,
               ),
-              // RestrictedInput(length: 8, textEditController: nameController,),
               SizedBox(
                 height: screenHeight / 10,
                 width: screenWidth / 1.2,

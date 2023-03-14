@@ -1,9 +1,15 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lynx/screens/register/register_gender.dart';
 
+import 'package:image_picker/image_picker.dart';
+import 'dart:io';
+
+import 'package:lynx/widgets/text_input.dart';
+import 'package:lynx/widgets/button.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
+import 'package:lynx/cubits/auth/auth_state.dart';
+
 import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
@@ -27,7 +33,9 @@ class RegisterOccupation extends StatefulWidget {
 }
 
 class _RegisterOccupationState extends State<RegisterOccupation> {
-  final TextEditingController nameController = TextEditingController();
+
+  final TextEditingController occupationController = TextEditingController();
+
 
   void _signOut() async {
     try {
@@ -84,16 +92,21 @@ class _RegisterOccupationState extends State<RegisterOccupation> {
               ),
               SizedBox(height: margin),
               SizedBox(height: margin),
+
+              // TODO: Make scroll_input.dart widget
               TextInput(
-                inputLabel: "Enter your Occupation",
-                textEditController: nameController,
+                inputLabel: "Enter your occupation",
+                textEditController: occupationController,
               ),
-              // RestrictedInput(length: 8, textEditController: nameController,),
+              // RestrictedInput(length: 8, textEditController: occupationController,),
+
               SizedBox(
                 height: screenHeight / 10,
                 width: screenWidth / 1.2,
                 child: Text(
-                  "Your age will be public.",
+
+                  "Your occupation will appear on Lynx.",
+
                   style: TextStyle(
                     fontSize: textSize / 60,
                     color: Colors.grey,
@@ -103,7 +116,9 @@ class _RegisterOccupationState extends State<RegisterOccupation> {
               ),
               Button(
                   () => Navigator.of(context).pushNamed(
-                        BottomNav.routeName,
+
+                        RegisterSchool.routeName,
+
                       ),
                   "CONTINUE"),
               SizedBox(height: 50),

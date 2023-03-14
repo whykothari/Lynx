@@ -10,6 +10,8 @@ export 'home/notifications.dart';
 export 'register/register_name.dart';
 export 'register/register_birthday.dart';
 export 'register/register_gender.dart';
-export 'register/register_hometown.dart';
-export 'register/register_school.dart';
+
+export 'register/register_location.dart';
 export 'register/register_occupation.dart';
+export 'register/register_school.dart';
+
