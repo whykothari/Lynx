@@ -136,7 +136,7 @@ class _CreateProfileState extends State<CreateProfile> {
         ),
         // title: const Text("LYNX"),
         title: Container(
-          child: Image.asset('assets/images/logo.png'),
+          child: Image.asset('assets/images/logo_black.png'),
         ),
         actions: [
           IconButton(
