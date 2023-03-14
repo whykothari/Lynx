@@ -26,7 +26,7 @@ class _TextInputState extends State<TextInput> {
           controller: widget.textEditController,
 
           //Text style
-          style: TextStyle(color: Colors.black),
+          style: const TextStyle(color: Colors.black),
 
           //Input field style
           decoration: InputDecoration(
@@ -34,14 +34,14 @@ class _TextInputState extends State<TextInput> {
             filled: true,
             fillColor: Colors.white,
             enabledBorder: OutlineInputBorder(
-              borderSide: BorderSide(
+              borderSide: const BorderSide(
                 width: 2,
                 color: Color(0xFFA89686),
               ),
               borderRadius: BorderRadius.circular(50),
             ),
             hintText: widget.inputLabel,
-            hintStyle: TextStyle(color: Colors.grey),
+            hintStyle: const TextStyle(color: Colors.grey),
           ),
         ),
       ),

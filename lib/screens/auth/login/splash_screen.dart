@@ -5,30 +5,27 @@ import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
 
-class GetStartedScreen extends StatefulWidget {
-  const GetStartedScreen({Key? key}) : super(key: key);
+class SplashScreen extends StatelessWidget {
+  const SplashScreen({Key? key}) : super(key: key);
   static const String routeName = '/getStarted';
 
   static Route route() => MaterialPageRoute(
         settings: const RouteSettings(name: routeName),
         builder: (context) {
-          print(BlocProvider.of<AuthCubit>(context).state);
+          AuthState state = BlocProvider.of<AuthCubit>(context).state;
+          print(state);
 
-          return BlocProvider.of<AuthCubit>(context).state is AuthLoggedOutState
-              ? GetStartedScreen()
-              : BlocProvider.of<AuthCubit>(context).state
-                      is AuthNewUserRegistrationState
-                  ? RegisterName()
-                  // ? RegisterBirthday()
-                  : HomeScreen();
+          return state is AuthLoggedOutState
+              ? const SplashScreen()
+              : state is AuthNewUserRegistrationState
+                  ? const RegisterName()
+                  : state is AuthLoggedInState
+                      ? const BottomNav()
+                      : const Center(child: CircularProgressIndicator());
         },
       );
 
-  @override
-  State<GetStartedScreen> createState() => _GetStartedScreenState();
-}
-
-class _GetStartedScreenState extends State<GetStartedScreen> {
+  // void navigate(){
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
@@ -74,6 +71,22 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
             // Button(
             //     () => RepositoryProvider.of<AuthRepository>(context).signOut(),
             //     "Sign Out"),
+            // Expanded(
+            //   child: Align(
+            //     alignment: Alignment.bottomCenter,
+            //     child: OutlinedButton(
+            //       onPressed: () {
+            //         Navigator.push(
+            //           context,
+            //           MaterialPageRoute(
+            //               builder: (context) => const RegisterScreen()),
+            //         );
+            //       },
+            //       child: const Text("Get Started"),
+            //     ),
+            //   ),
+            // ),
+            const SizedBox(height: 50),
           ],
         ),
       ),

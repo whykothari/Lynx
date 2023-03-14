@@ -12,8 +12,8 @@ class GroupsScreen extends StatelessWidget {
   static const String routeName = '/groups';
 
   static Route route() => MaterialPageRoute(
-        settings: RouteSettings(name: routeName),
-        builder: (context) => GroupsScreen(),
+        settings: const RouteSettings(name: routeName),
+        builder: (context) => const GroupsScreen(),
       );
 
   @override
@@ -23,10 +23,10 @@ class GroupsScreen extends StatelessWidget {
       appBar: AppBar(
         // title: const Text("LYNX"),
         title: Container(
-          child: Image.asset('assets/images/logo_black.png'),
           width: 50,
+          child: Image.asset('assets/images/logo_black.png'),
         ),
-        backgroundColor: Color(0x00000000),
+        backgroundColor: const Color(0x00000000),
         elevation: 0,
         centerTitle: true,
       ),
@@ -35,7 +35,7 @@ class GroupsScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Container(
-              margin: EdgeInsets.only(top: 100),
+              margin: const EdgeInsets.only(top: 100),
               child: Image.asset('assets/images/placeholder.png'),
             ),
             const Expanded(
@@ -64,7 +64,7 @@ class GroupsScreen extends StatelessWidget {
                           builder: (context) =>
                               BlocProvider.of<AuthCubit>(context).state
                                       is AuthLoggedOutState
-                                  ? const LoginScreen()
+                                  ? const SplashScreen()
                                   : const BottomNav(),
                           // StreamBuilder(
                           //   stream: FirebaseAuth.instance.authStateChanges(),
@@ -98,7 +98,7 @@ class GroupsScreen extends StatelessWidget {
             //     ),
             //   ),
             // ),
-            const SizedBox(height: 50),
+            // const SizedBox(height: 50),
           ],
         ),
       ),

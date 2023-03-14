@@ -1,26 +1,29 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:equatable/equatable.dart';
 
+import 'models.dart';
+
 /// User Model
 class User extends Equatable {
   final String? id;
   final String name;
   final String phoneNumber;
-  // final String email;
-  // final String password;
   final int age;
   final String sex;
-  final String location;
-  final String? studiedAt;
-  final String? sexualOrientation;
+  final Location? location;
+  final String? hometown;
+  final String? school;
   final String? occupation;
+  final String? sexualOrientation;
   final String? profilePicture;
   final List<dynamic>? additionalPictures;
 
   final List<dynamic>? interests;
-  final List<String>? sexualPreference;
+  final List<String>? genderPreference;
   final List<int>? ageRangePreference;
   final int? distancePreference;
+  // final String email;
+  // final String password;
   // final List<String>? swipeLeft;
   // final List<String>? swipeRight;
   // final List<Map<String, dynamic>>? matches;
@@ -33,14 +36,15 @@ class User extends Equatable {
     required this.name,
     required this.age,
     required this.sex,
-    required this.location,
-    this.studiedAt,
+    this.location,
+    this.hometown,
+    this.school,
     this.sexualOrientation,
     this.occupation,
     this.profilePicture,
     this.additionalPictures,
     this.interests,
-    this.sexualPreference,
+    this.genderPreference,
     this.ageRangePreference,
     this.distancePreference,
   });
@@ -52,14 +56,15 @@ class User extends Equatable {
     name: '',
     age: 0,
     sex: '',
-    location: '',
-    studiedAt: '',
+    location: Location.initialLocation,
+    hometown: '',
+    school: '',
     sexualOrientation: '',
     occupation: '',
     profilePicture: '',
     additionalPictures: [],
     interests: [],
-    sexualPreference: [],
+    genderPreference: [],
     ageRangePreference: [],
     distancePreference: 0,
   );
@@ -68,14 +73,14 @@ class User extends Equatable {
   static User fromSnapshot(DocumentSnapshot snap) {
     var data = snap.data() as Map<String, dynamic>?;
 
-    List<String> userSexualPreference = ['Male', 'Female', 'Other'];
-    List<int> userAgeRangePreference = [19, 40];
-    int userDistancePreference = 30;
+    List<String> usergenderPreference = ['Male', 'Female', 'Other'];
+    List<int> userAgeRangePreference = [16, 23];
+    int userDistancePreference = 10;
 
     if (data != null) {
-      userSexualPreference = (data['sexualPreference'] == null)
-          ? userSexualPreference
-          : (data['sexualPreference'] as List)
+      usergenderPreference = (data['genderPreference'] == null)
+          ? usergenderPreference
+          : (data['genderPreference'] as List)
               .map((sex) => sex as String)
               .toList();
       userAgeRangePreference = (data['ageRangePreference'] == null)
@@ -94,14 +99,15 @@ class User extends Equatable {
       name: snap['name'],
       age: snap['age'],
       sex: snap['sex'],
-      location: snap['location'],
-      studiedAt: snap['studiedAt'],
+      // location: Location.fromJson(snap['location']),
+      hometown: snap['hometown'],
+      school: snap['school'],
       sexualOrientation: snap['sexualOrientation'],
       occupation: snap['occupation'],
       profilePicture: snap['profilePicture'],
       additionalPictures: snap['additionalPictures'],
       interests: snap['interests'],
-      sexualPreference: userSexualPreference,
+      genderPreference: usergenderPreference,
       ageRangePreference: userAgeRangePreference,
       distancePreference: userDistancePreference,
     );
@@ -114,14 +120,15 @@ class User extends Equatable {
       'name': name,
       'age': age,
       'sex': sex,
-      'location': location,
-      'studiedAt': studiedAt,
+      // 'location': location!.toMap(),
+      'hometown': hometown,
+      'school': school,
       'sexualOrientation': sexualOrientation,
       'occupation': occupation,
       'profilePicture': profilePicture,
       'additionalPictures': additionalPictures,
       'interests': interests,
-      'sexualPreference': sexualPreference,
+      'genderPreference': genderPreference,
       'ageRangePreference': ageRangePreference,
       'distancePreference': distancePreference,
     };
@@ -134,14 +141,15 @@ class User extends Equatable {
     String? name,
     int? age,
     String? sex,
-    String? location,
-    String? studiedAt,
+    Location? location,
+    String? hometown,
+    String? school,
     String? sexualOrientation,
     String? occupation,
     String? profilePicture,
     List<dynamic>? additionalPictures,
     List<dynamic>? interests,
-    List<String>? sexualPreference,
+    List<String>? genderPreference,
     List<int>? ageRangePreference,
     int? distancePreference,
   }) {
@@ -152,13 +160,14 @@ class User extends Equatable {
       age: age ?? this.age,
       sex: sex ?? this.sex,
       location: location ?? this.location,
-      studiedAt: studiedAt ?? this.studiedAt,
+      hometown: hometown ?? this.hometown,
+      school: school ?? this.school,
       sexualOrientation: sexualOrientation ?? this.sexualOrientation,
       occupation: occupation ?? this.occupation,
       profilePicture: profilePicture ?? this.profilePicture,
       additionalPictures: additionalPictures ?? this.additionalPictures,
       interests: interests ?? this.interests,
-      sexualPreference: sexualPreference ?? this.sexualPreference,
+      genderPreference: genderPreference ?? this.genderPreference,
       ageRangePreference: ageRangePreference ?? this.ageRangePreference,
       distancePreference: distancePreference ?? this.distancePreference,
     );
@@ -174,13 +183,14 @@ class User extends Equatable {
         age,
         sex,
         location,
-        studiedAt,
+        hometown,
+        school,
         sexualOrientation,
         occupation,
         profilePicture,
         additionalPictures,
         interests,
-        sexualPreference,
+        genderPreference,
         ageRangePreference,
         distancePreference,
       ];

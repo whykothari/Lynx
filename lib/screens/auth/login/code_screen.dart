@@ -12,7 +12,7 @@ class CodeScreen extends StatefulWidget {
 
   static Route route() => MaterialPageRoute(
         settings: const RouteSettings(name: routeName),
-        builder: (context) => CodeScreen(),
+        builder: (context) => const CodeScreen(),
       );
 
   @override

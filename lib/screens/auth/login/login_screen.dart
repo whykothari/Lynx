@@ -38,7 +38,7 @@ class _LoginScreenState extends State<LoginScreen> {
         print(state);
         if (state is AuthLoggedOutState) {
           Navigator.of(context).pushNamedAndRemoveUntil(LoginScreen.routeName,
-              ModalRoute.withName(GetStartedScreen.routeName));
+              ModalRoute.withName(SplashScreen.routeName));
         } else if (state is AuthCodeSentState) {
           Navigator.of(context).pushNamed(CodeScreen.routeName);
         } else if (state is AuthNewUserRegistrationState) {
@@ -70,7 +70,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 fit: BoxFit.fitHeight,
               ),
             ),
-            backgroundColor: Color(0x00000000),
+            backgroundColor: const Color(0x00000000),
             elevation: 0,
           ),
           body: SafeArea(

@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:image_picker/image_picker.dart';
 import 'dart:io';
 
@@ -8,6 +9,7 @@ import 'package:lynx/widgets/text_input.dart';
 import 'package:lynx/widgets/button.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
+
 import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
@@ -31,6 +33,7 @@ class RegisterSchool extends StatefulWidget {
 }
 
 class _RegisterSchoolState extends State<RegisterSchool> {
+
   final TextEditingController schoolController = TextEditingController();
 
   void _signOut() async {
@@ -88,12 +91,14 @@ class _RegisterSchoolState extends State<RegisterSchool> {
               ),
               SizedBox(height: margin),
               SizedBox(height: margin),
+
               // TODO: Make scroll_input.dart widget
               TextInput(
                 inputLabel: "Enter your school",
                 textEditController: schoolController,
               ),
               // RestrictedInput(length: 8, textEditController: schoolController,),
+
               SizedBox(
                 height: screenHeight / 10,
                 width: screenWidth / 1.2,
@@ -107,8 +112,11 @@ class _RegisterSchoolState extends State<RegisterSchool> {
                 ),
               ),
               Button(
-                  () => Navigator.of(context).pushNamed(
-                        RegisterOccupation.routeName,
+                  () => BlocProvider.of<AuthCubit>(context).signOut().then(
+                        (ctx) => Navigator.of(context).pushNamedAndRemoveUntil(
+                          SplashScreen.routeName,
+                          (route) => false,
+                        ),
                       ),
                   "CONTINUE"),
               SizedBox(height: 50),

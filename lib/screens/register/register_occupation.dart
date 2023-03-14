@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:image_picker/image_picker.dart';
 import 'dart:io';
 
@@ -31,6 +32,7 @@ class RegisterOccupation extends StatefulWidget {
 }
 
 class _RegisterOccupationState extends State<RegisterOccupation> {
+
   final TextEditingController occupationController = TextEditingController();
 
   void _signOut() async {
@@ -88,17 +90,21 @@ class _RegisterOccupationState extends State<RegisterOccupation> {
               ),
               SizedBox(height: margin),
               SizedBox(height: margin),
+
               // TODO: Make scroll_input.dart widget
               TextInput(
                 inputLabel: "Enter your occupation",
                 textEditController: occupationController,
               ),
               // RestrictedInput(length: 8, textEditController: occupationController,),
+
               SizedBox(
                 height: screenHeight / 10,
                 width: screenWidth / 1.2,
                 child: Text(
+
                   "Your occupation will appear on Lynx.",
+
                   style: TextStyle(
                     fontSize: textSize / 60,
                     color: Colors.grey,
@@ -108,7 +114,9 @@ class _RegisterOccupationState extends State<RegisterOccupation> {
               ),
               Button(
                   () => Navigator.of(context).pushNamed(
+
                         RegisterSchool.routeName,
+
                       ),
                   "CONTINUE"),
               SizedBox(height: 50),

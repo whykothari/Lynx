@@ -1,18 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lynx/cubits/auth/auth_cubit.dart';
-import 'package:lynx/cubits/auth/auth_state.dart';
-import 'package:lynx/screens/screens.dart';
-import 'package:lynx/widgets/bottom_nav.dart';
-import 'package:lynx/widgets/button.dart';
 
 class ChatsScreen extends StatelessWidget {
   const ChatsScreen({super.key});
   static const String routeName = '/chats';
 
   static Route route() => MaterialPageRoute(
-        settings: RouteSettings(name: routeName),
-        builder: (context) => ChatsScreen(),
+        settings: const RouteSettings(name: routeName),
+        builder: (context) => const ChatsScreen(),
       );
 
   @override
@@ -25,7 +19,7 @@ class ChatsScreen extends StatelessWidget {
           child: Image.asset('assets/images/logo_black.png'),
           width: 50,
         ),
-        backgroundColor: Color(0x00000000),
+        backgroundColor: const Color(0x00000000),
         elevation: 0,
         centerTitle: true,
       ),
@@ -34,7 +28,7 @@ class ChatsScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Container(
-              margin: EdgeInsets.only(top: 100),
+              margin: const EdgeInsets.only(top: 100),
               child: Image.asset('assets/images/placeholder.png'),
             ),
             const Expanded(
@@ -54,31 +48,31 @@ class ChatsScreen extends StatelessWidget {
                     Text("LYNX creates in person connections between groups."),
               ),
             ),
-            // const Text("LYNX creates in person connections between groups."),
-            Button(
-                () => {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              BlocProvider.of<AuthCubit>(context).state
-                                      is AuthLoggedOutState
-                                  ? const LoginScreen()
-                                  : const BottomNav(),
-                          // StreamBuilder(
-                          //   stream: FirebaseAuth.instance.authStateChanges(),
-                          //   builder: (context, snapshot) {
-                          //     if (snapshot.hasData) {
-                          //       return const CreateProfile();
-                          //     } else {
-                          //       return const RegisterScreen();
-                          //     }
-                          //   },
-                          // ),
-                        ),
-                      ),
-                    },
-                "Chats"),
+            // // const Text("LYNX creates in person connections between groups."),
+            // Button(
+            //     () => {
+            //           Navigator.push(
+            //             context,
+            //             MaterialPageRoute(
+            //               builder: (context) =>
+            //                   BlocProvider.of<AuthCubit>(context).state
+            //                           is AuthLoggedOutState
+            //                       ? const LoginScreen()
+            //                       : const BottomNav(),
+            //               // StreamBuilder(
+            //               //   stream: FirebaseAuth.instance.authStateChanges(),
+            //               //   builder: (context, snapshot) {
+            //               //     if (snapshot.hasData) {
+            //               //       return const CreateProfile();
+            //               //     } else {
+            //               //       return const RegisterScreen();
+            //               //     }
+            //               //   },
+            //               // ),
+            //             ),
+            //           ),
+            //         },
+            //     "Chats"),
             // Button(
             //     () => Navigator.of(context).pushNamed(ProfileScreen.routeName),
             //     "Next"),
@@ -98,7 +92,7 @@ class ChatsScreen extends StatelessWidget {
             //     ),
             //   ),
             // ),
-            const SizedBox(height: 50),
+            // const SizedBox(height: 50),
           ],
         ),
       ),

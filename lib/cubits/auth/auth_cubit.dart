@@ -9,19 +9,35 @@ class AuthCubit extends Cubit<AuthState> {
   final DatabaseRepository _databaseRepository;
   bool _isUserRegistered = false;
   final FirebaseAuth _auth = FirebaseAuth.instance;
-  // String? _verificationId;
 
   AuthCubit(
       {required AuthRepository authRepository,
       required DatabaseRepository databaseRepository})
       : _authRepository = authRepository,
         _databaseRepository = databaseRepository,
-        super(AuthInitialState()) {
+
+        super(AuthInitialState());
+
+  /*Future<void> checkIfUserRegistered() async {
+
+    User? currentUser = _auth.currentUser;
+    if (currentUser == null) {
+      emit(AuthLoggedOutState());
+    } else {
+      emit(AuthLoadingState());
+    }
+  }*/
+
+  Future<void> checkIfUserRegistered() async {
     User? currentUser = _auth.currentUser;
     if (currentUser != null) {
-      emit(AuthNewUserRegistrationState());
-    } else if (_isUserRegistered) {
-      emit(AuthLoggedInState(currentUser!));
+      _isUserRegistered = await _databaseRepository
+          .checkIfUserRegistered(currentUser.phoneNumber!);
+      if (_isUserRegistered) {
+        emit(AuthLoggedInState(currentUser));
+      } else {
+        emit(AuthNewUserRegistrationState());
+      }
     } else {
       emit(AuthLoggedOutState());
     }
@@ -31,24 +47,9 @@ class AuthCubit extends Cubit<AuthState> {
     emit(AuthLoadingState());
     await _authRepository.sendCode(phoneNumber: phoneNumber);
     _isUserRegistered =
-        await _databaseRepository.checkIfUserRegistered(phoneNumber);
+        await _databaseRepository.checkIfUserRegistered('+1$phoneNumber');
+    print("User $phoneNumber Registered: $_isUserRegistered");
     emit(AuthCodeSentState());
-    // await _auth.verifyPhoneNumber(
-    //   phoneNumber: phoneNumber,
-    //   codeSent: (verificationId, forceResendingToken) {
-    //     _verificationId = verificationId;
-    //     emit(AuthCodeSentState());
-    //   },
-    //   verificationCompleted: (phoneAuthCredential) {
-    //     signInWithPhone(phoneAuthCredential);
-    //   },
-    //   verificationFailed: (error) {
-    //     emit(AuthErrorState(error.message.toString()));
-    //   },
-    //   codeAutoRetrievalTimeout: (verificationId) {
-    //     _verificationId = verificationId;
-    //   },
-    // );
   }
 
   Future<void> verifyCode(String code) async {
@@ -64,28 +65,15 @@ class AuthCubit extends Cubit<AuthState> {
     } on FirebaseAuthException catch (ex) {
       emit(AuthErrorState(ex.message.toString()));
     }
-    //   UserCredential credential =
-    // _authRepository.verifyCode(verificationCode: code);
-    // PhoneAuthCredential credential = PhoneAuthProvider.credential(
-    //     verificationId: _verificationId!, smsCode: code);
-    // signInWithPhone(credential);
   }
-
-  // void signInWithPhone(PhoneAuthCredential credential) async {
-  //   try {
-  //     UserCredential userCredential =
-  //         await _auth.signInWithCredential(credential);
-  //     if (userCredential.user != null) {
-  //       emit(AuthLoggedInState(userCredential.user!));
-  //     }
-  //   } on FirebaseAuthException catch (ex) {
-  //     emit(AuthErrorState(ex.message.toString()));
-  //   }
-  // }
 
   Future<void> signOut() async {
     if (state is AuthLoggedOutState) throw Exception('Already logged out');
     await _authRepository.signOut();
     emit(AuthLoggedOutState());
+  }
+
+  void registerUser() {
+    emit(AuthLoggedInState(_auth.currentUser!));
   }
 }

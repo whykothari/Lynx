@@ -52,4 +52,49 @@ class DatabaseRepository {
       'imageUrls': FieldValue.arrayUnion([downloadUrl])
     });
   }
+
+  Future<void> createGroup(Group group) async {
+    var addedGroup =
+        await _firebaseFirestore.collection('group').add(group.toMap());
+    for (String userId in group.memberIds!) {
+      await _firebaseFirestore.collection('users').doc(userId).update({
+        'groupIds': FieldValue.arrayUnion([addedGroup.id])
+      });
+    }
+  }
+
+  Future<void> updateGroup(Group group) async {
+    return _firebaseFirestore
+        .collection('group')
+        .doc(group.id)
+        .update(group.toMap())
+        .then(
+          (value) => print('Group document updated.'),
+        );
+  }
+
+  Future<void> addMemberToGroup(User user, String groupId) async {
+    await _firebaseFirestore.collection('group').doc(groupId).update({
+      'memberIds': FieldValue.arrayUnion([user.id])
+    });
+    await _firebaseFirestore.collection('users').doc(user.id).update({
+      'groupIds': FieldValue.arrayUnion([groupId])
+    });
+  }
+
+  Future<void> removeMemberFromGroup(User user, String groupId) async {
+    await _firebaseFirestore.collection('group').doc(groupId).update({
+      'memberIds': FieldValue.arrayRemove([user.id])
+    });
+    await _firebaseFirestore.collection('users').doc(user.id).update({
+      'groupIds': FieldValue.arrayRemove([groupId])
+    });
+  }
+
+  Future<void> deleteGroup(User user, String groupId) async {
+    await _firebaseFirestore.collection('group').doc(groupId).delete();
+    await _firebaseFirestore.collection('users').doc(user.id).update({
+      'groupIds': FieldValue.arrayRemove([groupId])
+    });
+  }
 }
