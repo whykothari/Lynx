@@ -36,7 +36,6 @@ class _RegisterSchoolState extends State<RegisterSchool> {
 
   final TextEditingController schoolController = TextEditingController();
 
-
   void _signOut() async {
     try {
       // Sign out the user
@@ -104,9 +103,7 @@ class _RegisterSchoolState extends State<RegisterSchool> {
                 height: screenHeight / 10,
                 width: screenWidth / 1.2,
                 child: Text(
-
                   "Your school will appear on Lynx. (optional)",
-
                   style: TextStyle(
                     fontSize: textSize / 60,
                     color: Colors.grey,
@@ -115,7 +112,6 @@ class _RegisterSchoolState extends State<RegisterSchool> {
                 ),
               ),
               Button(
-
                   () => BlocProvider.of<AuthCubit>(context).signOut().then(
                         (ctx) => Navigator.of(context).pushNamedAndRemoveUntil(
                           SplashScreen.routeName,

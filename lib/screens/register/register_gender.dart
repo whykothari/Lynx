@@ -107,10 +107,8 @@ class _RegisterGenderState extends State<RegisterGender> {
                 ),
               ),
               Button(
-
                   () => Navigator.of(context).pushNamed(
                         RegisterLocation.routeName,
-
                       ),
                   "CONTINUE"),
               SizedBox(height: 50),

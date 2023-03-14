@@ -9,7 +9,6 @@ import 'package:lynx/widgets/text_input.dart';
 import 'package:lynx/widgets/button.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
-
 import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
@@ -35,7 +34,6 @@ class RegisterOccupation extends StatefulWidget {
 class _RegisterOccupationState extends State<RegisterOccupation> {
 
   final TextEditingController occupationController = TextEditingController();
-
 
   void _signOut() async {
     try {

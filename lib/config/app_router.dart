@@ -22,7 +22,6 @@ class AppRouter {
         return RegisterBirthday.route();
       case RegisterGender.routeName:
         return RegisterGender.route();
-
       case RegisterLocation.routeName:
         return RegisterLocation.route();
       case RegisterOccupation.routeName:
