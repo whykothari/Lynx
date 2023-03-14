@@ -33,7 +33,7 @@ class HomeScreen extends StatelessWidget {
         // title: const Text("LYNX"),
         title: Container(
           width: 50,
-          child: Image.asset('assets/images/logo.png'),
+          child: Image.asset('assets/images/logo_black.png'),
         ),
         backgroundColor: const Color(0x00000000),
         elevation: 0,
