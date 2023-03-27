@@ -10,7 +10,16 @@ class AuthCodeSentState extends AuthState {}
 
 class AuthCodeVerifiedState extends AuthState {}
 
-class AuthNewUserRegistrationState extends AuthState {}
+class AuthNewUserRegistrationState extends AuthState {
+  final User user;
+  AuthNewUserRegistrationState(this.user);
+
+  @override
+  String toString() {
+    // TODO: implement toString
+    return "User {phone: ${user.phoneNumber}, uid: ${user.uid}";
+  }
+}
 
 class AuthLoggedInState extends AuthState {
   final User user;

@@ -11,6 +11,8 @@ import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
+import 'package:lynx/blocs/register/register_bloc.dart';
+import 'package:lynx/models/location.dart';
 
 class RegisterLocation extends StatefulWidget {
   const RegisterLocation({super.key});
@@ -91,7 +93,16 @@ class _RegisterLocationState extends State<RegisterLocation> {
               // TODO: Make scroll_input.dart widget
               TextInput(
                 inputLabel: "Enter your location",
-                textEditController: locationController,
+                //textEditController: locationController,
+                onChanged: (value) {
+                  context.read<RegisterBloc>().add(UpdateUser(
+                      user: (BlocProvider.of<RegisterBloc>(context).state
+                              as RegisterLoaded)
+                          .user
+                          .copyWith(
+                              location: Location(latitude: 0, longitude: 0)
+                                  .copyWith(name: value))));
+                },
               ),
               // RestrictedInput(length: 8, textEditController: locationController,),
               SizedBox(

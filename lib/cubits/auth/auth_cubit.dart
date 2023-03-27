@@ -15,7 +15,6 @@ class AuthCubit extends Cubit<AuthState> {
       required DatabaseRepository databaseRepository})
       : _authRepository = authRepository,
         _databaseRepository = databaseRepository,
-
         super(AuthInitialState());
 
   /*Future<void> checkIfUserRegistered() async {
@@ -31,12 +30,17 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> checkIfUserRegistered() async {
     User? currentUser = _auth.currentUser;
     if (currentUser != null) {
+      print("CHECKING PHONE: ${currentUser.phoneNumber!}");
       _isUserRegistered = await _databaseRepository
           .checkIfUserRegistered(currentUser.phoneNumber!);
       if (_isUserRegistered) {
         emit(AuthLoggedInState(currentUser));
       } else {
-        emit(AuthNewUserRegistrationState());
+        print("PRE NEW USER REG");
+        print(currentUser.uid);
+        print(currentUser.phoneNumber);
+        // Added currentUser here
+        emit(AuthNewUserRegistrationState(currentUser));
       }
     } else {
       emit(AuthLoggedOutState());
@@ -57,7 +61,7 @@ class AuthCubit extends Cubit<AuthState> {
     try {
       User? user = await _authRepository.verifyCode(verificationCode: code);
       if (user != null) {
-        emit(AuthNewUserRegistrationState());
+        emit(AuthNewUserRegistrationState(user));
       }
       if (_isUserRegistered) {
         emit(AuthLoggedInState(user!));
@@ -71,6 +75,10 @@ class AuthCubit extends Cubit<AuthState> {
     if (state is AuthLoggedOutState) throw Exception('Already logged out');
     await _authRepository.signOut();
     emit(AuthLoggedOutState());
+  }
+
+  String? getPhoneNumber() {
+    return _auth.currentUser!.phoneNumber;
   }
 
   void registerUser() {

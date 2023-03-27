@@ -7,6 +7,8 @@ import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
+//import 'package:lynx/cubits/register/signup_cubit.dart';
+import 'package:lynx/blocs/register/register_bloc.dart';
 
 class RegisterBirthday extends StatefulWidget {
   const RegisterBirthday({super.key});
@@ -17,6 +19,7 @@ class RegisterBirthday extends StatefulWidget {
         settings: RouteSettings(name: routeName),
         builder: (context) {
           print(BlocProvider.of<AuthCubit>(context).state);
+          print(BlocProvider.of<AuthCubit>(context).state.toString());
 
           return RegisterBirthday();
         });
@@ -87,7 +90,17 @@ class _RegisterBirthdayState extends State<RegisterBirthday> {
               // TODO: Make scroll_input.dart widget
               RestrictedInput(
                 length: 8,
-                textEditController: birthController,
+                //textEditController: birthController,
+                /*onChanged: (value) {
+                  context.read<SignupCubit>().birthdayChanged(value);
+                },*/
+                onChanged: (value) {
+                  context.read<RegisterBloc>().add(UpdateUser(
+                      user: (BlocProvider.of<RegisterBloc>(context).state
+                              as RegisterLoaded)
+                          .user
+                          .copyWith(birthday: value)));
+                },
               ),
               SizedBox(
                 height: screenHeight / 10,

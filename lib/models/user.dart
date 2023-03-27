@@ -10,6 +10,7 @@ class User extends Equatable {
   final String phoneNumber;
   final int age;
   final String sex;
+  final String? birthday;
   final Location? location;
   final String? hometown;
   final String? school;
@@ -36,6 +37,7 @@ class User extends Equatable {
     required this.name,
     required this.age,
     required this.sex,
+    this.birthday,
     this.location,
     this.hometown,
     this.school,
@@ -56,6 +58,7 @@ class User extends Equatable {
     name: '',
     age: 0,
     sex: '',
+    birthday: '',
     location: Location.initialLocation,
     hometown: '',
     school: '',
@@ -99,6 +102,7 @@ class User extends Equatable {
       name: snap['name'],
       age: snap['age'],
       sex: snap['sex'],
+      birthday: snap['birthday'],
       // location: Location.fromJson(snap['location']),
       hometown: snap['hometown'],
       school: snap['school'],
@@ -120,7 +124,9 @@ class User extends Equatable {
       'name': name,
       'age': age,
       'sex': sex,
+      'birthday': birthday,
       // 'location': location!.toMap(),
+      'location': location!.name,
       'hometown': hometown,
       'school': school,
       'sexualOrientation': sexualOrientation,
@@ -140,6 +146,7 @@ class User extends Equatable {
     String? phoneNumber,
     String? name,
     int? age,
+    String? birthday,
     String? sex,
     Location? location,
     String? hometown,
@@ -157,6 +164,7 @@ class User extends Equatable {
       id: id ?? this.id,
       phoneNumber: phoneNumber ?? this.phoneNumber,
       name: name ?? this.name,
+      birthday: birthday ?? this.birthday,
       age: age ?? this.age,
       sex: sex ?? this.sex,
       location: location ?? this.location,
@@ -182,6 +190,7 @@ class User extends Equatable {
         name,
         age,
         sex,
+        birthday,
         location,
         hometown,
         school,

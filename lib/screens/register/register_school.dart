@@ -9,6 +9,7 @@ import 'package:lynx/widgets/text_input.dart';
 import 'package:lynx/widgets/button.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
+import 'package:lynx/blocs/register/register_bloc.dart';
 
 import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/screens/screens.dart';
@@ -33,7 +34,6 @@ class RegisterSchool extends StatefulWidget {
 }
 
 class _RegisterSchoolState extends State<RegisterSchool> {
-
   final TextEditingController schoolController = TextEditingController();
 
   void _signOut() async {
@@ -95,7 +95,14 @@ class _RegisterSchoolState extends State<RegisterSchool> {
               // TODO: Make scroll_input.dart widget
               TextInput(
                 inputLabel: "Enter your school",
-                textEditController: schoolController,
+                //textEditController: schoolController,
+                onChanged: (value) {
+                  context.read<RegisterBloc>().add(UpdateUser(
+                      user: (BlocProvider.of<RegisterBloc>(context).state
+                              as RegisterLoaded)
+                          .user
+                          .copyWith(school: value)));
+                },
               ),
               // RestrictedInput(length: 8, textEditController: schoolController,),
 
@@ -111,8 +118,11 @@ class _RegisterSchoolState extends State<RegisterSchool> {
                   textAlign: TextAlign.center,
                 ),
               ),
+              // TODO: Make sure this is the proper way..Could maybe just pop
               Button(
-                  () => BlocProvider.of<AuthCubit>(context).signOut().then(
+                  () => BlocProvider.of<AuthCubit>(context)
+                      .checkIfUserRegistered()
+                      .then(
                         (ctx) => Navigator.of(context).pushNamedAndRemoveUntil(
                           SplashScreen.routeName,
                           (route) => false,

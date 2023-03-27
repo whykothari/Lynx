@@ -28,6 +28,7 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
     StartRegisteration event,
     Emitter<RegisterState> emit,
   ) async {
+    _databaseRepository.createUser(event.user);
     emit(RegisterLoaded(user: event.user));
   }
 
@@ -45,6 +46,7 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
     Emitter<RegisterState> emit,
   ) async {
     if (state is RegisterLoaded) {
+      print(event.user.name);
       final state = this.state as RegisterLoaded;
       _databaseRepository.updateUser(event.user);
       emit(RegisterLoaded(user: event.user));
