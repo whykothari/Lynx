@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
+import 'package:lynx/screens/groups/create_group.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/bottom_nav.dart';
 import 'package:lynx/widgets/button.dart';
@@ -29,6 +30,13 @@ class GroupsScreen extends StatelessWidget {
         backgroundColor: const Color(0x00000000),
         elevation: 0,
         centerTitle: true,
+        actions: [
+          IconButton(onPressed:
+              () => Navigator.of(context).pushNamed(
+            CreateGroup.routeName,
+          ), icon: Icon(Icons.add,
+            color: Colors.brown.shade400,))
+        ],
       ),
       body: SafeArea(
         child: Column(

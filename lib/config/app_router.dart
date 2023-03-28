@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:lynx/screens/groups/genderpreferences.dart';
+import 'package:lynx/screens/groups/groupname.dart';
 import 'package:lynx/screens/register/register_gender.dart';
 
+import '../screens/groups/activities.dart';
+import '../screens/groups/create_group.dart';
 import '../widgets/bottom_nav.dart';
 import '/screens/screens.dart';
 
@@ -38,6 +42,14 @@ class AppRouter {
         return NotificationsScreen.route();
       case ProfileScreen.routeName:
         return ProfileScreen.route();
+      case CreateGroup.routeName:
+        return CreateGroup.route();
+      case Activities.routeName:
+        return Activities.route();
+      case GroupName.routeName:
+        return GroupName.route();
+      case GenderPreferences.routeName:
+        return GenderPreferences.route();
       case BottomNav.routeName:
         return BottomNav.route();
       default:
