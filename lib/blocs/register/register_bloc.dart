@@ -21,6 +21,7 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
     on<StartRegisteration>(_onStartRegisteration);
     on<ContinueRegistration>(_onContinueRegistration);
     on<UpdateUser>(_onUpdateUser);
+    on<CreateUser>(_onCreateUser);
     on<UpdateUserImages>(_onUpdateUserImages);
   }
 
@@ -28,27 +29,36 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
     StartRegisteration event,
     Emitter<RegisterState> emit,
   ) async {
+    //_databaseRepository.createUser(event.user);
     emit(RegisterLoaded(user: event.user));
   }
 
+  // Only updates the user locally
   void _onContinueRegistration(
     ContinueRegistration event,
     Emitter<RegisterState> emit,
   ) async {
-    // final state = this.state as RegisterLoaded;
-    // state.tabController.animateTo(state.tabController.index + 1);
     emit(RegisterLoaded(user: event.user));
   }
 
+  // Updates the user on the database
   void _onUpdateUser(
     UpdateUser event,
     Emitter<RegisterState> emit,
   ) async {
     if (state is RegisterLoaded) {
-      final state = this.state as RegisterLoaded;
       _databaseRepository.updateUser(event.user);
       emit(RegisterLoaded(user: event.user));
     }
+  }
+
+  // Creates the user on the database
+  void _onCreateUser(
+    CreateUser event,
+    Emitter<RegisterState> emit,
+  ) async {
+    _databaseRepository.createUser(event.user);
+    emit(RegisterLoaded(user: event.user));
   }
 
   void _onUpdateUserImages(

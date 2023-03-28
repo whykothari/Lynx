@@ -20,6 +20,7 @@ class DatabaseRepository {
     await _firebaseFirestore.collection('users').doc(user.id).set(user.toMap());
   }
 
+  // TODO: check if using ID from auth repo would be faster.
   Future<bool> checkIfUserRegistered(String phoneNumber) async {
     bool isRegistered = false;
     await _firebaseFirestore

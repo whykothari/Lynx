@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:lynx/blocs/register/register_bloc.dart';
 
 import 'config/app_router.dart';
 import 'firebase_options.dart';
 import 'repositories/repositories.dart';
 import 'cubits/auth/auth_cubit.dart';
+import 'cubits/register/signup_cubit.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -52,6 +54,14 @@ class _LynxAppState extends State<LynxApp> {
               databaseRepository: context.read<DatabaseRepository>(),
             )..checkIfUserRegistered(),
           ),
+          /*BlocProvider(
+              create: (context) =>
+                  SignupCubit(authRepository: context.read<AuthRepository>())),*/
+          // TODO: Possibly put further down in the tree.
+          BlocProvider(
+              create: (context) => RegisterBloc(
+                  databaseRepository: context.read<DatabaseRepository>(),
+                  storageRepository: context.read<StorageRepository>())),
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,

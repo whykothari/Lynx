@@ -12,6 +12,7 @@ import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
+import 'package:lynx/blocs/register/register_bloc.dart';
 
 class RegisterOccupation extends StatefulWidget {
   const RegisterOccupation({super.key});
@@ -21,8 +22,6 @@ class RegisterOccupation extends StatefulWidget {
     return MaterialPageRoute(
         settings: RouteSettings(name: routeName),
         builder: (context) {
-          print(BlocProvider.of<AuthCubit>(context).state);
-
           return RegisterOccupation();
         });
   }
@@ -32,7 +31,6 @@ class RegisterOccupation extends StatefulWidget {
 }
 
 class _RegisterOccupationState extends State<RegisterOccupation> {
-
   final TextEditingController occupationController = TextEditingController();
 
   void _signOut() async {
@@ -94,17 +92,20 @@ class _RegisterOccupationState extends State<RegisterOccupation> {
               // TODO: Make scroll_input.dart widget
               TextInput(
                 inputLabel: "Enter your occupation",
-                textEditController: occupationController,
+                onChanged: (value) {
+                  context.read<RegisterBloc>().add(ContinueRegistration(
+                      user: (BlocProvider.of<RegisterBloc>(context).state
+                              as RegisterLoaded)
+                          .user
+                          .copyWith(occupation: value)));
+                },
               ),
               // RestrictedInput(length: 8, textEditController: occupationController,),
-
               SizedBox(
                 height: screenHeight / 10,
                 width: screenWidth / 1.2,
                 child: Text(
-
                   "Your occupation will appear on Lynx.",
-
                   style: TextStyle(
                     fontSize: textSize / 60,
                     color: Colors.grey,
@@ -114,9 +115,7 @@ class _RegisterOccupationState extends State<RegisterOccupation> {
               ),
               Button(
                   () => Navigator.of(context).pushNamed(
-
                         RegisterSchool.routeName,
-
                       ),
                   "CONTINUE"),
               SizedBox(height: 50),

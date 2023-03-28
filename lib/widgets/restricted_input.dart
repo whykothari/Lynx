@@ -4,11 +4,12 @@ import 'package:flutter_pin_code_fields/flutter_pin_code_fields.dart';
 
 class RestrictedInput extends StatefulWidget {
   const RestrictedInput(
-      {required this.length, this.textEditController, Key? key})
+      {required this.length, this.textEditController, this.onChanged, Key? key})
       : super(key: key);
 
   final int length;
   final TextEditingController? textEditController;
+  final Function(String)? onChanged;
 
   @override
   State<RestrictedInput> createState() => _RestrictedInputState();
@@ -32,6 +33,7 @@ class _RestrictedInputState extends State<RestrictedInput> {
           focusNode: focusNode,
           onComplete: (value) => {print('')},
           keyboardType: TextInputType.number,
+          onChange: widget.onChanged,
         ),
       ),
     );

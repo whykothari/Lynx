@@ -16,8 +16,6 @@ class RegisterHometown extends StatefulWidget {
     return MaterialPageRoute(
         settings: RouteSettings(name: routeName),
         builder: (context) {
-          print(BlocProvider.of<AuthCubit>(context).state);
-
           return RegisterHometown();
         });
   }

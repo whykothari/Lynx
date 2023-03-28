@@ -11,6 +11,7 @@ import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
+import 'package:lynx/blocs/register/register_bloc.dart';
 
 class RegisterGender extends StatefulWidget {
   const RegisterGender({super.key});
@@ -91,7 +92,13 @@ class _RegisterGenderState extends State<RegisterGender> {
               // TODO: Make scroll_input.dart widget
               TextInput(
                 inputLabel: "Enter your gender",
-                textEditController: genderController,
+                onChanged: (value) {
+                  context.read<RegisterBloc>().add(ContinueRegistration(
+                      user: (BlocProvider.of<RegisterBloc>(context).state
+                              as RegisterLoaded)
+                          .user
+                          .copyWith(sex: value)));
+                },
               ),
               // RestrictedInput(length: 8, textEditController: genderController,),
               SizedBox(
