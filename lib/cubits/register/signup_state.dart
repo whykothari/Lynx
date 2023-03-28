@@ -1,4 +1,4 @@
-part of 'signup_cubit.dart';
+/*part of 'signup_cubit.dart';
 
 enum SignupStatus { initial, submitting, success, error }
 
@@ -48,3 +48,4 @@ class SignupState extends Equatable {
   @override
   bool get stringify => true;
 }
+*/

@@ -54,10 +54,10 @@ class _LynxAppState extends State<LynxApp> {
               databaseRepository: context.read<DatabaseRepository>(),
             )..checkIfUserRegistered(),
           ),
-          // TODO: Possibly put further down in the tree.
-          BlocProvider(
+          /*BlocProvider(
               create: (context) =>
-                  SignupCubit(authRepository: context.read<AuthRepository>())),
+                  SignupCubit(authRepository: context.read<AuthRepository>())),*/
+          // TODO: Possibly put further down in the tree.
           BlocProvider(
               create: (context) => RegisterBloc(
                   databaseRepository: context.read<DatabaseRepository>(),

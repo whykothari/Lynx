@@ -23,8 +23,6 @@ class RegisterSchool extends StatefulWidget {
     return MaterialPageRoute(
         settings: RouteSettings(name: routeName),
         builder: (context) {
-          print(BlocProvider.of<AuthCubit>(context).state);
-
           return RegisterSchool();
         });
   }
@@ -95,9 +93,8 @@ class _RegisterSchoolState extends State<RegisterSchool> {
               // TODO: Make scroll_input.dart widget
               TextInput(
                 inputLabel: "Enter your school",
-                //textEditController: schoolController,
                 onChanged: (value) {
-                  context.read<RegisterBloc>().add(UpdateUser(
+                  context.read<RegisterBloc>().add(ContinueRegistration(
                       user: (BlocProvider.of<RegisterBloc>(context).state
                               as RegisterLoaded)
                           .user
@@ -120,15 +117,28 @@ class _RegisterSchoolState extends State<RegisterSchool> {
               ),
               // TODO: Make sure this is the proper way..Could maybe just pop
               Button(
-                  () => BlocProvider.of<AuthCubit>(context)
+                  /*() => BlocProvider.of<AuthCubit>(context)
                       .checkIfUserRegistered()
                       .then(
                         (ctx) => Navigator.of(context).pushNamedAndRemoveUntil(
                           SplashScreen.routeName,
                           (route) => false,
                         ),
-                      ),
-                  "CONTINUE"),
+                      ),*/
+                  //() => BlocProvider.of<RegisterBloc>(context).add
+                  () {
+                context.read<RegisterBloc>().add(CreateUser(
+                    user: (BlocProvider.of<RegisterBloc>(context).state
+                            as RegisterLoaded)
+                        .user));
+                BlocProvider.of<AuthCubit>(context)
+                    .checkIfUserRegistered()
+                    .then(
+                        (ctx) => Navigator.of(context).pushNamedAndRemoveUntil(
+                              SplashScreen.routeName,
+                              (route) => false,
+                            ));
+              }, "CONTINUE"),
               SizedBox(height: 50),
             ],
           ),

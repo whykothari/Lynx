@@ -92,9 +92,8 @@ class _RegisterGenderState extends State<RegisterGender> {
               // TODO: Make scroll_input.dart widget
               TextInput(
                 inputLabel: "Enter your gender",
-                //textEditController: genderController,
                 onChanged: (value) {
-                  context.read<RegisterBloc>().add(UpdateUser(
+                  context.read<RegisterBloc>().add(ContinueRegistration(
                       user: (BlocProvider.of<RegisterBloc>(context).state
                               as RegisterLoaded)
                           .user

@@ -16,8 +16,7 @@ class AuthNewUserRegistrationState extends AuthState {
 
   @override
   String toString() {
-    // TODO: implement toString
-    return "User {phone: ${user.phoneNumber}, uid: ${user.uid}";
+    return "User {phone: ${user.phoneNumber}, uid: ${user.uid}}";
   }
 }
 

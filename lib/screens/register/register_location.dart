@@ -22,8 +22,6 @@ class RegisterLocation extends StatefulWidget {
     return MaterialPageRoute(
         settings: RouteSettings(name: routeName),
         builder: (context) {
-          print(BlocProvider.of<AuthCubit>(context).state);
-
           return RegisterLocation();
         });
   }
@@ -93,9 +91,8 @@ class _RegisterLocationState extends State<RegisterLocation> {
               // TODO: Make scroll_input.dart widget
               TextInput(
                 inputLabel: "Enter your location",
-                //textEditController: locationController,
                 onChanged: (value) {
-                  context.read<RegisterBloc>().add(UpdateUser(
+                  context.read<RegisterBloc>().add(ContinueRegistration(
                       user: (BlocProvider.of<RegisterBloc>(context).state
                               as RegisterLoaded)
                           .user

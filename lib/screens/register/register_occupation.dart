@@ -22,8 +22,6 @@ class RegisterOccupation extends StatefulWidget {
     return MaterialPageRoute(
         settings: RouteSettings(name: routeName),
         builder: (context) {
-          print(BlocProvider.of<AuthCubit>(context).state);
-
           return RegisterOccupation();
         });
   }
@@ -94,9 +92,8 @@ class _RegisterOccupationState extends State<RegisterOccupation> {
               // TODO: Make scroll_input.dart widget
               TextInput(
                 inputLabel: "Enter your occupation",
-                //textEditController: occupationController,
                 onChanged: (value) {
-                  context.read<RegisterBloc>().add(UpdateUser(
+                  context.read<RegisterBloc>().add(ContinueRegistration(
                       user: (BlocProvider.of<RegisterBloc>(context).state
                               as RegisterLoaded)
                           .user
@@ -104,7 +101,6 @@ class _RegisterOccupationState extends State<RegisterOccupation> {
                 },
               ),
               // RestrictedInput(length: 8, textEditController: occupationController,),
-
               SizedBox(
                 height: screenHeight / 10,
                 width: screenWidth / 1.2,
