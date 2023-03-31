@@ -40,6 +40,16 @@ class UpdateUser extends RegisterEvent {
   List<Object> get props => [user];
 }
 
+class CreateUser extends RegisterEvent {
+  final User user;
+  const CreateUser({
+    required this.user,
+  });
+
+  @override
+  List<Object> get props => [user];
+}
+
 class UpdateUserImages extends RegisterEvent {
   final User? user;
   final XFile image;
