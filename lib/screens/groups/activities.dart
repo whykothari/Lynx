@@ -51,6 +51,8 @@ class _ActivitiesState extends State<Activities> {
       body: Center(
         child: ListView(
           children: [
+            // TODO: Make this a function that returns a list of checkboxes
+            // instead of hardcoding each one.
             CheckboxListTile(
               tileColor: Colors.white,
               title: const Text('Club'),

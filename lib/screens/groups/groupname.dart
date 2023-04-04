@@ -30,6 +30,33 @@ class GroupName extends StatefulWidget {
 class _GroupNameState extends State<GroupName> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold();
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        title: Container(
+          child: const Text(
+            'Group Name',
+            style: TextStyle(
+              color: Colors.black,
+            ),
+          ),
+        ),
+        backgroundColor: const Color(0x00000000),
+        elevation: 0,
+        centerTitle: true,
+      ),
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: const [
+          Text("Create a name for your group."),
+          Text("This is what other users will see so make sure to be clear!"),
+          TextInput(inputLabel: "Group Name"),
+        ],
+      ),
+    );
   }
 }

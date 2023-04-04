@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../widgets/text_input.dart';
+
 class ChatsScreen extends StatelessWidget {
   const ChatsScreen({super.key});
+
   static const String routeName = '/chats';
 
   static Route route() => MaterialPageRoute(
@@ -23,79 +26,7 @@ class ChatsScreen extends StatelessWidget {
         elevation: 0,
         centerTitle: true,
       ),
-      body: SafeArea(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            Container(
-              margin: const EdgeInsets.only(top: 100),
-              child: Image.asset('assets/images/placeholder.png'),
-            ),
-            const Expanded(
-              child: Align(
-                // alignment: Alignment.bottomCenter,
-                child: Text(
-                  "Chats Screen",
-                  // TODO: fontSize should be proportional to screen size
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
-                ),
-              ),
-            ),
-            const Expanded(
-              child: Align(
-                // alignment: Alignment.bottomCenter,
-                child:
-                    Text("LYNX creates in person connections between groups."),
-              ),
-            ),
-            // // const Text("LYNX creates in person connections between groups."),
-            // Button(
-            //     () => {
-            //           Navigator.push(
-            //             context,
-            //             MaterialPageRoute(
-            //               builder: (context) =>
-            //                   BlocProvider.of<AuthCubit>(context).state
-            //                           is AuthLoggedOutState
-            //                       ? const LoginScreen()
-            //                       : const BottomNav(),
-            //               // StreamBuilder(
-            //               //   stream: FirebaseAuth.instance.authStateChanges(),
-            //               //   builder: (context, snapshot) {
-            //               //     if (snapshot.hasData) {
-            //               //       return const CreateProfile();
-            //               //     } else {
-            //               //       return const RegisterScreen();
-            //               //     }
-            //               //   },
-            //               // ),
-            //             ),
-            //           ),
-            //         },
-            //     "Chats"),
-            // Button(
-            //     () => Navigator.of(context).pushNamed(ProfileScreen.routeName),
-            //     "Next"),
-            // Button(() => Navigator.of(context).pop(), "Back"),
-            // Expanded(
-            //   child: Align(
-            //     alignment: Alignment.bottomCenter,
-            //     child: OutlinedButton(
-            //       onPressed: () {
-            //         Navigator.push(
-            //           context,
-            //           MaterialPageRoute(
-            //               builder: (context) => const RegisterScreen()),
-            //         );
-            //       },
-            //       child: const Text("Get Started"),
-            //     ),
-            //   ),
-            // ),
-            // const SizedBox(height: 50),
-          ],
-        ),
-      ),
+      body: Scaffold()
     );
   }
 }

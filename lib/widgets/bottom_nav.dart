@@ -42,6 +42,7 @@ class _BottomNavState extends State<BottomNav> {
 
   static const List<Widget> tabs = <Widget>[
     HomeScreen(),
+    NotificationsScreen(),
     ChatsScreen(),
     GroupsScreen(),
     ProfileScreen(),
@@ -74,6 +75,10 @@ class _BottomNavState extends State<BottomNav> {
             BottomNavigationBarItem(
               icon: Icon(Icons.home),
               label: 'Home',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.notifications),
+              label: 'Ping',
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.chat),

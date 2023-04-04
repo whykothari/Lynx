@@ -44,7 +44,6 @@ class CreateGroup extends StatefulWidget {
 }
 
 class _CreateGroupState extends State<CreateGroup> {
-  void foo() {}
 
   @override
   Widget build(BuildContext context) {

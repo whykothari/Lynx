@@ -30,6 +30,38 @@ class Neighborhood extends StatefulWidget {
 class _NeighborhoodState extends State<Neighborhood> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold();
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        title: Container(
+          child: const Text(
+            'Neighborhood',
+            style: TextStyle(
+              color: Colors.black,
+            ),
+          ),
+        ),
+        backgroundColor: const Color(0x00000000),
+        elevation: 0,
+        centerTitle: true,
+      ),
+      body: Column(
+        children: [
+            Text("Type or select the neighborhood your group is located."),
+            TextInput(inputLabel: "Neighborhood Name"),
+            // ListView(
+            //   children: const [
+            //     // TODO: Make this a function that returns a list
+            //     // instead of hardcoding each one.
+            //     Text("Harlem"),
+            //     Text("Soho"),
+            //   ],
+            // ),
+          ],
+      ),
+    );
   }
 }

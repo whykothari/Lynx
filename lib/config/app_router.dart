@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lynx/screens/groups/genderpreferences.dart';
 import 'package:lynx/screens/groups/groupname.dart';
+import 'package:lynx/screens/groups/neighborhood.dart';
 import 'package:lynx/screens/register/register_gender.dart';
 
 import '../screens/groups/activities.dart';
@@ -50,6 +51,8 @@ class AppRouter {
         return GroupName.route();
       case GenderPreferences.routeName:
         return GenderPreferences.route();
+      case Neighborhood.routeName:
+        return Neighborhood.route();
       case BottomNav.routeName:
         return BottomNav.route();
       default:
