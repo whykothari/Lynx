@@ -5,11 +5,13 @@ class TextInput extends StatefulWidget {
       {required this.inputLabel,
       this.textEditController,
       this.onChanged,
+      this.onSubmitted,
       super.key});
 
   final String inputLabel;
   final TextEditingController? textEditController;
   final Function(String)? onChanged;
+  final Function(String)? onSubmitted;
 
   @override
   State<TextInput> createState() => _TextInputState();
@@ -48,6 +50,7 @@ class _TextInputState extends State<TextInput> {
             hintStyle: const TextStyle(color: Colors.grey),
           ),
           onChanged: widget.onChanged,
+          onSubmitted: widget.onSubmitted,
         ),
       ),
     );

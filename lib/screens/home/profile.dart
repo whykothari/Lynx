@@ -46,114 +46,239 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        // title: const Text("LYNX"),
-        title: Container(
-          width: 50,
-          child: Image.asset('assets/images/logo_black.png'),
+    final screenHeight = MediaQuery.of(context).size.height;
+    final screenWidth = MediaQuery.of(context).size.width;
+    final textSize = MediaQuery.of(context).size.height;
+    final margin = MediaQuery.of(context).size.height / 50;
+
+    // return Scaffold(
+    return DefaultTabController(
+      // extendBodyBehindAppBar: true,
+      length: 2,
+      child: Scaffold(
+        appBar: AppBar(
+          centerTitle: true,
+          title: SizedBox(
+            height: screenHeight / 15,
+            child: Image.asset(
+              'assets/images/logo_black.png',
+              fit: BoxFit.fitHeight,
+            ),
+          ),
+          backgroundColor: Color(0xFFA89686),
+          elevation: 0,
+          bottom: TabBar(
+            tabs: [
+              Tab(
+                text: 'Edit Profile',
+              ),
+              Tab(
+                text: 'View Profile',
+              ),
+            ],
+          ),
         ),
-        backgroundColor: const Color(0x00000000),
-        elevation: 0,
-        centerTitle: true,
-      ),
-      body: SafeArea(
-        child: BlocBuilder<ProfileBloc, ProfileState>(
-          builder: (context, state) {
-            if (state is ProfileLoading) {
-              return const Center(child: CircularProgressIndicator());
-            }
-            if (state is ProfileLoaded) {
-              return Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Container(
-                    margin: const EdgeInsets.only(top: 50),
-                    // show image from url
-                    child: Image.network(state.user.profilePicture!,
-                        height: 300, width: 300),
-                    // Image.asset(state.user.profilePicture!),
-                  ),
-                  Expanded(
-                    child: Column(
-                        // alignment: Alignment.bottomCenter,
+        body: SafeArea(
+          child: BlocBuilder<ProfileBloc, ProfileState>(
+            builder: (context, state) {
+              if (state is ProfileLoading) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              if (state is ProfileLoaded) {
+                return TabBarView(
+                  // length: 2,
+                  // child: Scaffold(
+                  // body: TabBarView(
+                  children: <Widget>[
+                    Container(
+                      child: Column(
                         children: [
-                          Text(
-                            "Profile Screen of ${state.user.name}",
-                            // TODO: fontSize should be proportional to screen size
-                            style: const TextStyle(
-                                fontSize: 20, fontWeight: FontWeight.w700),
+                          SizedBox(height: margin),
+                          SizedBox(height: margin),
+                          SizedBox(height: margin),
+                          Container(
+                            // show image from url
+                            child: Image.network(state.user.profilePicture!,
+                                height: 300, width: 300),
+                            // Image.asset(state.user.profilePicture!),
                           ),
-                          Text(
-                            "Age-${state.user.age}",
-                            // TODO: fontSize should be proportional to screen size
-                            style: const TextStyle(
-                                fontSize: 20, fontWeight: FontWeight.w700),
+                          SizedBox(height: margin),
+                          TextInput(
+                            inputLabel: "Name",
+                            // textEditController: nameController,
+                            onSubmitted: (value) {},
                           ),
-                          Text(
-                            "Hometown-${state.user.hometown}",
-                            // TODO: fontSize should be proportional to screen size
-                            style: const TextStyle(
-                                fontSize: 20, fontWeight: FontWeight.w700),
+                          SizedBox(height: margin),
+                          TextInput(
+                            inputLabel: "Home",
+                            // textEditController: nameController,
+                            onSubmitted: (value) {},
                           ),
-                          Text(
-                            "Occupation-${state.user.occupation}",
-                            // TODO: fontSize should be proportional to screen size
-                            style: const TextStyle(
-                                fontSize: 20, fontWeight: FontWeight.w700),
-                          ),
-                          Text(
-                            "School-${state.user.school}",
-                            // TODO: fontSize should be proportional to screen size
-                            style: const TextStyle(
-                                fontSize: 20, fontWeight: FontWeight.w700),
-                          ),
-                          Text(
-                            "Sex-${state.user.sex}",
-                            // TODO: fontSize should be proportional to screen size
-                            style: const TextStyle(
-                                fontSize: 20, fontWeight: FontWeight.w700),
-                          ),
-                        ]),
-                  ),
-                  const Expanded(
-                    child: Align(
-                      // alignment: Alignment.bottomCenter,
-                      child: Text(
-                          "LYNX creates in person connections between groups."),
+                        ],
+                      ),
                     ),
-                  ),
-                  Button(
-                      () => BlocProvider.of<AuthCubit>(context).signOut().then(
-                            (ctx) => Navigator.of(context)
-                                .pushNamedAndRemoveUntil(
-                                    SplashScreen.routeName, (route) => false),
+                    Container(
+                      child: Column(
+                        children: [
+                          SizedBox(height: margin),
+                          SizedBox(height: margin),
+                          SizedBox(height: margin),
+                          Container(
+                            // show image from url
+                            child: Image.network(state.user.profilePicture!,
+                                height: 300, width: 300),
+                            // Image.asset(state.user.profilePicture!),
                           ),
-                      "Sign Out"),
-                  // Button(() => Navigator.of(context).pop(), "Back"),
-                  // Expanded(
-                  //   child: Align(
-                  //     alignment: Alignment.bottomCenter,
-                  //     child: OutlinedButton(
-                  //       onPressed: () {
-                  //         Navigator.push(
-                  //           context,
-                  //           MaterialPageRoute(
-                  //               builder: (context) => const RegisterScreen()),
-                  //         );
-                  //       },
-                  //       child: const Text("Get Started"),
-                  //     ),
+                          Expanded(
+                            child: Column(
+                              // alignment: Alignment.bottomCenter,
+                              children: [
+                                Text(
+                                  "Profile Screen of ${state.user.name}",
+                                  // TODO: fontSize should be proportional to screen size
+                                  style: const TextStyle(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w700),
+                                ),
+                                Text(
+                                  "Age-${state.user.age}",
+                                  // TODO: fontSize should be proportional to screen size
+                                  style: const TextStyle(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w700),
+                                ),
+                                Text(
+                                  "Hometown-${state.user.hometown}",
+                                  // TODO: fontSize should be proportional to screen size
+                                  style: const TextStyle(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w700),
+                                ),
+                                Text(
+                                  "Occupation-${state.user.occupation}",
+                                  // TODO: fontSize should be proportional to screen size
+                                  style: const TextStyle(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w700),
+                                ),
+                                Text(
+                                  "School-${state.user.school}",
+                                  // TODO: fontSize should be proportional to screen size
+                                  style: const TextStyle(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w700),
+                                ),
+                                Text(
+                                  "Sex-${state.user.sex}",
+                                  // TODO: fontSize should be proportional to screen size
+                                  style: const TextStyle(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w700),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                   //   ),
                   // ),
-                  // const SizedBox(height: 50),
-                ],
-              );
-            } else {
-              return const Center(child: Text("Something went wrong"));
-            }
-          },
+                );
+                // return Column(
+                //   mainAxisAlignment: MainAxisAlignment.start,
+                //   children: [
+                //     SizedBox(
+                //       child: Image.network(state.user.profilePicture!,
+                //           height: 300, width: 300),
+                //     ),
+                //     // Container(
+                //     //   margin: const EdgeInsets.only(top: 50),
+                //     //   // show image from url
+                //     //   child: Image.network(state.user.profilePicture!,
+                //     //       height: 300, width: 300),
+                //     //   // Image.asset(state.user.profilePicture!),
+                //     // ),
+                //     Expanded(
+                //       child: Column(
+                //           // alignment: Alignment.bottomCenter,
+                //           children: [
+                //             Text(
+                //               "Profile Screen of ${state.user.name}",
+                //               // TODO: fontSize should be proportional to screen size
+                //               style: const TextStyle(
+                //                   fontSize: 20, fontWeight: FontWeight.w700),
+                //             ),
+                //             Text(
+                //               "Age-${state.user.age}",
+                //               // TODO: fontSize should be proportional to screen size
+                //               style: const TextStyle(
+                //                   fontSize: 20, fontWeight: FontWeight.w700),
+                //             ),
+                //             Text(
+                //               "Hometown-${state.user.hometown}",
+                //               // TODO: fontSize should be proportional to screen size
+                //               style: const TextStyle(
+                //                   fontSize: 20, fontWeight: FontWeight.w700),
+                //             ),
+                //             Text(
+                //               "Occupation-${state.user.occupation}",
+                //               // TODO: fontSize should be proportional to screen size
+                //               style: const TextStyle(
+                //                   fontSize: 20, fontWeight: FontWeight.w700),
+                //             ),
+                //             Text(
+                //               "School-${state.user.school}",
+                //               // TODO: fontSize should be proportional to screen size
+                //               style: const TextStyle(
+                //                   fontSize: 20, fontWeight: FontWeight.w700),
+                //             ),
+                //             Text(
+                //               "Sex-${state.user.sex}",
+                //               // TODO: fontSize should be proportional to screen size
+                //               style: const TextStyle(
+                //                   fontSize: 20, fontWeight: FontWeight.w700),
+                //             ),
+                //           ]),
+                //     ),
+                //     const Expanded(
+                //       child: Align(
+                //         // alignment: Alignment.bottomCenter,
+                //         child: Text(
+                //             "LYNX creates in person connections between groups."),
+                //       ),
+                //     ),
+                //     Button(
+                //         () => BlocProvider.of<AuthCubit>(context).signOut().then(
+                //               (ctx) => Navigator.of(context)
+                //                   .pushNamedAndRemoveUntil(
+                //                       SplashScreen.routeName, (route) => false),
+                //             ),
+                //         "Sign Out"),
+                //     // Button(() => Navigator.of(context).pop(), "Back"),
+                //     // Expanded(
+                //     //   child: Align(
+                //     //     alignment: Alignment.bottomCenter,
+                //     //     child: OutlinedButton(
+                //     //       onPressed: () {
+                //     //         Navigator.push(
+                //     //           context,
+                //     //           MaterialPageRoute(
+                //     //               builder: (context) => const RegisterScreen()),
+                //     //         );
+                //     //       },
+                //     //       child: const Text("Get Started"),
+                //     //     ),
+                //     //   ),
+                //     // ),
+                //     // const SizedBox(height: 50),
+                //   ],
+                // );
+              } else {
+                return const Center(child: Text("Something went wrong"));
+              }
+            },
+          ),
         ),
       ),
       // ),
