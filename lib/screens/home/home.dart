@@ -27,68 +27,110 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
+    final screenWidth = MediaQuery.of(context).size.width;
+    final textSize = MediaQuery.of(context).size.height;
+    final margin = MediaQuery.of(context).size.height / 50;
+
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        // title: const Text("LYNX"),
-        title: Container(
-          width: 50,
-          child: Image.asset('assets/images/logo_black.png'),
-        ),
-        backgroundColor: const Color(0x00000000),
-        elevation: 0,
         centerTitle: true,
+        title: SizedBox(
+          height: screenHeight / 15,
+          child: Image.asset(
+            'assets/images/logo_black.png',
+            fit: BoxFit.fitHeight,
+          ),
+        ),
+        backgroundColor: Color(0xFFA89686),
+        elevation: 0,
       ),
       body: SafeArea(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            Container(
-              margin: const EdgeInsets.only(top: 100),
-              child: Image.asset('assets/images/placeholder.png'),
-            ),
-            const Expanded(
-              child: Align(
-                // alignment: Alignment.bottomCenter,
-                child: Text(
-                  "Home Screen",
-                  // TODO: fontSize should be proportional to screen size
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+            Row(
+              children: [
+                Container(
+                  width: screenWidth / 2,
+                  height: screenWidth / 2,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.rectangle,
+                    borderRadius: BorderRadius.circular(20.0),
+                    color: Colors.amber,
+                  ),
                 ),
-              ),
+                Container(
+                  width: screenWidth / 2,
+                  height: screenWidth / 2,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.rectangle,
+                    borderRadius: BorderRadius.circular(20.0),
+                    color: Colors.amber,
+                  ),
+                ),
+              ],
             ),
-            const Expanded(
-              child: Align(
-                // alignment: Alignment.bottomCenter,
-                child:
-                    Text("LYNX creates in person connections between groups."),
-              ),
+            Row(
+              children: [
+                Container(
+                  width: screenWidth / 2,
+                  height: screenWidth / 2,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.rectangle,
+                    borderRadius: BorderRadius.circular(20.0),
+                    color: Colors.amber,
+                  ),
+                ),
+                Container(
+                  width: screenWidth / 2,
+                  height: screenWidth / 2,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.rectangle,
+                    borderRadius: BorderRadius.circular(20.0),
+                    color: Colors.amber,
+                  ),
+                ),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.arrow_back, color: Colors.black),
+                  onPressed: () => Navigator.of(context).pop(),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.arrow_forward, color: Colors.black),
+                  onPressed: () => Navigator.of(context).pop(),
+                ),
+              ],
             ),
             // const Text("LYNX creates in person connections between groups."),
-            Button(
-                () => {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              BlocProvider.of<AuthCubit>(context).state
-                                      is AuthLoggedOutState
-                                  ? const SplashScreen()
-                                  : const BottomNav(),
-                          // StreamBuilder(
-                          //   stream: FirebaseAuth.instance.authStateChanges(),
-                          //   builder: (context, snapshot) {
-                          //     if (snapshot.hasData) {
-                          //       return const CreateProfile();
-                          //     } else {
-                          //       return const RegisterScreen();
-                          //     }
-                          //   },
-                          // ),
-                        ),
-                      ),
-                    },
-                "Home"),
+            // Button(
+            //     () => {
+            //           Navigator.push(
+            //             context,
+            //             MaterialPageRoute(
+            //               builder: (context) =>
+            //                   BlocProvider.of<AuthCubit>(context).state
+            //                           is AuthLoggedOutState
+            //                       ? const SplashScreen()
+            //                       : const BottomNav(),
+            //               // StreamBuilder(
+            //               //   stream: FirebaseAuth.instance.authStateChanges(),
+            //               //   builder: (context, snapshot) {
+            //               //     if (snapshot.hasData) {
+            //               //       return const CreateProfile();
+            //               //     } else {
+            //               //       return const RegisterScreen();
+            //               //     }
+            //               //   },
+            //               // ),
+            //             ),
+            //           ),
+            //         },
+            //     "Home"),
             // Button(() => BlocProvider.of<AuthCubit>(context).signOut(),
             // Button(() => FirebaseAuth.instance.signOut(), "Sign Out"),
             // Button(
