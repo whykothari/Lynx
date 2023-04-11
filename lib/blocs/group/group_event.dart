@@ -1,13 +1,13 @@
-part of 'create_group_bloc.dart';
+part of 'group_bloc.dart';
 
-abstract class CreateGroupEvent extends Equatable {
-  const CreateGroupEvent();
+abstract class GroupEvent extends Equatable {
+  const GroupEvent();
 
   @override
   List<Object> get props => [];
 }
 
-class StartCreateGroup extends CreateGroupEvent {
+class StartCreateGroup extends GroupEvent {
   final Group group;
 
   const StartCreateGroup({
@@ -18,7 +18,7 @@ class StartCreateGroup extends CreateGroupEvent {
   List<Object> get props => [group];
 }
 
-class ContinueCreateGroup extends CreateGroupEvent {
+class ContinueCreateGroup extends GroupEvent {
   final Group group;
 
   const ContinueCreateGroup({
@@ -29,7 +29,7 @@ class ContinueCreateGroup extends CreateGroupEvent {
   List<Object> get props => [group];
 }
 
-class UpdateGroup extends CreateGroupEvent {
+class UpdateGroup extends GroupEvent {
   final Group group;
 
   const UpdateGroup({
