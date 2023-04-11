@@ -3,13 +3,13 @@ import 'package:equatable/equatable.dart';
 import 'package:lynx/models/models.dart';
 import 'package:lynx/repositories/repositories.dart';
 
-part 'create_group_event.dart';
-part 'create_group_state.dart';
+part 'group_event.dart';
+part 'group_state.dart';
 
-class CreateGroupBloc extends Bloc<CreateGroupEvent, CreateGroupState> {
+class GroupBloc extends Bloc<GroupEvent, GroupState> {
   final DatabaseRepository _databaseRepository;
 
-  CreateGroupBloc({
+  GroupBloc({
     required DatabaseRepository databaseRepository,
   })  : _databaseRepository = databaseRepository,
         super(CreateGroupLoading()) {
@@ -20,21 +20,21 @@ class CreateGroupBloc extends Bloc<CreateGroupEvent, CreateGroupState> {
 
   void _onStartCreateGroup(
     StartCreateGroup event,
-    Emitter<CreateGroupState> emit,
+    Emitter<GroupState> emit,
   ) async {
     emit(CreateGroupLoaded(group: event.group));
   }
 
   void _onContinueCreateGroup(
     ContinueCreateGroup event,
-    Emitter<CreateGroupState> emit,
+    Emitter<GroupState> emit,
   ) async {
     emit(CreateGroupLoaded(group: event.group));
   }
 
   void _onUpdateGroup(
     UpdateGroup event,
-    Emitter<CreateGroupState> emit,
+    Emitter<GroupState> emit,
   ) async {
     if (state is CreateGroupLoaded) {
       final state = this.state as CreateGroupLoaded;
