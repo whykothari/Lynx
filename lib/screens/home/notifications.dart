@@ -3,12 +3,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
+import 'package:lynx/widgets/custom_friend_notification.dart';
+import 'package:lynx/widgets/group_invite_notification.dart';
+import 'package:lynx/widgets/ping_notification.dart';
 import 'package:lynx/widgets/widgets.dart';
 
 class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});
   static const String routeName = '/notifications';
-
+  
+ 
   static Route route() => MaterialPageRoute(
         settings: const RouteSettings(name: routeName),
         builder: (context) => const NotificationsScreen(),
@@ -28,79 +32,24 @@ class NotificationsScreen extends StatelessWidget {
         elevation: 0,
         centerTitle: true,
       ),
-      body: SafeArea(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            Container(
-              margin: const EdgeInsets.only(top: 100),
-              child: Image.asset('assets/images/placeholder.png'),
-            ),
-            const Expanded(
-              child: Align(
-                // alignment: Alignment.bottomCenter,
-                child: Text(
-                  "Notifications Screen",
-                  // TODO: fontSize should be proportional to screen size
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+      body: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.only(left:25, bottom:25, right:25, top: 120),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Notifications",
+                  style: Theme.of(context).textTheme.displaySmall,
                 ),
-              ),
+                CustomPingNotifcation(),
+                CustomFriendNotification(),
+                GroupInviteNotification(),
+              ],
             ),
-            const Expanded(
-              child: Align(
-                // alignment: Alignment.bottomCenter,
-                child:
-                    Text("LYNX creates in person connections between groups."),
-              ),
-            ),
-            // const Text("LYNX creates in person connections between groups."),
-            Button(
-                () => {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              BlocProvider.of<AuthCubit>(context).state
-                                      is AuthLoggedOutState
-                                  ? SplashScreen()
-                                  : BottomNav(),
-                          // StreamBuilder(
-                          //   stream: FirebaseAuth.instance.authStateChanges(),
-                          //   builder: (context, snapshot) {
-                          //     if (snapshot.hasData) {
-                          //       return const CreateProfile();
-                          //     } else {
-                          //       return const RegisterScreen();
-                          //     }
-                          //   },
-                          // ),
-                        ),
-                      ),
-                    },
-                "Notifications"),
-            Button(
-                () => Navigator.of(context).pushNamed(GroupsScreen.routeName),
-                "Next"),
-            Button(() => Navigator.of(context).pop(), "Back"),
-            // Expanded(
-            //   child: Align(
-            //     alignment: Alignment.bottomCenter,
-            //     child: OutlinedButton(
-            //       onPressed: () {
-            //         Navigator.push(
-            //           context,
-            //           MaterialPageRoute(
-            //               builder: (context) => const RegisterScreen()),
-            //         );
-            //       },
-            //       child: const Text("Get Started"),
-            //     ),
-            //   ),
-            // ),
-            // const SizedBox(height: 50),
-          ],
+          ),
         ),
-      ),
     );
   }
 }
+
