@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:lynx/screens/groups/genderpreferences.dart';
-import 'package:lynx/screens/groups/groupname.dart';
-import 'package:lynx/screens/groups/neighborhood.dart';
+import 'package:lynx/screens/groups/create_group/genderpreferences.dart';
+import 'package:lynx/screens/groups/create_group/groupname.dart';
+import 'package:lynx/screens/groups/create_group/neighborhood.dart';
 import 'package:lynx/screens/register/register_gender.dart';
 
-import '../screens/groups/activities.dart';
-import '../screens/groups/create_group.dart';
+import '../screens/groups/create_group/activities.dart';
+import '../screens/groups/create_group/create_group.dart';
 import '../widgets/bottom_nav.dart';
 import '/screens/screens.dart';
 
