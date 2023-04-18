@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
+import 'package:lynx/blocs/group/group_bloc.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
@@ -175,6 +176,16 @@ class ProfileScreen extends StatelessWidget {
                                       fontSize: 20,
                                       fontWeight: FontWeight.w700),
                                 ),
+                                Button(() {
+                                  context.read<GroupBloc>().add(SignOutGroup());
+
+                                  BlocProvider.of<AuthCubit>(context)
+                                      .signOut()
+                                      .then((ctx) => Navigator.of(context)
+                                          .pushNamedAndRemoveUntil(
+                                              SplashScreen.routeName,
+                                              (route) => false));
+                                }, "Sign Out")
                               ],
                             ),
                           ),

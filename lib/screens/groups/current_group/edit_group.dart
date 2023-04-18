@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:lynx/widgets/button.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lynx/blocs/group/group_bloc.dart';
 
 class EditGroupScreen extends StatelessWidget {
   const EditGroupScreen({super.key});
@@ -111,6 +114,12 @@ class EditGroupScreen extends StatelessWidget {
               fontWeight: FontWeight.bold,
             ),
           ),
+          Button(() {
+            BlocProvider.of<GroupBloc>(context).add(DeleteGroup(
+                group: ((BlocProvider.of<GroupBloc>(context)).state
+                        as HasActiveGroup)
+                    .group));
+          }, "Delete Group"),
         ],
       ),
     );

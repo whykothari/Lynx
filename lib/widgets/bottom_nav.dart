@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/repositories/repositories.dart';
+import 'package:lynx/screens/groups/create_group/create_group.dart';
 import 'package:lynx/screens/screens.dart';
 
 import '../blocs/blocs.dart';
@@ -25,11 +26,6 @@ class BottomNav extends StatefulWidget {
                 ? const RegisterName()
                 : const BottomNav();
       },
-      // {
-      //   print(BlocProvider.of<AuthCubit>(context).state);
-
-      //   return const BottomNav();
-      // });
     );
   }
 

@@ -17,3 +17,12 @@ class CreateGroupLoaded extends GroupState {
   @override
   List<Object> get props => [group];
 }
+
+class HasActiveGroup extends GroupState {
+  final Group group;
+
+  const HasActiveGroup({required this.group});
+
+  @override
+  List<Object> get props => [group];
+}

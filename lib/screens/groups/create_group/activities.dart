@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:lynx/blocs/blocs.dart';
+import 'package:lynx/blocs/group/group_bloc.dart' as GroupsBloc;
+
 import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/models/models.dart' as models;
 
@@ -28,6 +30,9 @@ class Activities extends StatefulWidget {
 }
 
 class _ActivitiesState extends State<Activities> {
+  var _club = false;
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -56,8 +61,18 @@ class _ActivitiesState extends State<Activities> {
             CheckboxListTile(
               tileColor: Colors.white,
               title: const Text('Club'),
-              value: true,
-              onChanged: (bool? value) {},
+              value: _club,
+              onChanged: (bool? value) {
+                setState(() {
+                  _club = value ?? false;
+                });
+                context.read<GroupsBloc.GroupBloc>().add(
+                    GroupsBloc.ContinueCreateGroup(
+                        group: (BlocProvider.of<GroupsBloc.GroupBloc>(context)
+                                .state as GroupsBloc.CreateGroupLoaded)
+                            .group
+                            .copyWith(interests: ["Club"])));
+              },
             ),
             CheckboxListTile(
               title: const Text('Comedy Club'),

@@ -6,8 +6,11 @@ import 'package:lynx/screens/register/register_gender.dart';
 
 import '../screens/groups/create_group/activities.dart';
 import '../screens/groups/create_group/create_group.dart';
+
 import '../widgets/bottom_nav.dart';
 import '/screens/screens.dart';
+
+import 'package:lynx/screens/groups/groups.dart';
 
 class AppRouter {
   static Route onGenerateRoute(RouteSettings settings) {
