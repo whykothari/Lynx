@@ -61,7 +61,6 @@ class CreateGroup extends StatefulWidget {
         }); 
   }*/
 
-
   @override
   State<CreateGroup> createState() => _CreateGroupState();
 }
@@ -82,12 +81,15 @@ class _CreateGroupState extends State<CreateGroup> {
     }*/
     // TODO: Add check / wait until it has been determined that no group
     // exists
-    context.read<GroupsBloc.GroupBloc>().add(GroupsBloc.StartCreateGroup(
-            group: models.Group.empty.copyWith(memberIds: [
-          (BlocProvider.of<AuthCubit>(context).state as AuthLoggedInState)
-              .user
-              .uid
-        ])));
+    if (context.read<GroupsBloc.GroupBloc>().state
+        is GroupsBloc.CreateGroupLoading) {
+      context.read<GroupsBloc.GroupBloc>().add(GroupsBloc.StartCreateGroup(
+              group: models.Group.empty.copyWith(memberIds: [
+            (BlocProvider.of<AuthCubit>(context).state as AuthLoggedInState)
+                .user
+                .uid
+          ])));
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -177,16 +179,12 @@ class _CreateGroupState extends State<CreateGroup> {
             ),
             Button(
                 // TODO: backend.creategroup()
-
                 () {
               print("CREATING GROUP!");
               context.read<GroupsBloc.GroupBloc>().add(GroupsBloc.CreateGroup(
                   group: (BlocProvider.of<GroupsBloc.GroupBloc>(context).state
                           as GroupsBloc.CreateGroupLoaded)
                       .group));
-            const TextInput(inputLabel: "Search for friends"),
-            Button(() {
-              // TODO: backend.creategroup()
             }, "Create"),
           ],
         ),

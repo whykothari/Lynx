@@ -16,7 +16,6 @@ import 'package:lynx/widgets/button.dart';
 import 'package:lynx/screens/groups/create_group/create_group.dart'
     as CreateGroupScreen;
 
-
 class GroupsScreen extends StatelessWidget {
   const GroupsScreen({super.key});
 
@@ -49,6 +48,7 @@ class GroupsScreen extends StatelessWidget {
     }
 
     return BlocBuilder<GroupBloc, GroupState>(builder: (context, state) {
+      print(state);
       return state is HasActiveGroup
           ? DefaultTabController(
               length: 2,
