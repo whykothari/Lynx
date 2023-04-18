@@ -6,6 +6,7 @@ import 'models.dart';
 /// User Model
 class User extends Equatable {
   final String? id;
+  final String? groupId;
   final String name;
   final String phoneNumber;
   final int age;
@@ -33,6 +34,7 @@ class User extends Equatable {
   /// Constructor
   const User({
     this.id,
+    this.groupId,
     required this.phoneNumber,
     required this.name,
     required this.age,
@@ -54,6 +56,7 @@ class User extends Equatable {
   /// Create empty user
   static const User empty = User(
     id: '',
+    groupId: '',
     phoneNumber: '',
     name: '',
     age: 0,
@@ -98,11 +101,12 @@ class User extends Equatable {
 
     User user = User(
       id: snap.id,
+      groupId: data.toString().contains('groupId') ? snap['groupId'] : '',
       phoneNumber: snap['phoneNumber'],
       name: snap['name'],
       age: snap['age'],
       sex: snap['sex'],
-      birthday: snap['birthday'],
+      birthday: data.toString().contains('birthday') ? snap['birthday'] : '',
       // location: Location.fromJson(snap['location']),
       hometown: snap['hometown'],
       school: snap['school'],
@@ -137,12 +141,14 @@ class User extends Equatable {
       'genderPreference': genderPreference,
       'ageRangePreference': ageRangePreference,
       'distancePreference': distancePreference,
+      'groupId': groupId,
     };
   }
 
   /// Function to help updating each user field seperately
   User copyWith({
     String? id,
+    String? groupId,
     String? phoneNumber,
     String? name,
     int? age,
@@ -162,6 +168,7 @@ class User extends Equatable {
   }) {
     return User(
       id: id ?? this.id,
+      groupId: groupId ?? this.groupId,
       phoneNumber: phoneNumber ?? this.phoneNumber,
       name: name ?? this.name,
       birthday: birthday ?? this.birthday,
@@ -186,6 +193,7 @@ class User extends Equatable {
   @override
   List<Object?> get props => [
         id,
+        groupId,
         phoneNumber,
         name,
         age,

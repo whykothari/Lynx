@@ -7,7 +7,7 @@ import 'models.dart';
 class Group extends Equatable {
   final String? id;
   final String name;
-  final List<String>? memberIds;
+  final List<dynamic>? memberIds;
   final Location? location;
   final List<dynamic>? pictures;
 
@@ -74,9 +74,9 @@ class Group extends Equatable {
       id: snap.id,
       name: snap['name'],
       memberIds: snap['memberIds'],
-      location: Location.fromJson(snap['location']),
-      pictures: snap['pictures'],
-      interests: snap['interests'],
+      //location: data.toString().contains('location') ? snap['location'] : '',
+      //pictures: data.toString().contains('pictures') ? snap['pictures'] : '',
+      interests: data.toString().contains('interests') ? snap['interests'] : '',
       genderPreference: groupGenderPreference,
       ageRangePreference: userAgeRangePreference,
       distancePreference: userDistancePreference,
@@ -101,7 +101,7 @@ class Group extends Equatable {
   Group copyWith({
     String? id,
     String? name,
-    List<String>? memberIds,
+    List<dynamic>? memberIds,
     Location? location,
     List<dynamic>? pictures,
     List<dynamic>? interests,

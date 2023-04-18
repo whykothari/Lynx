@@ -35,6 +35,34 @@ class DatabaseRepository {
     return isRegistered;
   }
 
+  Future<String?> getUserIdByPhoneNumber(String phoneNumber) async {
+    String? userId;
+    await _firebaseFirestore
+        .collection('users')
+        .where('phoneNumber', isEqualTo: phoneNumber)
+        .get()
+        .then((value) {
+      if (value.docs.isNotEmpty) {
+        userId = value.docs.first.id;
+      }
+    });
+    return userId;
+  }
+
+  Future<User?> getUserByPhoneNumber(String phoneNumber) async {
+    User? user;
+    await _firebaseFirestore
+        .collection('users')
+        .where('phoneNumber', isEqualTo: phoneNumber)
+        .get()
+        .then((value) {
+      if (value.docs.isNotEmpty) {
+        user = User.fromSnapshot(value.docs.first);
+      }
+    });
+    return user;
+  }
+
   Future<void> updateUser(User user) async {
     return _firebaseFirestore
         .collection('users')
@@ -54,19 +82,44 @@ class DatabaseRepository {
     });
   }
 
-  Future<void> createGroup(Group group) async {
+  Stream<Group> getGroup(String groupId) {
+    return _firebaseFirestore
+        .collection('groups')
+        .doc(groupId)
+        .snapshots()
+        .map((snap) => Group.fromSnapshot(snap));
+  }
+
+  Future<Group?> getGroupFromUserId(String userId) async {
+    Group? group;
+    await _firebaseFirestore
+        .collection('groups')
+        .where('memberIds', arrayContains: userId)
+        .get()
+        .then((value) {
+      if (value.docs.isNotEmpty) {
+        return group = Group.fromSnapshot(value.docs.first);
+      }
+    });
+    return group;
+  }
+
+  Future<String> createGroup(Group group) async {
     var addedGroup =
-        await _firebaseFirestore.collection('group').add(group.toMap());
+        await _firebaseFirestore.collection('groups').add(group.toMap());
     for (String userId in group.memberIds!) {
       await _firebaseFirestore.collection('users').doc(userId).update({
-        'groupIds': FieldValue.arrayUnion([addedGroup.id])
+        'groupId': addedGroup.id
+        //'groupIds': FieldValue.arrayUnion([addedGroup.id])
       });
     }
+    return addedGroup.id;
+    //TODO: Create chat for group
   }
 
   Future<void> updateGroup(Group group) async {
     return _firebaseFirestore
-        .collection('group')
+        .collection('groups')
         .doc(group.id)
         .update(group.toMap())
         .then(
@@ -75,7 +128,7 @@ class DatabaseRepository {
   }
 
   Future<void> addMemberToGroup(User user, String groupId) async {
-    await _firebaseFirestore.collection('group').doc(groupId).update({
+    await _firebaseFirestore.collection('groups').doc(groupId).update({
       'memberIds': FieldValue.arrayUnion([user.id])
     });
     await _firebaseFirestore.collection('users').doc(user.id).update({
@@ -84,7 +137,7 @@ class DatabaseRepository {
   }
 
   Future<void> removeMemberFromGroup(User user, String groupId) async {
-    await _firebaseFirestore.collection('group').doc(groupId).update({
+    await _firebaseFirestore.collection('groups').doc(groupId).update({
       'memberIds': FieldValue.arrayRemove([user.id])
     });
     await _firebaseFirestore.collection('users').doc(user.id).update({
@@ -92,10 +145,20 @@ class DatabaseRepository {
     });
   }
 
-  Future<void> deleteGroup(User user, String groupId) async {
-    await _firebaseFirestore.collection('group').doc(groupId).delete();
+  /* Future<void> deleteGroup(User user, String groupId) async {
+    await _firebaseFirestore.collection('groups').doc(groupId).delete();
     await _firebaseFirestore.collection('users').doc(user.id).update({
       'groupIds': FieldValue.arrayRemove([groupId])
     });
+  }*/
+
+  Future<void> deleteGroup(Group group) async {
+    for (String userId in group.memberIds!) {
+      await _firebaseFirestore.collection('users').doc(userId).update({
+        // Null or empty string
+        'groupId': null,
+      });
+    }
+    await _firebaseFirestore.collection('groups').doc(group.id).delete();
   }
 }
