@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
+import 'package:lynx/widgets/flip_squares.dart';
 import 'package:lynx/widgets/widgets.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -82,15 +83,16 @@ class HomeScreen extends StatelessWidget {
                     color: Colors.amber,
                   ),
                 ),
-                Container(
-                  width: screenWidth / 2,
-                  height: screenWidth / 2,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.rectangle,
-                    borderRadius: BorderRadius.circular(20.0),
-                    color: Colors.amber,
-                  ),
-                ),
+                FlippableSquare(frontColor: Colors.blue, backColor: Colors.red)
+                // Container(
+                //   width: screenWidth / 2,
+                //   height: screenWidth / 2,
+                //   decoration: BoxDecoration(
+                //     shape: BoxShape.rectangle,
+                //     borderRadius: BorderRadius.circular(20.0),
+                //     color: Colors.amber,
+                //   ),
+                // ),
               ],
             ),
             Row(
