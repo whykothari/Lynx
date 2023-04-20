@@ -71,8 +71,9 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     CreateGroup event,
     Emitter<GroupState> emit,
   ) async {
-    var groupId = await _databaseRepository.createGroup(event.group);
-    emit(HasActiveGroup(group: event.group.copyWith(id: groupId)));
+    var group = await _databaseRepository.createGroup(event.group);
+    emit(HasActiveGroup(
+        group: event.group.copyWith(id: group[0], chatId: group[1])));
   }
 
   void _onDeleteGroup(

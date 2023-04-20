@@ -7,6 +7,7 @@ import 'models.dart';
 class Group extends Equatable {
   final String? id;
   final String name;
+  final String chatId;
   final List<dynamic>? memberIds;
   final Location? location;
   final List<dynamic>? pictures;
@@ -24,6 +25,7 @@ class Group extends Equatable {
   const Group({
     this.id,
     required this.name,
+    required this.chatId,
     required this.memberIds,
     this.location,
     this.pictures,
@@ -37,6 +39,7 @@ class Group extends Equatable {
   static const Group empty = Group(
     id: '',
     name: '',
+    chatId: '',
     memberIds: [],
     location: Location.initialLocation,
     pictures: [],
@@ -73,6 +76,7 @@ class Group extends Equatable {
     Group group = Group(
       id: snap.id,
       name: snap['name'],
+      chatId: snap['chatId'],
       memberIds: snap['memberIds'],
       //location: data.toString().contains('location') ? snap['location'] : '',
       //pictures: data.toString().contains('pictures') ? snap['pictures'] : '',
@@ -87,6 +91,7 @@ class Group extends Equatable {
   Map<String, dynamic> toMap() {
     return {
       'name': name,
+      'chatId': chatId,
       'memberIds': memberIds,
       'location': location!.toMap(),
       'pictures': pictures,
@@ -101,6 +106,7 @@ class Group extends Equatable {
   Group copyWith({
     String? id,
     String? name,
+    String? chatId,
     List<dynamic>? memberIds,
     Location? location,
     List<dynamic>? pictures,
@@ -112,6 +118,7 @@ class Group extends Equatable {
     return Group(
       id: id ?? this.id,
       name: name ?? this.name,
+      chatId: chatId ?? this.chatId,
       memberIds: memberIds ?? this.memberIds,
       location: location ?? this.location,
       pictures: pictures ?? this.pictures,
@@ -128,6 +135,7 @@ class Group extends Equatable {
   List<Object?> get props => [
         id,
         name,
+        chatId,
         memberIds,
         location,
         pictures,

@@ -1,3 +1,4 @@
 // export 'auth/auth_bloc.dart';
 export 'register/register_bloc.dart';
 export 'profile/profile_bloc.dart';
+export 'chat/chat_bloc.dart';

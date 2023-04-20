@@ -1,6 +1,7 @@
 // import 'package:rxdart/rxdart.dart';
 // import 'package:geolocator/geolocator.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter_chat_types/flutter_chat_types.dart' as chat_ui_types;
 
 import '/repositories/repositories.dart';
 import '/models/models.dart';
@@ -104,7 +105,49 @@ class DatabaseRepository {
     return group;
   }
 
-  Future<String> createGroup(Group group) async {
+  //Handling all chats
+  Stream<Chat> getChat(String chatId) {
+    return _firebaseFirestore
+        .collection('chats')
+        .doc(chatId)
+        .snapshots()
+        .map((doc) {
+      return Chat.fromJson(
+        doc.data() as Map<String, dynamic>,
+        id: doc.id,
+      );
+    });
+  }
+
+  Stream<List<Chat>> getChats(String groupId) {
+    return _firebaseFirestore
+        .collection('chats')
+        .where('groupId', arrayContains: groupId)
+        .snapshots()
+        .map((snap) {
+      return snap.docs
+          .map((doc) => Chat.fromJson(doc.data(), id: doc.id))
+          .toList();
+    });
+  }
+
+  Future<void> addMessage(String chatId, chat_ui_types.Message message) {
+    return _firebaseFirestore.collection('chats').doc(chatId).update({
+      'messages': FieldValue.arrayUnion(
+        [message.toJson()],
+      )
+    });
+  }
+
+  // Handling all chats
+  Future<List<String>> createGroup(Group group) async {
+    // Create a document in the chat collection to store the messages.
+    String chatId = await _firebaseFirestore.collection('chats').add({
+      'memberIds': group.memberIds,
+      'messages': [],
+    }).then((value) => value.id);
+    group = group.copyWith(chatId: chatId);
+
     var addedGroup =
         await _firebaseFirestore.collection('groups').add(group.toMap());
     for (String userId in group.memberIds!) {
@@ -113,8 +156,7 @@ class DatabaseRepository {
         //'groupIds': FieldValue.arrayUnion([addedGroup.id])
       });
     }
-    return addedGroup.id;
-    //TODO: Create chat for group
+    return [addedGroup.id, chatId];
   }
 
   Future<void> updateGroup(Group group) async {
@@ -127,21 +169,33 @@ class DatabaseRepository {
         );
   }
 
-  Future<void> addMemberToGroup(User user, String groupId) async {
+  Future<void> addMemberToGroup(
+      User user, String groupId, String chatId) async {
     await _firebaseFirestore.collection('groups').doc(groupId).update({
       'memberIds': FieldValue.arrayUnion([user.id])
     });
     await _firebaseFirestore.collection('users').doc(user.id).update({
       'groupIds': FieldValue.arrayUnion([groupId])
     });
+
+    // Update the chat document
+    await _firebaseFirestore.collection('chats').doc(chatId).update({
+      'memberId': FieldValue.arrayRemove([user.id])
+    });
   }
 
-  Future<void> removeMemberFromGroup(User user, String groupId) async {
+  Future<void> removeMemberFromGroup(
+      User user, String groupId, String chatId) async {
     await _firebaseFirestore.collection('groups').doc(groupId).update({
       'memberIds': FieldValue.arrayRemove([user.id])
     });
     await _firebaseFirestore.collection('users').doc(user.id).update({
       'groupIds': FieldValue.arrayRemove([groupId])
+    });
+
+    // Update the chat document
+    await _firebaseFirestore.collection('chats').doc(chatId).update({
+      'groupId': FieldValue.arrayRemove([user.id])
     });
   }
 
@@ -159,6 +213,11 @@ class DatabaseRepository {
         'groupId': null,
       });
     }
+    print(group.id);
+    print(group.chatId);
+    // Delete the chat document
+    await _firebaseFirestore.collection('chats').doc(group.chatId).delete();
+    // Delete the group document
     await _firebaseFirestore.collection('groups').doc(group.id).delete();
   }
 }

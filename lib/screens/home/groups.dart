@@ -3,18 +3,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/group/group_bloc.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
-import 'package:lynx/models/models.dart';
+import 'package:lynx/repositories/repositories.dart';
 
 import 'package:lynx/screens/groups/current_group/edit_group.dart';
 import 'package:lynx/screens/groups/current_group/group_chat.dart';
 
-import 'package:lynx/screens/screens.dart';
-import 'package:lynx/widgets/bottom_nav.dart';
-import 'package:lynx/widgets/button.dart';
-
 // TODO: refactor this cus ambiguous import otherwise
 import 'package:lynx/screens/groups/create_group/create_group.dart'
     as CreateGroupScreen;
+
+import '../../blocs/blocs.dart';
 
 class GroupsScreen extends StatelessWidget {
   const GroupsScreen({super.key});
@@ -62,9 +60,9 @@ class GroupsScreen extends StatelessWidget {
                       fit: BoxFit.fitHeight,
                     ),
                   ),
-                  backgroundColor: Color(0xFFA89686),
+                  backgroundColor: const Color(0xFFA89686),
                   elevation: 0,
-                  bottom: TabBar(
+                  bottom: const TabBar(
                     tabs: [
                       Tab(
                         text: 'Group Chat',
@@ -79,13 +77,18 @@ class GroupsScreen extends StatelessWidget {
                 //   child: const TabBarView(
                 body: TabBarView(
                   children: <Widget>[
-                    const GroupChatScreen(),
+                    BlocProvider<ChatBloc>(
+                      create: (context) => ChatBloc(
+                        databaseRepository: context.read<DatabaseRepository>(),
+                      )..add(LoadChat(state.group.chatId)),
+                      child: GroupChatScreen(),
+                    ),
                     const EditGroupScreen(),
                   ],
                 ),
               ),
             )
-          : CreateGroupScreen.CreateGroup();
+          : const CreateGroupScreen.CreateGroup();
     });
   }
 }

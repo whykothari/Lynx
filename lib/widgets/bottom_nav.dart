@@ -56,7 +56,6 @@ class _BottomNavState extends State<BottomNav> {
       create: (context) => ProfileBloc(
         authCubit: BlocProvider.of<AuthCubit>(context),
         databaseRepository: context.read<DatabaseRepository>(),
-        locationRepository: context.read<LocationRepository>(),
       )..add(
           LoadProfile(
               userId: (BlocProvider.of<AuthCubit>(context).state
