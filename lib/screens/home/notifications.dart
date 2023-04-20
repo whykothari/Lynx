@@ -40,7 +40,10 @@ class NotificationsScreen extends StatelessWidget {
               children: [
                 Text(
                   "Notifications",
-                  style: Theme.of(context).textTheme.displaySmall,
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
+                const SizedBox(
+                  height:15
                 ),
                 CustomPingNotifcation(),
                 CustomFriendNotification(),

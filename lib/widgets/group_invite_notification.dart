@@ -2,7 +2,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/key.dart';
 import 'package:flutter/src/widgets/framework.dart';
-import 'package:lynx/widgets/custom_button.dart';
 
 class GroupInviteNotification extends StatefulWidget {
   const GroupInviteNotification({Key? key}) : super(key: key);
@@ -14,6 +13,7 @@ class GroupInviteNotification extends StatefulWidget {
 
 class _GroupInviteNotificationState extends State<GroupInviteNotification> {
   bool accept = false;
+  bool reject = false;
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -66,21 +66,66 @@ class _GroupInviteNotificationState extends State<GroupInviteNotification> {
         ),
         Expanded(
           child: Padding(
-            padding: EdgeInsets.only(left: accept == false ? 40 : 20),
-            child: CustomButton(
-              height: 40,
-              color: accept == false ? Color(0xFFA89686) : Colors.white,
-              textColor: accept == false ? Colors.white : Colors.black,
-              onTap: () {
-                setState(() {
+            padding: EdgeInsets.only(left:20),
+          child:IconButton(
+               onPressed: () { setState(() {
                   accept = !accept;
                 });
               },
-              text: "Accept",
-            ),
-          ),
+              icon: Icon(
+                 Icons.check,
+                 color: Color(0xFFA89686),
+              )
+            )
+          )
+        ),
+        Expanded(
+          child:IconButton(
+               onPressed: () { setState(() {
+                  reject = !reject;
+                });
+              },
+              icon: Icon(
+                 Icons.close,
+                 color: Colors.red,
+              )
+            )
         ),
       ],
     );
   }
 }
+
+
+ // Expanded(
+        //   child: Padding(
+        //     padding: EdgeInsets.only(left: accept == false ? 40 : 20),
+        //     child: CustomButton(
+        //       height: 40,
+        //       color: accept == false ? Color(0xFFA89686) : Colors.white,
+        //       textColor: accept == false ? Colors.white : Colors.black,
+        //       onTap: () {
+        //         setState(() {
+        //           accept = !accept;
+        //         });
+        //       },
+        //       text: "Y",
+        //     ),
+        //   ),
+        // ),
+        // Expanded(
+        //   child: Padding(
+        //     padding: EdgeInsets.only(left: reject == false ? 40 : 20),
+        //     child: CustomButton(
+        //       height: 40,
+        //       color: reject == false ? Color(0xFFA89686) : Colors.white,
+        //       textColor: reject == false ? Colors.white : Colors.black,
+        //       onTap: () {
+        //         setState(() {
+        //           reject = !reject;
+        //         });
+        //       },
+        //       text: "N",
+        //     ),
+        //   ),
+        // )
