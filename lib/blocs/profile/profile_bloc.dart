@@ -15,16 +15,13 @@ part 'profile_state.dart';
 class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   final AuthCubit _authCubit;
   final DatabaseRepository _databaseRepository;
-  final LocationRepository _locationRepository;
   StreamSubscription? _authSubscription;
 
   ProfileBloc({
     required AuthCubit authCubit,
     required DatabaseRepository databaseRepository,
-    required LocationRepository locationRepository,
   })  : _authCubit = authCubit,
         _databaseRepository = databaseRepository,
-        _locationRepository = locationRepository,
         super(ProfileLoading()) {
     on<LoadProfile>(_onLoadProfile);
     on<EditProfile>(_onEditProfile);

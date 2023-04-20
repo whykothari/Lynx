@@ -9,6 +9,7 @@ import '/repositories/repositories.dart';
 class StorageRepository {
   final FirebaseStorage storage = FirebaseStorage.instance;
 
+  // Upload images for user profile and chats
   Future<void> uploadImage(User user, XFile image) async {
     try {
       await storage
@@ -26,6 +27,22 @@ class StorageRepository {
       print(err);
     }
   }
+
+  // // Update this to Upload images for chats
+  // Future<void> uploadChatImage(User user, XFile image) async {
+  // }
+
+  // Update this to upload videos for chats
+  // Future<void> uploadChatVideo(User user, XFile video) async {
+  // }
+
+  // Update this to upload gif for chats
+  // Future<void> uploadChatGifs(User user, XFile gif) async {
+  // }
+
+  // Update this to upload files for chats
+  // Future<void> uploadChatFiles(User user, XFile file) async {
+  // }
 
   Future<String> getDownloadURL(User user, String imageName) async {
     String downloadURL =

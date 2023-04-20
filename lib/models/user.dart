@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter_chat_types/flutter_chat_types.dart' as chat_ui_types;
 
 import 'models.dart';
 
@@ -143,6 +144,14 @@ class User extends Equatable {
       'distancePreference': distancePreference,
       'groupId': groupId,
     };
+  }
+
+  chat_ui_types.User toChatUser() {
+    return chat_ui_types.User(
+      id: id!,
+      firstName: name,
+      imageUrl: profilePicture,
+    );
   }
 
   /// Function to help updating each user field seperately
