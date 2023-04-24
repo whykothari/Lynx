@@ -6,12 +6,14 @@ class TextInput extends StatefulWidget {
       this.textEditController,
       this.onChanged,
       this.onSubmitted,
+      this.prefixIcon,
       super.key});
 
   final String inputLabel;
   final TextEditingController? textEditController;
   final Function(String)? onChanged;
   final Function(String)? onSubmitted;
+  final prefixIcon;
 
   @override
   State<TextInput> createState() => _TextInputState();
@@ -39,6 +41,7 @@ class _TextInputState extends State<TextInput> {
             contentPadding: EdgeInsets.fromLTRB(boxHeight / 50, 0, 0, 0),
             filled: true,
             fillColor: Colors.white,
+            prefixIcon: widget.prefixIcon,
             enabledBorder: OutlineInputBorder(
               borderSide: const BorderSide(
                 width: 2,

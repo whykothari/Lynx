@@ -11,8 +11,7 @@ import 'package:lynx/widgets/widgets.dart';
 class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});
   static const String routeName = '/notifications';
-  
- 
+
   static Route route() => MaterialPageRoute(
         settings: const RouteSettings(name: routeName),
         builder: (context) => const NotificationsScreen(),
@@ -20,39 +19,42 @@ class NotificationsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
+    final screenWidth = MediaQuery.of(context).size.width;
+    final textSize = MediaQuery.of(context).size.height;
+    final margin = MediaQuery.of(context).size.height / 50;
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        // title: const Text("LYNX"),
-        title: Container(
-          width: 50,
-          child: Image.asset('assets/images/logo_black.png'),
-        ),
-        backgroundColor: const Color(0x00000000),
-        elevation: 0,
         centerTitle: true,
-      ),
-      body: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.only(left:25, bottom:25, right:25, top: 120),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "Notifications",
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
-                const SizedBox(
-                  height:15
-                ),
-                CustomPingNotifcation(),
-                CustomFriendNotification(),
-                GroupInviteNotification(),
-              ],
-            ),
+        title: SizedBox(
+          height: screenHeight / 15,
+          child: Image.asset(
+            'assets/images/logo_black.png',
+            fit: BoxFit.fitHeight,
           ),
         ),
+        backgroundColor: Color(0xFFA89686),
+        elevation: 0,
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.only(left: 25, bottom: 25, right: 25, top: 120),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "Notifications",
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
+              const SizedBox(height: 15),
+              CustomPingNotifcation(),
+              CustomFriendNotification(),
+              GroupInviteNotification(),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
-
