@@ -20,8 +20,8 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> checkIfUserRegistered() async {
     User? currentUser = _auth.currentUser;
     if (currentUser != null) {
-      _isUserRegistered = await _databaseRepository
-          .checkIfUserRegistered(currentUser.phoneNumber!);
+      _isUserRegistered =
+          await _databaseRepository.checkIfUserRegistered(currentUser.uid);
       if (_isUserRegistered) {
         emit(AuthLoggedInState(currentUser));
       } else {
@@ -34,9 +34,12 @@ class AuthCubit extends Cubit<AuthState> {
 
   Future<void> sendCode(String phoneNumber) async {
     emit(AuthLoadingState());
+    User? currentUser = _auth.currentUser;
+    print("Current User: ${currentUser}");
     await _authRepository.sendCode(phoneNumber: phoneNumber);
-    _isUserRegistered =
-        await _databaseRepository.checkIfUserRegistered('+1$phoneNumber');
+    _isUserRegistered = currentUser != null
+        ? await _databaseRepository.checkIfUserRegistered(currentUser.uid)
+        : false;
     print("User $phoneNumber Registered: $_isUserRegistered");
     emit(AuthCodeSentState());
   }
@@ -45,6 +48,9 @@ class AuthCubit extends Cubit<AuthState> {
     emit(AuthLoadingState());
     try {
       User? user = await _authRepository.verifyCode(verificationCode: code);
+      _isUserRegistered = user != null
+          ? await _databaseRepository.checkIfUserRegistered(user.uid)
+          : false;
       if (user != null) {
         emit(AuthNewUserRegistrationState(user));
       }
@@ -63,7 +69,11 @@ class AuthCubit extends Cubit<AuthState> {
   }
 
   String? getPhoneNumber() {
-    return _auth.currentUser!.phoneNumber;
+    return _auth.currentUser?.phoneNumber;
+  }
+
+  String? getUserID() {
+    return _auth.currentUser?.uid;
   }
 
   void registerUser() {

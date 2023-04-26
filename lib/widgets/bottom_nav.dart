@@ -7,6 +7,7 @@ import 'package:lynx/screens/groups/create_group/create_group.dart';
 import 'package:lynx/screens/screens.dart';
 
 import '../blocs/blocs.dart';
+import 'package:lynx/blocs/group/group_bloc.dart';
 
 class BottomNav extends StatefulWidget {
   const BottomNav({super.key});
@@ -52,7 +53,60 @@ class _BottomNavState extends State<BottomNav> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<ProfileBloc>(
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+            create: (context) => GroupBloc(
+                  databaseRepository: context.read<DatabaseRepository>(),
+                )),
+        BlocProvider<ProfileBloc>(
+            create: (context) => ProfileBloc(
+                  authCubit: BlocProvider.of<AuthCubit>(context),
+                  databaseRepository: context.read<DatabaseRepository>(),
+                )..add(
+                    LoadProfile(
+                        userId: (BlocProvider.of<AuthCubit>(context).state
+                                as AuthLoggedInState)
+                            .user
+                            .uid),
+                  ))
+      ],
+      child: Scaffold(
+        body: tabs.elementAt(_selectedIndex),
+        bottomNavigationBar: BottomNavigationBar(
+          items: const <BottomNavigationBarItem>[
+            BottomNavigationBarItem(
+              icon: Icon(Icons.home),
+              label: 'Home',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.notifications),
+              label: 'Ping',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.chat),
+              label: 'Chats',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.group),
+              label: 'Groups',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.person),
+              label: 'Profile',
+            ),
+          ],
+          currentIndex: _selectedIndex,
+          selectedItemColor: Colors.amber[800],
+          onTap: _onItemTapped,
+          unselectedItemColor: Colors.grey,
+        ),
+      ),
+    );
+  }
+}
+    /*
+    BlocProvider<ProfileBloc>(
       create: (context) => ProfileBloc(
         authCubit: BlocProvider.of<AuthCubit>(context),
         databaseRepository: context.read<DatabaseRepository>(),
@@ -94,6 +148,5 @@ class _BottomNavState extends State<BottomNav> {
           unselectedItemColor: Colors.grey,
         ),
       ),
-    );
-  }
-}
+    );*/
+  

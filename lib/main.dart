@@ -60,10 +60,6 @@ class _LynxAppState extends State<LynxApp> {
               create: (context) => RegisterBloc(
                   databaseRepository: context.read<DatabaseRepository>(),
                   storageRepository: context.read<StorageRepository>())),
-          BlocProvider(
-              create: (context) => GroupBloc(
-                    databaseRepository: context.read<DatabaseRepository>(),
-                  ))
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,

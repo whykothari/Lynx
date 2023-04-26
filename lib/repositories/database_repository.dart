@@ -22,7 +22,7 @@ class DatabaseRepository {
   }
 
   // TODO: check if using ID from auth repo would be faster.
-  Future<bool> checkIfUserRegistered(String phoneNumber) async {
+  /*Future<bool> checkIfUserRegistered(String phoneNumber) async {
     bool isRegistered = false;
     await _firebaseFirestore
         .collection('users')
@@ -30,6 +30,17 @@ class DatabaseRepository {
         .get()
         .then((value) {
       if (value.docs.isNotEmpty) {
+        isRegistered = true;
+      }
+    });
+    return isRegistered;
+  }*/
+
+  Future<bool> checkIfUserRegistered(String uid) async {
+    print("User reg check ID: ${uid}");
+    bool isRegistered = false;
+    await _firebaseFirestore.collection('users').doc(uid).get().then((value) {
+      if (value.exists) {
         isRegistered = true;
       }
     });
