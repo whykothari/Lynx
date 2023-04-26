@@ -141,40 +141,6 @@ class _CreateGroupState extends State<CreateGroup> {
                               .group,
                           phoneNumber: value));
                 }
-                /*
-                // Add to bloc instead of going directly to databse repository?
-                // New event: Adding user by phone #
-                await context
-                    .read<DatabaseRepository>()
-                    .getUserIdByPhoneNumber(value)
-                    .then((value) {
-                  if (value != null) {
-                    context.read<GroupsBloc.GroupBloc>().add(
-                        GroupsBloc.ContinueCreateGroup(
-                            group:
-                                (BlocProvider.of<GroupsBloc.GroupBloc>(context)
-                                        .state as GroupsBloc.CreateGroupLoaded)
-                                    .group
-                                    .copyWith(
-                                        memberIds:
-                                            FieldValue.arrayUnion([value]))));
-                  }
-                });
-                */
-                /*var currMembers = List.empty(growable: true);
-                currMembers.addAll(
-                    (BlocProvider.of<GroupsBloc.GroupBloc>(context).state
-                            as GroupsBloc.CreateGroupLoaded)
-                        .group
-                        .memberIds!);
-
-                currMembers.add(value);
-                context.read<GroupsBloc.GroupBloc>().add(
-                    GroupsBloc.ContinueCreateGroup(
-                        group: (BlocProvider.of<GroupsBloc.GroupBloc>(context)
-                                .state as GroupsBloc.CreateGroupLoaded)
-                            .group
-                            .copyWith(memberIds: currMembers)));*/
               },
             ),
             Button(

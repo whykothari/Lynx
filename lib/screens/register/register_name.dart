@@ -21,17 +21,12 @@ class RegisterName extends StatefulWidget {
     return MaterialPageRoute(
         settings: const RouteSettings(name: routeName),
         builder: (context) {
-          if (BlocProvider.of<AuthCubit>(context).state ==
-              AuthNewUserRegistrationState) {
-            context.read<RegisterBloc>().add(StartRegisteration(
-                user: lynx_user.User.empty.copyWith(
-                    id: (BlocProvider.of<AuthCubit>(context).state
-                            as AuthNewUserRegistrationState)
-                        .user
-                        .uid,
-                    phoneNumber:
-                        BlocProvider.of<AuthCubit>(context).getPhoneNumber())));
-          }
+          context.read<RegisterBloc>().add(StartRegisteration(
+              user: lynx_user.User.empty.copyWith(
+                  id: BlocProvider.of<AuthCubit>(context).getUserID(),
+                  phoneNumber:
+                      BlocProvider.of<AuthCubit>(context).getPhoneNumber())));
+
           return const RegisterName();
         });
   }

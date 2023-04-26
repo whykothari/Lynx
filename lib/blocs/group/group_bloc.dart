@@ -13,9 +13,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     required DatabaseRepository databaseRepository,
   })  : _databaseRepository = databaseRepository,
         super(CreateGroupLoading()) {
-    on<SignOutGroup>(
-      (event, emit) => emit(CreateGroupLoading()),
-    );
+    on<SignOutGroup>(_onSignOutGroup);
     on<LoadGroup>(_onLoadGroup);
     //on<SignOutGroup>(_onSignOutGroup);
     on<StartCreateGroup>(_onStartCreateGroup);
@@ -41,7 +39,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     emit(CreateGroupLoaded(group: event.group));
   }
 
-  void _onAddUserByPhone(
+  /*void _onAddUserByPhone(
     AddUserByPhone event,
     Emitter<GroupState> emit,
   ) async {
@@ -51,6 +49,36 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
       if (value != null) {
         // Use copywith back to create_group.dart, find better way of appending to dynamic list
         event.group.memberIds!.add(value);
+      }
+    });
+    emit(CreateGroupLoaded(group: event.group));
+  }*/
+
+  void _onAddUserByPhone(
+    AddUserByPhone event,
+    Emitter<GroupState> emit,
+  ) async {
+    await _databaseRepository
+        .getUserByPhoneNumber(event.phoneNumber)
+        .then((value) {
+      if (value != null) {
+        // Use copywith back to create_group.dart, find better way of appending to dynamic list
+        if (value.groupId != null) {
+          // TODO: Popup or throw some error, "User is already part of a group"
+        } else {
+          event.group.memberIds!.add(value);
+        }
+      } else {
+        // User does not exit -> create blank user and add to group
+        _databaseRepository
+            .createUser(User.empty.copyWith(phoneNumber: event.phoneNumber));
+        // TODO: Add user to group, how to get user ID?
+        // First add user to auth database, then use that ID and add it
+        // as the ID for the user in the user database
+        // ALTERNATIVE: Could just add groupID to this new user. Then when
+        // he logs in, we check if that group still exists and add his ID
+        // the memberIDs. Makes sense because why add him when he has never
+        // even logged in / made an acc?
       }
     });
     emit(CreateGroupLoaded(group: event.group));
@@ -100,13 +128,11 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
           group: Group.empty.copyWith(memberIds: [event.userId])));
     }
   }
-  // Was throwing error when declaring this way for some reason
-  // Old vs new version of bloc syntax
-  /*
+
   void _onSignOutGroup(
     SignOutGroup event,
     Emitter<GroupState> emit,
   ) async {
     emit(CreateGroupLoading());
-  }*/
+  }
 }
