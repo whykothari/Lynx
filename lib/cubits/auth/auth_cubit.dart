@@ -37,9 +37,10 @@ class AuthCubit extends Cubit<AuthState> {
     User? currentUser = _auth.currentUser;
     print("Current User: ${currentUser}");
     await _authRepository.sendCode(phoneNumber: phoneNumber);
-    _isUserRegistered = currentUser != null
-        ? await _databaseRepository.checkIfUserRegistered(currentUser.uid)
-        : false;
+    // Removed because we only need to check when the code is getting verified
+    //_isUserRegistered = currentUser != null
+    //    ? await _databaseRepository.checkIfUserRegistered(currentUser.uid)
+    //    : false;
     print("User $phoneNumber Registered: $_isUserRegistered");
     emit(AuthCodeSentState());
   }
