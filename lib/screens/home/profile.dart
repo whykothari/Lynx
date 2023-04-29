@@ -263,8 +263,7 @@ class ProfileScreen extends StatelessWidget {
                                       fontSize: 15,
                                       fontWeight: FontWeight.w700),
                                   textAlign: TextAlign.left,
-                                ),
-                              )
+                                ),)
                               ],
                             ),
                           ),
