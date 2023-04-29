@@ -53,6 +53,7 @@ class _CustomPingNotifcationState extends State<CustomPingNotifcation> {
                   .textTheme
                   .titleLarge!
                   .copyWith(color: Colors.black),
+              textAlign: TextAlign.left,
             ),
             const SizedBox(
               height: 5,
@@ -63,6 +64,7 @@ class _CustomPingNotifcationState extends State<CustomPingNotifcation> {
                   .textTheme
                   .titleMedium!
                   .copyWith(color: Colors.grey),
+              textAlign: TextAlign.left,
             ),
           ],
         ),
