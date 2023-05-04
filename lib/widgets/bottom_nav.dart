@@ -40,7 +40,7 @@ class _BottomNavState extends State<BottomNav> {
   static const List<Widget> tabs = <Widget>[
     HomeScreen(),
     NotificationsScreen(),
-    ChatsScreen(),
+    // ChatsScreen(),
     GroupsScreen(),
     ProfileScreen(),
   ];
@@ -55,7 +55,7 @@ class _BottomNavState extends State<BottomNav> {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(
+        BlocProvider<GroupBloc>(
             create: (context) => GroupBloc(
                   databaseRepository: context.read<DatabaseRepository>(),
                 )),
@@ -83,10 +83,10 @@ class _BottomNavState extends State<BottomNav> {
               icon: Icon(Icons.notifications),
               label: 'Ping',
             ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.chat),
-              label: 'Chats',
-            ),
+            // BottomNavigationBarItem(
+            //   icon: Icon(Icons.chat),
+            //   label: 'Chats',
+            // ),
             BottomNavigationBarItem(
               icon: Icon(Icons.group),
               label: 'Groups',

@@ -24,11 +24,9 @@ class GroupChatScreen extends StatelessWidget {
             child: CircularProgressIndicator(),
           );
         }
-        if (state is ChatLoaded) {
-          final user =
-              (BlocProvider.of<ProfileBloc>(context).state as ProfileLoaded)
-                  .user
-                  .toChatUser();
+        final profile = BlocProvider.of<ProfileBloc>(context).state;
+        if (state is ChatLoaded && profile is ProfileLoaded) {
+          final user = profile.user.toChatUser();
 
           return chat_ui.Chat(
             // TODO: Convert our message to chat_ui_messages

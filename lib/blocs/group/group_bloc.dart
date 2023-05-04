@@ -59,14 +59,14 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     Emitter<GroupState> emit,
   ) async {
     await _databaseRepository
-        .getUserByPhoneNumber(event.phoneNumber)
+        .getUserByPhoneNumber("+1${event.phoneNumber}")
         .then((value) {
       if (value != null) {
         // Use copywith back to create_group.dart, find better way of appending to dynamic list
         if (value.groupId != null) {
           // TODO: Popup or throw some error, "User is already part of a group"
         } else {
-          event.group.memberIds!.add(value);
+          event.group.memberIds!.add(value.id);
         }
       } else {
         // User does not exit -> create blank user and add to group

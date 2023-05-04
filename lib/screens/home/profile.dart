@@ -66,9 +66,9 @@ class ProfileScreen extends StatelessWidget {
               fit: BoxFit.fitHeight,
             ),
           ),
-          backgroundColor: Color(0xFFA89686),
+          backgroundColor: const Color(0xFFA89686),
           elevation: 0,
-          bottom: TabBar(
+          bottom: const TabBar(
             tabs: [
               Tab(
                 text: 'Edit Profile',
@@ -177,7 +177,9 @@ class ProfileScreen extends StatelessWidget {
                                       fontWeight: FontWeight.w700),
                                 ),
                                 Button(() {
-                                  context.read<GroupBloc>().add(SignOutGroup());
+                                  context
+                                      .read<GroupBloc>()
+                                      .add(const SignOutGroup());
 
                                   BlocProvider.of<AuthCubit>(context)
                                       .signOut()
