@@ -39,11 +39,17 @@ class AuthRepository {
           codeSent: (verificationId, forceResendingToken) {
             _verificationId = verificationId;
           },
-          verificationCompleted: (phoneAuthCredential) {
-            signInWithCredential(credential: phoneAuthCredential);
+          verificationCompleted:
+              (PhoneAuthCredential phoneAuthCredential) async {
+            await _firebaseAuth.signInWithCredential(phoneAuthCredential);
           },
-          verificationFailed: (error) {
-            print(error.message);
+          verificationFailed: (FirebaseAuthException e) {
+            if (e.code == 'invalid-phone-number') {
+              print('The provided phone number is not valid.');
+            } else {
+              print(e.message);
+            }
+            // Handle other errors
           },
           codeAutoRetrievalTimeout: (verificationId) {
             _verificationId = verificationId;
