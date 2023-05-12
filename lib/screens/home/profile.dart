@@ -92,7 +92,7 @@ class ProfileScreen extends StatelessWidget {
                   // child: Scaffold(
                   // body: TabBarView(
                   children: <Widget>[
-                    Container(
+                    SingleChildScrollView(
                       child: Column(
                         children: [
                           SizedBox(height: margin),
@@ -112,23 +112,42 @@ class ProfileScreen extends StatelessWidget {
                               )
                             ),
                           SizedBox(height: margin),
+
+
                           TextInput(
                             inputLabel: "Name",
                             // textEditController: nameController,
                             onSubmitted: (value) {},
                           ),
                           SizedBox(height: margin),
-                          TextInput(
+
+                          Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: ListTile(
+            title: TextInput(
                             inputLabel: "Gender",
                             // textEditController: nameController,
                             onSubmitted: (value) {},
-                          ),
-                          SizedBox(height: margin),
-                          TextInput(
+                          ),),
+              ),
+              
+              Expanded(
+                child:ListTile(
+           title: TextInput(
                             inputLabel: "Birthday",
                             // textEditController: nameController,
                             onSubmitted: (value) {},
                           ),
+                          ),
+              ),
+            ],
+          )
+        ],
+      ),
+                          
                           SizedBox(height: margin),
                           TextInput(
                             inputLabel: "Hometown",
@@ -141,6 +160,13 @@ class ProfileScreen extends StatelessWidget {
                             // textEditController: nameController,
                             onSubmitted: (value) {},
                           ),
+                           IconButton(
+                              onPressed: () {},
+                              icon: Icon(
+                                Icons.add_a_photo_outlined,
+                                color: Colors.black,
+                              )
+                            ),
                           SizedBox(height: margin),
                           SizedBox(height: margin),
                           ElevatedButton(
@@ -152,12 +178,19 @@ class ProfileScreen extends StatelessWidget {
                                 )
                             ),
                             onPressed: () { },
-                            child: Text('Update'),
+                            child: Text(
+              "Update",
+              style: Theme.of(context)
+                  .textTheme
+                  .titleMedium!
+                  .copyWith(color: Colors.white),
+              textAlign: TextAlign.left,
+            ),
                           )
                         ],
                       ),
                     ),
-                    Container(
+                    SingleChildScrollView(
                       child: Column(
                         children: [
                           SizedBox(height: margin),
@@ -176,7 +209,7 @@ class ProfileScreen extends StatelessWidget {
                                 height: 300, width: 300),
                             // Image.asset(state.user.profilePicture!),
                           ),
-                          Expanded(
+                          SingleChildScrollView(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               // alignment: Alignment.bottomCenter,
@@ -191,7 +224,7 @@ class ProfileScreen extends StatelessWidget {
                                       WidgetSpan(
                                         child: Icon(Icons.home, color: Colors.grey),
                                       ),
-                                      TextSpan(text: ' ${state.user.hometown}'),
+                                      TextSpan(text: '    ${state.user.hometown}'),
                                     ],
                                   ),
                                 ),
@@ -204,7 +237,7 @@ class ProfileScreen extends StatelessWidget {
                                       WidgetSpan(
                                         child: Icon(Icons.work, color: Colors.grey),
                                       ),
-                                      TextSpan(text: ' ${state.user.occupation}'),
+                                      TextSpan(text: '    ${state.user.occupation}'),
                                     ],
                                   ),
                                 ),
@@ -217,53 +250,23 @@ class ProfileScreen extends StatelessWidget {
                                       WidgetSpan(
                                         child: Icon(Icons.school, color: Colors.grey),
                                       ),
-                                      TextSpan(text: ' ${state.user.school}'),
+                                      TextSpan(text: '    ${state.user.school}'),
                                     ],
                                   ),
                                 ),
                                 SizedBox(height: margin/3),
-                                Text.rich(
-                                  textAlign: TextAlign.left,
-                                  TextSpan(
-                                    style: TextStyle(fontWeight: FontWeight.bold),
-                                    children: [
-                                      WidgetSpan(
-                                        child: Icon(Icons.person, color: Colors.grey),
-                                      ),
-                                      TextSpan(text: ' ${state.user.sex}'),
-                                    ],
-                                  ),
-                                ),
                                 SizedBox(height: margin),
                                 SizedBox(height: margin),
                                 Container(
+                            // show image from url
+                            child: Image.network(state.user.profilePicture!,
+                                height: 300, width: 300),
+                            // Image.asset(state.user.profilePicture!),
+                          ),
+                              Container(
                                 height: 20,
                                 width: 300,
-                                child:
-                                  Text(
-                                    "What am I like on a night out?",
-                                    // TODO: fontSize should be proportional to screen size
-                                    style: const TextStyle(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.w700),
-                                    textAlign: TextAlign.center,
-                                  ),
-                                ),
-                                
-                                Container(
-                                height: 150,
-                                width: 300,
-                                decoration: BoxDecoration(color: Color(0xFFA89686),
-                                borderRadius: BorderRadius.circular(10)),
-                                child:
-                                Text(
-                                  " Filler text for user input ",
-                                  // TODO: fontSize should be proportional to screen size
-                                  style: const TextStyle(
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w700),
-                                  textAlign: TextAlign.left,
-                                ),)
+                                )
                               ],
                             ),
                           ),
@@ -374,3 +377,7 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 }
+
+
+
+

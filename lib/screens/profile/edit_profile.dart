@@ -6,8 +6,8 @@ import 'package:lynx/widgets/widgets.dart';
 import '../../blocs/blocs.dart';
 
 
-class SettingsScreen extends StatelessWidget {
-  const SettingsScreen({super.key});
+class EditScreen extends StatelessWidget {
+  const EditScreen({super.key});
       
         @override
         Widget build(BuildContext context) {

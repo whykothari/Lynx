@@ -34,29 +34,36 @@ class _CustomFriendNotificationState extends State<CustomFriendNotification> {
         ),
         
         const SizedBox(
-          width: 20,
+          width: 0,
           ),
         Column(
           mainAxisSize: MainAxisSize.min,
 
           children: [
-            Text(
+            Row(crossAxisAlignment : CrossAxisAlignment.start,
+            children: [
+              Text(
               "Maggie Lin",
               style: Theme.of(context)
               .textTheme
               .titleLarge!
               .copyWith(color: Colors.black),
             ),
+            ],),
               const SizedBox(
                 height: 5
               ),
+              Row(
+                crossAxisAlignment : CrossAxisAlignment.start,
+                children: [
               Text(
-                "New Friend Request", 
-                style: Theme.of(context)
-                  .textTheme
-                  .titleMedium!
-                  .copyWith(color: Colors.grey)
-              ),
+              "New Friend Request",
+              style: Theme.of(context)
+              .textTheme
+              .titleMedium!
+              .copyWith(color: Colors.blueGrey),
+            ),
+            ],),
 
           ],
         ),
@@ -76,6 +83,8 @@ class _CustomFriendNotificationState extends State<CustomFriendNotification> {
           )
           ),
         Expanded(
+          child: Padding(
+            padding: EdgeInsets.only(left:15),
           child:IconButton(
                onPressed: () { setState(() {
                   reject = !reject;
@@ -86,7 +95,8 @@ class _CustomFriendNotificationState extends State<CustomFriendNotification> {
                  color: Colors.red,
               )
             )
-          ),
+          )
+        ),
       ]
     );
   }

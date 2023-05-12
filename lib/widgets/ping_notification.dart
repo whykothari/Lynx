@@ -42,30 +42,35 @@ class _CustomPingNotifcationState extends State<CustomPingNotifcation> {
           )
         ),
         const SizedBox(
-          width: 10,
+          width: 0,
         ),
         Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
+            Row(crossAxisAlignment : CrossAxisAlignment.start,
+            children: [
+              Text(
               "Bar Hopping LES",
               style: Theme.of(context)
-                  .textTheme
-                  .titleLarge!
-                  .copyWith(color: Colors.black),
-              textAlign: TextAlign.left,
+              .textTheme
+              .titleLarge!
+              .copyWith(color: Colors.black),
             ),
-            const SizedBox(
-              height: 5,
-            ),
-            Text(
+            ],),
+              const SizedBox(
+                height: 5
+              ),
+              Row(
+                crossAxisAlignment : CrossAxisAlignment.start,
+                children: [
+              Text(
               "New Ping Request",
               style: Theme.of(context)
-                  .textTheme
-                  .titleMedium!
-                  .copyWith(color: Colors.grey),
-              textAlign: TextAlign.left,
+              .textTheme
+              .titleMedium!
+              .copyWith(color: Colors.blueGrey),
             ),
+            ],),
           ],
         ),
         Expanded(
@@ -84,6 +89,8 @@ class _CustomPingNotifcationState extends State<CustomPingNotifcation> {
           )
         ),
         Expanded(
+          child: Padding(
+            padding: EdgeInsets.only(left:15),
           child:IconButton(
                onPressed: () { setState(() {
                   reject = !reject;
@@ -94,6 +101,7 @@ class _CustomPingNotifcationState extends State<CustomPingNotifcation> {
                  color: Colors.red,
               )
             )
+          )
           ),
       ],
     );

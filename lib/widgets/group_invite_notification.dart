@@ -40,28 +40,36 @@ class _GroupInviteNotificationState extends State<GroupInviteNotification> {
           )
         ),
         const SizedBox(
-          width: 15,
+          width: 0,
         ),
         Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
+            Row(crossAxisAlignment : CrossAxisAlignment.start,
+            children: [
+              Text(
               "Midtown Ragers",
               style: Theme.of(context)
-                  .textTheme
-                  .titleLarge!
-                  .copyWith(color: Colors.black),
+              .textTheme
+              .titleLarge!
+              .copyWith(color: Colors.black),
             ),
-            const SizedBox(
-              height: 5,
-            ),
-            Text(
+            ],),
+              const SizedBox(
+                height: 5
+              ),
+              Row(
+                crossAxisAlignment : CrossAxisAlignment.start,
+                children: [
+              Text(
               "Tyrone invited you!",
               style: Theme.of(context)
-                  .textTheme
-                  .titleMedium!
-                  .copyWith(color: Colors.grey),
+              .textTheme
+              .titleMedium!
+              .copyWith(color: Colors.blueGrey),
             ),
+            ],),
+
           ],
         ),
         Expanded(
@@ -80,6 +88,8 @@ class _GroupInviteNotificationState extends State<GroupInviteNotification> {
           )
         ),
         Expanded(
+          child: Padding(
+            padding: EdgeInsets.only(left:15),
           child:IconButton(
                onPressed: () { setState(() {
                   reject = !reject;
@@ -90,6 +100,7 @@ class _GroupInviteNotificationState extends State<GroupInviteNotification> {
                  color: Colors.red,
               )
             )
+        )
         ),
       ],
     );
