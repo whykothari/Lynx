@@ -59,7 +59,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     Emitter<GroupState> emit,
   ) async {
     await _databaseRepository
-        .getUserByPhoneNumber("+1${event.phoneNumber}")
+        .getUserByPhoneNumber(event.phoneNumber)
         .then((value) {
       if (value != null) {
         // Use copywith back to create_group.dart, find better way of appending to dynamic list

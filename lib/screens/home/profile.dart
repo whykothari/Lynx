@@ -79,6 +79,7 @@ class ProfileScreen extends StatelessWidget {
             ],
           ),
         ),
+      
         body: SafeArea(
           child: BlocBuilder<ProfileBloc, ProfileState>(
             builder: (context, state) {
@@ -91,7 +92,7 @@ class ProfileScreen extends StatelessWidget {
                   // child: Scaffold(
                   // body: TabBarView(
                   children: <Widget>[
-                    Container(
+                    SingleChildScrollView(
                       child: Column(
                         children: [
                           SizedBox(height: margin),
@@ -103,26 +104,104 @@ class ProfileScreen extends StatelessWidget {
                                 height: 300, width: 300),
                             // Image.asset(state.user.profilePicture!),
                           ),
+                          IconButton(
+                              onPressed: () {},
+                              icon: Icon(
+                                Icons.add_a_photo_outlined,
+                                color: Colors.black,
+                              )
+                            ),
                           SizedBox(height: margin),
+
+
                           TextInput(
                             inputLabel: "Name",
                             // textEditController: nameController,
                             onSubmitted: (value) {},
                           ),
                           SizedBox(height: margin),
-                          TextInput(
-                            inputLabel: "Home",
+
+                          Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: ListTile(
+            title: TextInput(
+                            inputLabel: "Gender",
+                            // textEditController: nameController,
+                            onSubmitted: (value) {},
+                          ),),
+              ),
+              
+              Expanded(
+                child:ListTile(
+           title: TextInput(
+                            inputLabel: "Birthday",
                             // textEditController: nameController,
                             onSubmitted: (value) {},
                           ),
+                          ),
+              ),
+            ],
+          )
+        ],
+      ),
+                          
+                          SizedBox(height: margin),
+                          TextInput(
+                            inputLabel: "Hometown",
+                            // textEditController: nameController,
+                            onSubmitted: (value) {},
+                          ),
+                           SizedBox(height: margin),
+                          TextInput(
+                            inputLabel: "Occupation",
+                            // textEditController: nameController,
+                            onSubmitted: (value) {},
+                          ),
+                           IconButton(
+                              onPressed: () {},
+                              icon: Icon(
+                                Icons.add_a_photo_outlined,
+                                color: Colors.black,
+                              )
+                            ),
+                          SizedBox(height: margin),
+                          SizedBox(height: margin),
+                          ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(20)),
+                                foregroundColor: Colors.white,
+                                backgroundColor: Color(0xFFA89686
+                                )
+                            ),
+                            onPressed: () { },
+                            child: Text(
+              "Update",
+              style: Theme.of(context)
+                  .textTheme
+                  .titleMedium!
+                  .copyWith(color: Colors.white),
+              textAlign: TextAlign.left,
+            ),
+                          )
                         ],
                       ),
                     ),
-                    Container(
+                    SingleChildScrollView(
                       child: Column(
                         children: [
                           SizedBox(height: margin),
                           SizedBox(height: margin),
+                           Text(
+                                  "${state.user.name}, ${state.user.age}",
+                                  // TODO: fontSize should be proportional to screen size
+                                  style: const TextStyle(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w700),
+                                ),
                           SizedBox(height: margin),
                           Container(
                             // show image from url
@@ -130,52 +209,52 @@ class ProfileScreen extends StatelessWidget {
                                 height: 300, width: 300),
                             // Image.asset(state.user.profilePicture!),
                           ),
-                          Expanded(
+                          SingleChildScrollView(
                             child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               // alignment: Alignment.bottomCenter,
                               children: [
-                                Text(
-                                  "Profile Screen of ${state.user.name}",
-                                  // TODO: fontSize should be proportional to screen size
-                                  style: const TextStyle(
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.w700),
+                                SizedBox(height: margin),
+                                SizedBox(height: margin),
+                                Text.rich(
+                                  textAlign: TextAlign.left,
+                                  TextSpan(
+                                    style: TextStyle(fontWeight: FontWeight.bold),
+                                    children: [
+                                      WidgetSpan(
+                                        child: Icon(Icons.home, color: Colors.grey),
+                                      ),
+                                      TextSpan(text: '    ${state.user.hometown}'),
+                                    ],
+                                  ),
                                 ),
-                                Text(
-                                  "Age-${state.user.age}",
-                                  // TODO: fontSize should be proportional to screen size
-                                  style: const TextStyle(
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.w700),
+                                SizedBox(height: margin/3),
+                                Text.rich(
+                                  textAlign: TextAlign.left,
+                                  TextSpan(
+                                    style: TextStyle(fontWeight: FontWeight.bold),
+                                    children: [
+                                      WidgetSpan(
+                                        child: Icon(Icons.work, color: Colors.grey),
+                                      ),
+                                      TextSpan(text: '    ${state.user.occupation}'),
+                                    ],
+                                  ),
                                 ),
-                                Text(
-                                  "Hometown-${state.user.hometown}",
-                                  // TODO: fontSize should be proportional to screen size
-                                  style: const TextStyle(
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.w700),
+                                SizedBox(height: margin/3),
+                                 Text.rich(
+                                  textAlign: TextAlign.left,
+                                  TextSpan(
+                                    style: TextStyle(fontWeight: FontWeight.bold),
+                                    children: [
+                                      WidgetSpan(
+                                        child: Icon(Icons.school, color: Colors.grey),
+                                      ),
+                                      TextSpan(text: '    ${state.user.school}'),
+                                    ],
+                                  ),
                                 ),
-                                Text(
-                                  "Occupation-${state.user.occupation}",
-                                  // TODO: fontSize should be proportional to screen size
-                                  style: const TextStyle(
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.w700),
-                                ),
-                                Text(
-                                  "School-${state.user.school}",
-                                  // TODO: fontSize should be proportional to screen size
-                                  style: const TextStyle(
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.w700),
-                                ),
-                                Text(
-                                  "Sex-${state.user.sex}",
-                                  // TODO: fontSize should be proportional to screen size
-                                  style: const TextStyle(
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.w700),
-                                ),
+
                                 Button(() {
                                   context
                                       .read<GroupBloc>()
@@ -187,7 +266,21 @@ class ProfileScreen extends StatelessWidget {
                                           .pushNamedAndRemoveUntil(
                                               SplashScreen.routeName,
                                               (route) => false));
-                                }, "Sign Out")
+                                }, "Sign Out"),
+
+                                SizedBox(height: margin/3),
+                                SizedBox(height: margin),
+                                SizedBox(height: margin),
+                                Container(
+                            // show image from url
+                            child: Image.network(state.user.profilePicture!,
+                                height: 300, width: 300),
+                            // Image.asset(state.user.profilePicture!),
+                          ),
+                              Container(
+                                height: 20,
+                                width: 300,
+                                )
                               ],
                             ),
                           ),
@@ -298,3 +391,7 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 }
+
+
+
+

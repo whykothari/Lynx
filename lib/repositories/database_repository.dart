@@ -236,6 +236,7 @@ class DatabaseRepository {
     await _firebaseFirestore.collection('chats').doc(group.chatId).delete();
     // Delete the group document
     await _firebaseFirestore.collection('groups').doc(group.id).delete();
+
   }
 
 // Swiping logics for groups
@@ -339,5 +340,6 @@ class DatabaseRepository {
 
     // Delete the chat document
     await _firebaseFirestore.collection('chats').doc(chatId).delete();
+
   }
 }
