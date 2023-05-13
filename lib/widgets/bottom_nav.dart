@@ -40,7 +40,7 @@ class _BottomNavState extends State<BottomNav> {
   static const List<Widget> tabs = <Widget>[
     HomeScreen(),
     NotificationsScreen(),
-    ChatsScreen(),
+    // ChatsScreen(),
     GroupsScreen(),
     ProfileScreen(),
   ];
@@ -55,7 +55,7 @@ class _BottomNavState extends State<BottomNav> {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(
+        BlocProvider<GroupBloc>(
             create: (context) => GroupBloc(
                   databaseRepository: context.read<DatabaseRepository>(),
                 )),

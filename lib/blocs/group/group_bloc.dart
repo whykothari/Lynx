@@ -66,7 +66,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
         if (value.groupId != null) {
           // TODO: Popup or throw some error, "User is already part of a group"
         } else {
-          event.group.memberIds!.add(value);
+          event.group.memberIds!.add(value.id);
         }
       } else {
         // User does not exit -> create blank user and add to group
