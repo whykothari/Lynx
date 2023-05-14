@@ -15,7 +15,8 @@ class EditScreen extends StatelessWidget {
         final screenWidth = MediaQuery.of(context).size.width;
         final textSize = MediaQuery.of(context).size.height;
         final margin = MediaQuery.of(context).size.height / 50;
-          return context.read<ProfileBloc>().state is ProfileLoaded ? Container(
+        final state = context.read<ProfileBloc>().state;
+          return state is ProfileLoaded ? Container(
                       child: Column(
                         children: [
                           SizedBox(height: margin),
@@ -23,7 +24,7 @@ class EditScreen extends StatelessWidget {
                           SizedBox(height: margin),
                           Container(
                             // show image from url
-                            child: Image.network(context.read<ProfileBloc>().state.user.profilePicture!,
+                            child: Image.network(state.user.profilePicture!,
                                 height: 300, width: 300),
                             // Image.asset(state.user.profilePicture!),
                           ),
