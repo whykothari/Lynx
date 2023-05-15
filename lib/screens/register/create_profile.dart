@@ -4,15 +4,13 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:lynx/blocs/blocs.dart';
-import 'package:lynx/repositories/repositories.dart';
-import 'package:lynx/models/models.dart' as models;
 
+import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
+import 'package:lynx/models/models.dart' as models;
+import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
-
-import '../../widgets/bottom_nav.dart';
 
 class CreateProfile extends StatefulWidget {
   const CreateProfile({super.key});
@@ -135,9 +133,7 @@ class _CreateProfileState extends State<CreateProfile> {
           onPressed: () => Navigator.of(context).pop(),
         ),
         // title: const Text("LYNX"),
-        title: Container(
-          child: Image.asset('assets/images/logo_black.png'),
-        ),
+        title: Image.asset('assets/images/logo_black.png'),
         actions: [
           IconButton(
             icon: const Icon(Icons.logout, color: Colors.black),

@@ -1,385 +1,153 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter/material.dart';
+import 'package:lynx/blocs/profile/profile_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
-import 'package:lynx/blocs/group/group_bloc.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
-import 'package:lynx/cubits/auth/auth_state.dart';
-import 'package:lynx/screens/screens.dart';
-import 'package:lynx/widgets/widgets.dart';
+import 'package:lynx/widgets/profile/settings.dart';
+import 'package:lynx/widgets/profile/show_profile.dart';
 
-import '../../repositories/repositories.dart';
-
-import '../../repositories/repositories.dart';
-
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
-
-  static const String routeName = '/profile';
-
+  static const String routeName = '/user';
   static Route route() => MaterialPageRoute(
-      settings: const RouteSettings(name: routeName),
-      builder: (context) {
-        print(BlocProvider.of<AuthCubit>(context).state);
-
-        return const ProfileScreen();
-      }
-      //   return BlocProvider.of<AuthCubit>(context).state is AuthLoggedOutState
-      //       ? const SplashScreen()
-      //       : BlocProvider.of<AuthCubit>(context).state
-      //               is AuthNewUserRegistrationState
-      //           ? const CreateProfile()
-      //           : BlocProvider<ProfileBloc>(
-      //               create: (context) => ProfileBloc(
-      //                 authCubit: BlocProvider.of<AuthCubit>(context),
-      //                 databaseRepository: context.read<DatabaseRepository>(),
-      //                 locationRepository: context.read<LocationRepository>(),
-      //               )..add(
-      //                   LoadProfile(
-      //                       userId: (BlocProvider.of<AuthCubit>(context).state
-      //                               as AuthLoggedInState)
-      //                           .user
-      //                           .uid),
-      //                 ),
-      //               child: const ProfileScreen(),
-      //             );
-      // },
+        settings: const RouteSettings(name: routeName),
+        builder: (context) {
+          print(BlocProvider.of<AuthCubit>(context).state);
+          return const ProfileScreen();
+        },
       );
+
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  int _selectedIndex = 0;
+
+  void _onOptionSelected(dynamic index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
+  late List<Widget> tabs = <Widget>[
+    OptionsWidgetList(changeOption: _onOptionSelected),
+    const ShowProfileWidget(),
+    const SettingsScreen(),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(child: tabs[_selectedIndex]);
+  }
+}
+
+class OptionsWidgetList extends StatelessWidget {
+  final Function changeOption;
+  const OptionsWidgetList({super.key, required this.changeOption});
 
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
     final screenWidth = MediaQuery.of(context).size.width;
-    final textSize = MediaQuery.of(context).size.height;
     final margin = MediaQuery.of(context).size.height / 50;
 
-    // return Scaffold(
     return DefaultTabController(
-      // extendBodyBehindAppBar: true,
       length: 2,
       child: Scaffold(
         appBar: AppBar(
           centerTitle: true,
-          title: SizedBox(
-            height: screenHeight / 15,
-            child: Image.asset(
-              'assets/images/logo_black.png',
-              fit: BoxFit.fitHeight,
-            ),
+          title: BlocBuilder<ProfileBloc, ProfileState>(
+            builder: (context, state) {
+              if (state is ProfileLoaded) {
+                return Text(
+                  state.user.name,
+                  style: const TextStyle(
+                    fontSize: 38.29,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                );
+              } else {
+                return const SizedBox.shrink();
+              }
+            },
           ),
-          backgroundColor: const Color(0xFFA89686),
+          backgroundColor: const Color(0xFFF9D76B),
           elevation: 0,
-          bottom: const TabBar(
-            tabs: [
-              Tab(
-                text: 'Edit Profile',
-              ),
-              Tab(
-                text: 'View Profile',
-              ),
-            ],
-          ),
+          toolbarHeight: 90,
         ),
-      
         body: SafeArea(
           child: BlocBuilder<ProfileBloc, ProfileState>(
             builder: (context, state) {
               if (state is ProfileLoading) {
                 return const Center(child: CircularProgressIndicator());
-              }
-              if (state is ProfileLoaded) {
-                return TabBarView(
-                  // length: 2,
-                  // child: Scaffold(
-                  // body: TabBarView(
-                  children: <Widget>[
-                    SingleChildScrollView(
-                      child: Column(
-                        children: [
-                          SizedBox(height: margin),
-                          SizedBox(height: margin),
-                          SizedBox(height: margin),
-                          Container(
-                            // show image from url
-                            child: Image.network(state.user.profilePicture!,
-                                height: 300, width: 300),
-                            // Image.asset(state.user.profilePicture!),
-                          ),
-                          IconButton(
-                              onPressed: () {},
-                              icon: Icon(
-                                Icons.add_a_photo_outlined,
-                                color: Colors.black,
-                              )
-                            ),
-                          SizedBox(height: margin),
-
-
-                          TextInput(
-                            inputLabel: "Name",
-                            // textEditController: nameController,
-                            onSubmitted: (value) {},
-                          ),
-                          SizedBox(height: margin),
-
-                          Column(
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: ListTile(
-            title: TextInput(
-                            inputLabel: "Gender",
-                            // textEditController: nameController,
-                            onSubmitted: (value) {},
-                          ),),
-              ),
-              
-              Expanded(
-                child:ListTile(
-           title: TextInput(
-                            inputLabel: "Birthday",
-                            // textEditController: nameController,
-                            onSubmitted: (value) {},
-                          ),
-                          ),
-              ),
-            ],
-          )
-        ],
-      ),
-                          
-                          SizedBox(height: margin),
-                          TextInput(
-                            inputLabel: "Hometown",
-                            // textEditController: nameController,
-                            onSubmitted: (value) {},
-                          ),
-                           SizedBox(height: margin),
-                          TextInput(
-                            inputLabel: "Occupation",
-                            // textEditController: nameController,
-                            onSubmitted: (value) {},
-                          ),
-                           IconButton(
-                              onPressed: () {},
-                              icon: Icon(
-                                Icons.add_a_photo_outlined,
-                                color: Colors.black,
-                              )
-                            ),
-                          SizedBox(height: margin),
-                          SizedBox(height: margin),
-                          ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(20)),
-                                foregroundColor: Colors.white,
-                                backgroundColor: Color(0xFFA89686
-                                )
-                            ),
-                            onPressed: () { },
-                            child: Text(
-              "Update",
-              style: Theme.of(context)
-                  .textTheme
-                  .titleMedium!
-                  .copyWith(color: Colors.white),
-              textAlign: TextAlign.left,
-            ),
-                          )
-                        ],
+              } else if (state is ProfileLoaded) {
+                return SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      SizedBox(height: margin),
+                      SizedBox(height: margin),
+                      SizedBox(height: margin),
+                      Image.network(
+                        state.user.profilePicture!,
+                        height: screenHeight / 3.2,
+                        width: screenWidth,
+                        fit: BoxFit.cover,
                       ),
-                    ),
-                    SingleChildScrollView(
-                      child: Column(
-                        children: [
-                          SizedBox(height: margin),
-                          SizedBox(height: margin),
-                           Text(
-                                  "${state.user.name}, ${state.user.age}",
-                                  // TODO: fontSize should be proportional to screen size
-                                  style: const TextStyle(
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.w700),
-                                ),
-                          SizedBox(height: margin),
-                          Container(
-                            // show image from url
-                            child: Image.network(state.user.profilePicture!,
-                                height: 300, width: 300),
-                            // Image.asset(state.user.profilePicture!),
-                          ),
-                          SingleChildScrollView(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              // alignment: Alignment.bottomCenter,
-                              children: [
-                                SizedBox(height: margin),
-                                SizedBox(height: margin),
-                                Text.rich(
-                                  textAlign: TextAlign.left,
-                                  TextSpan(
-                                    style: TextStyle(fontWeight: FontWeight.bold),
-                                    children: [
-                                      WidgetSpan(
-                                        child: Icon(Icons.home, color: Colors.grey),
-                                      ),
-                                      TextSpan(text: '    ${state.user.hometown}'),
-                                    ],
-                                  ),
-                                ),
-                                SizedBox(height: margin/3),
-                                Text.rich(
-                                  textAlign: TextAlign.left,
-                                  TextSpan(
-                                    style: TextStyle(fontWeight: FontWeight.bold),
-                                    children: [
-                                      WidgetSpan(
-                                        child: Icon(Icons.work, color: Colors.grey),
-                                      ),
-                                      TextSpan(text: '    ${state.user.occupation}'),
-                                    ],
-                                  ),
-                                ),
-                                SizedBox(height: margin/3),
-                                 Text.rich(
-                                  textAlign: TextAlign.left,
-                                  TextSpan(
-                                    style: TextStyle(fontWeight: FontWeight.bold),
-                                    children: [
-                                      WidgetSpan(
-                                        child: Icon(Icons.school, color: Colors.grey),
-                                      ),
-                                      TextSpan(text: '    ${state.user.school}'),
-                                    ],
-                                  ),
-                                ),
-
-                                Button(() {
-                                  context
-                                      .read<GroupBloc>()
-                                      .add(const SignOutGroup());
-
-                                  BlocProvider.of<AuthCubit>(context)
-                                      .signOut()
-                                      .then((ctx) => Navigator.of(context)
-                                          .pushNamedAndRemoveUntil(
-                                              SplashScreen.routeName,
-                                              (route) => false));
-                                }, "Sign Out"),
-
-                                SizedBox(height: margin/3),
-                                SizedBox(height: margin),
-                                SizedBox(height: margin),
-                                Container(
-                            // show image from url
-                            child: Image.network(state.user.profilePicture!,
-                                height: 300, width: 300),
-                            // Image.asset(state.user.profilePicture!),
-                          ),
-                              Container(
-                                height: 20,
-                                width: 300,
-                                )
-                              ],
-                            ),
-                          ),
-                        ],
+                      SizedBox(height: margin),
+                      ListTile(
+                        title: const Text('Edit Profile'),
+                        trailing: const Icon(Icons.arrow_forward),
+                        onTap: () {
+                          changeOption(1);
+                        },
                       ),
-                    ),
-                  ],
-                  //   ),
-                  // ),
+                      // ListTile(
+                      //   title: const Text('Group Preferences'),
+                      //   trailing: const Icon(Icons.arrow_forward),
+                      //   onTap: () {
+                      //     // Handle Group Preferences tap
+                      //   },
+                      // ),
+                      // ListTile(
+                      //   title: const Text('My Friends'),
+                      //   trailing: const Icon(Icons.arrow_forward),
+                      //   onTap: () {
+                      //     // Handle My Friends tap
+                      //   },
+                      // ),
+                      ListTile(
+                        title: const Text('Settings'),
+                        trailing: const Icon(Icons.arrow_forward),
+                        onTap: () {
+                          changeOption(2);
+                        },
+                      ),
+                      ListTile(
+                          title: Row(
+                            children: const [
+                              Text('Active'),
+                              SizedBox(width: 16),
+                              Expanded(
+                                child: Text(
+                                  "Turn on to let your friends know you're currently open for lynx",
+                                  style: TextStyle(fontSize: 12),
+                                ),
+                              ),
+                            ],
+                          ),
+                          trailing: Switch(
+                            value:
+                                true, // You can change this to a variable to control the state
+                            onChanged: (bool value) {
+                              // Handle switch onChanged event
+                            },
+                            activeColor: Colors.green,
+                          )),
+                    ],
+                  ),
                 );
-                // return Column(
-                //   mainAxisAlignment: MainAxisAlignment.start,
-                //   children: [
-                //     SizedBox(
-                //       child: Image.network(state.user.profilePicture!,
-                //           height: 300, width: 300),
-                //     ),
-                //     // Container(
-                //     //   margin: const EdgeInsets.only(top: 50),
-                //     //   // show image from url
-                //     //   child: Image.network(state.user.profilePicture!,
-                //     //       height: 300, width: 300),
-                //     //   // Image.asset(state.user.profilePicture!),
-                //     // ),
-                //     Expanded(
-                //       child: Column(
-                //           // alignment: Alignment.bottomCenter,
-                //           children: [
-                //             Text(
-                //               "Profile Screen of ${state.user.name}",
-                //               // TODO: fontSize should be proportional to screen size
-                //               style: const TextStyle(
-                //                   fontSize: 20, fontWeight: FontWeight.w700),
-                //             ),
-                //             Text(
-                //               "Age-${state.user.age}",
-                //               // TODO: fontSize should be proportional to screen size
-                //               style: const TextStyle(
-                //                   fontSize: 20, fontWeight: FontWeight.w700),
-                //             ),
-                //             Text(
-                //               "Hometown-${state.user.hometown}",
-                //               // TODO: fontSize should be proportional to screen size
-                //               style: const TextStyle(
-                //                   fontSize: 20, fontWeight: FontWeight.w700),
-                //             ),
-                //             Text(
-                //               "Occupation-${state.user.occupation}",
-                //               // TODO: fontSize should be proportional to screen size
-                //               style: const TextStyle(
-                //                   fontSize: 20, fontWeight: FontWeight.w700),
-                //             ),
-                //             Text(
-                //               "School-${state.user.school}",
-                //               // TODO: fontSize should be proportional to screen size
-                //               style: const TextStyle(
-                //                   fontSize: 20, fontWeight: FontWeight.w700),
-                //             ),
-                //             Text(
-                //               "Sex-${state.user.sex}",
-                //               // TODO: fontSize should be proportional to screen size
-                //               style: const TextStyle(
-                //                   fontSize: 20, fontWeight: FontWeight.w700),
-                //             ),
-                //           ]),
-                //     ),
-                //     const Expanded(
-                //       child: Align(
-                //         // alignment: Alignment.bottomCenter,
-                //         child: Text(
-                //             "LYNX creates in person connections between groups."),
-                //       ),
-                //     ),
-                //     Button(
-                //         () => BlocProvider.of<AuthCubit>(context).signOut().then(
-                //               (ctx) => Navigator.of(context)
-                //                   .pushNamedAndRemoveUntil(
-                //                       SplashScreen.routeName, (route) => false),
-                //             ),
-                //         "Sign Out"),
-                //     // Button(() => Navigator.of(context).pop(), "Back"),
-                //     // Expanded(
-                //     //   child: Align(
-                //     //     alignment: Alignment.bottomCenter,
-                //     //     child: OutlinedButton(
-                //     //       onPressed: () {
-                //     //         Navigator.push(
-                //     //           context,
-                //     //           MaterialPageRoute(
-                //     //               builder: (context) => const RegisterScreen()),
-                //     //         );
-                //     //       },
-                //     //       child: const Text("Get Started"),
-                //     //     ),
-                //     //   ),
-                //     // ),
-                //     // const SizedBox(height: 50),
-                //   ],
-                // );
               } else {
                 return const Center(child: Text("Something went wrong"));
               }
@@ -387,11 +155,28 @@ class ProfileScreen extends StatelessWidget {
           ),
         ),
       ),
-      // ),
     );
   }
 }
 
+class OptionsWidget extends StatelessWidget {
+  const OptionsWidget({
+    Key? key,
+    required this.text,
+    required this.icon,
+    required this.onTap,
+  }) : super(key: key);
 
+  final String text;
+  final IconData icon;
+  final VoidCallback onTap;
 
-
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      title: Text(text),
+      trailing: const Icon(Icons.arrow_forward),
+      onTap: onTap,
+    );
+  }
+}

@@ -1,20 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
-import 'package:lynx/blocs/group/group_bloc.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
-import 'package:lynx/cubits/auth/auth_state.dart';
-import 'package:lynx/screens/profile/edit_profile.dart';
-import 'package:lynx/screens/profile/view_profile.dart';
-import 'package:lynx/screens/screens.dart';
-import 'package:lynx/widgets/widgets.dart';
+import 'package:lynx/widgets/profile/edit_profile.dart';
+import 'package:lynx/widgets/profile/view_profile.dart';
 
-import '../../repositories/repositories.dart';
-
-import '../../repositories/repositories.dart';
-
-class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+class ShowProfileWidget extends StatelessWidget {
+  const ShowProfileWidget({super.key});
 
   static const String routeName = '/profile';
 
@@ -22,17 +14,12 @@ class ProfileScreen extends StatelessWidget {
       settings: const RouteSettings(name: routeName),
       builder: (context) {
         print(BlocProvider.of<AuthCubit>(context).state);
-
-        return const ProfileScreen();
-      }
-      );
+        return const ShowProfileWidget();
+      });
 
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
-    final screenWidth = MediaQuery.of(context).size.width;
-    final textSize = MediaQuery.of(context).size.height;
-    final margin = MediaQuery.of(context).size.height / 50;
 
     // return Scaffold(
     return DefaultTabController(
@@ -61,7 +48,6 @@ class ProfileScreen extends StatelessWidget {
             ],
           ),
         ),
-      
         body: SafeArea(
           child: BlocBuilder<ProfileBloc, ProfileState>(
             builder: (context, state) {
@@ -69,16 +55,11 @@ class ProfileScreen extends StatelessWidget {
                 return const Center(child: CircularProgressIndicator());
               }
               if (state is ProfileLoaded) {
-                return TabBarView(
-                  // length: 2,
-                  // child: Scaffold(
-                  // body: TabBarView(
+                return const TabBarView(
                   children: <Widget>[
-                EditScreen(),
-                ViewScreen(),    
+                    EditProfileWidget(),
+                    ViewProfileWidget(),
                   ],
-                  //   ),
-                  // ),
                 );
               } else {
                 return const Center(child: Text("Something went wrong"));

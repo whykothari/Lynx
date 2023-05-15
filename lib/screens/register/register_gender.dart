@@ -1,17 +1,12 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:image_picker/image_picker.dart';
-import 'dart:io';
 
-import 'package:lynx/widgets/text_input.dart';
-import 'package:lynx/widgets/button.dart';
+import 'package:lynx/blocs/register/register_bloc.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
-import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
-import 'package:lynx/blocs/register/register_bloc.dart';
 
 class RegisterGender extends StatefulWidget {
   const RegisterGender({super.key});
@@ -19,11 +14,11 @@ class RegisterGender extends StatefulWidget {
 
   static Route route() {
     return MaterialPageRoute(
-        settings: RouteSettings(name: routeName),
+        settings: const RouteSettings(name: routeName),
         builder: (context) {
           print(BlocProvider.of<AuthCubit>(context).state);
 
-          return RegisterGender();
+          return const RegisterGender();
         });
   }
 
@@ -68,7 +63,7 @@ class _RegisterGenderState extends State<RegisterGender> {
             fit: BoxFit.fitHeight,
           ),
         ),
-        backgroundColor: Color(0x00000000),
+        backgroundColor: const Color(0x00000000),
         elevation: 0,
       ),
       body: SafeArea(
@@ -118,7 +113,7 @@ class _RegisterGenderState extends State<RegisterGender> {
                         RegisterLocation.routeName,
                       ),
                   "CONTINUE"),
-              SizedBox(height: 50),
+              const SizedBox(height: 50),
             ],
           ),
         ),

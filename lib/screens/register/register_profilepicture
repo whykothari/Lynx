@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/screens/register/register_gender.dart';
+import 'package:image_picker/image_picker.dart';
 
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/repositories/repositories.dart';
@@ -21,10 +22,10 @@ class RegisterProfilePicture extends StatefulWidget {
         });
   }
   @override
-  State<RegisterProfilePicture> createState() => _RegisterProfilePicture();
+  State<RegisterProfilePicture> createState() => _RegisterProfilePictureState();
 }
 
-class _CreateProfileState extends State<CreateProfile> {
+class _RegisterProfilePictureState extends State<RegisterProfilePicture> {
 
 XFile? image;
   List<XFile?> additionalImages = [];
@@ -135,7 +136,7 @@ XFile? image;
               ),
               Button(
                   () => Navigator.of(context).pushNamed(
-                        RegisterSchool.routeName,
+                        RegisterBirthday.routeName,
                       ),
                   "CONTINUE"),
               SizedBox(height: 50),
@@ -145,21 +146,4 @@ XFile? image;
       ),
     );
   }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

@@ -25,7 +25,6 @@ class _CodeScreenState extends State<CodeScreen> {
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
-    final screenWidth = MediaQuery.of(context).size.width;
     final textSize = MediaQuery.of(context).size.height;
     final margin = MediaQuery.of(context).size.height / 50;
     return BlocConsumer<AuthCubit, AuthState>(
@@ -59,7 +58,7 @@ class _CodeScreenState extends State<CodeScreen> {
                     fit: BoxFit.fitHeight,
                   ),
                 ),
-                backgroundColor: Color(0x00000000),
+                backgroundColor: const Color(0x00000000),
                 elevation: 0,
               ),
               body: SafeArea(

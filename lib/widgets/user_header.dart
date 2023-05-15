@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 class UserHeader extends StatelessWidget {
   final String userName;
 
-  UserHeader({required this.userName});
+  const UserHeader({super.key, required this.userName});
 
   @override
   Widget build(BuildContext context) {
-    Color goldColor = Color(0xffD4AF37); // Custom gold color
+    Color goldColor = const Color(0xffD4AF37); // Custom gold color
 
     return Container(
       height: MediaQuery.of(context).size.height * 0.12,
@@ -16,7 +16,7 @@ class UserHeader extends StatelessWidget {
       child: Center(
         child: Text(
           userName,
-          style: TextStyle(
+          style: const TextStyle(
             color: Colors.white,
             fontSize: 24,
             fontWeight: FontWeight.bold,
@@ -26,4 +26,3 @@ class UserHeader extends StatelessWidget {
     );
   }
 }
-

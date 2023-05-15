@@ -1,7 +1,4 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/foundation/key.dart';
-import 'package:flutter/src/widgets/framework.dart';
 
 class GroupInviteNotification extends StatefulWidget {
   const GroupInviteNotification({Key? key}) : super(key: key);
@@ -19,89 +16,83 @@ class _GroupInviteNotificationState extends State<GroupInviteNotification> {
     return Row(
       children: [
         SizedBox(
-          height: 80,
-          width: 80,
-          child: Stack(children: const[
-            Padding(
-              padding: EdgeInsets.only(left: 10),
-              child: CircleAvatar(
-                radius: 25,
-                backgroundImage: AssetImage ("assets/images/placeholder.png")
+            height: 80,
+            width: 80,
+            child: Stack(children: const [
+              Padding(
+                padding: EdgeInsets.only(left: 10),
+                child: CircleAvatar(
+                    radius: 25,
+                    backgroundImage:
+                        AssetImage("assets/images/placeholder.png")),
               ),
-            ),
-            Positioned(
-              bottom: 10,
-              child: CircleAvatar(
-                      radius: 25,
-                      backgroundImage: AssetImage ("assets/images/placeholder.png")
-                      ),
-            )
-          ]
-          )
-        ),
+              Positioned(
+                bottom: 10,
+                child: CircleAvatar(
+                    radius: 25,
+                    backgroundImage:
+                        AssetImage("assets/images/placeholder.png")),
+              )
+            ])),
         const SizedBox(
           width: 0,
         ),
         Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Row(crossAxisAlignment : CrossAxisAlignment.start,
-            children: [
-              Text(
-              "Midtown Ragers",
-              style: Theme.of(context)
-              .textTheme
-              .titleLarge!
-              .copyWith(color: Colors.black),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Midtown Ragers",
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleLarge!
+                      .copyWith(color: Colors.black),
+                ),
+              ],
             ),
-            ],),
-              const SizedBox(
-                height: 5
-              ),
-              Row(
-                crossAxisAlignment : CrossAxisAlignment.start,
-                children: [
-              Text(
-              "Tyrone invited you!",
-              style: Theme.of(context)
-              .textTheme
-              .titleMedium!
-              .copyWith(color: Colors.blueGrey),
+            const SizedBox(height: 5),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Tyrone invited you!",
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleMedium!
+                      .copyWith(color: Colors.blueGrey),
+                ),
+              ],
             ),
-            ],),
-
           ],
         ),
         Expanded(
-          child: Padding(
-            padding: EdgeInsets.only(left:20),
-          child:IconButton(
-               onPressed: () { setState(() {
-                  accept = !accept;
-                });
-              },
-              icon: Icon(
-                 Icons.check,
-                 color: Color(0xFFA89686),
-              )
-            )
-          )
-        ),
+            child: Padding(
+                padding: const EdgeInsets.only(left: 20),
+                child: IconButton(
+                    onPressed: () {
+                      setState(() {
+                        accept = !accept;
+                      });
+                    },
+                    icon: const Icon(
+                      Icons.check,
+                      color: Color(0xFFA89686),
+                    )))),
         Expanded(
-          child: Padding(
-            padding: EdgeInsets.only(left:15),
-          child:IconButton(
-               onPressed: () { setState(() {
-                  reject = !reject;
-                });
-              },
-              icon: Icon(
-                 Icons.close,
-                 color: Colors.red,
-              )
-            )
-        )
-        ),
+            child: Padding(
+                padding: const EdgeInsets.only(left: 15),
+                child: IconButton(
+                    onPressed: () {
+                      setState(() {
+                        reject = !reject;
+                      });
+                    },
+                    icon: const Icon(
+                      Icons.close,
+                      color: Colors.red,
+                    )))),
       ],
     );
   }

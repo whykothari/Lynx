@@ -1,13 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:image_picker/image_picker.dart';
-import 'dart:io';
 
-import 'package:lynx/widgets/text_input.dart';
-import 'package:lynx/widgets/button.dart';
-import 'package:lynx/cubits/auth/auth_cubit.dart';
-import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
@@ -20,9 +14,9 @@ class RegisterLocation extends StatefulWidget {
 
   static Route route() {
     return MaterialPageRoute(
-        settings: RouteSettings(name: routeName),
+        settings: const RouteSettings(name: routeName),
         builder: (context) {
-          return RegisterLocation();
+          return const RegisterLocation();
         });
   }
 
@@ -67,7 +61,7 @@ class _RegisterLocationState extends State<RegisterLocation> {
             fit: BoxFit.fitHeight,
           ),
         ),
-        backgroundColor: Color(0x00000000),
+        backgroundColor: const Color(0x00000000),
         elevation: 0,
       ),
       body: SafeArea(
@@ -97,8 +91,9 @@ class _RegisterLocationState extends State<RegisterLocation> {
                               as RegisterLoaded)
                           .user
                           .copyWith(
-                              location: Location(latitude: 0, longitude: 0)
-                                  .copyWith(name: value))));
+                              location:
+                                  const Location(latitude: 0, longitude: 0)
+                                      .copyWith(name: value))));
                 },
               ),
               // RestrictedInput(length: 8, textEditController: locationController,),
@@ -119,7 +114,7 @@ class _RegisterLocationState extends State<RegisterLocation> {
                         RegisterOccupation.routeName,
                       ),
                   "CONTINUE"),
-              SizedBox(height: 50),
+              const SizedBox(height: 50),
             ],
           ),
         ),

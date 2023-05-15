@@ -1,9 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lynx/screens/register/register_gender.dart';
 
-import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
@@ -14,9 +12,9 @@ class RegisterHometown extends StatefulWidget {
 
   static Route route() {
     return MaterialPageRoute(
-        settings: RouteSettings(name: routeName),
+        settings: const RouteSettings(name: routeName),
         builder: (context) {
-          return RegisterHometown();
+          return const RegisterHometown();
         });
   }
 
@@ -61,7 +59,7 @@ class _RegisterHometownState extends State<RegisterHometown> {
             fit: BoxFit.fitHeight,
           ),
         ),
-        backgroundColor: Color(0x00000000),
+        backgroundColor: const Color(0x00000000),
         elevation: 0,
       ),
       body: SafeArea(
@@ -104,7 +102,7 @@ class _RegisterHometownState extends State<RegisterHometown> {
                         RegisterSchool.routeName,
                       ),
                   "CONTINUE"),
-              SizedBox(height: 50),
+              const SizedBox(height: 50),
             ],
           ),
         ),

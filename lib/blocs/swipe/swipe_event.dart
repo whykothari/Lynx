@@ -12,7 +12,7 @@ class LoadUsers extends SwipeEvent {}
 class UpdateHome extends SwipeEvent {
   final List<Group>? groups;
 
-  UpdateHome({
+  const UpdateHome({
     required this.groups,
   });
 
@@ -23,7 +23,7 @@ class UpdateHome extends SwipeEvent {
 class SwipeLeft extends SwipeEvent {
   final Group group;
 
-  SwipeLeft({
+  const SwipeLeft({
     required this.group,
   });
 
@@ -34,7 +34,7 @@ class SwipeLeft extends SwipeEvent {
 class SwipeRight extends SwipeEvent {
   final Group group;
 
-  SwipeRight({
+  const SwipeRight({
     required this.group,
   });
 
