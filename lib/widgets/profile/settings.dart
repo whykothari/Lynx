@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lynx/blocs/group/group_bloc.dart';
+import 'package:lynx/cubits/auth/auth_cubit.dart';
+import 'package:lynx/screens/auth/login/splash_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -10,6 +14,10 @@ class SettingsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.grey.shade200,
       appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
         backgroundColor: const Color(0xFFA89686),
         title: const Text(
           'Settings',
@@ -103,7 +111,14 @@ class SettingsScreen extends StatelessWidget {
               child: ListTile(
                 leading: const Icon(Icons.exit_to_app),
                 title: const Text("Logout"),
-                onTap: () {},
+                onTap: () {
+               
+                        context.read<GroupBloc>().add(const SignOutGroup());
+
+                        BlocProvider.of<AuthCubit>(context).signOut().then(
+                            (ctx) => Navigator.of(context)
+                                .pushNamedAndRemoveUntil(
+                                    SplashScreen.routeName, (route) => false));},
               ),
             ),
             Card(

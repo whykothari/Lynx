@@ -27,6 +27,10 @@ class ShowProfileWidget extends StatelessWidget {
       length: 2,
       child: Scaffold(
         appBar: AppBar(
+          leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
           centerTitle: true,
           title: SizedBox(
             height: screenHeight / 15,

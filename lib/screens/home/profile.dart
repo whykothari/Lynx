@@ -73,7 +73,7 @@ class OptionsWidgetList extends StatelessWidget {
               }
             },
           ),
-          backgroundColor: const Color(0xFFF9D76B),
+          backgroundColor: const Color(0xFFA89686),
           elevation: 0,
           toolbarHeight: 90,
         ),

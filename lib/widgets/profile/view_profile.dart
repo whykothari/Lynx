@@ -74,14 +74,6 @@ class ViewProfileWidget extends StatelessWidget {
                           ],
                         ),
                       ),
-                      Button(() {
-                        context.read<GroupBloc>().add(const SignOutGroup());
-
-                        BlocProvider.of<AuthCubit>(context).signOut().then(
-                            (ctx) => Navigator.of(context)
-                                .pushNamedAndRemoveUntil(
-                                    SplashScreen.routeName, (route) => false));
-                      }, "Sign Out"),
                       SizedBox(height: margin / 3),
                       SizedBox(height: margin),
                       SizedBox(height: margin),

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:lynx/screens/register/register_profilepicture.dart';
+import 'package:lynx/widgets/profile/show_profile.dart';
 
 import '../widgets/bottom_nav.dart';
 import '/screens/screens.dart';
@@ -19,6 +21,8 @@ class AppRouter {
         return CodeScreen.route();
       case RegisterName.routeName:
         return RegisterName.route();
+        case RegisterProfilePicture.routeName:
+        return RegisterProfilePicture.route();
       case RegisterBirthday.routeName:
         return RegisterBirthday.route();
       case RegisterGender.routeName:
@@ -39,6 +43,8 @@ class AppRouter {
         return NotificationsScreen.route();
       case ProfileScreen.routeName:
         return ProfileScreen.route();
+      case ShowProfileWidget.routeName:
+        return ShowProfileWidget.route();
       case CreateGroup.routeName:
         return CreateGroup.route();
       case Activities.routeName:
