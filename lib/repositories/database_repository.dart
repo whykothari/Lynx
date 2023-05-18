@@ -236,6 +236,111 @@ class DatabaseRepository {
     await _firebaseFirestore.collection('chats').doc(group.chatId).delete();
     // Delete the group document
     await _firebaseFirestore.collection('groups').doc(group.id).delete();
+
+  }
+
+// Swiping logics for groups
+  Stream<List<Group>> getGroupsToSwipe(Group group) {
+    return Rx.combineLatest2(
+      getGroup(group.id!),
+      getGroups(group),
+      (
+        Group currentGroup,
+        List<Group> groups,
+      ) {
+        return groups.where(
+          (group) {
+            bool isCurrentGroup = group.id == currentGroup.id;
+            bool wasSwipedLeft = currentGroup.swipeLeft!.contains(group.id);
+            bool wasSwipedRight = currentGroup.swipeRight!.contains(group.id);
+            bool isMatch = currentGroup.matches!.contains(group.id);
+
+            // bool isWithinAgeRange =
+            //     user.age >= currentGroup.ageRangePreference![0] &&
+            //         user.age <= currentGroup.ageRangePreference![1];
+
+            // bool isWithinDistance = _getDistance(currentGroup, user) <=
+            //     currentGroup.distancePreference;
+
+            if (isCurrentGroup) return false;
+            if (wasSwipedLeft) return false;
+            if (wasSwipedRight) return false;
+            if (isMatch) return false;
+            // if (!isWithinAgeRange) return false;
+            // if (!isWithinDistance) return false;
+            return true;
+          },
+        ).toList();
+      },
+    );
+  }
+
+  Future<void> updateGroupSwipe(
+    String groupId,
+    String matchId,
+    bool isSwipeRight,
+  ) async {
+    if (isSwipeRight) {
+      await _firebaseFirestore.collection('groups').doc(groupId).update({
+        'swipeRight': FieldValue.arrayUnion([matchId])
+      });
+    } else {
+      await _firebaseFirestore.collection('groups').doc(groupId).update({
+        'swipeLeft': FieldValue.arrayUnion([matchId])
+      });
+    }
+  }
+
+  Future<void> updateGroupMatch(
+    Group group,
+    Group matchGroup,
+  ) async {
+    // Create a document in the chat collection to store the messages.
+    String chatId = await _firebaseFirestore.collection('chats').add({
+      // Union of member ids from group and matchGroup
+      'memberIds': group.memberIds! + matchGroup.memberIds!,
+      'messages': [],
+    }).then((value) => value.id);
+
+    // Add the match into the current group document.
+    await _firebaseFirestore.collection('groups').doc(group.id).update({
+      'matches': FieldValue.arrayUnion([
+        {
+          'matchId': matchGroup.id,
+          'chatId': chatId,
+        }
+      ])
+    });
+    // Add the match into the other group document.
+    await _firebaseFirestore.collection('groups').doc(matchGroup.id).update({
+      'matches': FieldValue.arrayUnion([
+        {
+          'matchId': group.id,
+          'chatId': chatId,
+        }
+      ])
+    });
+  }
+
+  Future<void> deleteMatch(
+      String chatId, String groupId, String matchGroupId) async {
+    // Remove the match from the user document
+    await _firebaseFirestore.collection('users').doc(groupId).update({
+      'matches': FieldValue.arrayRemove([
+        {'matchId': matchGroupId, 'chatId': chatId}
+      ])
+    });
+
+    // Remove the match from the user document
+    await _firebaseFirestore.collection('users').doc(matchGroupId).update({
+      'matches': FieldValue.arrayRemove([
+        {'matchId': groupId, 'chatId': chatId}
+      ])
+    });
+
+    // Delete the chat document
+    await _firebaseFirestore.collection('chats').doc(chatId).delete();
+
   }
 
 // Swiping logics for groups
