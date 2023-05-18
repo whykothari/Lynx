@@ -85,7 +85,7 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
       //   event.matchUserId,
       // );
 
-      emit(ChatDeleted());
+      emit(const ChatDeleted());
     }
   }
 

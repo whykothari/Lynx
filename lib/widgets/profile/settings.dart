@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lynx/blocs/group/group_bloc.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
-import 'package:lynx/widgets/widgets.dart';
-
-
+import 'package:lynx/screens/auth/login/splash_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
-  const SettingsScreen({super.key});
-        
+  final Function changeOption;
+  const SettingsScreen({super.key, required this.changeOption});
+
   @override
   Widget build(BuildContext context) {
     bool accept = false;
@@ -15,7 +15,11 @@ class SettingsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.grey.shade200,
       appBar: AppBar(
-        backgroundColor: Color(0xFFA89686),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          onPressed: () => changeOption(0),
+        ),
+        backgroundColor: const Color(0xFFA89686),
         title: const Text(
           'Settings',
         ),
@@ -25,12 +29,7 @@ class SettingsScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text(
-              "ACCOUNT",
-              style: Theme.of(context)
-              .textTheme
-              .titleLarge!
-            ),
+            Text("ACCOUNT", style: Theme.of(context).textTheme.titleLarge!),
             const SizedBox(height: 10.0),
             Card(
               elevation: 0.5,
@@ -42,13 +41,13 @@ class SettingsScreen extends StatelessWidget {
                 children: <Widget>[
                   ListTile(
                     leading: const Icon(Icons.phone),
-                    title: Text("user_phonenumber"),
+                    title: const Text("user_phonenumber"),
                     onTap: () {},
                   ),
                   _buildDivider(),
                   ListTile(
                     leading: const Icon(Icons.email),
-                    title: Text("user_email"),
+                    title: const Text("user_email"),
                     onTap: () {},
                   ),
                   _buildDivider(),
@@ -62,12 +61,8 @@ class SettingsScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20.0),
-            Text(
-              "NOTIFICATIONS",
-              style: Theme.of(context)
-              .textTheme
-              .titleLarge!
-            ),
+            Text("NOTIFICATIONS",
+                style: Theme.of(context).textTheme.titleLarge!),
             Card(
               margin: const EdgeInsets.symmetric(
                 vertical: 8.0,
@@ -85,7 +80,7 @@ class SettingsScreen extends StatelessWidget {
                   SwitchListTile(
                     activeColor: Colors.black,
                     value: false,
-                    title: Text("Received Group Invite"),
+                    title: const Text("Received Group Invite"),
                     onChanged: (val) {},
                   ),
                   _buildDivider(),
@@ -98,7 +93,6 @@ class SettingsScreen extends StatelessWidget {
                 ],
               ),
             ),
-            
             Card(
               margin: const EdgeInsets.symmetric(
                 vertical: 8.0,
@@ -118,7 +112,13 @@ class SettingsScreen extends StatelessWidget {
               child: ListTile(
                 leading: const Icon(Icons.exit_to_app),
                 title: const Text("Logout"),
-                onTap: () {},
+                onTap: () {
+                  context.read<GroupBloc>().add(const SignOutGroup());
+
+                  BlocProvider.of<AuthCubit>(context).signOut().then((ctx) =>
+                      Navigator.of(context).pushNamedAndRemoveUntil(
+                          SplashScreen.routeName, (route) => false));
+                },
               ),
             ),
             Card(

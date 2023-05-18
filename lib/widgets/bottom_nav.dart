@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/repositories/repositories.dart';
-import 'package:lynx/screens/groups/create_group/create_group.dart';
 import 'package:lynx/screens/screens.dart';
 
 import '../blocs/blocs.dart';
@@ -83,9 +82,9 @@ class _BottomNavState extends State<BottomNav> {
               icon: Icon(Icons.notifications),
               label: 'Ping',
             ),
-            //BottomNavigationBarItem(
-             // icon: Icon(Icons.chat),
-              //label: 'Chats',
+            // BottomNavigationBarItem(
+            //  icon: Icon(Icons.chat),
+            //  label: 'Chats',
             //),
             BottomNavigationBarItem(
               icon: Icon(Icons.group),

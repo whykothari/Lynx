@@ -38,7 +38,7 @@ class DatabaseRepository {
   }*/
 
   Future<bool> checkIfUserRegistered(String uid) async {
-    print("User reg check ID: ${uid}");
+    print("User reg check ID: $uid");
     bool isRegistered = false;
     await _firebaseFirestore.collection('users').doc(uid).get().then((value) {
       if (value.exists) {
@@ -236,7 +236,6 @@ class DatabaseRepository {
     await _firebaseFirestore.collection('chats').doc(group.chatId).delete();
     // Delete the group document
     await _firebaseFirestore.collection('groups').doc(group.id).delete();
-
   }
 
 // Swiping logics for groups
@@ -340,6 +339,5 @@ class DatabaseRepository {
 
     // Delete the chat document
     await _firebaseFirestore.collection('chats').doc(chatId).delete();
-
   }
 }

@@ -1,5 +1,3 @@
-import 'package:flutter/src/widgets/framework.dart';
-import 'package:flutter/src/widgets/placeholder.dart';
 import 'package:flutter/material.dart';
 
 class ChatList extends StatefulWidget {
@@ -17,14 +15,12 @@ class _ChatListState extends State<ChatList> {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {},
-      child: Container(
-        child: Row(
-          children: <Widget>[
-            CircleAvatar(
-              backgroundColor: Colors.black,
-            ),
-          ],
-        ),
+      child: Row(
+        children: const <Widget>[
+          CircleAvatar(
+            backgroundColor: Colors.black,
+          ),
+        ],
       ),
     );
   }

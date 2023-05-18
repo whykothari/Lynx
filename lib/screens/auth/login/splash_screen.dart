@@ -31,10 +31,9 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
-    final screenWidth = MediaQuery.of(context).size.width;
 
     return Scaffold(
-      backgroundColor: Color(0xFFD7CCB5),
+      backgroundColor: const Color(0xFFD7CCB5),
       body: SafeArea(
         child: Column(
           children: [

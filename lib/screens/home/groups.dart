@@ -7,10 +7,8 @@ import 'package:lynx/repositories/repositories.dart';
 
 import 'package:lynx/screens/groups/current_group/edit_group.dart';
 import 'package:lynx/screens/groups/current_group/group_chat.dart';
-
-// TODO: refactor this cus ambiguous import otherwise
 import 'package:lynx/screens/groups/create_group/create_group.dart'
-    as CreateGroupScreen;
+    as create_group_screen;
 
 import '../../blocs/blocs.dart';
 
@@ -27,9 +25,6 @@ class GroupsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
-    final screenWidth = MediaQuery.of(context).size.width;
-    final textSize = MediaQuery.of(context).size.height;
-    final margin = MediaQuery.of(context).size.height / 50;
 
     // TODO: Loading icon or smth to avoid abrupt animation of group loading in
     // (screen switches)
@@ -81,14 +76,14 @@ class GroupsScreen extends StatelessWidget {
                       create: (context) => ChatBloc(
                         databaseRepository: context.read<DatabaseRepository>(),
                       )..add(LoadChat(state.group.chatId)),
-                      child: GroupChatScreen(),
+                      child: const GroupChatScreen(),
                     ),
                     const EditGroupScreen(),
                   ],
                 ),
               ),
             )
-          : const CreateGroupScreen.CreateGroup();
+          : const create_group_screen.CreateGroup();
     });
   }
 }

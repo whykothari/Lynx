@@ -55,7 +55,7 @@ class _LoginScreenState extends State<LoginScreen> {
         // return BlocBuilder<AuthCubit, AuthState>(
         //   builder: (context, state) {
         return Scaffold(
-          backgroundColor: Color(0xFFFFFFFF),
+          backgroundColor: const Color(0xFFFFFFFF),
           extendBodyBehindAppBar: true,
           appBar: AppBar(
             leading: IconButton(

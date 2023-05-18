@@ -35,7 +35,7 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> sendCode(String phoneNumber) async {
     emit(AuthLoadingState());
     User? currentUser = _auth.currentUser;
-    print("Current User: ${currentUser}");
+    print("Current User: $currentUser");
     await _authRepository.sendCode(phoneNumber: phoneNumber);
     // Removed because we only need to check when the code is getting verified
     //_isUserRegistered = currentUser != null

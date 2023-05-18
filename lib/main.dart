@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:lynx/blocs/group/group_bloc.dart';
 import 'package:lynx/blocs/register/register_bloc.dart';
 
 import 'config/app_router.dart';
 import 'firebase_options.dart';
 import 'repositories/repositories.dart';
 import 'cubits/auth/auth_cubit.dart';
-import 'cubits/register/signup_cubit.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

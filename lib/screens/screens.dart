@@ -13,4 +13,3 @@ export 'register/register_gender.dart';
 export 'register/register_location.dart';
 export 'register/register_occupation.dart';
 export 'register/register_school.dart';
-

@@ -17,25 +17,23 @@ class _ButtonState extends State<Button> {
     final buttonWidth = MediaQuery.of(context).size.width;
     final textSize = MediaQuery.of(context).size.height / 40;
 
-    return Container(
-      child: SizedBox(
-        height: buttonHeight / 15,
-        width: buttonWidth / 2,
-        child: ElevatedButton(
-          onPressed: widget.selectHandler,
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Color(0xFFA89686),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(50),
-            ),
+    return SizedBox(
+      height: buttonHeight / 15,
+      width: buttonWidth / 2,
+      child: ElevatedButton(
+        onPressed: widget.selectHandler,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: const Color(0xFFA89686),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(50),
           ),
-          child: Align(
-            alignment: Alignment.center,
-            child: Text(
-              widget.buttonLabel,
-              style: TextStyle(color: Colors.white, fontSize: textSize),
-              textAlign: TextAlign.center,
-            ),
+        ),
+        child: Align(
+          alignment: Alignment.center,
+          child: Text(
+            widget.buttonLabel,
+            style: TextStyle(color: Colors.white, fontSize: textSize),
+            textAlign: TextAlign.center,
           ),
         ),
       ),

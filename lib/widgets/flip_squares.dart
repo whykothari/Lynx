@@ -43,10 +43,7 @@ class _FlippableSquareState extends State<FlippableSquare>
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
     final screenWidth = MediaQuery.of(context).size.width;
-    final textSize = MediaQuery.of(context).size.height;
-    final margin = MediaQuery.of(context).size.height / 50;
     return GestureDetector(
       onTap: () {
         _controller.reset();
@@ -65,9 +62,7 @@ class _FlippableSquareState extends State<FlippableSquare>
             shape: BoxShape.rectangle,
             borderRadius: BorderRadius.circular(20.0),
           ),
-          child: Container(
-            child: _showFront ? Text("Front") : Text("Back"),
-          ),
+          child: Text(_showFront ? "Front" : "Back"),
         ),
       ),
     );

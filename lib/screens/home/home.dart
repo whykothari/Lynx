@@ -29,9 +29,6 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
-    final screenWidth = MediaQuery.of(context).size.width;
-    final textSize = MediaQuery.of(context).size.height;
-    final margin = MediaQuery.of(context).size.height / 50;
 
     return Scaffold(
       extendBodyBehindAppBar: true,
@@ -44,20 +41,20 @@ class HomeScreen extends StatelessWidget {
             fit: BoxFit.fitHeight,
           ),
         ),
-        backgroundColor: Color(0xFFA89686),
+        backgroundColor: const Color(0xFFA89686),
         elevation: 0,
       ),
       body: SafeArea(
         child: Column(
           children: [
             Row(
-              children: [
+              children: const [
                 FlippableSquare(frontColor: Colors.blue, backColor: Colors.red),
                 FlippableSquare(frontColor: Colors.blue, backColor: Colors.red),
               ],
             ),
             Row(
-              children: [
+              children: const [
                 FlippableSquare(frontColor: Colors.blue, backColor: Colors.red),
                 FlippableSquare(frontColor: Colors.blue, backColor: Colors.red),
               ],

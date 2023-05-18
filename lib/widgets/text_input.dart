@@ -13,7 +13,7 @@ class TextInput extends StatefulWidget {
   final TextEditingController? textEditController;
   final Function(String)? onChanged;
   final Function(String)? onSubmitted;
-  final prefixIcon;
+  final Widget? prefixIcon;
 
   @override
   State<TextInput> createState() => _TextInputState();
@@ -24,37 +24,34 @@ class _TextInputState extends State<TextInput> {
   Widget build(BuildContext context) {
     final boxHeight = MediaQuery.of(context).size.height;
     final boxWidth = MediaQuery.of(context).size.width;
-    final textSize = MediaQuery.of(context).size.height / 40;
-    return Container(
-      child: SizedBox(
-        height: boxHeight / 15,
-        width: boxWidth / 1.2,
-        child: TextField(
-          //User text input
-          controller: widget.textEditController,
+    return SizedBox(
+      height: boxHeight / 15,
+      width: boxWidth / 1.2,
+      child: TextField(
+        //User text input
+        controller: widget.textEditController,
 
-          //Text style
-          style: const TextStyle(color: Colors.black),
+        //Text style
+        style: const TextStyle(color: Colors.black),
 
-          //Input field style
-          decoration: InputDecoration(
-            contentPadding: EdgeInsets.fromLTRB(boxHeight / 50, 0, 0, 0),
-            filled: true,
-            fillColor: Colors.white,
-            prefixIcon: widget.prefixIcon,
-            enabledBorder: OutlineInputBorder(
-              borderSide: const BorderSide(
-                width: 2,
-                color: Color(0xFFA89686),
-              ),
-              borderRadius: BorderRadius.circular(50),
+        //Input field style
+        decoration: InputDecoration(
+          contentPadding: EdgeInsets.fromLTRB(boxHeight / 50, 0, 0, 0),
+          filled: true,
+          fillColor: Colors.white,
+          prefixIcon: widget.prefixIcon,
+          enabledBorder: OutlineInputBorder(
+            borderSide: const BorderSide(
+              width: 2,
+              color: Color(0xFFA89686),
             ),
-            hintText: widget.inputLabel,
-            hintStyle: const TextStyle(color: Colors.grey),
+            borderRadius: BorderRadius.circular(50),
           ),
-          onChanged: widget.onChanged,
-          onSubmitted: widget.onSubmitted,
+          hintText: widget.inputLabel,
+          hintStyle: const TextStyle(color: Colors.grey),
         ),
+        onChanged: widget.onChanged,
+        onSubmitted: widget.onSubmitted,
       ),
     );
   }

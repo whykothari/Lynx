@@ -14,8 +14,6 @@ class ChatsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
-    final screenWidth = MediaQuery.of(context).size.width;
-    final textSize = MediaQuery.of(context).size.height;
     final margin = MediaQuery.of(context).size.height / 50;
     return Scaffold(
       extendBodyBehindAppBar: true,
@@ -28,7 +26,7 @@ class ChatsScreen extends StatelessWidget {
             fit: BoxFit.fitHeight,
           ),
         ),
-        backgroundColor: Color(0xFFA89686),
+        backgroundColor: const Color(0xFFA89686),
         elevation: 0,
       ),
       body: SafeArea(
@@ -37,17 +35,17 @@ class ChatsScreen extends StatelessWidget {
             children: [
               SizedBox(height: margin),
               // TODO: Implement search function
-              TextInput(
+              const TextInput(
                 inputLabel: "Search",
                 prefixIcon: Icon(Icons.search),
               ),
               ListView.builder(
                 // itemCount: chatUsers.length,
                 shrinkWrap: true,
-                padding: EdgeInsets.only(top: 16),
-                physics: NeverScrollableScrollPhysics(),
+                padding: const EdgeInsets.only(top: 16),
+                physics: const NeverScrollableScrollPhysics(),
                 itemBuilder: (context, index) {
-                  return ChatList(
+                  return const ChatList(
                     name: "Maggie",
                     message: "Hello",
                     time: "18:00",

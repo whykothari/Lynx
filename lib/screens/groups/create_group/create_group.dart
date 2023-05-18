@@ -1,24 +1,13 @@
-import 'dart:io';
-
-import 'package:cloud_firestore/cloud_firestore.dart';
-
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:image_picker/image_picker.dart';
-import 'package:lynx/blocs/blocs.dart';
-import 'package:lynx/blocs/group/group_bloc.dart' as GroupsBloc;
-import 'package:lynx/blocs/profile/profile_bloc.dart';
+import 'package:lynx/blocs/group/group_bloc.dart' as group_bloc;
 import 'package:lynx/cubits/auth/auth_state.dart';
 
-import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/models/models.dart' as models;
 
 import 'package:lynx/cubits/auth/auth_cubit.dart';
-import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
 
-import '../../../widgets/bottom_nav.dart';
 import 'activities.dart';
 import 'genderpreferences.dart';
 import 'groupname.dart';
@@ -81,9 +70,9 @@ class _CreateGroupState extends State<CreateGroup> {
     }*/
     // TODO: Add check / wait until it has been determined that no group
     // exists
-    if (context.read<GroupsBloc.GroupBloc>().state
-        is GroupsBloc.CreateGroupLoading) {
-      context.read<GroupsBloc.GroupBloc>().add(GroupsBloc.StartCreateGroup(
+    if (context.read<group_bloc.GroupBloc>().state
+        is group_bloc.CreateGroupLoading) {
+      context.read<group_bloc.GroupBloc>().add(group_bloc.StartCreateGroup(
               group: models.Group.empty.copyWith(memberIds: [
             (BlocProvider.of<AuthCubit>(context).state as AuthLoggedInState)
                 .user
@@ -98,9 +87,7 @@ class _CreateGroupState extends State<CreateGroup> {
           onPressed: () => Navigator.of(context).pop(),
         ),
         // title: const Text("LYNX"),
-        title: Container(
-          child: Image.asset('assets/images/logo_black.png'),
-        ),
+        title: Image.asset('assets/images/logo_black.png'),
         backgroundColor: const Color(0x00000000),
         elevation: 0,
         centerTitle: true,
@@ -134,10 +121,10 @@ class _CreateGroupState extends State<CreateGroup> {
               inputLabel: "Search for friends",
               onChanged: (value) {
                 if (value.length >= 10) {
-                  context.read<GroupsBloc.GroupBloc>().add(
-                      GroupsBloc.AddUserByPhone(
-                          group: (BlocProvider.of<GroupsBloc.GroupBloc>(context)
-                                  .state as GroupsBloc.CreateGroupLoaded)
+                  context.read<group_bloc.GroupBloc>().add(
+                      group_bloc.AddUserByPhone(
+                          group: (BlocProvider.of<group_bloc.GroupBloc>(context)
+                                  .state as group_bloc.CreateGroupLoaded)
                               .group,
                           phoneNumber: value));
                 }
@@ -147,9 +134,9 @@ class _CreateGroupState extends State<CreateGroup> {
                 // TODO: backend.creategroup()
                 () {
               print("CREATING GROUP!");
-              context.read<GroupsBloc.GroupBloc>().add(GroupsBloc.CreateGroup(
-                  group: (BlocProvider.of<GroupsBloc.GroupBloc>(context).state
-                          as GroupsBloc.CreateGroupLoaded)
+              context.read<group_bloc.GroupBloc>().add(group_bloc.CreateGroup(
+                  group: (BlocProvider.of<group_bloc.GroupBloc>(context).state
+                          as group_bloc.CreateGroupLoaded)
                       .group));
             }, "Create"),
           ],
