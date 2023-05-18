@@ -6,16 +6,10 @@ import 'package:lynx/widgets/profile/edit_profile.dart';
 import 'package:lynx/widgets/profile/view_profile.dart';
 
 class ShowProfileWidget extends StatelessWidget {
-  const ShowProfileWidget({super.key});
+  final Function changeOption;
+  const ShowProfileWidget({super.key, required this.changeOption});
 
   static const String routeName = '/profile';
-
-  static Route route() => MaterialPageRoute(
-      settings: const RouteSettings(name: routeName),
-      builder: (context) {
-        print(BlocProvider.of<AuthCubit>(context).state);
-        return const ShowProfileWidget();
-      });
 
   @override
   Widget build(BuildContext context) {
@@ -28,9 +22,9 @@ class ShowProfileWidget extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
+            icon: const Icon(Icons.arrow_back, color: Colors.black),
+            onPressed: () => changeOption(0),
+          ),
           centerTitle: true,
           title: SizedBox(
             height: screenHeight / 15,

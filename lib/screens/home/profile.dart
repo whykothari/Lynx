@@ -32,8 +32,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   late List<Widget> tabs = <Widget>[
     OptionsWidgetList(changeOption: _onOptionSelected),
-    const ShowProfileWidget(),
-    const SettingsScreen(),
+    ShowProfileWidget(changeOption: _onOptionSelected),
+    SettingsScreen(changeOption: _onOptionSelected),
   ];
 
   @override
@@ -95,102 +95,13 @@ class OptionsWidgetList extends StatelessWidget {
                         width: screenWidth,
                         fit: BoxFit.cover,
                       ),
-                    ),
-                    SingleChildScrollView(
-                      child: Column(
-                        children: [
-                          SizedBox(height: margin),
-                          SizedBox(height: margin),
-                           Text(
-                                  "${state.user.name}, ${state.user.age}",
-                                  // TODO: fontSize should be proportional to screen size
-                                  style: const TextStyle(
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.w700),
-                                ),
-                          SizedBox(height: margin),
-                          Container(
-                            // show image from url
-                            child: Image.network(state.user.profilePicture!,
-                                height: 300, width: 300),
-                            // Image.asset(state.user.profilePicture!),
-                          ),
-                          SingleChildScrollView(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              // alignment: Alignment.bottomCenter,
-                              children: [
-                                SizedBox(height: margin),
-                                SizedBox(height: margin),
-                                Text.rich(
-                                  textAlign: TextAlign.left,
-                                  TextSpan(
-                                    style: TextStyle(fontWeight: FontWeight.bold),
-                                    children: [
-                                      WidgetSpan(
-                                        child: Icon(Icons.home, color: Colors.grey),
-                                      ),
-                                      TextSpan(text: '    ${state.user.hometown}'),
-                                    ],
-                                  ),
-                                ),
-                                SizedBox(height: margin/3),
-                                Text.rich(
-                                  textAlign: TextAlign.left,
-                                  TextSpan(
-                                    style: TextStyle(fontWeight: FontWeight.bold),
-                                    children: [
-                                      WidgetSpan(
-                                        child: Icon(Icons.work, color: Colors.grey),
-                                      ),
-                                      TextSpan(text: '    ${state.user.occupation}'),
-                                    ],
-                                  ),
-                                ),
-                                SizedBox(height: margin/3),
-                                 Text.rich(
-                                  textAlign: TextAlign.left,
-                                  TextSpan(
-                                    style: TextStyle(fontWeight: FontWeight.bold),
-                                    children: [
-                                      WidgetSpan(
-                                        child: Icon(Icons.school, color: Colors.grey),
-                                      ),
-                                      TextSpan(text: '    ${state.user.school}'),
-                                    ],
-                                  ),
-                                ),
-
-                                Button(() {
-                                  context
-                                      .read<GroupBloc>()
-                                      .add(const SignOutGroup());
-
-                                  BlocProvider.of<AuthCubit>(context)
-                                      .signOut()
-                                      .then((ctx) => Navigator.of(context)
-                                          .pushNamedAndRemoveUntil(
-                                              SplashScreen.routeName,
-                                              (route) => false));
-                                }, "Sign Out"),
-
-                                SizedBox(height: margin/3),
-                                SizedBox(height: margin),
-                                SizedBox(height: margin),
-                                Container(
-                            // show image from url
-                            child: Image.network(state.user.profilePicture!,
-                                height: 300, width: 300),
-                            // Image.asset(state.user.profilePicture!),
-                          ),
-                              Container(
-                                height: 20,
-                                width: 300,
-                                )
-                              ],
-                            ),
-                          ),
-                        ],
+                      SizedBox(height: margin),
+                      ListTile(
+                        title: const Text('View Profile'),
+                        trailing: const Icon(Icons.arrow_forward),
+                        onTap: () {
+                          changeOption(1);
+                        },
                       ),
                       // ListTile(
                       //   title: const Text('Group Preferences'),

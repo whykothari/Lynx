@@ -5,7 +5,8 @@ import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/screens/auth/login/splash_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
-  const SettingsScreen({super.key});
+  final Function changeOption;
+  const SettingsScreen({super.key, required this.changeOption});
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +17,7 @@ class SettingsScreen extends StatelessWidget {
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => changeOption(0),
         ),
         backgroundColor: const Color(0xFFA89686),
         title: const Text(
@@ -112,13 +113,12 @@ class SettingsScreen extends StatelessWidget {
                 leading: const Icon(Icons.exit_to_app),
                 title: const Text("Logout"),
                 onTap: () {
-               
-                        context.read<GroupBloc>().add(const SignOutGroup());
+                  context.read<GroupBloc>().add(const SignOutGroup());
 
-                        BlocProvider.of<AuthCubit>(context).signOut().then(
-                            (ctx) => Navigator.of(context)
-                                .pushNamedAndRemoveUntil(
-                                    SplashScreen.routeName, (route) => false));},
+                  BlocProvider.of<AuthCubit>(context).signOut().then((ctx) =>
+                      Navigator.of(context).pushNamedAndRemoveUntil(
+                          SplashScreen.routeName, (route) => false));
+                },
               ),
             ),
             Card(
