@@ -27,6 +27,9 @@ class GroupChatScreen extends StatelessWidget {
           final user = profile.user.toChatUser();
 
           return chat_ui.Chat(
+            theme:const chat_ui.DefaultChatTheme(inputBackgroundColor: Color(0xFFA89686)
+            
+            ),
             // TODO: Convert our message to chat_ui_messages
             messages: state.chat.messages,
             // onAttachmentPressed: _handleAttachmentPressed,
@@ -62,3 +65,5 @@ class GroupChatScreen extends StatelessWidget {
     );
   }
 }
+
+
