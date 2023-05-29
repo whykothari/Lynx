@@ -48,7 +48,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
         .then((value) {
       if (value != null) {
         // Use copywith back to create_group.dart, find better way of appending to dynamic list
-        event.group.memberIds!.add(value);
+        event.group.members!.add(value);
       }
     });
     emit(CreateGroupLoaded(group: event.group));
@@ -66,7 +66,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
         if (value.groupId != null) {
           // TODO: Popup or throw some error, "User is already part of a group"
         } else {
-          event.group.memberIds!.add(value.id);
+          event.group.members!.add(value.userCard());
         }
       } else {
         // User does not exit -> create blank user and add to group
@@ -77,7 +77,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
         // as the ID for the user in the user database
         // ALTERNATIVE: Could just add groupID to this new user. Then when
         // he logs in, we check if that group still exists and add his ID
-        // the memberIDs. Makes sense because why add him when he has never
+        // the members. Makes sense because why add him when he has never
         // even logged in / made an acc?
       }
     });
@@ -114,18 +114,19 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
 
   // TODO: refactor to have event.user instead of event.userId?
   // Would eliminate costly database call where we are filtering
-  // for the userId amongst all groups in the memberIds array
+  // for the userId amongst all groups in the members array
   void _onLoadGroup(
     LoadGroup event,
     Emitter<GroupState> emit,
   ) async {
-    Group? group = await _databaseRepository.getGroupFromUserId(event.userId);
-    print("LOAD GROUP: ${group?.id}");
+    Group? group =
+        await _databaseRepository.getGroupFromUserId(event.user.groupId!).first;
+    print("LOAD GROUP: ${group.id}");
     if (group != null) {
       emit(HasActiveGroup(group: group));
     } else {
       emit(CreateGroupLoaded(
-          group: Group.empty.copyWith(memberIds: [event.userId])));
+          group: Group.empty.copyWith(members: [event.user.userCard()])));
     }
   }
 

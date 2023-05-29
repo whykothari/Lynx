@@ -8,7 +8,7 @@ class Group extends Equatable {
   final String? id;
   final String name;
   final String chatId;
-  final List<dynamic>? memberIds;
+  final List<dynamic>? members;
   final Location? location;
   final List<dynamic>? pictures;
   final List<dynamic>? interests;
@@ -25,7 +25,7 @@ class Group extends Equatable {
     this.id,
     required this.name,
     required this.chatId,
-    required this.memberIds,
+    required this.members,
     this.location,
     this.pictures,
     this.interests,
@@ -42,7 +42,7 @@ class Group extends Equatable {
     id: '',
     name: '',
     chatId: '',
-    memberIds: [],
+    members: [],
     location: Location.initialLocation,
     pictures: [],
     interests: [],
@@ -77,31 +77,34 @@ class Group extends Equatable {
       userDistancePreference = (data['distancePreference'] == null)
           ? userDistancePreference
           : data['distancePreference'];
-    }
 
-    Group group = Group(
-      id: snap.id,
-      name: snap['name'],
-      chatId: snap['chatId'],
-      memberIds: snap['memberIds'],
-      //location: data.toString().contains('location') ? snap['location'] : '',
-      //pictures: data.toString().contains('pictures') ? snap['pictures'] : '',
-      interests: dataAsStr.contains('interests') ? snap['interests'] : '',
-      genderPreference: groupGenderPreference,
-      ageRangePreference: userAgeRangePreference,
-      distancePreference: userDistancePreference,
-      swipeLeft: dataAsStr.contains('swipeLeft') ? snap['swipeLeft'] : [],
-      swipeRight: dataAsStr.contains('swipeRight') ? snap['swipeRight'] : [],
-      matches: dataAsStr.contains('matches') ? snap['matches'] : [],
-    );
-    return group;
+      Group group = Group(
+        id: snap.id,
+        name: snap['name'],
+        chatId: snap['chatId'],
+        members: snap['members'],
+        //location: data.toString().contains('location') ? snap['location'] : '',
+        //pictures: data.toString().contains('pictures') ? snap['pictures'] : '',
+        interests: dataAsStr.contains('interests') ? data['interests'] : '',
+        genderPreference: groupGenderPreference,
+        ageRangePreference: userAgeRangePreference,
+        distancePreference: userDistancePreference,
+        swipeLeft: dataAsStr.contains('swipeLeft') ? data['swipeLeft'] : [],
+        swipeRight: dataAsStr.contains('swipeRight') ? data['swipeRight'] : [],
+        matches: dataAsStr.contains('matches') ? data['matches'] : [],
+      );
+
+      return group;
+    } else {
+      return Group.empty;
+    }
   }
 
   Map<String, dynamic> toMap() {
     return {
       'name': name,
       'chatId': chatId,
-      'memberIds': memberIds,
+      'members': members,
       'location': location!.toMap(),
       'pictures': pictures,
       'interests': interests,
@@ -119,7 +122,7 @@ class Group extends Equatable {
     String? id,
     String? name,
     String? chatId,
-    List<dynamic>? memberIds,
+    List<dynamic>? members,
     Location? location,
     List<dynamic>? pictures,
     List<dynamic>? interests,
@@ -134,7 +137,7 @@ class Group extends Equatable {
       id: id ?? this.id,
       name: name ?? this.name,
       chatId: chatId ?? this.chatId,
-      memberIds: memberIds ?? this.memberIds,
+      members: members ?? this.members,
       location: location ?? this.location,
       pictures: pictures ?? this.pictures,
       interests: interests ?? this.interests,
@@ -154,7 +157,7 @@ class Group extends Equatable {
         id,
         name,
         chatId,
-        memberIds,
+        members,
         location,
         pictures,
         interests,
