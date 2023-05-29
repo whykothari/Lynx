@@ -146,6 +146,28 @@ class User extends Equatable {
     };
   }
 
+  Map<String, dynamic> userCard() {
+    return {
+      'id': id,
+      'name': name,
+      'age': age,
+      'sex': sex,
+      // 'location': location!.toMap(),
+      'location': location,
+      // 'hometown': hometown,
+      'school': school,
+      // 'sexualOrientation': sexualOrientation,
+      // 'occupation': occupation,
+      'profilePicture': profilePicture,
+      // 'additionalPictures': additionalPictures,
+      // 'interests': interests,
+      // 'genderPreference': genderPreference,
+      // 'ageRangePreference': ageRangePreference,
+      // 'distancePreference': distancePreference,
+      // 'groupId': groupId,
+    };
+  }
+
   chat_ui_types.User toChatUser() {
     return chat_ui_types.User(
       id: id!,

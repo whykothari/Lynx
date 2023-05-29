@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/blocs/group/group_bloc.dart' as group_bloc;
 import 'package:lynx/cubits/auth/auth_state.dart';
 
@@ -72,12 +73,14 @@ class _CreateGroupState extends State<CreateGroup> {
     // exists
     if (context.read<group_bloc.GroupBloc>().state
         is group_bloc.CreateGroupLoading) {
-      context.read<group_bloc.GroupBloc>().add(group_bloc.StartCreateGroup(
-              group: models.Group.empty.copyWith(memberIds: [
-            (BlocProvider.of<AuthCubit>(context).state as AuthLoggedInState)
-                .user
-                .uid
-          ])));
+      final profileState = BlocProvider.of<ProfileBloc>(context).state;
+      if (profileState is ProfileLoaded) {
+        context.read<group_bloc.GroupBloc>().add(group_bloc.StartCreateGroup(
+            group: models.Group.empty
+                .copyWith(members: [profileState.user.userCard()])));
+      } else {
+        return const Center(child: CircularProgressIndicator());
+      }
     }
 
     return Scaffold(

@@ -66,7 +66,7 @@ class DatabaseRepository {
     User? user;
     await _firebaseFirestore
         .collection('users')
-        .where('phoneNumber', isEqualTo: phoneNumber)
+        .where('phoneNumber', isEqualTo: "+1$phoneNumber")
         .get()
         .then((value) {
       if (value.docs.isNotEmpty) {
@@ -108,18 +108,12 @@ class DatabaseRepository {
         (snaps) => snaps.docs.map((doc) => Group.fromSnapshot(doc)).toList());
   }
 
-  Future<Group?> getGroupFromUserId(String userId) async {
-    Group? group;
-    await _firebaseFirestore
+  Stream<Group> getGroupFromUserId(String groupId) {
+    return _firebaseFirestore
         .collection('groups')
-        .where('memberIds', arrayContains: userId)
-        .get()
-        .then((value) {
-      if (value.docs.isNotEmpty) {
-        return group = Group.fromSnapshot(value.docs.first);
-      }
-    });
-    return group;
+        .doc(groupId)
+        .snapshots()
+        .map((snap) => Group.fromSnapshot(snap));
   }
 
   //Handling all chats
@@ -156,19 +150,20 @@ class DatabaseRepository {
     });
   }
 
-  // Handling all chats
+  // Handling all groups
   Future<List<String>> createGroup(Group group) async {
     // Create a document in the chat collection to store the messages.
     String chatId = await _firebaseFirestore.collection('chats').add({
-      'memberIds': group.memberIds,
+      'memberIds': group.members!.map((e) => e["id"]).toList(),
       'messages': [],
     }).then((value) => value.id);
     group = group.copyWith(chatId: chatId);
-
+    print(group);
     var addedGroup =
         await _firebaseFirestore.collection('groups').add(group.toMap());
-    for (String userId in group.memberIds!) {
-      await _firebaseFirestore.collection('users').doc(userId).update({
+    print(addedGroup);
+    for (Map<String, dynamic> user in group.members!) {
+      await _firebaseFirestore.collection('users').doc(user["id"]).update({
         'groupId': addedGroup.id
         //'groupIds': FieldValue.arrayUnion([addedGroup.id])
       });
@@ -189,7 +184,7 @@ class DatabaseRepository {
   Future<void> addMemberToGroup(
       User user, String groupId, String chatId) async {
     await _firebaseFirestore.collection('groups').doc(groupId).update({
-      'memberIds': FieldValue.arrayUnion([user.id])
+      'members': FieldValue.arrayUnion([user.userCard()])
     });
     await _firebaseFirestore.collection('users').doc(user.id).update({
       'groupIds': FieldValue.arrayUnion([groupId])
@@ -204,7 +199,7 @@ class DatabaseRepository {
   Future<void> removeMemberFromGroup(
       User user, String groupId, String chatId) async {
     await _firebaseFirestore.collection('groups').doc(groupId).update({
-      'memberIds': FieldValue.arrayRemove([user.id])
+      'members': FieldValue.arrayRemove([user.userCard()])
     });
     await _firebaseFirestore.collection('users').doc(user.id).update({
       'groupIds': FieldValue.arrayRemove([groupId])
@@ -224,8 +219,8 @@ class DatabaseRepository {
   }*/
 
   Future<void> deleteGroup(Group group) async {
-    for (String userId in group.memberIds!) {
-      await _firebaseFirestore.collection('users').doc(userId).update({
+    for (Map<String, dynamic> user in group.members!) {
+      await _firebaseFirestore.collection('users').doc(user["id"]).update({
         // Null or empty string
         'groupId': null,
       });
@@ -297,7 +292,8 @@ class DatabaseRepository {
     // Create a document in the chat collection to store the messages.
     String chatId = await _firebaseFirestore.collection('chats').add({
       // Union of member ids from group and matchGroup
-      'memberIds': group.memberIds! + matchGroup.memberIds!,
+      'memberIds': group.members!.map((e) => e["id"]).toList() +
+          matchGroup.members!.map((e) => e["id"]).toList(),
       'messages': [],
     }).then((value) => value.id);
 

@@ -81,11 +81,11 @@ class SignOutGroup extends GroupEvent {
 }
 
 class LoadGroup extends GroupEvent {
-  final String userId;
+  final User user;
   const LoadGroup({
-    required this.userId,
+    required this.user,
   });
 
   @override
-  List<Object> get props => [userId];
+  List<Object> get props => [user];
 }

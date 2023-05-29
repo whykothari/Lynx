@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/group/group_bloc.dart';
-import 'package:lynx/cubits/auth/auth_cubit.dart';
-import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/repositories/repositories.dart';
 
 import 'package:lynx/screens/groups/current_group/edit_group.dart';
@@ -33,11 +31,10 @@ class GroupsScreen extends StatelessWidget {
     // Emitting CreateGroupLoading from sign out action
     // Only create/load group if we have not done so yet
     if (context.read<GroupBloc>().state is CreateGroupLoading) {
-      context.read<GroupBloc>().add(LoadGroup(
-          userId:
-              (BlocProvider.of<AuthCubit>(context).state as AuthLoggedInState)
-                  .user
-                  .uid));
+      final profileState = BlocProvider.of<ProfileBloc>(context).state;
+      if (profileState is ProfileLoaded) {
+        context.read<GroupBloc>().add(LoadGroup(user: profileState.user));
+      }
     }
 
     return BlocBuilder<GroupBloc, GroupState>(builder: (context, state) {

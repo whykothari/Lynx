@@ -27,7 +27,6 @@ class GroupChatScreen extends StatelessWidget {
           final user = profile.user.toChatUser();
 
           return chat_ui.Chat(
-            // TODO: Convert our message to chat_ui_messages
             messages: state.chat.messages,
             // onAttachmentPressed: _handleAttachmentPressed,
             // onPreviewDataFetched: _handlePreviewDataFetched,
