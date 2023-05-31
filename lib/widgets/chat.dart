@@ -21,7 +21,7 @@ return chat_ui.Chat(
             
             ),
             // TODO: Convert our message to chat_ui_messages
-            messages:[state.chat.messages], 
+            messages:state.chat.messages, 
             // onAttachmentPressed: _handleAttachmentPressed,
             // onPreviewDataFetched: _handlePreviewDataFetched,
             onSendPressed: (chat_ui_types.PartialText message) =>
