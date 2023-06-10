@@ -54,6 +54,8 @@ dependencies:
   flutter_chat_types: ^3.6.0
   rxdart: ^0.27.7
   flip_card: ^0.7.0
+  flutter_swipable: ^1.2.1
+  swipe_widget: ^0.0.2+1
 
 dev_dependencies:
   flutter_test:
