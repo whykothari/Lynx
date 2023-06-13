@@ -50,17 +50,15 @@ class HomeScreen extends StatefulWidget {
         backgroundColor: const Color(0xFFA89686),
         elevation: 0,
       ),
-      body: SafeArea(child: Container(height: 900,
-      width: 900,
+      body: SafeArea(
       child: Stack(children: [
         GroupSquares(),
         GroupSquares(),
         GroupSquares()
       ]
+      ),
       )
-      )
-      )
-         );
+      );
   }
 }
       // SafeArea(

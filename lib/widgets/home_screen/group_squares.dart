@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flip_card/flip_card.dart';
 import 'package:flutter/material.dart';
 import 'package:swipe_widget/swipe_widget.dart';
@@ -21,7 +23,7 @@ class GroupSquares extends StatelessWidget {
                  FlipCard(
           direction: FlipDirection.HORIZONTAL,
           side: CardSide.FRONT,
-          speed: 1000,
+          speed: 10,
           onFlipDone: (status) {
             print(status);
           },
@@ -64,7 +66,7 @@ class GroupSquares extends StatelessWidget {
                   FlipCard(
           direction: FlipDirection.HORIZONTAL,
           side: CardSide.FRONT,
-          speed: 1000,
+          speed: 10,
           onFlipDone: (status) {
             print(status);
           },
@@ -112,7 +114,7 @@ class GroupSquares extends StatelessWidget {
                  FlipCard(
           direction: FlipDirection.HORIZONTAL,
           side: CardSide.FRONT,
-          speed: 1000,
+          speed: 10,
           onFlipDone: (status) {
             print(status);
           },
@@ -155,7 +157,7 @@ class GroupSquares extends StatelessWidget {
                   FlipCard(
           direction: FlipDirection.HORIZONTAL,
           side: CardSide.FRONT,
-          speed: 1000,
+          speed: 10,
           onFlipDone: (status) {
             print(status);
           },
@@ -214,36 +216,33 @@ class GroupSquares extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  IconButton(
-                    onPressed: () {},
-                    icon: const Icon(
-                      Icons.close,
-                      color: Colors.red,
-                    )
-                    ),
                   Text("      Activity_Tags      ",
                   style: TextStyle(color: Colors.black.withOpacity(1.0))
                   ),
-                  IconButton(
-                    onPressed: () {},
-                    icon: const Icon(
-                      Icons.notifications,
-                      color: Colors.green,
-                    )
-                    ),
                 ],
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   IconButton(
-                    icon: const Icon(Icons.arrow_back, color: Colors.black),
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
+                    iconSize: 48.0,
+                    onPressed: () {},
+                    icon: const Icon(
+                      Icons.close,
+                      color: Colors.red,
+                    )
+                    ),
+                  SizedBox(width: 80,
+                  height: 100,),
+
                   IconButton(
-                    icon: const Icon(Icons.arrow_forward, color: Colors.black),
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
+                    iconSize: 48.0,
+                    onPressed: () {},
+                    icon: const Icon(
+                      Icons.notifications,
+                      color: Colors.green,
+                    )
+                    ),
                 ],
               ),
               
