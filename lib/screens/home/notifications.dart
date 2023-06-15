@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:lynx/widgets/custom_friend_notification.dart';
-import 'package:lynx/widgets/group_invite_notification.dart';
-import 'package:lynx/widgets/ping_notification.dart';
+import 'package:lynx/widgets/notifications/custom_friend_notification.dart';
+import 'package:lynx/widgets/notifications/group_invite_notification.dart';
+import 'package:lynx/widgets/notifications/ping_notification.dart';
 
 class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});

@@ -121,7 +121,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
   ) async {
     Group? group =
         await _databaseRepository.getGroup(event.user.groupId!).first;
-    print("LOAD GROUP: ${group.id}");
+    print("LOAD GROUP: ${event.user.groupId}");
     if (group != null) {
       emit(HasActiveGroup(group: group));
     } else {
