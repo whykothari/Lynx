@@ -6,8 +6,8 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
 
-import '../../models/models.dart';
-import '../../repositories/repositories.dart';
+import 'package:lynx/models/models.dart';
+import 'package:lynx/repositories/repositories.dart';
 
 part 'profile_event.dart';
 part 'profile_state.dart';

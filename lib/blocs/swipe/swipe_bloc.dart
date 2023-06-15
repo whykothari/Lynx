@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
+import 'package:lynx/blocs/blocs.dart';
 import '/models/models.dart';
 import '/repositories/repositories.dart';
 
@@ -10,103 +11,99 @@ part 'swipe_event.dart';
 part 'swipe_state.dart';
 
 class SwipeBloc extends Bloc<SwipeEvent, SwipeState> {
-  // final AuthBloc _authBloc;
+  final GroupBloc _groupBloc;
   final DatabaseRepository _databaseRepository;
-  StreamSubscription? _authSubscription;
 
   SwipeBloc({
-    // required AuthBloc authBloc,
+    required GroupBloc groupBloc,
     required DatabaseRepository databaseRepository,
-  })  :
-        // _authBloc = authBloc,
+  })  : _groupBloc = groupBloc,
         _databaseRepository = databaseRepository,
         super(SwipeLoading()) {
-    on<LoadUsers>(_onLoadUsers);
+    on<LoadGroups>(_onLoadGroups);
     on<UpdateHome>(_onUpdateHome);
     on<SwipeLeft>(_onSwipeLeft);
     on<SwipeRight>(_onSwipeRight);
-
-    // _authSubscription = _authBloc.stream.listen((state) {
-    //   if (state.status == AuthStatus.authenticated) {
-    //     print('Auth Subscription: Loading Users');
-    //     add(LoadUsers());
-    //   }
-    // });
+    add(LoadGroups());
   }
 
-  void _onLoadUsers(
-    LoadUsers event,
+  void _onLoadGroups(
+    LoadGroups event,
     Emitter<SwipeState> emit,
   ) {
-    // if (_authBloc.state.user != null) {
-    //   User currentUser = _authBloc.state.user!;
-    //   _databaseRepository.getGroupsToSwipe(event.props.group).listen((users) {
-    //     print('Loading users: $users');
-    //     add(UpdateHome(users: users));
-    //   });
-    // }
+    if (_groupBloc.state is HasActiveGroup) {
+      Group currentGroup = _groupBloc.state.props[0] as Group;
+      _databaseRepository.getGroupsToSwipe(currentGroup).listen((groups) {
+        print('Loading groups: $groups');
+        add(UpdateHome(groups: groups));
+      });
+    } else {
+      emit(SwipeError());
+    }
   }
 
   void _onUpdateHome(
     UpdateHome event,
     Emitter<SwipeState> emit,
   ) {
-    // print('Updating Home');
-    // if (event.users!.isNotEmpty) {
-    //   emit(SwipeLoaded(users: event.users!));
-    // } else {
-    //   emit(SwipeError());
-    // }
+    print('Updating Home');
+    if (event.groups!.isNotEmpty) {
+      emit(SwipeLoaded(groups: event.groups!));
+    } else {
+      emit(SwipeError());
+    }
   }
 
   void _onSwipeLeft(
     SwipeLeft event,
     Emitter<SwipeState> emit,
   ) {
-    // if (state is SwipeLoaded) {
-    //   final state = this.state as SwipeLoaded;
+    if (state is SwipeLoaded) {
+      final state = this.state as SwipeLoaded;
 
-    //   List<User> users = List.from(state.users)..remove(event.user);
+      List<Group> groups = List.from(state.groups)..remove(event.group);
 
-    //   _databaseRepository.updateUserSwipe(
-    //     _authBloc.state.authUser!.uid,
-    //     event.user.id!,
-    //     false,
-    //   );
+      _databaseRepository.updateGroupSwipe(
+        (_groupBloc.state.props[0] as Group).id!,
+        event.group.id!,
+        false,
+      );
 
-    //   if (users.isNotEmpty) {
-    //     emit(SwipeLoaded(users: users));
-    //   } else {
-    //     emit(SwipeError());
-    //   }
-    // }
+      if (groups.isNotEmpty) {
+        emit(SwipeLoaded(groups: groups));
+      } else {
+        emit(SwipeError());
+      }
+    }
   }
 
   void _onSwipeRight(
     SwipeRight event,
     Emitter<SwipeState> emit,
   ) async {
-    // final state = this.state as SwipeLoaded;
-    // String userId = _authBloc.state.authUser!.uid;
-    // List<User> users = List.from(state.users)..remove(event.user);
+    if (state is SwipeLoaded) {
+      final state = this.state as SwipeLoaded;
+      Group group = _groupBloc.state.props[0] as Group;
+      List<Group> groups = List.from(state.groups)..remove(event.group);
 
-    // _databaseRepository.updateUserSwipe(
-    //   userId,
-    //   event.user.id!,
-    //   true,
-    // );
+      _databaseRepository.updateGroupSwipe(
+        (_groupBloc.state.props[0] as Group).id!,
+        event.group.id!,
+        true,
+      );
 
-    // if (event.user.swipeRight!.contains(userId)) {
-    //   await _databaseRepository.updateUserMatch(
-    //     userId,
-    //     event.user.id!,
-    //   );
-    //   emit(SwipeMatched(user: event.user));
-    // } else if (users.isNotEmpty) {
-    //   emit(SwipeLoaded(users: users));
-    // } else {
-    //   emit(SwipeError());
-    // }
+      if (event.group.swipeRight!.contains(group.id!)) {
+        await _databaseRepository.updateGroupMatch(
+          group,
+          event.group,
+        );
+        emit(SwipeMatched(group: event.group));
+      } else if (groups.isNotEmpty) {
+        emit(SwipeLoaded(groups: groups));
+      } else {
+        emit(SwipeError());
+      }
+    }
   }
 
   // @override

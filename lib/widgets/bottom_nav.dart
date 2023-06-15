@@ -68,7 +68,13 @@ class _BottomNavState extends State<BottomNav> {
                                 as AuthLoggedInState)
                             .user
                             .uid),
-                  ))
+                  )),
+        BlocProvider<SwipeBloc>(
+          create: (context) => SwipeBloc(
+            groupBloc: BlocProvider.of<GroupBloc>(context),
+            databaseRepository: context.read<DatabaseRepository>(),
+          )..add(LoadGroups()),
+        )
       ],
       child: Scaffold(
         body: tabs.elementAt(_selectedIndex),
