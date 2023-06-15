@@ -95,27 +95,6 @@ class DatabaseRepository {
     });
   }
 
-  Stream<Group> getGroup(String groupId) {
-    return _firebaseFirestore
-        .collection('groups')
-        .doc(groupId)
-        .snapshots()
-        .map((snap) => Group.fromSnapshot(snap));
-  }
-
-  Stream<List<Group>> getGroups(Group group) {
-    return _firebaseFirestore.collection('groups').snapshots().map(
-        (snaps) => snaps.docs.map((doc) => Group.fromSnapshot(doc)).toList());
-  }
-
-  Stream<Group> getGroupFromUserId(String groupId) {
-    return _firebaseFirestore
-        .collection('groups')
-        .doc(groupId)
-        .snapshots()
-        .map((snap) => Group.fromSnapshot(snap));
-  }
-
   //Handling all chats
   Stream<Chat> getChat(String chatId) {
     return _firebaseFirestore
@@ -151,6 +130,19 @@ class DatabaseRepository {
   }
 
   // Handling all groups
+  Stream<Group> getGroup(String groupId) {
+    return _firebaseFirestore
+        .collection('groups')
+        .doc(groupId)
+        .snapshots()
+        .map((snap) => Group.fromSnapshot(snap));
+  }
+
+  Stream<List<Group>> getGroups(Group group) {
+    return _firebaseFirestore.collection('groups').snapshots().map(
+        (snaps) => snaps.docs.map((doc) => Group.fromSnapshot(doc)).toList());
+  }
+
   Future<List<String>> createGroup(Group group) async {
     // Create a document in the chat collection to store the messages.
     String chatId = await _firebaseFirestore.collection('chats').add({
@@ -189,10 +181,9 @@ class DatabaseRepository {
     await _firebaseFirestore.collection('users').doc(user.id).update({
       'groupIds': FieldValue.arrayUnion([groupId])
     });
-
     // Update the chat document
     await _firebaseFirestore.collection('chats').doc(chatId).update({
-      'memberId': FieldValue.arrayRemove([user.id])
+      'memberId': FieldValue.arrayUnion([user.id])
     });
   }
 
@@ -204,7 +195,6 @@ class DatabaseRepository {
     await _firebaseFirestore.collection('users').doc(user.id).update({
       'groupIds': FieldValue.arrayRemove([groupId])
     });
-
     // Update the chat document
     await _firebaseFirestore.collection('chats').doc(chatId).update({
       'groupId': FieldValue.arrayRemove([user.id])
@@ -221,12 +211,9 @@ class DatabaseRepository {
   Future<void> deleteGroup(Group group) async {
     for (Map<String, dynamic> user in group.members!) {
       await _firebaseFirestore.collection('users').doc(user["id"]).update({
-        // Null or empty string
         'groupId': null,
       });
     }
-    print(group.id);
-    print(group.chatId);
     // Delete the chat document
     await _firebaseFirestore.collection('chats').doc(group.chatId).delete();
     // Delete the group document
@@ -317,6 +304,15 @@ class DatabaseRepository {
     });
   }
 
+  Stream<List<Map<String, dynamic>>> getMatches(String groupId) {
+    // Get all groups chats the group has matched with.
+    return _firebaseFirestore
+        .collection('groups')
+        .doc(groupId)
+        .snapshots()
+        .map((doc) => doc['matches']);
+  }
+
   Future<void> deleteMatch(
       String chatId, String groupId, String matchGroupId) async {
     // Remove the match from the user document
@@ -325,14 +321,12 @@ class DatabaseRepository {
         {'matchId': matchGroupId, 'chatId': chatId}
       ])
     });
-
     // Remove the match from the user document
     await _firebaseFirestore.collection('users').doc(matchGroupId).update({
       'matches': FieldValue.arrayRemove([
         {'matchId': groupId, 'chatId': chatId}
       ])
     });
-
     // Delete the chat document
     await _firebaseFirestore.collection('chats').doc(chatId).delete();
   }

@@ -12,7 +12,7 @@ class SwipeLoading extends SwipeState {}
 class SwipeLoaded extends SwipeState {
   final List<Group> groups;
 
-  SwipeLoaded({
+  const SwipeLoaded({
     required this.groups,
   });
 
@@ -23,7 +23,7 @@ class SwipeLoaded extends SwipeState {
 class SwipeMatched extends SwipeState {
   final Group group;
 
-  SwipeMatched({
+  const SwipeMatched({
     required this.group,
   });
 

@@ -89,9 +89,15 @@ class Group extends Equatable {
         genderPreference: groupGenderPreference,
         ageRangePreference: userAgeRangePreference,
         distancePreference: userDistancePreference,
-        swipeLeft: dataAsStr.contains('swipeLeft') ? data['swipeLeft'] : [],
-        swipeRight: dataAsStr.contains('swipeRight') ? data['swipeRight'] : [],
-        matches: dataAsStr.contains('matches') ? data['matches'] : [],
+        swipeLeft: (snap['swipeLeft'] as List)
+            .map((swipeLeft) => swipeLeft as String)
+            .toList(),
+        swipeRight: (snap['swipeRight'] as List)
+            .map((swipeRight) => swipeRight as String)
+            .toList(),
+        matches: (snap['matches'] as List)
+            .map((match) => match as Map<String, dynamic>)
+            .toList(),
       );
 
       return group;

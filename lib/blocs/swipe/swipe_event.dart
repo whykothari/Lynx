@@ -7,7 +7,7 @@ abstract class SwipeEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-class LoadUsers extends SwipeEvent {}
+class LoadGroups extends SwipeEvent {}
 
 class UpdateHome extends SwipeEvent {
   final List<Group>? groups;
