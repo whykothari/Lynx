@@ -65,7 +65,3 @@ class ChatsScreen extends StatelessWidget {
     );
   }
 }
-
-
-
- 

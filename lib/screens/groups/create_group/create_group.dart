@@ -73,14 +73,10 @@ class _CreateGroupState extends State<CreateGroup> {
     // exists
     if (context.read<group_bloc.GroupBloc>().state
         is group_bloc.CreateGroupLoading) {
-      final profileState = BlocProvider.of<ProfileBloc>(context).state;
-      if (profileState is ProfileLoaded) {
-        context.read<group_bloc.GroupBloc>().add(group_bloc.StartCreateGroup(
-            group: models.Group.empty
-                .copyWith(members: [profileState.user.userCard()])));
-      } else {
-        return const Center(child: CircularProgressIndicator());
-      }
+      context.read<group_bloc.GroupBloc>().add(group_bloc.StartCreateGroup(
+              group: models.Group.empty.copyWith(members: [
+            BlocProvider.of<AuthBloc>(context).state.user!.userCard()
+          ])));
     }
 
     return Scaffold(

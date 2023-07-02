@@ -13,6 +13,7 @@ part 'swipe_state.dart';
 class SwipeBloc extends Bloc<SwipeEvent, SwipeState> {
   final GroupBloc _groupBloc;
   final DatabaseRepository _databaseRepository;
+  StreamSubscription? _groupSubscription;
 
   SwipeBloc({
     required GroupBloc groupBloc,
@@ -24,7 +25,12 @@ class SwipeBloc extends Bloc<SwipeEvent, SwipeState> {
     on<UpdateHome>(_onUpdateHome);
     on<SwipeLeft>(_onSwipeLeft);
     on<SwipeRight>(_onSwipeRight);
-    add(LoadGroups());
+
+    _groupSubscription = _groupBloc.stream.listen((state) {
+      if (state is HasActiveGroup) {
+        add(LoadGroups());
+      }
+    });
   }
 
   void _onLoadGroups(
@@ -32,13 +38,11 @@ class SwipeBloc extends Bloc<SwipeEvent, SwipeState> {
     Emitter<SwipeState> emit,
   ) {
     if (_groupBloc.state is HasActiveGroup) {
-      Group currentGroup = _groupBloc.state.props[0] as Group;
+      Group currentGroup = (_groupBloc.state as HasActiveGroup).group;
       _databaseRepository.getGroupsToSwipe(currentGroup).listen((groups) {
         print('Loading groups: $groups');
         add(UpdateHome(groups: groups));
       });
-    } else {
-      emit(SwipeError());
     }
   }
 
@@ -64,7 +68,7 @@ class SwipeBloc extends Bloc<SwipeEvent, SwipeState> {
       List<Group> groups = List.from(state.groups)..remove(event.group);
 
       _databaseRepository.updateGroupSwipe(
-        (_groupBloc.state.props[0] as Group).id!,
+        ((_groupBloc.state as HasActiveGroup).group).id!,
         event.group.id!,
         false,
       );
@@ -83,11 +87,11 @@ class SwipeBloc extends Bloc<SwipeEvent, SwipeState> {
   ) async {
     if (state is SwipeLoaded) {
       final state = this.state as SwipeLoaded;
-      Group group = _groupBloc.state.props[0] as Group;
+      Group group = (_groupBloc.state as HasActiveGroup).group;
       List<Group> groups = List.from(state.groups)..remove(event.group);
 
       _databaseRepository.updateGroupSwipe(
-        (_groupBloc.state.props[0] as Group).id!,
+        (group).id!,
         event.group.id!,
         true,
       );
@@ -106,9 +110,9 @@ class SwipeBloc extends Bloc<SwipeEvent, SwipeState> {
     }
   }
 
-  // @override
-  // Future<void> close() async {
-  //   _authSubscription?.cancel();
-  //   super.close();
-  // }
+  @override
+  Future<void> close() async {
+    _groupSubscription?.cancel();
+    super.close();
+  }
 }

@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:lynx/blocs/auth/auth_bloc.dart';
 import 'package:lynx/models/models.dart';
 import 'package:lynx/repositories/repositories.dart';
 
@@ -7,11 +10,15 @@ part 'group_event.dart';
 part 'group_state.dart';
 
 class GroupBloc extends Bloc<GroupEvent, GroupState> {
+  final AuthBloc _authBloc;
   final DatabaseRepository _databaseRepository;
+  StreamSubscription? _authSubscription;
 
   GroupBloc({
+    required AuthBloc authBloc,
     required DatabaseRepository databaseRepository,
-  })  : _databaseRepository = databaseRepository,
+  })  : _authBloc = authBloc,
+        _databaseRepository = databaseRepository,
         super(CreateGroupLoading()) {
     on<SignOutGroup>(_onSignOutGroup);
     on<LoadGroup>(_onLoadGroup);
@@ -22,6 +29,13 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     on<CreateGroup>(_onCreateGroup);
     on<UpdateGroup>(_onUpdateGroup);
     on<DeleteGroup>(_onDeleteGroup);
+
+    _authSubscription = _authBloc.stream.listen((state) {
+      print("Group bloc: ${state.user}");
+      if (state.user is AuthUserChanged && state.user != null) {
+        add(LoadGroup(user: state.user!));
+      }
+    });
   }
 
   void _onStartCreateGroup(

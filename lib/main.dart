@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:lynx/blocs/register/register_bloc.dart';
+import 'package:lynx/screens/auth/login/splash_screen.dart';
 
+import 'blocs/blocs.dart';
 import 'config/app_router.dart';
+import 'cubits/auth/auth_cubit.dart';
 import 'firebase_options.dart';
 import 'repositories/repositories.dart';
-import 'cubits/auth/auth_cubit.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,14 +17,9 @@ void main() async {
   runApp(const LynxApp());
 }
 
-class LynxApp extends StatefulWidget {
-  const LynxApp({Key? key}) : super(key: key);
+class LynxApp extends StatelessWidget {
+  const LynxApp({super.key});
 
-  @override
-  State<LynxApp> createState() => _LynxAppState();
-}
-
-class _LynxAppState extends State<LynxApp> {
   @override
   Widget build(BuildContext context) {
     return MultiRepositoryProvider(
@@ -37,27 +33,24 @@ class _LynxAppState extends State<LynxApp> {
         RepositoryProvider(
           create: (_) => StorageRepository(),
         ),
-        RepositoryProvider(
-          create: (_) => LocationRepository(),
-        ),
+        // RepositoryProvider(
+        //   create: (_) => LocationRepository(),
+        // ),
       ],
       child: MultiBlocProvider(
         providers: [
-          // BlocProvider(
-          //     create: (context) => AuthBloc(
-          //           authRepository: context.read<AuthRepository>(),
-          //         )),
           BlocProvider(
             create: (context) => AuthCubit(
               authRepository: context.read<AuthRepository>(),
               databaseRepository: context.read<DatabaseRepository>(),
-            )..checkIfUserRegistered(),
+            ),
           ),
-          // TODO: Possibly put further down in the tree.
           BlocProvider(
-              create: (context) => RegisterBloc(
-                  databaseRepository: context.read<DatabaseRepository>(),
-                  storageRepository: context.read<StorageRepository>())),
+            create: (context) => AuthBloc(
+              authRepository: context.read<AuthRepository>(),
+              databaseRepository: context.read<DatabaseRepository>(),
+            ),
+          ),
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
@@ -66,6 +59,7 @@ class _LynxAppState extends State<LynxApp> {
             primarySwatch: Colors.blue,
           ),
           onGenerateRoute: AppRouter.onGenerateRoute,
+          initialRoute: SplashScreen.routeName,
         ),
       ),
     );

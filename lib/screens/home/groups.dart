@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lynx/blocs/group/group_bloc.dart';
 import 'package:lynx/repositories/repositories.dart';
 
 import 'package:lynx/screens/groups/current_group/edit_group.dart';
@@ -10,16 +9,21 @@ import 'package:lynx/screens/groups/create_group/create_group.dart'
 
 import '../../blocs/blocs.dart';
 
-class GroupsScreen extends StatelessWidget {
+class GroupsScreen extends StatefulWidget {
   const GroupsScreen({super.key});
 
   static const String routeName = '/groups';
 
-  static Route route() => MaterialPageRoute(
-        settings: const RouteSettings(name: routeName),
-        builder: (context) => const GroupsScreen(),
-      );
+  static Widget groupScreen() {
+    return const GroupsScreen();
+  }
 
+  @override
+  State<GroupsScreen> createState() => _GroupsScreenState();
+}
+
+class _GroupsScreenState extends State<GroupsScreen> {
+  // static Route route() => MaterialPageRoute(
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
@@ -30,15 +34,15 @@ class GroupsScreen extends StatelessWidget {
     // Respective groups must be displayed. Currently handling this by
     // Emitting CreateGroupLoading from sign out action
     // Only create/load group if we have not done so yet
-    if (context.read<GroupBloc>().state is CreateGroupLoading) {
-      final profileState = BlocProvider.of<ProfileBloc>(context).state;
-      if (profileState is ProfileLoaded) {
-        context.read<GroupBloc>().add(LoadGroup(user: profileState.user));
-      }
-    }
+    // if (BlocProvider.of<GroupBloc>(context).state is CreateGroupLoading) {
+    //   final profileState = BlocProvider.of<ProfileBloc>(context).state;
+    //   if (profileState is ProfileLoaded) {
+    //     context.read<GroupBloc>().add(LoadGroup(user: profileState.user));
+    //   }
+    // }
 
     return BlocBuilder<GroupBloc, GroupState>(builder: (context, state) {
-      print(state);
+      // print(state);
       return state is HasActiveGroup
           ? DefaultTabController(
               length: 2,

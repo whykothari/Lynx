@@ -32,16 +32,10 @@ class AppRouter {
         return RegisterOccupation.route();
       case RegisterSchool.routeName:
         return RegisterSchool.route();
-      case HomeScreen.routeName:
-        return HomeScreen.route();
       case ChatsScreen.routeName:
         return ChatsScreen.route();
-      case GroupsScreen.routeName:
-        return GroupsScreen.route();
       case NotificationsScreen.routeName:
         return NotificationsScreen.route();
-      case ProfileScreen.routeName:
-        return ProfileScreen.route();
       case CreateGroup.routeName:
         return CreateGroup.route();
       case Activities.routeName:

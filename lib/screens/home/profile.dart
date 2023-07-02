@@ -2,20 +2,23 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:lynx/blocs/profile/profile_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
-import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/widgets/profile/settings.dart';
 import 'package:lynx/widgets/profile/show_profile.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
-  static const String routeName = '/user';
-  static Route route() => MaterialPageRoute(
-        settings: const RouteSettings(name: routeName),
-        builder: (context) {
-          print(BlocProvider.of<AuthCubit>(context).state);
-          return const ProfileScreen();
-        },
-      );
+
+  static Widget profileScreen() {
+    return ProfileScreen();
+  }
+
+  // static Route route() => MaterialPageRoute(
+  //       settings: const RouteSettings(name: routeName),
+  //       builder: (context) {
+  //         print(BlocProvider.of<AuthCubit>(context).state);
+  //         return const ProfileScreen();
+  //       },
+  //     );
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();

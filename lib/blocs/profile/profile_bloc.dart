@@ -9,27 +9,30 @@ import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/models/models.dart';
 import 'package:lynx/repositories/repositories.dart';
 
+import '../auth/auth_bloc.dart';
+
 part 'profile_event.dart';
 part 'profile_state.dart';
 
 class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
-  final AuthCubit _authCubit;
+  final AuthBloc _authBloc;
   final DatabaseRepository _databaseRepository;
   StreamSubscription? _authSubscription;
 
   ProfileBloc({
-    required AuthCubit authCubit,
+    required AuthBloc authBloc,
     required DatabaseRepository databaseRepository,
-  })  : _authCubit = authCubit,
+  })  : _authBloc = authBloc,
         _databaseRepository = databaseRepository,
         super(ProfileLoading()) {
     on<LoadProfile>(_onLoadProfile);
     on<EditProfile>(_onEditProfile);
     on<SaveProfile>(_onSaveProfile);
     on<UpdateUserProfile>(_onUpdateUserProfile);
-    _authSubscription = _authCubit.stream.listen((state) {
-      if (state is AuthLoggedInState) {
-        add(LoadProfile(userId: state.user.uid));
+
+    _authSubscription = _authBloc.stream.listen((state) {
+      if (state is AuthUserChanged && state.user != null) {
+        add(LoadProfile(userId: state.authUser!.uid));
       }
     });
   }
@@ -38,16 +41,14 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     LoadProfile event,
     Emitter<ProfileState> emit,
   ) async {
-    print("1${event.userId}");
     User user = await _databaseRepository.getUser(event.userId).first;
-    print("1$user");
     emit(ProfileLoaded(user: user));
   }
 
   void _onEditProfile(
     EditProfile event,
     Emitter<ProfileState> emit,
-  ) async {
+  ) {
     if (state is ProfileLoaded) {
       emit(
         ProfileLoaded(
@@ -62,7 +63,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   void _onSaveProfile(
     SaveProfile event,
     Emitter<ProfileState> emit,
-  ) async {
+  ) {
     if (state is ProfileLoaded) {
       _databaseRepository.updateUser((state as ProfileLoaded).user);
       emit(

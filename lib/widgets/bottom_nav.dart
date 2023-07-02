@@ -17,10 +17,10 @@ class BottomNav extends StatefulWidget {
     return MaterialPageRoute(
       settings: const RouteSettings(name: routeName),
       builder: (context) {
-        print(BlocProvider.of<AuthCubit>(context).state);
-
-        return BlocProvider.of<AuthCubit>(context).state is AuthLoggedOutState
-            ? const SplashScreen()
+        // print(BlocProvider.of<AuthBloc>(context).state);
+        return BlocProvider.of<AuthBloc>(context).state.status ==
+                AuthStatus.unauthenticated
+            ? SplashScreen()
             : BlocProvider.of<AuthCubit>(context).state
                     is AuthNewUserRegistrationState
                 ? const RegisterName()
@@ -34,14 +34,14 @@ class BottomNav extends StatefulWidget {
 }
 
 class _BottomNavState extends State<BottomNav> {
-  int _selectedIndex = 0;
+  int _selectedIndex = 3;
 
-  static const List<Widget> tabs = <Widget>[
-    HomeScreen(),
-    NotificationsScreen(),
+  static List<Widget> tabs = <Widget>[
+    HomeScreen.homeScreen(),
+    const NotificationsScreen(),
     // ChatsScreen(),
-    GroupsScreen(),
-    ProfileScreen(),
+    GroupsScreen.groupScreen(),
+    ProfileScreen.profileScreen(),
   ];
 
   void _onItemTapped(int index) {
@@ -54,27 +54,19 @@ class _BottomNavState extends State<BottomNav> {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<GroupBloc>(
-            create: (context) => GroupBloc(
-                  databaseRepository: context.read<DatabaseRepository>(),
-                )),
         BlocProvider<ProfileBloc>(
-            create: (context) => ProfileBloc(
-                  authCubit: BlocProvider.of<AuthCubit>(context),
-                  databaseRepository: context.read<DatabaseRepository>(),
-                )..add(
-                    LoadProfile(
-                        userId: (BlocProvider.of<AuthCubit>(context).state
-                                as AuthLoggedInState)
-                            .user
-                            .uid),
-                  )),
-        BlocProvider<SwipeBloc>(
-          create: (context) => SwipeBloc(
-            groupBloc: BlocProvider.of<GroupBloc>(context),
+          create: (context) => ProfileBloc(
+            authBloc: context.read<AuthBloc>(),
             databaseRepository: context.read<DatabaseRepository>(),
-          )..add(LoadGroups()),
-        )
+          )..add(LoadProfile(
+              userId: context.read<AuthBloc>().state.authUser!.uid)),
+        ),
+        BlocProvider<GroupBloc>(
+          create: (context) => GroupBloc(
+            authBloc: context.read<AuthBloc>(),
+            databaseRepository: context.read<DatabaseRepository>(),
+          )..add(LoadGroup(user: context.read<AuthBloc>().state.user!)),
+        ),
       ],
       child: Scaffold(
         body: tabs.elementAt(_selectedIndex),
@@ -89,9 +81,9 @@ class _BottomNavState extends State<BottomNav> {
               label: 'Ping',
             ),
             // BottomNavigationBarItem(
-            //  icon: Icon(Icons.chat),
-            //  label: 'Chats',
-            //),
+            //   icon: Icon(Icons.chat),
+            //   label: 'Chats',
+            // ),
             BottomNavigationBarItem(
               icon: Icon(Icons.group),
               label: 'Groups',

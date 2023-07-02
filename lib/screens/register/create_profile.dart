@@ -20,7 +20,7 @@ class CreateProfile extends StatefulWidget {
     return MaterialPageRoute(
         settings: const RouteSettings(name: routeName),
         builder: (context) {
-          print(BlocProvider.of<AuthCubit>(context).state);
+          // print(BlocProvider.of<AuthCubit>(context).state);
 
           return BlocProvider<RegisterBloc>(
             create: (context) => RegisterBloc(

@@ -1,77 +1,88 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
-import 'package:lynx/cubits/auth/auth_cubit.dart';
-import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/repositories/database_repository.dart';
-import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/home_screen/group_squares.dart';
 import 'package:lynx/widgets/widgets.dart';
-import 'package:flip_card/flip_card.dart';
-import 'package:flutter_swipable/flutter_swipable.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
   static const String routeName = '/home';
 
-  static Route route() {
-    return MaterialPageRoute(
-      settings: const RouteSettings(name: routeName),
-      builder: (context) {
-        print(BlocProvider.of<AuthCubit>(context).state);
+  // static Route route() {
+  //   return MaterialPageRoute(
+  //     settings: const RouteSettings(name: routeName),
+  //     builder: (context) {
+  //       print(BlocProvider.of<AuthBloc>(context).state.status);
+  //       return BlocProvider.of<AuthBloc>(context).state.status ==
+  //               AuthStatus.unauthenticated
+  //           ? SplashScreen()
+  //           : BlocProvider<SwipeBloc>(
+  //               create: (context) => SwipeBloc(
+  //                 groupBloc: context.read<GroupBloc>(),
+  //                 databaseRepository: context.read<DatabaseRepository>(),
+  //               )..add(LoadGroups()),
+  //               child: const HomeScreen(),
+  //             );
+  //     },
+  //   );
+  // }
 
-        return BlocProvider.of<AuthCubit>(context).state is AuthLoggedOutState
-            ? const SplashScreen()
-            : const HomeScreen();
-      },
+  static Widget homeScreen() {
+    return BlocProvider<SwipeBloc>(
+      create: (context) => SwipeBloc(
+        groupBloc: context.read<GroupBloc>(),
+        databaseRepository: context.read<DatabaseRepository>(),
+      )..add(LoadGroups()),
+      // ..add(LoadGroups()),
+      child: const HomeScreen(),
     );
   }
 
-  static Widget homeScreen() {
-    return BlocBuilder<SwipeBloc, SwipeState>(
-        builder: (context, state) => const HomeScreen());
-  }
-
   @override
-  _HomeScreenState createState() => _HomeScreenState();
+  State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
-    final state = BlocProvider.of<SwipeBloc>(context).state;
-    if (state is SwipeLoading) {
-      return const Scaffold(
-        body: Center(
-          child: CircularProgressIndicator(),
-        ),
-      );
-    }
-    if (state is SwipeLoaded) {
-      return SwipeLoadedHomeScreen(state: state);
-    }
-    if (state is SwipeMatched) {
-      return SwipeMatchedHomeScreen(state: state);
-    }
-    if (state is SwipeError) {
-      return const Scaffold(
-        body: Center(
-          child: Text(
-            'There aren\'t any groups to swipe on.',
-            style: TextStyle(color: Colors.red),
-          ),
-        ),
-      );
-    } else {
-      return const Scaffold(
-        body: Center(
-          child: Text(
-            'Something went wrong.',
-            style: TextStyle(color: Colors.red),
-          ),
-        ),
-      );
-    }
+    return BlocBuilder<SwipeBloc, SwipeState>(
+      builder: (context, state) {
+        // final state = BlocProvider.of<SwipeBloc>(context).state;
+        if (state is SwipeLoading) {
+          return const Scaffold(
+            body: Center(
+              child: CircularProgressIndicator(),
+            ),
+          );
+        }
+        if (state is SwipeLoaded) {
+          return SwipeLoadedHomeScreen(state: state);
+        }
+        if (state is SwipeMatched) {
+          return SwipeMatchedHomeScreen(state: state);
+        }
+        if (state is SwipeError) {
+          return const Scaffold(
+            body: Center(
+              child: Text(
+                'There aren\'t any groups to swipe on.',
+                style: TextStyle(color: Colors.red),
+              ),
+            ),
+          );
+        } else {
+          return const Scaffold(
+            body: Center(
+              child: Text(
+                'Something went wrong.',
+                style: TextStyle(color: Colors.red),
+              ),
+            ),
+          );
+        }
+      },
+    );
   }
 }
 
@@ -129,6 +140,7 @@ class SwipeLoadedHomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
+    final groups = state.groups;
 
     return Scaffold(
         extendBodyBehindAppBar: true,
@@ -145,8 +157,9 @@ class SwipeLoadedHomeScreen extends StatelessWidget {
           elevation: 0,
         ),
         body: SafeArea(
-          child:
-              Stack(children: [GroupSquares(), GroupSquares(), GroupSquares()]),
+          child: Stack(
+              children:
+                  groups.map((group) => GroupSquares(group: group)).toList()),
         ));
   }
 }
