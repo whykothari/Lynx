@@ -7,6 +7,7 @@ class TextInput extends StatefulWidget {
       this.onChanged,
       this.onSubmitted,
       this.prefixIcon,
+      this.suffixIcon,
       super.key});
 
   final String inputLabel;
@@ -14,6 +15,7 @@ class TextInput extends StatefulWidget {
   final Function(String)? onChanged;
   final Function(String)? onSubmitted;
   final Widget? prefixIcon;
+  final Widget? suffixIcon;
 
   @override
   State<TextInput> createState() => _TextInputState();
@@ -40,6 +42,7 @@ class _TextInputState extends State<TextInput> {
           filled: true,
           fillColor: Colors.white,
           prefixIcon: widget.prefixIcon,
+          suffixIcon: widget.suffixIcon,
           enabledBorder: OutlineInputBorder(
             borderSide: const BorderSide(
               width: 2,

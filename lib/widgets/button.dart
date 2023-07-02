@@ -14,8 +14,8 @@ class _ButtonState extends State<Button> {
   @override
   Widget build(BuildContext context) {
     final buttonHeight = MediaQuery.of(context).size.height;
-    final buttonWidth = MediaQuery.of(context).size.width;
-    final textSize = MediaQuery.of(context).size.height / 40;
+    final buttonWidth = MediaQuery.of(context).size.width / 1.3;
+    final textSize = MediaQuery.of(context).size.height / 50;
 
     return SizedBox(
       height: buttonHeight / 15,

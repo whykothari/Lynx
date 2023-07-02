@@ -81,41 +81,98 @@ class _CreateGroupState extends State<CreateGroup> {
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Navigator.of(context).pop(),
+        backgroundColor: const Color(0xFFA89686),
+        title: const Text(
+          'CREATE A GROUP',
         ),
-        // title: const Text("LYNX"),
-        title: Image.asset('assets/images/logo_black.png'),
-        backgroundColor: const Color(0x00000000),
-        elevation: 0,
-        centerTitle: true,
       ),
-      body: Center(
+      body: SingleChildScrollView(
+        padding: EdgeInsets.all(25),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            const Text("What are you looking to do?"),
-            Button(() {
-              Navigator.of(context).pushNamed(
-                Activities.routeName,
-              );
-            }, "Activities"),
-            Button(() {
-              Navigator.of(context).pushNamed(
-                Neighborhood.routeName,
-              );
-            }, "Neighborhood"),
-            Button(() {
-              Navigator.of(context).pushNamed(
-                GroupName.routeName,
-              );
-            }, "Group Name"),
-            Button(() {
-              Navigator.of(context).pushNamed(
-                GenderPreferences.routeName,
-              );
-            }, "Gender Preferences"),
+            SizedBox(height: 120),
+            const Text("What are you looking to do?",
+                style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
+            SizedBox(height: 30),
+            _buildDivider(),
+            Card(
+              color: Color(0XFFEEEEE),
+              elevation: 0,
+              margin: const EdgeInsets.symmetric(
+                vertical: 8.0,
+                horizontal: 0,
+              ),
+              child: ListTile(
+                trailing: const Icon(Icons.arrow_forward_ios_rounded),
+                title: const Text("Activities"),
+                onTap: () {
+                  Navigator.of(context).pushNamed(
+                    Activities.routeName,
+                  );
+                },
+              ),
+            ),
+            _buildDivider(),
+            Card(
+              color: Color(0XFFEEEEE),
+              elevation: 0,
+              margin: const EdgeInsets.symmetric(
+                vertical: 8.0,
+                horizontal: 0,
+              ),
+              child: ListTile(
+                trailing: const Icon(Icons.arrow_forward_ios_rounded),
+                title: const Text("Neighborhood"),
+                onTap: () {
+                  Navigator.of(context).pushNamed(
+                    Neighborhood.routeName,
+                  );
+                },
+              ),
+            ),
+            _buildDivider(),
+            Card(
+              color: Color(0XFFEEEEE),
+              elevation: 0,
+              margin: const EdgeInsets.symmetric(
+                vertical: 8.0,
+                horizontal: 0,
+              ),
+              child: ListTile(
+                trailing: const Icon(Icons.arrow_forward_ios_rounded),
+                title: const Text("Group Name"),
+                onTap: () {
+                  Navigator.of(context).pushNamed(
+                    GroupName.routeName,
+                  );
+                },
+              ),
+            ),
+            _buildDivider(),
+            Card(
+              color: Color(0XFFEEEEE),
+              elevation: 0,
+              margin: const EdgeInsets.symmetric(
+                vertical: 8.0,
+                horizontal: 0,
+              ),
+              child: ListTile(
+                trailing: const Icon(Icons.arrow_forward_ios_rounded),
+                title: const Text("Gender Preferences"),
+                onTap: () {
+                  Navigator.of(context).pushNamed(
+                    GenderPreferences.routeName,
+                  );
+                },
+              ),
+            ),
+            _buildDivider(),
+            SizedBox(height: 30),
+            const Text("Invite Friends",
+                style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
+            SizedBox(height: 30),
             TextInput(
               inputLabel: "Search for friends",
               onChanged: (value) {
@@ -128,7 +185,9 @@ class _CreateGroupState extends State<CreateGroup> {
                           phoneNumber: value));
                 }
               },
+              suffixIcon: const Icon(Icons.person_search_outlined),
             ),
+            SizedBox(height: 30),
             Button(
                 // TODO: backend.creategroup()
                 () {
@@ -141,6 +200,17 @@ class _CreateGroupState extends State<CreateGroup> {
           ],
         ),
       ),
+    );
+  }
+
+  Container _buildDivider() {
+    return Container(
+      margin: const EdgeInsets.symmetric(
+        horizontal: 8.0,
+      ),
+      width: double.infinity,
+      height: 1.0,
+      color: Colors.grey.shade300,
     );
   }
 }

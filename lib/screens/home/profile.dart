@@ -45,10 +45,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 }
 
-class OptionsWidgetList extends StatelessWidget {
+class OptionsWidgetList extends StatefulWidget {
   final Function changeOption;
-  const OptionsWidgetList({super.key, required this.changeOption});
+  const OptionsWidgetList({Key? key, required this.changeOption})
+      : super(key: key);
 
+  @override
+  State<OptionsWidgetList> createState() => _OptionsWidgetListState();
+}
+
+class _OptionsWidgetListState extends State<OptionsWidgetList> {
+  bool _activeStatus = false;
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
@@ -86,70 +93,53 @@ class OptionsWidgetList extends StatelessWidget {
               if (state is ProfileLoading) {
                 return const Center(child: CircularProgressIndicator());
               } else if (state is ProfileLoaded) {
-                return SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      SizedBox(height: margin),
-                      SizedBox(height: margin),
-                      SizedBox(height: margin),
-                      Image.network(
-                        state.user.profilePicture!,
-                        height: screenHeight / 3.2,
-                        width: screenWidth,
-                        fit: BoxFit.cover,
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Image.network(
+                              state.user.profilePicture!,
+                              width: double.infinity,
+                              height: screenHeight / 1.5,
+                              fit: BoxFit.cover,
+                            ),
+                            const SizedBox(height: 16),
+                          ],
+                        ),
                       ),
-                      SizedBox(height: margin),
-                      ListTile(
-                        title: const Text('View Profile'),
-                        trailing: const Icon(Icons.arrow_forward),
-                        onTap: () {
-                          changeOption(1);
-                        },
-                      ),
-                      // ListTile(
-                      //   title: const Text('Group Preferences'),
-                      //   trailing: const Icon(Icons.arrow_forward),
-                      //   onTap: () {
-                      //     // Handle Group Preferences tap
-                      //   },
-                      // ),
-                      // ListTile(
-                      //   title: const Text('My Friends'),
-                      //   trailing: const Icon(Icons.arrow_forward),
-                      //   onTap: () {
-                      //     // Handle My Friends tap
-                      //   },
-                      // ),
-                      ListTile(
-                        title: const Text('Settings'),
-                        trailing: const Icon(Icons.arrow_forward),
-                        onTap: () {
-                          changeOption(2);
-                        },
-                      ),
-                      ListTile(
-                          title: Row(
-                            children: const [
-                              Text('Active'),
-                              SizedBox(width: 16),
-                              Expanded(
-                                child: Text(
-                                  "Turn on to let your friends know you're currently open for lynx",
-                                  style: TextStyle(fontSize: 12),
-                                ),
-                              ),
-                            ],
-                          ),
-                          trailing: Switch(
-                            value:
-                                true, // You can change this to a variable to control the state
-                            onChanged: (bool value) {
-                              // Handle switch onChanged event
-                            },
-                            activeColor: Colors.green,
-                          )),
-                    ],
-                  ),
+                    ),
+                    ListTile(
+                      title: Text('View Profile'),
+                      trailing: Icon(Icons.arrow_forward),
+                      onTap: () {
+                        widget.changeOption(1);
+                      },
+                    ),
+                    ListTile(
+                      title: Text('Settings'),
+                      trailing: Icon(Icons.arrow_forward),
+                      onTap: () {
+                        widget.changeOption(2);
+                      },
+                    ),
+                    SwitchListTile(
+                      value: _activeStatus,
+                      onChanged: (bool? newValue) {
+                        setState(() {
+                          _activeStatus = newValue ?? false;
+                        }); // Handle switch onChanged event
+                      },
+                      activeColor: Colors.green,
+                      title: const Text("Active"),
+                      subtitle: const Text(
+                          "Tap here to let your friends know you're ready for Lynx",
+                          style: TextStyle(fontSize: 11)),
+                    ),
+                  ],
                 );
               } else {
                 return const Center(child: Text("Something went wrong"));

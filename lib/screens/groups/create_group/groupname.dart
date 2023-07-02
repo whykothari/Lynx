@@ -24,28 +24,42 @@ class _GroupNameState extends State<GroupName> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: const Color(0xFFA89686),
+        title: const Text(
+          'GROUP NAME',
+        ),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        title: const Text(
-          'Group Name',
-          style: TextStyle(
-            color: Colors.black,
-          ),
-        ),
-        backgroundColor: const Color(0x00000000),
-        elevation: 0,
         centerTitle: true,
       ),
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: const [
-          Text("Create a name for your group."),
-          Text("This is what other users will see so make sure to be clear!"),
-          TextInput(inputLabel: "Group Name"),
-        ],
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            const SizedBox(
+              height: 30,
+            ),
+            const Text(
+              "Create a name for your group.",
+              style: TextStyle(fontWeight: FontWeight.w300, fontSize: 13),
+            ),
+            const Text(
+              "This is what other users will see so make sure to be clear!",
+              style: TextStyle(fontWeight: FontWeight.w300, fontSize: 13),
+            ),
+            const SizedBox(
+              height: 30,
+            ),
+            const TextInput(inputLabel: "Group Name"),
+            const SizedBox(height: 30),
+            Button(() {
+              Navigator.of(context).pop();
+            }, "Done"),
+          ],
+        ),
       ),
     );
   }
