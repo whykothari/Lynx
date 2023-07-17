@@ -32,10 +32,12 @@ class ContinueCreateGroup extends GroupEvent {
 class AddUserByPhone extends GroupEvent {
   Group group;
   final String phoneNumber;
+  final ScaffoldMessengerState scaffoldMessenger;
 
   AddUserByPhone({
     required this.group,
     required this.phoneNumber,
+    required this.scaffoldMessenger,
   });
 
   @override

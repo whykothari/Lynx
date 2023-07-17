@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter/material.dart';
 import 'package:lynx/blocs/auth/auth_bloc.dart';
 import 'package:lynx/models/models.dart';
 import 'package:lynx/repositories/repositories.dart';
@@ -78,7 +79,10 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
       if (value != null) {
         // Use copywith back to create_group.dart, find better way of appending to dynamic list
         if (value.groupId != null) {
-          // TODO: Popup or throw some error, "User is already part of a group"
+          print("${event.phoneNumber} is  already part of a group");
+          event.scaffoldMessenger.showSnackBar(
+            SnackBar(content: Text("${value.name} is already part of a group")),
+          );
         } else {
           event.group.members!.add(value.userCard());
         }

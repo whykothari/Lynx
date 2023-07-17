@@ -176,21 +176,22 @@ class _CreateGroupState extends State<CreateGroup> {
             TextInput(
               inputLabel: "Search for friends",
               onChanged: (value) {
+                // Passing ScaffoldMessengerState here. Could avoid by first
+                // Checking database directly before firing addUserByPhone event
                 if (value.length >= 10) {
                   context.read<group_bloc.GroupBloc>().add(
                       group_bloc.AddUserByPhone(
                           group: (BlocProvider.of<group_bloc.GroupBloc>(context)
                                   .state as group_bloc.CreateGroupLoaded)
                               .group,
-                          phoneNumber: value));
+                          phoneNumber: value,
+                          scaffoldMessenger: ScaffoldMessenger.of(context)));
                 }
               },
               suffixIcon: const Icon(Icons.person_search_outlined),
             ),
             const SizedBox(height: 30),
-            Button(
-                // TODO: backend.creategroup()
-                () {
+            Button(() {
               print("CREATING GROUP!");
               context.read<group_bloc.GroupBloc>().add(group_bloc.CreateGroup(
                   group: (BlocProvider.of<group_bloc.GroupBloc>(context).state
