@@ -203,7 +203,7 @@ class _CreateProfileState extends State<CreateProfile> {
               await RepositoryProvider.of<DatabaseRepository>(context)
                   .createUser(user)
                   .then((value) {
-                BlocProvider.of<AuthCubit>(context).registerUser();
+                // BlocProvider.of<AuthCubit>(context).registerUser();
                 Navigator.of(context).pushNamedAndRemoveUntil(
                     BottomNav.routeName, (route) => false);
               });

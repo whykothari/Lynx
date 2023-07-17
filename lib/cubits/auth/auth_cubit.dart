@@ -77,7 +77,11 @@ class AuthCubit extends Cubit<AuthState> {
     return _auth.currentUser?.uid;
   }
 
-  void registerUser() {
-    emit(AuthLoggedInState(_auth.currentUser!));
+  // void registerUser() {
+  //   emit(AuthLoggedInState(_auth.currentUser!));
+  // }
+
+  void initialState() {
+    emit(AuthInitialState());
   }
 }

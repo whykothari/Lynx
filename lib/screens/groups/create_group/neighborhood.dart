@@ -24,26 +24,34 @@ class _NeighborhoodState extends State<Neighborhood> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
+        backgroundColor: const Color(0x00000000),
         title: const Text(
           'Neighborhood',
           style: TextStyle(
             color: Colors.black,
           ),
         ),
-        backgroundColor: const Color(0x00000000),
-        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        // elevation: 0,
         centerTitle: true,
       ),
-      body: Column(
-        children: const [
-          Text("Type or select the neighborhood your group is located."),
-          TextInput(inputLabel: "Neighborhood Name"),
-          // TODO: Make this a function that returns a list instead of hardcoding each one.
-        ],
+      body: Center(
+        child: Column(
+          children: const [
+            SizedBox(
+              height: 30,
+            ),
+            Text("Type or select the neighborhood your group is located."),
+            SizedBox(
+              height: 30,
+            ),
+            TextInput(inputLabel: "Neighborhood Name"),
+            // TODO: Make this a function that returns a list instead of hardcoding each one.
+          ],
+        ),
       ),
     );
   }

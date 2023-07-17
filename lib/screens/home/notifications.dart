@@ -7,10 +7,14 @@ class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});
   static const String routeName = '/notifications';
 
-  static Route route() => MaterialPageRoute(
-        settings: const RouteSettings(name: routeName),
-        builder: (context) => const NotificationsScreen(),
-      );
+  static Widget notificationScreen() {
+    return const NotificationsScreen();
+  }
+
+  // static Route route() => MaterialPageRoute(
+  //       settings: const RouteSettings(name: routeName),
+  //       builder: (context) => const NotificationsScreen(),
+  //     );
 
   @override
   Widget build(BuildContext context) {
@@ -18,6 +22,7 @@ class NotificationsScreen extends StatelessWidget {
       backgroundColor: Colors.grey.shade200,
       appBar: AppBar(
         backgroundColor: const Color(0xFFA89686),
+        automaticallyImplyLeading: false,
         title: const Text(
           'Notifications',
         ),

@@ -49,6 +49,7 @@ class _GroupsScreenState extends State<GroupsScreen> {
               child: Scaffold(
                 appBar: AppBar(
                   centerTitle: true,
+                  automaticallyImplyLeading: false,
                   title: SizedBox(
                     height: screenHeight / 15,
                     child: Image.asset(

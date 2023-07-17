@@ -66,7 +66,10 @@ class _LoginScreenState extends State<LoginScreen> {
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () {
+            BlocProvider.of<AuthCubit>(context).initialState();
+            Navigator.of(context).pop();
+          },
         ),
         centerTitle: true,
         title: SizedBox(
@@ -104,83 +107,8 @@ class _LoginScreenState extends State<LoginScreen> {
             Navigator.of(context).pushReplacementNamed(BottomNav.routeName);
           }
           return PhoneNumberScreen();
-          // Button(
-          //     () => BlocProvider.of<AuthCubit>(context)
-          //         .verifyCode(codeConfirmController.text),
-          //     "Sign In"),
-          // async {
-          //   try {
-          //     context.read<AuthCubit>().signIn();
-          //     if (context.read<AuthBloc>().state.status ==
-          //         AuthStatus.authenticated) {
-          //       Navigator.pushNamedAndRemoveUntil(
-          //           context,
-          //           '/createProfile',
-          //           ModalRoute.withName('/createProfile'));
-          //     }
-          //   } catch (e) {
-          //     ScaffoldMessenger.of(context).showSnackBar(
-          //         SnackBar(content: Text(e.toString())));
-          //   }
-          // },
-          // () async {
-          //   if (codeConfirmController.text.isNotEmpty) {
-          //     try {
-          //       await FirebaseAuth.instance
-          //           .signInWithCredential(PhoneAuthProvider.credential(
-          //               verificationId: _verificationCode!,
-          //               smsCode: codeConfirmController.text))
-          //           .then((value) async {
-          //         if (value.user != null) {
-          //           Navigator.pushReplacement(
-          //             context,
-          //             MaterialPageRoute(
-          //                 builder: (context) => const CreateProfile()),
-          //           );
-          //         }
-          //       });
-          //     } catch (e) {
-          //       ScaffoldMessenger.of(context).showSnackBar(
-          //           SnackBar(content: Text(e.toString())));
-          //     }
-          //   }
-          // "Login"),
         },
       ),
     );
   }
 }
-
-//   _verifyPhone() async {
-//     if (numberController.text.isNotEmpty) {
-//       await FirebaseAuth.instance.verifyPhoneNumber(
-//           phoneNumber: '+1${numberController.text}',
-//           verificationCompleted: (PhoneAuthCredential credential) async {
-//             await FirebaseAuth.instance
-//                 .signInWithCredential(credential)
-//                 .then((value) async {
-//               if (value.user != null) {
-//                 Navigator.pushAndRemoveUntil(
-//                     context,
-//                     MaterialPageRoute(
-//                         builder: (context) => const CreateProfile()),
-//                     (route) => false);
-//               }
-//             });
-//           },
-//           verificationFailed: (FirebaseAuthException e) {
-//             print(e.message);
-//           },
-//           codeSent: (String? verficationID, int? resendToken) {
-//             setState(() {
-//               _verificationCode = verficationID;
-//             });
-//           },
-//           codeAutoRetrievalTimeout: (String verificationID) {
-//             setState(() {
-//               _verificationCode = verificationID;
-//             });
-//           },
-//           timeout: Duration(seconds: 120));
-//     }
-//   }

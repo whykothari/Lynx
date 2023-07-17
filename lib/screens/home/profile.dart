@@ -64,89 +64,88 @@ class _OptionsWidgetListState extends State<OptionsWidgetList> {
 
     return DefaultTabController(
       length: 2,
-      child: Scaffold(
-        appBar: AppBar(
-          centerTitle: true,
-          title: BlocBuilder<ProfileBloc, ProfileState>(
-            builder: (context, state) {
-              if (state is ProfileLoaded) {
-                return Text(
-                  state.user.name,
-                  style: const TextStyle(
-                    fontSize: 38.29,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                );
-              } else {
-                return const SizedBox.shrink();
-              }
-            },
-          ),
-          backgroundColor: const Color(0xFFA89686),
-          elevation: 0,
-          toolbarHeight: 90,
-        ),
-        body: SafeArea(
-          child: BlocBuilder<ProfileBloc, ProfileState>(
-            builder: (context, state) {
-              if (state is ProfileLoading) {
-                return const Center(child: CircularProgressIndicator());
-              } else if (state is ProfileLoaded) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: SingleChildScrollView(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Image.network(
-                              state.user.profilePicture!,
-                              width: double.infinity,
-                              height: screenHeight / 1.5,
-                              fit: BoxFit.cover,
-                            ),
-                            const SizedBox(height: 16),
-                          ],
-                        ),
+      child: BlocBuilder<ProfileBloc, ProfileState>(
+        builder: (context, state) {
+          return Scaffold(
+            appBar: AppBar(
+              centerTitle: true,
+              automaticallyImplyLeading: false,
+              title: (state is ProfileLoaded)
+                  ? Text(
+                      state.user.name,
+                      style: const TextStyle(
+                        fontSize: 38.29,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
                       ),
-                    ),
-                    ListTile(
-                      title: Text('View Profile'),
-                      trailing: Icon(Icons.arrow_forward),
-                      onTap: () {
-                        widget.changeOption(1);
-                      },
-                    ),
-                    ListTile(
-                      title: Text('Settings'),
-                      trailing: Icon(Icons.arrow_forward),
-                      onTap: () {
-                        widget.changeOption(2);
-                      },
-                    ),
-                    SwitchListTile(
-                      value: _activeStatus,
-                      onChanged: (bool? newValue) {
-                        setState(() {
-                          _activeStatus = newValue ?? false;
-                        }); // Handle switch onChanged event
-                      },
-                      activeColor: Colors.green,
-                      title: const Text("Active"),
-                      subtitle: const Text(
-                          "Tap here to let your friends know you're ready for Lynx",
-                          style: TextStyle(fontSize: 11)),
-                    ),
-                  ],
-                );
-              } else {
-                return const Center(child: Text("Something went wrong"));
-              }
-            },
-          ),
-        ),
+                    )
+                  : const SizedBox.shrink(),
+              backgroundColor: const Color(0xFFA89686),
+              elevation: 0,
+              toolbarHeight: 90,
+            ),
+            body: SafeArea(
+              child: BlocBuilder<ProfileBloc, ProfileState>(
+                builder: (context, state) {
+                  if (state is ProfileLoading) {
+                    return const Center(child: CircularProgressIndicator());
+                  } else if (state is ProfileLoaded) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: SingleChildScrollView(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Image.network(
+                                  state.user.profilePicture!,
+                                  width: double.infinity,
+                                  height: screenHeight / 1.5,
+                                  fit: BoxFit.cover,
+                                ),
+                                const SizedBox(height: 16),
+                              ],
+                            ),
+                          ),
+                        ),
+                        ListTile(
+                          title: Text('View Profile'),
+                          trailing: Icon(Icons.arrow_forward),
+                          onTap: () {
+                            widget.changeOption(1);
+                          },
+                        ),
+                        ListTile(
+                          title: Text('Settings'),
+                          trailing: Icon(Icons.arrow_forward),
+                          onTap: () {
+                            widget.changeOption(2);
+                          },
+                        ),
+                        SwitchListTile(
+                          value: _activeStatus,
+                          onChanged: (bool? newValue) {
+                            setState(() {
+                              _activeStatus = newValue ?? false;
+                            }); // Handle switch onChanged event
+                          },
+                          activeColor: Colors.green,
+                          title: const Text("Active"),
+                          subtitle: const Text(
+                              "Tap here to let your friends know you're ready for Lynx",
+                              style: TextStyle(fontSize: 11)),
+                        ),
+                      ],
+                    );
+                  } else {
+                    return const Center(child: Text("Something went wrong"));
+                  }
+                },
+              ),
+            ),
+          );
+        },
       ),
     );
   }

@@ -10,10 +10,10 @@ class CodeScreen extends StatelessWidget {
 
   static const String routeName = '/code';
 
-  static Route route() => MaterialPageRoute(
-        settings: const RouteSettings(name: routeName),
-        builder: (context) => CodeScreen(),
-      );
+  // static Route route() => MaterialPageRoute(
+  //       settings: const RouteSettings(name: routeName),
+  //       builder: (context) => CodeScreen(),
+  //     );
 
   final TextEditingController codeConfirmController = TextEditingController();
 
@@ -89,8 +89,15 @@ class CodeScreen extends StatelessWidget {
             SizedBox(height: margin),
             SizedBox(height: margin),
             Button(
-              () => BlocProvider.of<AuthCubit>(context)
-                  .verifyCode(codeConfirmController.text),
+              () {
+                BlocProvider.of<AuthCubit>(context)
+                    .verifyCode(codeConfirmController.text);
+
+                Navigator.of(context).pushNamedAndRemoveUntil(
+                  BottomNav.routeName,
+                  (Route<dynamic> route) => false,
+                );
+              },
               // () => print(codeConfirmController.text),
               "CONTINUE",
             ),

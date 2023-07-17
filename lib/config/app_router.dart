@@ -16,8 +16,8 @@ class AppRouter {
         return SplashScreen.route();
       case LoginScreen.routeName:
         return LoginScreen.route();
-      case CodeScreen.routeName:
-        return CodeScreen.route();
+      // case CodeScreen.routeName:
+      //   return CodeScreen.route();
       case RegisterName.routeName:
         return RegisterName.route();
       case RegisterProfilePicture.routeName:
@@ -32,10 +32,6 @@ class AppRouter {
         return RegisterOccupation.route();
       case RegisterSchool.routeName:
         return RegisterSchool.route();
-      case ChatsScreen.routeName:
-        return ChatsScreen.route();
-      case NotificationsScreen.routeName:
-        return NotificationsScreen.route();
       case CreateGroup.routeName:
         return CreateGroup.route();
       case Activities.routeName:

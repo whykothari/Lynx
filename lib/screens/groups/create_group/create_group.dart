@@ -87,18 +87,18 @@ class _CreateGroupState extends State<CreateGroup> {
         ),
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.all(25),
+        padding: const EdgeInsets.all(25),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            SizedBox(height: 120),
+            // const SizedBox(height: 120),
             const Text("What are you looking to do?",
                 style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
-            SizedBox(height: 30),
+            const SizedBox(height: 30),
             _buildDivider(),
             Card(
-              color: Color(0XFFEEEEE),
+              color: const Color(0XFFEEEEE),
               elevation: 0,
               margin: const EdgeInsets.symmetric(
                 vertical: 8.0,
@@ -116,7 +116,7 @@ class _CreateGroupState extends State<CreateGroup> {
             ),
             _buildDivider(),
             Card(
-              color: Color(0XFFEEEEE),
+              color: const Color(0XFFEEEEE),
               elevation: 0,
               margin: const EdgeInsets.symmetric(
                 vertical: 8.0,
@@ -134,7 +134,7 @@ class _CreateGroupState extends State<CreateGroup> {
             ),
             _buildDivider(),
             Card(
-              color: Color(0XFFEEEEE),
+              color: const Color(0XFFEEEEE),
               elevation: 0,
               margin: const EdgeInsets.symmetric(
                 vertical: 8.0,
@@ -152,7 +152,7 @@ class _CreateGroupState extends State<CreateGroup> {
             ),
             _buildDivider(),
             Card(
-              color: Color(0XFFEEEEE),
+              color: const Color(0XFFEEEEE),
               elevation: 0,
               margin: const EdgeInsets.symmetric(
                 vertical: 8.0,
@@ -169,10 +169,10 @@ class _CreateGroupState extends State<CreateGroup> {
               ),
             ),
             _buildDivider(),
-            SizedBox(height: 30),
+            const SizedBox(height: 30),
             const Text("Invite Friends",
                 style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
-            SizedBox(height: 30),
+            const SizedBox(height: 30),
             TextInput(
               inputLabel: "Search for friends",
               onChanged: (value) {
@@ -187,7 +187,7 @@ class _CreateGroupState extends State<CreateGroup> {
               },
               suffixIcon: const Icon(Icons.person_search_outlined),
             ),
-            SizedBox(height: 30),
+            const SizedBox(height: 30),
             Button(
                 // TODO: backend.creategroup()
                 () {
