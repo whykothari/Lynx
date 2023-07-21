@@ -17,9 +17,11 @@ class GroupSquares extends StatelessWidget {
     required this.group,
   }) : super(key: key);
 
+
   @override
   Widget build(BuildContext context) {
-    return SwipeWidget(
+    return
+    SwipeWidget(
       onSwipeRight: () =>
           BlocProvider.of<SwipeBloc>(context).add(SwipeRight(group: group)),
       onSwipeLeft: () =>
@@ -32,103 +34,69 @@ class GroupSquares extends StatelessWidget {
               width: 0,
               height: 20,
             ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                FlipCard(
-                  direction: FlipDirection.HORIZONTAL,
-                  side: CardSide.FRONT,
-                  speed: 10,
-                  onFlipDone: (status) {
-                    // print(status);
-                  },
-                  front: Container(
-                    decoration: const BoxDecoration(
-                      color: Color(0xFF006666),
-                      borderRadius: BorderRadius.all(Radius.circular(8.0)),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: const <Widget>[
-                        Image(
-                          image:
-                              AssetImage("assets/images/placeholder_pfp.png"),
+            for(int i = 0; i < 2; i++)...[     
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    for(int i = 0; i < 2; i++)...[ 
+                    FlipCard(
+                      direction: FlipDirection.HORIZONTAL,
+                      side: CardSide.FRONT,
+                      speed: 10,
+                      onFlipDone: (status) {
+                        // print(status);
+                      },
+                      front: Container(
+                        decoration: const BoxDecoration(
+                          color: Color(0xFF006666),
+                          borderRadius: BorderRadius.all(Radius.circular(8.0)),
                         ),
-                      ],
-                    ),
-                  ),
-                  back: Container(
-                    width: 150,
-                    height: 150,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFFA89686),
-                      borderRadius: BorderRadius.all(Radius.circular(8.0)),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        Text('User_Name, User_Age',
-                            style: Theme.of(context).textTheme.titleMedium),
-                        Text('User_Hometown',
-                            style: Theme.of(context).textTheme.titleSmall),
-                        Text('User_Occupation',
-                            style: Theme.of(context).textTheme.titleSmall),
-                        Text('User_School',
-                            style: Theme.of(context).textTheme.titleSmall),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(
-                  width: 20,
-                  height: 0,
-                ),
-                FlipCard(
-                  direction: FlipDirection.HORIZONTAL,
-                  side: CardSide.FRONT,
-                  speed: 10,
-                  onFlipDone: (status) {
-                    // print(status);
-                  },
-                  front: Container(
-                    decoration: const BoxDecoration(
-                      color: Color(0xFF006666),
-                      borderRadius: BorderRadius.all(Radius.circular(8.0)),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: const <Widget>[
-                        Image(
-                          image:
-                              AssetImage("assets/images/placeholder_pfp.png"),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: const <Widget>[
+                            Image(
+                              image:
+                                  AssetImage("assets/images/placeholder_pfp.png"),
+                            ),
+                          ],
                         ),
-                      ],
+                      ),
+                      back: Container(
+                        width: 150,
+                        height: 150,
+                        decoration: const BoxDecoration(
+                          color: Color(0xFFA89686),
+                          borderRadius: BorderRadius.all(Radius.circular(8.0)),
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            Text('User_Name, User_Age',
+                                style: Theme.of(context).textTheme.titleMedium),
+                            Text('User_Hometown',
+                                style: Theme.of(context).textTheme.titleSmall),
+                            Text('User_Occupation',
+                                style: Theme.of(context).textTheme.titleSmall),
+                            Text('User_School',
+                                style: Theme.of(context).textTheme.titleSmall),
+                          ],
+                        ),
+                      ),
+                    ), 
+                     const SizedBox(
+                      width: 20,
+                      height: 0,
                     ),
-                  ),
-                  back: Container(
-                    width: 150,
-                    height: 150,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFFA89686),
-                      borderRadius: BorderRadius.all(Radius.circular(8.0)),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        Text('User_Name, User_Age',
-                            style: Theme.of(context).textTheme.titleMedium),
-                        Text('User_Hometown',
-                            style: Theme.of(context).textTheme.titleSmall),
-                        Text('User_Occupation',
-                            style: Theme.of(context).textTheme.titleSmall),
-                        Text('User_School',
-                            style: Theme.of(context).textTheme.titleSmall),
-                      ],
-                    ),
-                  ),
+                    ],
+                   ],
                 ),
-              ],
+              const SizedBox(
+              width: 0,
+              height: 20,
             ),
+            ],
+
+           
 
             const SizedBox(
               width: 0,
@@ -136,126 +104,24 @@ class GroupSquares extends StatelessWidget {
             ),
 
             Row(
+              
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                FlipCard(
-                  direction: FlipDirection.HORIZONTAL,
-                  side: CardSide.FRONT,
-                  speed: 10,
-                  onFlipDone: (status) {
-                    // print(status);
-                  },
-                  front: Container(
-                    decoration: const BoxDecoration(
-                      color: Color(0xFF006666),
-                      borderRadius: BorderRadius.all(Radius.circular(8.0)),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: const <Widget>[
-                        Image(
-                          image:
-                              AssetImage("assets/images/placeholder_pfp.png"),
-                        ),
-                      ],
-                    ),
-                  ),
-                  back: Container(
-                    width: 150,
-                    height: 150,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFFA89686),
-                      borderRadius: BorderRadius.all(Radius.circular(8.0)),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        Text('User_Name, User_Age',
-                            style: Theme.of(context).textTheme.titleMedium),
-                        Text('User_Hometown',
-                            style: Theme.of(context).textTheme.titleSmall),
-                        Text('User_Occupation',
-                            style: Theme.of(context).textTheme.titleSmall),
-                        Text('User_School',
-                            style: Theme.of(context).textTheme.titleSmall),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(
-                  width: 20,
-                  height: 0,
-                ),
-                FlipCard(
-                  direction: FlipDirection.HORIZONTAL,
-                  side: CardSide.FRONT,
-                  speed: 10,
-                  onFlipDone: (status) {
-                    // print(status);
-                  },
-                  front: Container(
-                    decoration: const BoxDecoration(
-                      color: Color(0xFF006666),
-                      borderRadius: BorderRadius.all(Radius.circular(8.0)),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: const <Widget>[
-                        Image(
-                          image:
-                              AssetImage("assets/images/placeholder_pfp.png"),
-                        ),
-                      ],
-                    ),
-                  ),
-                  back: Container(
-                    width: 150,
-                    height: 150,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFFA89686),
-                      borderRadius: BorderRadius.all(Radius.circular(8.0)),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        Text('User_Name, User_Age',
-                            style: Theme.of(context).textTheme.titleMedium),
-                        Text('User_Hometown',
-                            style: Theme.of(context).textTheme.titleSmall),
-                        Text('User_Occupation',
-                            style: Theme.of(context).textTheme.titleSmall),
-                        Text('User_School',
-                            style: Theme.of(context).textTheme.titleSmall),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-
-            const SizedBox(
-              width: 0,
-              height: 20,
-            ),
-
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text("Group_Neighborhood",
+                Text('${group.location}',
                     style: Theme.of(context).textTheme.titleSmall!),
               ],
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text("Distance_Away",
+                Text('${group.distancePreference}',
                     style: Theme.of(context).textTheme.titleSmall!),
               ],
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text("      Activity_Tags      ",
+                Text('${group.interests}',
                     style: TextStyle(color: Colors.black.withOpacity(1.0))),
               ],
             ),
@@ -283,6 +149,166 @@ class GroupSquares extends StatelessWidget {
               ],
             ),
 
+          ],
+        ),
+        ),
+    );
+  }
+}
+
+
+
+// const SizedBox(
+                    //   width: 20,
+                    //   height: 0,
+                    // ),
+                //     FlipCard(
+                //       direction: FlipDirection.HORIZONTAL,
+                //       side: CardSide.FRONT,
+                //       speed: 10,
+                //       onFlipDone: (status) {
+                //         // print(status);
+                //       },
+                //       front: Container(
+                //         decoration: const BoxDecoration(
+                //           color: Color(0xFF006666),
+                //           borderRadius: BorderRadius.all(Radius.circular(8.0)),
+                //         ),
+                //         child: Column(
+                //           mainAxisAlignment: MainAxisAlignment.center,
+                //           children: const <Widget>[
+                //             Image(
+                //               image:
+                //                   AssetImage("assets/images/placeholder_pfp.png"),
+                //             ),
+                //           ],
+                //         ),
+                //       ),
+                //       back: Container(
+                //         width: 150,
+                //         height: 150,
+                //         decoration: const BoxDecoration(
+                //           color: Color(0xFFA89686),
+                //           borderRadius: BorderRadius.all(Radius.circular(8.0)),
+                //         ),
+                //         child: Column(
+                //           mainAxisAlignment: MainAxisAlignment.center,
+                //           children: <Widget>[
+                //             Text('User_Name, User_Age',
+                //                 style: Theme.of(context).textTheme.titleMedium),
+                //             Text('User_Hometown',
+                //                 style: Theme.of(context).textTheme.titleSmall),
+                //             Text('User_Occupation',
+                //                 style: Theme.of(context).textTheme.titleSmall),
+                //             Text('User_School',
+                //                 style: Theme.of(context).textTheme.titleSmall),
+                //           ],
+                //         ),
+                //       ),
+                //     ),
+
+                 // const SizedBox(
+            //   width: 0,
+            //   height: 20,
+            // ),
+
+            // Row(
+            //   mainAxisAlignment: MainAxisAlignment.center,
+            //   children: [
+            //     FlipCard(
+            //       direction: FlipDirection.HORIZONTAL,
+            //       side: CardSide.FRONT,
+            //       speed: 10,
+            //       onFlipDone: (status) {
+            //         // print(status);
+            //       },
+            //       front: Container(
+            //         decoration: const BoxDecoration(
+            //           color: Color(0xFF006666),
+            //           borderRadius: BorderRadius.all(Radius.circular(8.0)),
+            //         ),
+            //         child: Column(
+            //           mainAxisAlignment: MainAxisAlignment.center,
+            //           children: const <Widget>[
+            //             Image(
+            //               image:
+            //                   AssetImage("assets/images/placeholder_pfp.png"),
+            //             ),
+            //           ],
+            //         ),
+            //       ),
+            //       back: Container(
+            //         width: 150,
+            //         height: 150,
+            //         decoration: const BoxDecoration(
+            //           color: Color(0xFFA89686),
+            //           borderRadius: BorderRadius.all(Radius.circular(8.0)),
+            //         ),
+            //         child: Column(
+            //           mainAxisAlignment: MainAxisAlignment.center,
+            //           children: <Widget>[
+            //             Text('User_Name, User_Age',
+            //                 style: Theme.of(context).textTheme.titleMedium),
+            //             Text('User_Hometown',
+            //                 style: Theme.of(context).textTheme.titleSmall),
+            //             Text('User_Occupation',
+            //                 style: Theme.of(context).textTheme.titleSmall),
+            //             Text('User_School',
+            //                 style: Theme.of(context).textTheme.titleSmall),
+            //           ],
+            //         ),
+            //       ),
+            //     ),
+            //     const SizedBox(
+            //       width: 20,
+            //       height: 0,
+            //     ),
+            //     FlipCard(
+            //       direction: FlipDirection.HORIZONTAL,
+            //       side: CardSide.FRONT,
+            //       speed: 10,
+            //       onFlipDone: (status) {
+            //         // print(status);
+            //       },
+            //       front: Container(
+            //         decoration: const BoxDecoration(
+            //           color: Color(0xFF006666),
+            //           borderRadius: BorderRadius.all(Radius.circular(8.0)),
+            //         ),
+            //         child: Column(
+            //           mainAxisAlignment: MainAxisAlignment.center,
+            //           children: const <Widget>[
+            //             Image(
+            //               image:
+            //                   AssetImage("assets/images/placeholder_pfp.png"),
+            //             ),
+            //           ],
+            //         ),
+            //       ),
+            //       back: Container(
+            //         width: 150,
+            //         height: 150,
+            //         decoration: const BoxDecoration(
+            //           color: Color(0xFFA89686),
+            //           borderRadius: BorderRadius.all(Radius.circular(8.0)),
+            //         ),
+            //         child: Column(
+            //           mainAxisAlignment: MainAxisAlignment.center,
+            //           children: <Widget>[
+            //             Text('User_Name, User_Age',
+            //                 style: Theme.of(context).textTheme.titleMedium),
+            //             Text('User_Hometown',
+            //                 style: Theme.of(context).textTheme.titleSmall),
+            //             Text('User_Occupation',
+            //                 style: Theme.of(context).textTheme.titleSmall),
+            //             Text('User_School',
+            //                 style: Theme.of(context).textTheme.titleSmall),
+            //           ],
+            //         ),
+            //       ),
+            //     ),
+            //   ],
+            // ),
             // const Text("LYNX creates in person connections between groups."),
             // Button(
             //     () => {
@@ -334,9 +360,3 @@ class GroupSquares extends StatelessWidget {
             //   ),
             // ),
             // const SizedBox(height: 50),
-          ],
-        ),
-      ),
-    );
-  }
-}
