@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:lynx/widgets/widgets.dart';
 
 class ChatsScreen extends StatelessWidget {
   const ChatsScreen({super.key});

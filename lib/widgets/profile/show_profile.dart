@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
-import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/widgets/profile/edit_profile.dart';
 import 'package:lynx/widgets/profile/view_profile.dart';
 
