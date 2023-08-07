@@ -38,6 +38,9 @@ class GroupSquares extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     for(int i = 0; i < 2; i++)...[ 
+                      const SizedBox(
+                      width: 20,
+                      height: 0,),
                     FlipCard(
                       direction: FlipDirection.HORIZONTAL,
                       side: CardSide.FRONT,

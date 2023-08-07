@@ -1,7 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:lynx/widgets/notifications/custom_friend_notification.dart';
-import 'package:lynx/widgets/notifications/group_invite_notification.dart';
-import 'package:lynx/widgets/notifications/ping_notification.dart';
 
 class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});
@@ -41,18 +38,28 @@ class NotificationsScreen extends StatelessWidget {
                     radius: 30,
                     backgroundImage:
                         AssetImage("assets/images/placeholder.png")),
-                title: const Text("Maggie Lin",
-                maxLines: 1),
-                titleTextStyle: Theme.of(context)
-                    .textTheme
-                    .titleLarge!
-                    .copyWith(color: Colors.black),
-                subtitle: const Text("Friend Request",
-                maxLines: 1),
-                subtitleTextStyle: Theme.of(context)
-                    .textTheme
-                    .titleMedium!
-                    .copyWith(color: Colors.blueGrey),
+                title: Transform(
+                  transform: Matrix4.translationValues(-13, 0.0, 0.0),
+                  child: Text("Maggie Lin",
+                      style: TextStyle(fontSize: 20, color: Colors.black)),
+                ),
+                // const Text("Maggie Lin",
+                //   maxLines: 1),
+                //   titleTextStyle: Theme.of(context)
+                //       .textTheme
+                //       .titleLarge!
+                //       .copyWith(color: Colors.black),
+                subtitle: Transform(
+                  transform: Matrix4.translationValues(-13, 0.0, 0.0),
+                  child: Text("New Friend Request",
+                      style: TextStyle(fontSize: 14, color: Colors.blueGrey)),
+                ),
+                // Text("Friend Request",
+                // maxLines: 1),
+                // subtitleTextStyle: Theme.of(context)
+                //     .textTheme
+                //     .titleMedium!
+                //     .copyWith(color: Colors.blueGrey),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -70,28 +77,26 @@ class NotificationsScreen extends StatelessWidget {
                         ))
                   ],
                 ),
-              contentPadding: EdgeInsets.only(),
-              visualDensity: VisualDensity.comfortable,
-              horizontalTitleGap: 20,
-              isThreeLine: false,
+                contentPadding: EdgeInsets.only(),
+                visualDensity: VisualDensity.comfortable,
+                horizontalTitleGap: 20,
+                isThreeLine: false,
               ),
               ListTile(
                 leading: CircleAvatar(
                     radius: 30,
                     backgroundImage:
                         AssetImage("assets/images/placeholder.png")),
-                title: const Text("Tyler Ross",
-                maxLines: 1),
-                titleTextStyle: Theme.of(context)
-                    .textTheme
-                    .titleLarge!
-                    .copyWith(color: Colors.black),
-                subtitle: const Text("Group Invite",
-                maxLines: 1),
-                subtitleTextStyle: Theme.of(context)
-                    .textTheme
-                    .titleMedium!
-                    .copyWith(color: Colors.blueGrey),
+                title: Transform(
+                  transform: Matrix4.translationValues(-13, 0.0, 0.0),
+                  child: Text("Tyler Ross",
+                      style: TextStyle(fontSize: 20, color: Colors.black)),
+                ),
+                subtitle: Transform(
+                  transform: Matrix4.translationValues(-13, 0.0, 0.0),
+                  child: Text("New Group Invite",
+                      style: TextStyle(fontSize: 14, color: Colors.blueGrey)),
+                ),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -109,10 +114,10 @@ class NotificationsScreen extends StatelessWidget {
                         ))
                   ],
                 ),
-              visualDensity: VisualDensity.comfortable,
-              contentPadding: EdgeInsets.only(),
-              horizontalTitleGap: 20,
-              isThreeLine: false,
+                visualDensity: VisualDensity.comfortable,
+                contentPadding: EdgeInsets.only(),
+                horizontalTitleGap: 20,
+                isThreeLine: false,
               ),
               ListTile(
                 leading: Stack(children: const [
@@ -131,18 +136,16 @@ class NotificationsScreen extends StatelessWidget {
                             AssetImage("assets/images/placeholder.png")),
                   )
                 ]),
-                title: const Text("Bar Hopping LES",
-                maxLines: 1,), 
-                titleTextStyle: Theme.of(context)
-                    .textTheme
-                    .titleLarge!
-                    .copyWith(color: Colors.black),
-                subtitle: const Text("New Ping Request",
-                maxLines: 1,),
-                subtitleTextStyle: Theme.of(context)
-                    .textTheme
-                    .titleMedium!
-                    .copyWith(color: Colors.blueGrey),
+                title: Transform(
+                  transform: Matrix4.translationValues(-13, 0.0, 0.0),
+                  child: Text("Bar Hopping",
+                      style: TextStyle(fontSize: 20, color: Colors.black)),
+                ),
+                subtitle: Transform(
+                  transform: Matrix4.translationValues(-13, 0.0, 0.0),
+                  child: Text("New Ping Request",
+                      style: TextStyle(fontSize: 14, color: Colors.blueGrey)),
+                ),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -160,10 +163,10 @@ class NotificationsScreen extends StatelessWidget {
                         ))
                   ],
                 ),
-              contentPadding: EdgeInsets.only(),
-              visualDensity: VisualDensity.comfortable,
-              horizontalTitleGap: 20,
-              isThreeLine: false,
+                contentPadding: EdgeInsets.only(),
+                visualDensity: VisualDensity.comfortable,
+                horizontalTitleGap: 20,
+                isThreeLine: false,
               ),
               ListTile(
                 leading: Stack(children: const [
@@ -182,18 +185,16 @@ class NotificationsScreen extends StatelessWidget {
                             AssetImage("assets/images/placeholder.png")),
                   )
                 ]),
-                title: const Text("Midtown Ragers",
-                maxLines: 1),
-                titleTextStyle: Theme.of(context)
-                    .textTheme
-                    .titleLarge!
-                    .copyWith(color: Colors.black),
-                subtitle: const Text("Tyrone Invited you!",
-                maxLines: 1),
-                subtitleTextStyle: Theme.of(context)
-                    .textTheme
-                    .titleMedium!
-                    .copyWith(color: Colors.blueGrey),
+                title: Transform(
+                  transform: Matrix4.translationValues(-13, 0.0, 0.0),
+                  child: Text("Midtown Links",
+                      style: TextStyle(fontSize: 20, color: Colors.black)),
+                ),
+                subtitle: Transform(
+                  transform: Matrix4.translationValues(-13, 0.0, 0.0),
+                  child: Text("Tyrone invited you!",
+                      style: TextStyle(fontSize: 14, color: Colors.blueGrey)),
+                ),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -211,10 +212,10 @@ class NotificationsScreen extends StatelessWidget {
                         ))
                   ],
                 ),
-              contentPadding: EdgeInsets.only(),
-              visualDensity: VisualDensity.comfortable,
-              horizontalTitleGap: 20,
-              isThreeLine: false,
+                contentPadding: EdgeInsets.only(),
+                visualDensity: VisualDensity.comfortable,
+                horizontalTitleGap: 20,
+                isThreeLine: false,
               ),
             ],
           ),
