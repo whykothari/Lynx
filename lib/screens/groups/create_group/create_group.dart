@@ -44,6 +44,7 @@ class _CreateGroupState extends State<CreateGroup> {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         backgroundColor: const Color(0xFFA89686),
         title: const Text(
           'CREATE A GROUP',
