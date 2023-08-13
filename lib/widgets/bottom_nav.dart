@@ -39,7 +39,7 @@ class _BottomNavState extends State<BottomNav> {
   static List<Widget> tabs = <Widget>[
     HomeScreen.homeScreen(),
     NotificationsScreen.notificationScreen(),
-    ChatsScreen.chatScreen(),
+    MatchesScreen.matchesScreen(),
     GroupsScreen.groupScreen(),
     ProfileScreen.profileScreen(),
   ];

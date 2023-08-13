@@ -34,7 +34,6 @@ class HomeScreen extends StatefulWidget {
         groupBloc: context.read<GroupBloc>(),
         databaseRepository: context.read<DatabaseRepository>(),
       )..add(LoadGroups()),
-      // ..add(LoadGroups()),
       child: const HomeScreen(),
     );
   }

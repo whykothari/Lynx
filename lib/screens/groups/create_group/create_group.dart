@@ -56,7 +56,6 @@ class CreateGroup extends StatefulWidget {
 }
 
 class _CreateGroupState extends State<CreateGroup> {
-
   @override
   Widget build(BuildContext context) {
     // Get.lazyPut(() => ImageController());
@@ -85,9 +84,9 @@ class _CreateGroupState extends State<CreateGroup> {
     }
 
     return Scaffold(
-      extendBodyBehindAppBar: true,
       appBar: AppBar(
         backgroundColor: const Color(0xFFA89686),
+        automaticallyImplyLeading: false,
         title: const Text(
           'CREATE A GROUP',
         ),
@@ -98,12 +97,9 @@ class _CreateGroupState extends State<CreateGroup> {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // const SizedBox(height: 120),
-
             const Text("What are you looking to do?",
                 style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
             const SizedBox(height: 30),
-            
             _buildDivider(),
             Card(
               color: const Color(0XFFEEEEE),

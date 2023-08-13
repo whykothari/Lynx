@@ -1,20 +1,33 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lynx/blocs/blocs.dart';
+import 'package:lynx/repositories/database_repository.dart';
 import 'package:lynx/widgets/widgets.dart';
 
-class ChatsScreen extends StatelessWidget {
-  const ChatsScreen({super.key});
+class MatchesScreen extends StatefulWidget {
+  const MatchesScreen({super.key});
 
-  static const String routeName = '/chats';
+  static const String routeName = '/matches';
 
-  static Widget chatScreen() {
-    return const ChatsScreen();
+  static Widget matchesScreen() {
+    return BlocProvider<MatchBloc>(
+      create: (context) => MatchBloc(
+        groupBloc: context.read<GroupBloc>(),
+        databaseRepository: context.read<DatabaseRepository>(),
+      )..add(LoadMatches()),
+      child: const MatchesScreen(),
+    );
   }
 
   @override
-  Widget build(BuildContext context) {
-    final headerColor = Color(0xFFA89686);
-    return Scaffold(
+  State<MatchesScreen> createState() => _MatchesScreenState();
+}
 
+class _MatchesScreenState extends State<MatchesScreen> {
+  @override
+  Widget build(BuildContext context) {
+    const headerColor = Color(0xFFA89686);
+    return Scaffold(
       body: Column(
         children: [
           Container(
@@ -37,7 +50,7 @@ class ChatsScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                Align(
+                const Align(
                   alignment: Alignment(0, 0.6),
                   child: Text(
                     'Chat',
@@ -57,8 +70,8 @@ class ChatsScreen extends StatelessWidget {
             child: TextField(
               decoration: InputDecoration(
                 hintText: 'Search',
-                hintStyle: TextStyle(color: headerColor),
-                prefixIcon: Icon(
+                hintStyle: const TextStyle(color: headerColor),
+                prefixIcon: const Icon(
                   Icons.search,
                   color: headerColor,
                 ),
@@ -66,7 +79,7 @@ class ChatsScreen extends StatelessWidget {
                 fillColor: headerColor.withOpacity(0.1),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(30),
-                  borderSide: BorderSide(color: const Color(0xFFA89686)),
+                  borderSide: const BorderSide(color: Color(0xFFA89686)),
                 ),
               ),
             ),
@@ -75,7 +88,7 @@ class ChatsScreen extends StatelessWidget {
           Expanded(
             child: ListView(
               padding: const EdgeInsets.all(16),
-              children: [
+              children: const [
                 ChatListItem(
                   userIconUrl: '',
                   groupName: 'Group 1',
@@ -129,48 +142,6 @@ class ChatsScreen extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class ChatListItem extends StatelessWidget {
-  final String userIconUrl;
-  final String groupName;
-  final String messagePreview;
-  final String time;
-  const ChatListItem({
-    required this.userIconUrl,
-    required this.groupName,
-    required this.messagePreview,
-    required this.time,
-  });
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        ListTile(
-          leading: CircleAvatar(
-            backgroundColor: const Color(0xFFA89686),
-            backgroundImage: NetworkImage(userIconUrl),
-          ),
-          title: Text(groupName),
-          subtitle: Text(messagePreview),
-          trailing: Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(time),
-              const SizedBox(height: 4),
-              Icon(Icons.arrow_forward_ios),
-            ],
-          ),
-        ),
-        Container(
-          margin: const EdgeInsets.only(left: 0.06, right: 0.06),
-          height: 1,
-          color: const Color(0xFFA89686),
-        ),
-      ],
-
     );
   }
 }
