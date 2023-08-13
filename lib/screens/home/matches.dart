@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
-import 'package:lynx/repositories/database_repository.dart';
-import 'package:lynx/widgets/widgets.dart';
+import 'package:lynx/repositories/repositories.dart';
+import 'package:lynx/widgets/match_chats/chat_list_item.dart';
 
 class MatchesScreen extends StatefulWidget {
   const MatchesScreen({super.key});

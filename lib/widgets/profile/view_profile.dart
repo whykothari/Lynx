@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lynx/blocs/group/group_bloc.dart';
-import 'package:lynx/cubits/auth/auth_cubit.dart';
-import 'package:lynx/screens/auth/login/splash_screen.dart';
-import 'package:lynx/widgets/widgets.dart';
+
 
 import '../../blocs/blocs.dart';
 

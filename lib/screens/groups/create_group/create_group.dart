@@ -2,13 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/blocs/group/group_bloc.dart' as group_bloc;
-import 'package:lynx/cubits/auth/auth_state.dart';
-
 import 'package:lynx/models/models.dart' as models;
-
-import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/widgets/widgets.dart';
-
 import 'activities.dart';
 import 'genderpreferences.dart';
 import 'groupname.dart';
@@ -23,33 +18,6 @@ class CreateGroup extends StatefulWidget {
         settings: const RouteSettings(name: routeName),
         builder: (context) => const CreateGroup(),
       );
-  /*
-    return MaterialPageRoute(
-        settings: const RouteSettings(name: routeName),
-        builder: (context) {
-          context.read<GroupsBloc.GroupBloc>().add(GroupsBloc.StartCreateGroup(
-                  group: models.Group.empty.copyWith(memberIds: [
-                (BlocProvider.of<AuthCubit>(context).state as AuthLoggedInState)
-                    .user
-                    .uid
-              ])));
-
-          return const CreateGroup();
-        });
-*/
-  /*
-        (context) {
-          print(BlocProvider.of<AuthCubit>(context).state);
-
-          return BlocProvider<RegisterBloc>(
-            create: (context) => RegisterBloc(
-              databaseRepository: context.read<DatabaseRepository>(),
-              storageRepository: context.read<StorageRepository>(),
-            ),
-            child: const CreateGroup(),
-          );
-        }); 
-  }*/
 
   @override
   State<CreateGroup> createState() => _CreateGroupState();
@@ -58,19 +26,6 @@ class CreateGroup extends StatefulWidget {
 class _CreateGroupState extends State<CreateGroup> {
   @override
   Widget build(BuildContext context) {
-    // Get.lazyPut(() => ImageController());
-
-    // Only create/load group if we have not done so yet
-    /*if (context.read<GroupsBloc.GroupBloc>().state
-        is GroupsBloc.CreateGroupLoading) {
-      context.read<GroupsBloc.GroupBloc>().add(GroupsBloc.LoadGroup(
-          userId:
-              (BlocProvider.of<AuthCubit>(context).state as AuthLoggedInState)
-                  .user
-                  .uid));
-    }*/
-    // TODO: Add check / wait until it has been determined that no group
-    // exists
     if (context.read<group_bloc.GroupBloc>().state
         is group_bloc.CreateGroupLoading) {
       final profileState = BlocProvider.of<ProfileBloc>(context).state;
@@ -85,8 +40,8 @@ class _CreateGroupState extends State<CreateGroup> {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: const Color(0xFFA89686),
         automaticallyImplyLeading: false,
+        backgroundColor: const Color(0xFFA89686),
         title: const Text(
           'CREATE A GROUP',
         ),
@@ -97,6 +52,7 @@ class _CreateGroupState extends State<CreateGroup> {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
+            const SizedBox(height: 120),
             const Text("What are you looking to do?",
                 style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
             const SizedBox(height: 30),
@@ -219,3 +175,46 @@ class _CreateGroupState extends State<CreateGroup> {
     );
   }
 }
+
+
+/*
+    return MaterialPageRoute(
+        settings: const RouteSettings(name: routeName),
+        builder: (context) {
+          context.read<GroupsBloc.GroupBloc>().add(GroupsBloc.StartCreateGroup(
+                  group: models.Group.empty.copyWith(memberIds: [
+                (BlocProvider.of<AuthCubit>(context).state as AuthLoggedInState)
+                    .user
+                    .uid
+              ])));
+
+          return const CreateGroup();
+        });
+*/
+  /*
+        (context) {
+          print(BlocProvider.of<AuthCubit>(context).state);
+
+          return BlocProvider<RegisterBloc>(
+            create: (context) => RegisterBloc(
+              databaseRepository: context.read<DatabaseRepository>(),
+              storageRepository: context.read<StorageRepository>(),
+            ),
+            child: const CreateGroup(),
+          );
+        }); 
+  }*/
+
+  // Get.lazyPut(() => ImageController());
+
+    // Only create/load group if we have not done so yet
+    /*if (context.read<GroupsBloc.GroupBloc>().state
+        is GroupsBloc.CreateGroupLoading) {
+      context.read<GroupsBloc.GroupBloc>().add(GroupsBloc.LoadGroup(
+          userId:
+              (BlocProvider.of<AuthCubit>(context).state as AuthLoggedInState)
+                  .user
+                  .uid));
+    }*/
+    // TODO: Add check / wait until it has been determined that no group
+    // exists
