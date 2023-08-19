@@ -20,38 +20,19 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     required DatabaseRepository databaseRepository,
   })  : _authBloc = authBloc,
         _databaseRepository = databaseRepository,
-        super(CreateGroupLoading()) {
-    on<SignOutGroup>(_onSignOutGroup);
+        super(GroupLoading()) {
     on<LoadGroup>(_onLoadGroup);
-    //on<SignOutGroup>(_onSignOutGroup);
-    on<StartCreateGroup>(_onStartCreateGroup);
-    on<ContinueCreateGroup>(_onContinueCreateGroup);
-    on<AddUserByPhone>(_onAddUserByPhone);
-    on<CreateGroup>(_onCreateGroup);
     on<UpdateGroup>(_onUpdateGroup);
     on<DeleteGroup>(_onDeleteGroup);
+    on<AddUserByPhone>(_onAddUserByPhone);
+    on<SignOutGroup>(_onSignOutGroup);
 
     _authSubscription = _authBloc.stream.listen((state) {
       print("Group bloc: ${state.user}");
       if (state.user is AuthUserChanged && state.user != null) {
-        add(LoadGroup(user: state.user!));
+        add(LoadGroup(groupId: state.user!.groupId));
       }
     });
-  }
-
-  void _onStartCreateGroup(
-    StartCreateGroup event,
-    Emitter<GroupState> emit,
-  ) async {
-    print("START CREATE GROUP CALLED");
-    emit(CreateGroupLoaded(group: event.group));
-  }
-
-  void _onContinueCreateGroup(
-    ContinueCreateGroup event,
-    Emitter<GroupState> emit,
-  ) async {
-    emit(CreateGroupLoaded(group: event.group));
   }
 
   /*void _onAddUserByPhone(
@@ -69,6 +50,41 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     emit(CreateGroupLoaded(group: event.group));
   }*/
 
+  // TODO: refactor to have event.groupId instead of event.userId?
+  // Would eliminate costly database call where we are filtering
+  // for the userId amongst all groups in the members array
+  void _onLoadGroup(
+    LoadGroup event,
+    Emitter<GroupState> emit,
+  ) async {
+    print("LOAD GROUP: ${event.groupId}");
+    if (event.groupId != null) {
+      Group? group = await _databaseRepository.getGroup(event.groupId!).first;
+      print("LOAD GROUP: ${event.groupId}");
+      if (group != null) {
+        emit(GroupLoaded(group: group));
+      } else {
+        emit(NoActiveGroup());
+      }
+    } else {
+      emit(NoActiveGroup());
+    }
+    // else {
+    //   emit(GroupLoaded(
+    //       group: Group.empty.copyWith(members: [event.user.userCard()])));
+    // }
+  }
+
+  void _onUpdateGroup(
+    UpdateGroup event,
+    Emitter<GroupState> emit,
+  ) async {
+    if (state is GroupLoaded) {
+      _databaseRepository.updateGroup(event.group);
+      emit(GroupLoaded(group: event.group));
+    }
+  }
+
   void _onAddUserByPhone(
     AddUserByPhone event,
     Emitter<GroupState> emit,
@@ -84,7 +100,9 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
             SnackBar(content: Text("${value.name} is already part of a group")),
           );
         } else {
-          event.group.members!.add(value.userCard());
+          _databaseRepository.addMemberToGroup(
+              value, event.group, event.group.chatId);
+          // event.group.members!.add(value.userCard());
         }
       } else {
         // User does not exit -> create blank user and add to group
@@ -99,27 +117,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
         // even logged in / made an acc?
       }
     });
-    emit(CreateGroupLoaded(group: event.group));
-  }
-
-  void _onUpdateGroup(
-    UpdateGroup event,
-    Emitter<GroupState> emit,
-  ) async {
-    if (state is HasActiveGroup) {
-      _databaseRepository.updateGroup(event.group);
-      emit(HasActiveGroup(group: event.group));
-    }
-  }
-
-  // Creates the group on the database
-  void _onCreateGroup(
-    CreateGroup event,
-    Emitter<GroupState> emit,
-  ) async {
-    var group = await _databaseRepository.createGroup(event.group);
-    emit(HasActiveGroup(
-        group: event.group.copyWith(id: group[0], chatId: group[1])));
+    emit(GroupLoaded(group: event.group));
   }
 
   void _onDeleteGroup(
@@ -127,31 +125,19 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     Emitter<GroupState> emit,
   ) async {
     _databaseRepository.deleteGroup(event.group);
-    emit(CreateGroupLoading());
-  }
-
-  // TODO: refactor to have event.user instead of event.userId?
-  // Would eliminate costly database call where we are filtering
-  // for the userId amongst all groups in the members array
-  void _onLoadGroup(
-    LoadGroup event,
-    Emitter<GroupState> emit,
-  ) async {
-    Group? group =
-        await _databaseRepository.getGroup(event.user.groupId!).first;
-    print("LOAD GROUP: ${event.user.groupId}");
-    if (group != null) {
-      emit(HasActiveGroup(group: group));
-    } else {
-      emit(CreateGroupLoaded(
-          group: Group.empty.copyWith(members: [event.user.userCard()])));
-    }
+    emit(NoActiveGroup());
   }
 
   void _onSignOutGroup(
     SignOutGroup event,
     Emitter<GroupState> emit,
   ) async {
-    emit(CreateGroupLoading());
+    emit(GroupLoading());
+  }
+
+  @override
+  Future<void> close() async {
+    _authSubscription?.cancel();
+    super.close();
   }
 }

@@ -65,32 +65,32 @@ class SplashScreen extends StatelessWidget {
                   child: Image.asset('assets/images/logo_and_name_white.png'),
                 ),
                 SizedBox(height: screenHeight / 10),
-                Button(
-                  () => {
-                    Navigator.of(context).pushNamed(
-                      LoginScreen.routeName,
-                      //       // context,
-                      //       // MaterialPageRoute(
-                      //       //   builder: (context) =>
-                      //       //       BlocProvider.of<AuthCubit>(context).state
-                      //       //               is AuthLoggedOutState
-                      //       //           ? LoginScreen()
-                      //       //           : HomeScreen(),
-                      //       // StreamBuilder(
-                      //       //   stream: FirebaseAuth.instance.authStateChanges(),
-                      //       //   builder: (context, snapshot) {
-                      //       //     if (snapshot.hasData) {
-                      //       //       return const CreateProfile();
-                      //       //     } else {
-                      //       //       return const RegisterScreen();
-                      //       //     }
-                      //       //   },
-                      //       // ),
-                      //       // ),
-                    ),
-                  },
-                  "GET STARTED",
-                ),
+                // Button(
+                //   () => {
+                //     Navigator.of(context).pushNamed(
+                //       LoginScreen.routeName,
+                //       //       // context,
+                //       //       // MaterialPageRoute(
+                //       //       //   builder: (context) =>
+                //       //       //       BlocProvider.of<AuthCubit>(context).state
+                //       //       //               is AuthLoggedOutState
+                //       //       //           ? LoginScreen()
+                //       //       //           : HomeScreen(),
+                //       //       // StreamBuilder(
+                //       //       //   stream: FirebaseAuth.instance.authStateChanges(),
+                //       //       //   builder: (context, snapshot) {
+                //       //       //     if (snapshot.hasData) {
+                //       //       //       return const CreateProfile();
+                //       //       //     } else {
+                //       //       //       return const RegisterScreen();
+                //       //       //     }
+                //       //       //   },
+                //       //       // ),
+                //       //       // ),
+                //     ),
+                //   },
+                //   "GET STARTED",
+                // ),
                 const SizedBox(height: 50),
               ],
             ),

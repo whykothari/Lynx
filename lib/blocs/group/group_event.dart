@@ -7,26 +7,12 @@ abstract class GroupEvent extends Equatable {
   List<Object> get props => [];
 }
 
-class StartCreateGroup extends GroupEvent {
-  final Group group;
-
-  const StartCreateGroup({
-    this.group = Group.empty,
-  });
+class LoadGroup extends GroupEvent {
+  final String? groupId;
+  const LoadGroup({required this.groupId});
 
   @override
-  List<Object> get props => [group];
-}
-
-class ContinueCreateGroup extends GroupEvent {
-  final Group group;
-
-  const ContinueCreateGroup({
-    required this.group,
-  });
-
-  @override
-  List<Object> get props => [group];
+  List<Object> get props => groupId != null ? [groupId!] : [];
 }
 
 class AddUserByPhone extends GroupEvent {
@@ -55,16 +41,6 @@ class UpdateGroup extends GroupEvent {
   List<Object> get props => [group];
 }
 
-class CreateGroup extends GroupEvent {
-  final Group group;
-  const CreateGroup({
-    required this.group,
-  });
-
-  @override
-  List<Object> get props => [group];
-}
-
 class DeleteGroup extends GroupEvent {
   final Group group;
   const DeleteGroup({
@@ -80,14 +56,4 @@ class SignOutGroup extends GroupEvent {
 
   @override
   List<Object> get props => [];
-}
-
-class LoadGroup extends GroupEvent {
-  final User user;
-  const LoadGroup({
-    required this.user,
-  });
-
-  @override
-  List<Object> get props => [user];
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lynx/blocs/group/group_bloc.dart' as group_bloc;
+import 'package:lynx/blocs/blocs.dart';
+// import 'package:lynx/blocs/group/group_bloc.dart' as group_bloc;
 import 'package:lynx/widgets/widgets.dart';
 
 class Activities extends StatefulWidget {
@@ -60,12 +61,11 @@ class _ActivitiesState extends State<Activities> {
                 setState(() {
                   _club = value ?? false;
                 });
-                context.read<group_bloc.GroupBloc>().add(
-                    group_bloc.ContinueCreateGroup(
-                        group: (BlocProvider.of<group_bloc.GroupBloc>(context)
-                                .state as group_bloc.CreateGroupLoaded)
-                            .group
-                            .copyWith(interests: ["Club"])));
+                context.read<RegisterGroupBloc>().add(ContinueGroupRegistration(
+                    group: (BlocProvider.of<RegisterGroupBloc>(context).state
+                            as RegisterGroupLoaded)
+                        .group
+                        .copyWith(interests: ["Club"])));
               },
             ),
             _buildDivider(),
@@ -76,12 +76,11 @@ class _ActivitiesState extends State<Activities> {
                 setState(() {
                   _comedyclub = value ?? false;
                 });
-                context.read<group_bloc.GroupBloc>().add(
-                    group_bloc.ContinueCreateGroup(
-                        group: (BlocProvider.of<group_bloc.GroupBloc>(context)
-                                .state as group_bloc.CreateGroupLoaded)
-                            .group
-                            .copyWith(interests: ["Comedy Club"])));
+                context.read<RegisterGroupBloc>().add(ContinueGroupRegistration(
+                    group: (BlocProvider.of<RegisterGroupBloc>(context).state
+                            as RegisterGroupLoaded)
+                        .group
+                        .copyWith(interests: ["Comedy Club"])));
               },
             ),
             CheckboxListTile(
@@ -91,12 +90,11 @@ class _ActivitiesState extends State<Activities> {
                 setState(() {
                   _lowkeybar = value ?? false;
                 });
-                context.read<group_bloc.GroupBloc>().add(
-                    group_bloc.ContinueCreateGroup(
-                        group: (BlocProvider.of<group_bloc.GroupBloc>(context)
-                                .state as group_bloc.CreateGroupLoaded)
-                            .group
-                            .copyWith(interests: ["Lowkey Bar"])));
+                context.read<RegisterGroupBloc>().add(ContinueGroupRegistration(
+                    group: (BlocProvider.of<RegisterGroupBloc>(context).state
+                            as RegisterGroupLoaded)
+                        .group
+                        .copyWith(interests: ["Lowkey Bar"])));
               },
             ),
             _buildDivider(),
@@ -107,12 +105,11 @@ class _ActivitiesState extends State<Activities> {
                 setState(() {
                   _sportsbar = value ?? false;
                 });
-                context.read<group_bloc.GroupBloc>().add(
-                    group_bloc.ContinueCreateGroup(
-                        group: (BlocProvider.of<group_bloc.GroupBloc>(context)
-                                .state as group_bloc.CreateGroupLoaded)
-                            .group
-                            .copyWith(interests: ["Sports Bar"])));
+                context.read<RegisterGroupBloc>().add(ContinueGroupRegistration(
+                    group: (BlocProvider.of<RegisterGroupBloc>(context).state
+                            as RegisterGroupLoaded)
+                        .group
+                        .copyWith(interests: ["Sports Bar"])));
               },
             ),
             _buildDivider(),
@@ -123,12 +120,11 @@ class _ActivitiesState extends State<Activities> {
                 setState(() {
                   _karaoke = value ?? false;
                 });
-                context.read<group_bloc.GroupBloc>().add(
-                    group_bloc.ContinueCreateGroup(
-                        group: (BlocProvider.of<group_bloc.GroupBloc>(context)
-                                .state as group_bloc.CreateGroupLoaded)
-                            .group
-                            .copyWith(interests: ["Karaoke"])));
+                context.read<RegisterGroupBloc>().add(ContinueGroupRegistration(
+                    group: (BlocProvider.of<RegisterGroupBloc>(context).state
+                            as RegisterGroupLoaded)
+                        .group
+                        .copyWith(interests: ["Karaoke"])));
               },
             ),
             _buildDivider(),
@@ -139,12 +135,11 @@ class _ActivitiesState extends State<Activities> {
                 setState(() {
                   _shuffleboard = value ?? false;
                 });
-                context.read<group_bloc.GroupBloc>().add(
-                    group_bloc.ContinueCreateGroup(
-                        group: (BlocProvider.of<group_bloc.GroupBloc>(context)
-                                .state as group_bloc.CreateGroupLoaded)
-                            .group
-                            .copyWith(interests: ["Shuffleboard"])));
+                context.read<RegisterGroupBloc>().add(ContinueGroupRegistration(
+                    group: (BlocProvider.of<RegisterGroupBloc>(context).state
+                            as RegisterGroupLoaded)
+                        .group
+                        .copyWith(interests: ["Shuffleboard"])));
               },
             ),
             const SizedBox(height: 30),

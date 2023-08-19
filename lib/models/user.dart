@@ -157,7 +157,7 @@ class User extends Equatable {
       // 'hometown': hometown,
       'school': school,
       // 'sexualOrientation': sexualOrientation,
-      // 'occupation': occupation,
+      'occupation': occupation,
       'profilePicture': profilePicture,
       // 'additionalPictures': additionalPictures,
       // 'interests': interests,

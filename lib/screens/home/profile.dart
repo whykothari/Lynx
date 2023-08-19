@@ -99,7 +99,9 @@ class _OptionsWidgetListState extends State<OptionsWidgetList> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Image.network(
-                                  state.user.profilePicture!,
+                                  state.user.profilePicture!.isEmpty
+                                      ? "http://www.gravatar.com/avatar/?d=identicon"
+                                      : state.user.profilePicture!,
                                   width: double.infinity,
                                   height: screenHeight / 1.5,
                                   fit: BoxFit.cover,

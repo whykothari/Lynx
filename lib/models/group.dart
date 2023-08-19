@@ -8,7 +8,7 @@ class Group extends Equatable {
   final String? id;
   final String name;
   final String chatId;
-  final List<dynamic>? members;
+  final List<Map<String, dynamic>>? members;
   final Location? location;
   final List<dynamic>? pictures;
   final List<dynamic>? interests;
@@ -82,7 +82,9 @@ class Group extends Equatable {
         id: snap.id,
         name: snap['name'],
         chatId: snap['chatId'],
-        members: snap['members'],
+        members: (snap['members'] as List)
+            .map((member) => member as Map<String, dynamic>)
+            .toList(),
         //location: data.toString().contains('location') ? snap['location'] : '',
         //pictures: data.toString().contains('pictures') ? snap['pictures'] : '',
         interests: dataAsStr.contains('interests') ? data['interests'] : '',
@@ -128,7 +130,7 @@ class Group extends Equatable {
     String? id,
     String? name,
     String? chatId,
-    List<dynamic>? members,
+    List<Map<String, dynamic>>? members,
     Location? location,
     List<dynamic>? pictures,
     List<dynamic>? interests,

@@ -107,9 +107,9 @@ class EditGroupScreen extends StatelessWidget {
         ),
         Button(() {
           BlocProvider.of<GroupBloc>(context).add(DeleteGroup(
-              group: ((BlocProvider.of<GroupBloc>(context)).state
-                      as HasActiveGroup)
-                  .group));
+              group:
+                  ((BlocProvider.of<GroupBloc>(context)).state as GroupLoaded)
+                      .group));
         }, "Delete Group"),
       ],
     );

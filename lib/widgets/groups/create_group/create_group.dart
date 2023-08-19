@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
-import 'package:lynx/blocs/group/group_bloc.dart' as group_bloc;
+// import 'package:lynx/blocs/group/group_bloc.dart' as group_bloc;
 import 'package:lynx/models/models.dart' as models;
 import 'package:lynx/widgets/widgets.dart';
 import 'activities.dart';
@@ -14,10 +14,10 @@ class CreateGroup extends StatefulWidget {
 
   static const String routeName = '/createGroup';
 
-  static Route route() => MaterialPageRoute(
-        settings: const RouteSettings(name: routeName),
-        builder: (context) => const CreateGroup(),
-      );
+  // static Route route() => MaterialPageRoute(
+  //       settings: const RouteSettings(name: routeName),
+  //       builder: (context) => const CreateGroup(),
+  //     );
 
   @override
   State<CreateGroup> createState() => _CreateGroupState();
@@ -26,16 +26,12 @@ class CreateGroup extends StatefulWidget {
 class _CreateGroupState extends State<CreateGroup> {
   @override
   Widget build(BuildContext context) {
-    if (context.read<group_bloc.GroupBloc>().state
-        is group_bloc.CreateGroupLoading) {
-      final profileState = BlocProvider.of<ProfileBloc>(context).state;
-      if (profileState is ProfileLoaded) {
-        context.read<group_bloc.GroupBloc>().add(group_bloc.StartCreateGroup(
-            group: models.Group.empty
-                .copyWith(members: [profileState.user.userCard()])));
-      } else {
-        return const Center(child: CircularProgressIndicator());
-      }
+    if (context.read<RegisterGroupBloc>().state is RegisterGroupLoading) {
+      final user = BlocProvider.of<AuthBloc>(context).state.user;
+      context.read<RegisterGroupBloc>().add(StartGroupRegistration(
+          group: models.Group.empty.copyWith(members: [user!.userCard()])));
+    } else {
+      return const Center(child: CircularProgressIndicator());
     }
 
     return Scaffold(
@@ -139,13 +135,12 @@ class _CreateGroupState extends State<CreateGroup> {
                 // Passing ScaffoldMessengerState here. Could avoid by first
                 // Checking database directly before firing addUserByPhone event
                 if (value.length >= 10) {
-                  context.read<group_bloc.GroupBloc>().add(
-                      group_bloc.AddUserByPhone(
-                          group: (BlocProvider.of<group_bloc.GroupBloc>(context)
-                                  .state as group_bloc.CreateGroupLoaded)
-                              .group,
-                          phoneNumber: value,
-                          scaffoldMessenger: ScaffoldMessenger.of(context)));
+                  context.read<RegisterGroupBloc>().add(AddToNewGroupByPhone(
+                      group: (BlocProvider.of<RegisterGroupBloc>(context).state
+                              as RegisterGroupLoaded)
+                          .group,
+                      phoneNumber: value,
+                      scaffoldMessenger: ScaffoldMessenger.of(context)));
                 }
               },
               suffixIcon: const Icon(Icons.person_search_outlined),
@@ -153,9 +148,9 @@ class _CreateGroupState extends State<CreateGroup> {
             const SizedBox(height: 30),
             Button(() {
               print("CREATING GROUP!");
-              context.read<group_bloc.GroupBloc>().add(group_bloc.CreateGroup(
-                  group: (BlocProvider.of<group_bloc.GroupBloc>(context).state
-                          as group_bloc.CreateGroupLoaded)
+              context.read<RegisterGroupBloc>().add(CreateNewGroup(
+                  group: (BlocProvider.of<RegisterGroupBloc>(context).state
+                          as RegisterGroupLoaded)
                       .group));
             }, "Create"),
           ],

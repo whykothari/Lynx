@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/repositories/repositories.dart';
 
-import 'package:lynx/screens/groups/current_group/edit_group.dart';
-import 'package:lynx/screens/groups/current_group/group_chat.dart';
-import 'package:lynx/screens/groups/create_group/create_group.dart'
+import 'package:lynx/widgets/groups/current_group/edit_group.dart';
+import 'package:lynx/widgets/groups/current_group/group_chat.dart';
+import 'package:lynx/widgets/groups/create_group/create_group.dart'
     as create_group_screen;
 
 import '../../blocs/blocs.dart';
@@ -43,49 +43,57 @@ class _GroupsScreenState extends State<GroupsScreen> {
 
     return BlocBuilder<GroupBloc, GroupState>(builder: (context, state) {
       // print(state);
-      return state is HasActiveGroup
-          ? DefaultTabController(
-              length: 2,
-              child: Scaffold(
-                appBar: AppBar(
-                  centerTitle: true,
-                  automaticallyImplyLeading: false,
-                  title: SizedBox(
-                    height: screenHeight / 15,
-                    child: Image.asset(
-                      'assets/images/logo_black.png',
-                      fit: BoxFit.fitHeight,
-                    ),
-                  ),
-                  backgroundColor: const Color(0xFFA89686),
-                  elevation: 0,
-                  bottom: const TabBar(
-                    tabs: [
-                      Tab(
-                        text: 'Group Chat',
+      return BlocProvider<RegisterGroupBloc>(
+        create: (context) => RegisterGroupBloc(
+          databaseRepository: context.read<DatabaseRepository>(),
+        ),
+        child: state is NoActiveGroup
+            ? const create_group_screen.CreateGroup()
+            : state is GroupLoaded
+                ? DefaultTabController(
+                    length: 2,
+                    child: Scaffold(
+                      appBar: AppBar(
+                        centerTitle: true,
+                        automaticallyImplyLeading: false,
+                        title: SizedBox(
+                          height: screenHeight / 15,
+                          child: Image.asset(
+                            'assets/images/logo_black.png',
+                            fit: BoxFit.fitHeight,
+                          ),
+                        ),
+                        backgroundColor: const Color(0xFFA89686),
+                        elevation: 0,
+                        bottom: const TabBar(
+                          tabs: [
+                            Tab(
+                              text: 'Group Chat',
+                            ),
+                            Tab(
+                              text: 'Edit Group',
+                            ),
+                          ],
+                        ),
                       ),
-                      Tab(
-                        text: 'Edit Group',
+                      // body: SafeArea(
+                      //   child: const TabBarView(
+                      body: TabBarView(
+                        children: <Widget>[
+                          BlocProvider<ChatBloc>(
+                            create: (context) => ChatBloc(
+                              databaseRepository:
+                                  context.read<DatabaseRepository>(),
+                            )..add(LoadChat(state.group.chatId)),
+                            child: const GroupChatScreen(),
+                          ),
+                          const EditGroupScreen(),
+                        ],
                       ),
-                    ],
-                  ),
-                ),
-                // body: SafeArea(
-                //   child: const TabBarView(
-                body: TabBarView(
-                  children: <Widget>[
-                    BlocProvider<ChatBloc>(
-                      create: (context) => ChatBloc(
-                        databaseRepository: context.read<DatabaseRepository>(),
-                      )..add(LoadChat(state.group.chatId)),
-                      child: const GroupChatScreen(),
                     ),
-                    const EditGroupScreen(),
-                  ],
-                ),
-              ),
-            )
-          : const create_group_screen.CreateGroup();
+                  )
+                : const CircularProgressIndicator(),
+      );
     });
   }
 }
