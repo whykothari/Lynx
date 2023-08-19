@@ -31,16 +31,17 @@ class _MatchesScreenState extends State<MatchesScreen> {
     return BlocBuilder<MatchBloc, MatchState>(
       builder: (context, state) {
         if (state is MatchLoading) {
-          return Scaffold(
-            body: Center(
-                child: Blurry.error(
-                    title: 'No matches to show',
-                    description:
-                        'Keep swiping to match with other groups',
-                    confirmButtonText: 'Start swiping',
-                    onConfirmButtonPressed: () {})),
-          );
-          // const CircularProgressIndicator();
+          return const CircularProgressIndicator();
+// =======
+//           return Scaffold(
+//             body: Center(
+//                 child: Blurry.error(
+//                     title: 'No matches to show',
+//                     description:
+//                         'Keep swiping to match with other groups',
+//                     confirmButtonText: 'Start swiping',
+//                     onConfirmButtonPressed: () {})),
+//           );
         } else if (state is MatchUnavailable) {
           // TODO: Add a screen for when there are no matches
           return const MatchUnavailableScreen();
