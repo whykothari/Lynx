@@ -10,7 +10,8 @@ class AppRouter {
     print('The Route is: ${settings.name}');
     switch (settings.name) {
       case '/':
-        return SplashScreen.route();
+        return BottomNav.route();
+        // return SplashScreen.route();
       case SplashScreen.routeName:
         return SplashScreen.route();
       case LoginScreen.routeName:

@@ -9,6 +9,7 @@ import 'package:lynx/widgets/groups/create_group/create_group.dart'
 
 import '../../blocs/blocs.dart';
 
+
 class GroupsScreen extends StatefulWidget {
   const GroupsScreen({super.key});
 

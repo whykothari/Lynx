@@ -1,14 +1,14 @@
-import 'package:firebase_auth/firebase_auth.dart';
+
+import 'dart:io';
+
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lynx/screens/register/register_gender.dart';
+
 import 'package:image_picker/image_picker.dart';
 
-import 'package:lynx/cubits/auth/auth_cubit.dart';
-import 'package:lynx/repositories/repositories.dart';
+
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
-import 'package:lynx/blocs/register/register_bloc.dart';
+
 
 class RegisterProfilePicture extends StatefulWidget {
   const RegisterProfilePicture({super.key});
@@ -37,6 +37,10 @@ XFile? image;
     setState(() {
       // image = XFile(selectImage!.path);
       image = selectImage;
+      
+      image != null
+                 ? Image.file(File(image!.path))
+                 : const Text("We will give you a defaut pfp");
     });
   }
 
@@ -72,6 +76,9 @@ XFile? image;
     );
   }
 
+// image != null
+//                 ? Image.file(File(image!.path))
+//                 : const Text("We will give you a defaut pfp"),
 
 @override
   Widget build(BuildContext context) {
@@ -140,6 +147,8 @@ XFile? image;
                       ),
                   "CONTINUE"),
               SizedBox(height: 50),
+
+    
             ],
           ),
         ),

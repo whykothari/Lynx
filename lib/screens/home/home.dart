@@ -4,6 +4,8 @@ import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/repositories/database_repository.dart';
 import 'package:lynx/widgets/home_screen/group_squares.dart';
 import 'package:lynx/widgets/widgets.dart';
+import 'package:blurry/blurry.dart';
+import 'package:clean_dialog/clean_dialog.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -81,27 +83,49 @@ class SwipeMatchedHomeScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
-              'Congrats, it\'s a match!',
-              style: Theme.of(context).textTheme.headline2,
+            CleanDialog(
+              title: 'Congrats!',
+              content: 'It\'s a match!',
+              backgroundColor: const Color(0XFF27ae61),
+              titleTextStyle: const TextStyle(
+                  fontSize: 25,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white),
+              contentTextStyle:
+                  const TextStyle(fontSize: 16, color: Colors.white),
+              actions: [
+                CleanDialogActionButtons(
+                  actionTitle: 'Back to swiping',
+                  onPressed: () => context.read<SwipeBloc>().add(LoadGroups()),
+                ),
+                CleanDialogActionButtons(
+                  actionTitle: 'Send a message',
+                  textColor: const Color(0XFF27ae61),
+                  onPressed: () {},
+                ),
+              ],
             ),
-            const SizedBox(height: 20),
-            Text(
-              'You and ${state.group.name} have liked each other!',
-              style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                    fontWeight: FontWeight.normal,
-                  ),
-            ),
-            const SizedBox(height: 20),
-            Button(
-              () {},
-              'SEND A MESSAGE',
-            ),
-            const SizedBox(height: 10),
-            Button(
-              () => context.read<SwipeBloc>().add(LoadGroups()),
-              'BACK TO SWIPING',
-            ),
+            // Text(
+            //   'Congrats, it\'s a match!',
+            //   style: Theme.of(context).textTheme.headline2,
+            // ),
+            // const SizedBox(height: 20),
+            // Text(
+            //   'You and ${state.group.name} have liked each other!',
+            //   style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+            //         fontWeight: FontWeight.normal,
+            //       ),
+            // ),
+            // const SizedBox(height: 20),
+            // Button(
+            //   () {},
+            //   'SEND A MESSAGE',
+            // ),
+            // const SizedBox(height: 10),
+            // Button(
+            //   () => context.read<SwipeBloc>().add(LoadGroups()),
+            //   'BACK TO SWIPING',
+            // ),
           ],
         ),
       ),
@@ -142,4 +166,29 @@ class SwipeLoadedHomeScreen extends StatelessWidget {
                   groups.map((group) => GroupSquares(group: group)).toList()),
         ));
   }
+// Pop-up screen code
+
+//child: Blurry.error(
+//                     title: 'No Active Group',
+//                     description:
+//                         'You must create aa group to start swiping and meet other Lynx users!',
+//                     confirmButtonText: 'Create a group',
+//                     onConfirmButtonPressed: () {})
+
+class NoActiveGroupPopup extends StatelessWidget {
+  const NoActiveGroupPopup({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+            body: Center(
+              child:Blurry.error(
+                     title: 'No Active Group',
+                    description:
+                         'You must create aa group to start swiping and meet other Lynx users!',
+                    confirmButtonText: 'Create a group',
+                     onConfirmButtonPressed: () {})
+                     )
+                     );
+}
 }
