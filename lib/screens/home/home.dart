@@ -4,6 +4,7 @@ import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/repositories/database_repository.dart';
 import 'package:lynx/widgets/home_screen/group_squares.dart';
 import 'package:lynx/widgets/widgets.dart';
+import 'package:blurry/blurry.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -49,10 +50,14 @@ class _HomeScreenState extends State<HomeScreen> {
       builder: (context, state) {
         // final state = BlocProvider.of<SwipeBloc>(context).state;
         if (state is SwipeLoading) {
-          return const Scaffold(
+          return Scaffold(
             body: Center(
-              child: CircularProgressIndicator(),
-            ),
+                child: Blurry.error(
+                    title: 'No active group',
+                    description:
+                        'You must create aa group to start swiping and meet other Lynx users!',
+                    confirmButtonText: 'Create a group',
+                    onConfirmButtonPressed: () {})),
           );
         }
         if (state is SwipeLoaded) {
