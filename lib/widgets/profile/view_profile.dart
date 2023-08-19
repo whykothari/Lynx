@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-
 import '../../blocs/blocs.dart';
 
 class ViewProfileWidget extends StatelessWidget {
@@ -24,8 +23,13 @@ class ViewProfileWidget extends StatelessWidget {
                       fontSize: 20, fontWeight: FontWeight.w700),
                 ),
                 SizedBox(height: margin),
-                Image.network(state.user.profilePicture!,
-                    height: 300, width: 300),
+                Image.network(
+                  state.user.profilePicture!.isEmpty
+                      ? "http://www.gravatar.com/avatar/?d=identicon"
+                      : state.user.profilePicture!,
+                  height: 300,
+                  width: 300,
+                ),
                 SingleChildScrollView(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -74,8 +78,13 @@ class ViewProfileWidget extends StatelessWidget {
                       SizedBox(height: margin / 3),
                       SizedBox(height: margin),
                       SizedBox(height: margin),
-                      Image.network(state.user.profilePicture!,
-                          height: 300, width: 300),
+                      Image.network(
+                        state.user.profilePicture!.isEmpty
+                            ? "http://www.gravatar.com/avatar/?d=identicon"
+                            : state.user.profilePicture!,
+                        height: 300,
+                        width: 300,
+                      ),
                       const SizedBox(
                         height: 20,
                         width: 300,

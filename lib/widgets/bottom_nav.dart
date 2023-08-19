@@ -34,8 +34,6 @@ class BottomNav extends StatefulWidget {
 }
 
 class _BottomNavState extends State<BottomNav> {
-  int _selectedIndex = 3;
-
   static List<Widget> tabs = <Widget>[
     HomeScreen.homeScreen(),
     NotificationsScreen.notificationScreen(),
@@ -43,6 +41,7 @@ class _BottomNavState extends State<BottomNav> {
     GroupsScreen.groupScreen(),
     ProfileScreen.profileScreen(),
   ];
+  int _selectedIndex = tabs.length - 1;
 
   void _onItemTapped(int index) {
     setState(() {
@@ -65,7 +64,8 @@ class _BottomNavState extends State<BottomNav> {
           create: (context) => GroupBloc(
             authBloc: context.read<AuthBloc>(),
             databaseRepository: context.read<DatabaseRepository>(),
-          )..add(LoadGroup(user: context.read<AuthBloc>().state.user!)),
+          )..add(
+              LoadGroup(groupId: context.read<AuthBloc>().state.user!.groupId)),
         ),
       ],
       child: Scaffold(

@@ -27,7 +27,7 @@ class SwipeBloc extends Bloc<SwipeEvent, SwipeState> {
     on<SwipeRight>(_onSwipeRight);
 
     _groupSubscription = _groupBloc.stream.listen((state) {
-      if (state is HasActiveGroup) {
+      if (state is GroupLoaded) {
         add(LoadGroups());
       }
     });
@@ -37,8 +37,8 @@ class SwipeBloc extends Bloc<SwipeEvent, SwipeState> {
     LoadGroups event,
     Emitter<SwipeState> emit,
   ) {
-    if (_groupBloc.state is HasActiveGroup) {
-      Group currentGroup = (_groupBloc.state as HasActiveGroup).group;
+    if (_groupBloc.state is GroupLoaded) {
+      Group currentGroup = (_groupBloc.state as GroupLoaded).group;
       _databaseRepository.getGroupsToSwipe(currentGroup).listen((groups) {
         print('Loading groups: $groups');
         add(UpdateHome(groups: groups));
@@ -68,7 +68,7 @@ class SwipeBloc extends Bloc<SwipeEvent, SwipeState> {
       List<Group> groups = List.from(state.groups)..remove(event.group);
 
       _databaseRepository.updateGroupSwipe(
-        ((_groupBloc.state as HasActiveGroup).group).id!,
+        ((_groupBloc.state as GroupLoaded).group).id!,
         event.group.id!,
         false,
       );
@@ -87,7 +87,7 @@ class SwipeBloc extends Bloc<SwipeEvent, SwipeState> {
   ) async {
     if (state is SwipeLoaded) {
       final state = this.state as SwipeLoaded;
-      Group group = (_groupBloc.state as HasActiveGroup).group;
+      Group group = (_groupBloc.state as GroupLoaded).group;
       List<Group> groups = List.from(state.groups)..remove(event.group);
 
       _databaseRepository.updateGroupSwipe(

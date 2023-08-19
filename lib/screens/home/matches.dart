@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/repositories/repositories.dart';
+import 'package:lynx/models/models.dart' as lynx_models;
 import 'package:lynx/widgets/match_chats/chat_list_item.dart';
 
 class MatchesScreen extends StatefulWidget {
@@ -26,7 +27,34 @@ class MatchesScreen extends StatefulWidget {
 class _MatchesScreenState extends State<MatchesScreen> {
   @override
   Widget build(BuildContext context) {
+    return BlocBuilder<MatchBloc, MatchState>(
+      builder: (context, state) {
+        if (state is MatchLoading) {
+          return const CircularProgressIndicator();
+        } else if (state is MatchUnavailable) {
+          // TODO: Add a screen for when there are no matches
+          return const MatchUnavailableScreen();
+        } else if (state is MatchLoaded) {
+          return MatchesListScreen(state: state);
+        } else {
+          return const Text(
+            'Something went wrong!',
+            style: TextStyle(color: Colors.red),
+          );
+        }
+      },
+    );
+  }
+}
+
+class MatchesListScreen extends StatelessWidget {
+  final MatchLoaded state;
+  const MatchesListScreen({super.key, required this.state});
+
+  @override
+  Widget build(BuildContext context) {
     const headerColor = Color(0xFFA89686);
+    final List<lynx_models.Match> matches = state.matches;
     return Scaffold(
       body: Column(
         children: [
@@ -37,6 +65,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
             child: Stack(
               alignment: Alignment.center,
               children: [
+                // TODO: Use hamburger icon button instead
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: const [
@@ -44,7 +73,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
                       '...',
                       style: TextStyle(
                         color: Colors.white,
-                        fontSize: 58,
+                        fontSize: 40,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -53,7 +82,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
                 const Align(
                   alignment: Alignment(0, 0.6),
                   child: Text(
-                    'Chat',
+                    'Matches',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 38.85,
@@ -67,7 +96,8 @@ class _MatchesScreenState extends State<MatchesScreen> {
           const SizedBox(height: 16),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: TextField(
+            child: //TODO: Use a search bar widget here instead
+                TextField(
               decoration: InputDecoration(
                 hintText: 'Search',
                 hintStyle: const TextStyle(color: headerColor),
@@ -86,61 +116,52 @@ class _MatchesScreenState extends State<MatchesScreen> {
           ),
           const SizedBox(height: 16),
           Expanded(
-            child: ListView(
+            child: ListView.builder(
               padding: const EdgeInsets.all(16),
-              children: const [
-                ChatListItem(
-                  userIconUrl: '',
-                  groupName: 'Group 1',
-                  messagePreview: 'Hello everyone!',
-                  time: '9:30 PM',
-                ),
-                ChatListItem(
-                  userIconUrl: '',
-                  groupName: 'Group 2',
-                  messagePreview: 'What are your plans for the weekend?',
-                  time: '7:13 PM',
-                ),
-                ChatListItem(
-                  userIconUrl: '',
-                  groupName: 'Group 3',
-                  messagePreview: 'What are your doing for the Fourth?',
-                  time: '2:32 PM',
-                ),
-                ChatListItem(
-                  userIconUrl: '',
-                  groupName: 'Group 4',
-                  messagePreview: 'Hey you want to grab breakfast with us?',
-                  time: '11:20 AM',
-                ),
-                ChatListItem(
-                  userIconUrl: '',
-                  groupName: 'Group 5',
-                  messagePreview: 'What are your plans for the weekend?',
-                  time: '06:45 AM',
-                ),
-                ChatListItem(
-                  userIconUrl: '',
-                  groupName: 'Group 6',
-                  messagePreview: 'What are your plans for the weekend?',
-                  time: 'Yesterday',
-                ),
-                ChatListItem(
-                  userIconUrl: '',
-                  groupName: 'Group 7',
-                  messagePreview: 'What are your plans for tonight?',
-                  time: 'Yesterday',
-                ),
-                ChatListItem(
-                  userIconUrl: '',
-                  groupName: 'Group 8',
-                  messagePreview: 'Do not forget about the meeting tomorrow.',
-                  time: '2d ago',
-                ),
-              ],
+              itemCount: matches.length,
+              itemBuilder: (context, index) {
+                return GroupMatchCard(match: matches[index]);
+              },
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class MatchUnavailableScreen extends StatelessWidget {
+  const MatchUnavailableScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // TODO: implement build for MatchUnavailableScreen
+    return const Text('MatchUnavailableScreen');
+    // throw UnimplementedError();
+  }
+}
+
+class GroupMatchCard extends StatelessWidget {
+  final lynx_models.Match match;
+
+  const GroupMatchCard({super.key, required this.match});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        // Navigator.push(
+        //   context,
+        //   MaterialPageRoute(
+        //     builder: (context) => MatchesChatScreen(match: match),
+        //   ),
+        // );
+      },
+      child: ChatListItem(
+        userIconUrl: 'http://www.gravatar.com/avatar/?d=identicon',
+        groupName: match.matchGroup.name,
+        messagePreview: 'Hello everyone!',
+        time: '9:30 PM',
       ),
     );
   }
@@ -199,5 +220,3 @@ class _MatchesScreenState extends State<MatchesScreen> {
 //     );
 //   }
 // }
-
-

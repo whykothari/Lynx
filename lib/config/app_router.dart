@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:lynx/screens/register/register_profilepicture.dart';
 
 import '../widgets/bottom_nav.dart';
+import '../widgets/groups/groups.dart';
 import '/screens/screens.dart';
-
-import 'package:lynx/screens/groups/groups.dart';
 
 class AppRouter {
   static Route onGenerateRoute(RouteSettings settings) {
@@ -32,8 +31,8 @@ class AppRouter {
         return RegisterOccupation.route();
       case RegisterSchool.routeName:
         return RegisterSchool.route();
-      case CreateGroup.routeName:
-        return CreateGroup.route();
+      // case CreateGroup.routeName:
+      //   return CreateGroup.route();
       case Activities.routeName:
         return Activities.route();
       case GroupName.routeName:

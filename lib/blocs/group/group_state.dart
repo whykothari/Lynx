@@ -7,22 +7,15 @@ abstract class GroupState extends Equatable {
   List<Object> get props => [];
 }
 
-class CreateGroupLoading extends GroupState {}
+class GroupLoading extends GroupState {}
 
-class CreateGroupLoaded extends GroupState {
+class GroupLoaded extends GroupState {
   final Group group;
 
-  const CreateGroupLoaded({required this.group});
+  const GroupLoaded({required this.group});
 
   @override
   List<Object> get props => [group];
 }
 
-class HasActiveGroup extends GroupState {
-  final Group group;
-
-  const HasActiveGroup({required this.group});
-
-  @override
-  List<Object> get props => [group];
-}
+class NoActiveGroup extends GroupState {}

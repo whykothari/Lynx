@@ -18,8 +18,13 @@ class EditProfileWidget extends StatelessWidget {
                 SizedBox(height: margin),
                 SizedBox(height: margin),
                 SizedBox(height: margin),
-                Image.network(state.user.profilePicture!,
-                    height: 300, width: 300),
+                Image.network(
+                  state.user.profilePicture!.isEmpty
+                      ? "http://www.gravatar.com/avatar/?d=identicon"
+                      : state.user.profilePicture!,
+                  height: 300,
+                  width: 300,
+                ),
                 IconButton(
                     onPressed: () {},
                     icon: const Icon(
