@@ -166,6 +166,7 @@ class SwipeLoadedHomeScreen extends StatelessWidget {
                   groups.map((group) => GroupSquares(group: group)).toList()),
         ));
   }
+  }
 // Pop-up screen code
 
 //child: Blurry.error(
