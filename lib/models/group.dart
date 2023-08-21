@@ -5,19 +5,25 @@ import 'models.dart';
 
 /// User Model
 class Group extends Equatable {
+  // Required for group
   final String? id;
   final String name;
   final String chatId;
   final List<Map<String, dynamic>>? members;
+
+  // Required to show
   final Location? location;
-  final List<dynamic>? pictures;
-  final List<dynamic>? interests;
-  final List<String>? genderPreference;
-  final List<int>? ageRangePreference;
-  final int? distancePreference;
+  final List<dynamic>? places;
+
+  // Required for swiping and matching
   final List<String>? swipeLeft;
   final List<String>? swipeRight;
   final List<Map<String, dynamic>>? matches;
+
+  // final List<dynamic>? pictures;
+  // final List<String>? genderPreference;
+  // final List<int>? ageRangePreference;
+  // final int? distancePreference;
   // final int? grade;
 
   /// Constructor
@@ -27,14 +33,14 @@ class Group extends Equatable {
     required this.chatId,
     required this.members,
     this.location,
-    this.pictures,
-    this.interests,
-    this.genderPreference,
-    this.ageRangePreference,
-    this.distancePreference,
+    this.places,
     this.swipeLeft,
     this.swipeRight,
     this.matches,
+    // this.pictures,
+    // this.genderPreference,
+    // this.ageRangePreference,
+    // this.distancePreference,
   });
 
   /// Create empty user
@@ -44,39 +50,39 @@ class Group extends Equatable {
     chatId: '',
     members: [],
     location: Location.initialLocation,
-    pictures: [],
-    interests: [],
-    genderPreference: [],
-    ageRangePreference: [],
-    distancePreference: 0,
+    places: [],
     swipeLeft: [],
     swipeRight: [],
     matches: [],
+    // pictures: [],
+    // genderPreference: [],
+    // ageRangePreference: [],
+    // distancePreference: 0,
   );
 
   /// Get user from Firebase snapshot
   static Group fromSnapshot(DocumentSnapshot snap) {
-    var data = snap.data() as Map<String, dynamic>?;
+    var data = snap.data() as Map<String, dynamic>;
     String dataAsStr = data.toString();
 
-    List<String> groupGenderPreference = ['Male', 'Female', 'Other'];
-    List<int> userAgeRangePreference = [16, 23];
-    int userDistancePreference = 10;
+    // List<String> groupGenderPreference = ['Male', 'Female', 'Other'];
+    // List<int> userAgeRangePreference = [16, 23];
+    // int userDistancePreference = 10;
 
     if (data != null) {
-      groupGenderPreference = (data['genderPreference'] == null)
-          ? groupGenderPreference
-          : (data['genderPreference'] as List)
-              .map((sex) => sex as String)
-              .toList();
-      userAgeRangePreference = (data['ageRangePreference'] == null)
-          ? userAgeRangePreference
-          : (data['ageRangePreference'] as List)
-              .map((age) => age as int)
-              .toList();
-      userDistancePreference = (data['distancePreference'] == null)
-          ? userDistancePreference
-          : data['distancePreference'];
+      //   groupGenderPreference = (data['genderPreference'] == null)
+      //       ? groupGenderPreference
+      //       : (data['genderPreference'] as List)
+      //           .map((gender) => gender as String)
+      //           .toList();
+      //   userAgeRangePreference = (data['ageRangePreference'] == null)
+      //       ? userAgeRangePreference
+      //       : (data['ageRangePreference'] as List)
+      //           .map((age) => age as int)
+      //           .toList();
+      //   userDistancePreference = (data['distancePreference'] == null)
+      //       ? userDistancePreference
+      //       : data['distancePreference'];
 
       Group group = Group(
         id: snap.id,
@@ -85,12 +91,8 @@ class Group extends Equatable {
         members: (snap['members'] as List)
             .map((member) => member as Map<String, dynamic>)
             .toList(),
-        //location: data.toString().contains('location') ? snap['location'] : '',
-        //pictures: data.toString().contains('pictures') ? snap['pictures'] : '',
-        interests: dataAsStr.contains('interests') ? data['interests'] : '',
-        genderPreference: groupGenderPreference,
-        ageRangePreference: userAgeRangePreference,
-        distancePreference: userDistancePreference,
+        // location: data.toString().contains('location') ? data['location'] : '',
+        places: dataAsStr.contains('places') ? data['places'] : [],
         swipeLeft: (snap['swipeLeft'] as List)
             .map((swipeLeft) => swipeLeft as String)
             .toList(),
@@ -100,8 +102,11 @@ class Group extends Equatable {
         matches: (snap['matches'] as List)
             .map((match) => match as Map<String, dynamic>)
             .toList(),
+        //pictures: data.toString().contains('pictures') ? snap['pictures'] : '',
+        // genderPreference: groupGenderPreference,
+        // ageRangePreference: userAgeRangePreference,
+        // distancePreference: userDistancePreference,
       );
-
       return group;
     } else {
       return Group.empty;
@@ -114,14 +119,14 @@ class Group extends Equatable {
       'chatId': chatId,
       'members': members,
       'location': location!.toMap(),
-      'pictures': pictures,
-      'interests': interests,
-      'genderPreference': genderPreference,
-      'ageRangePreference': ageRangePreference,
-      'distancePreference': distancePreference,
+      'places': places,
       'swipeLeft': swipeLeft,
       'swipeRight': swipeRight,
       'matches': matches,
+      // 'pictures': pictures,
+      // 'genderPreference': genderPreference,
+      // 'ageRangePreference': ageRangePreference,
+      // 'distancePreference': distancePreference,
     };
   }
 
@@ -132,14 +137,14 @@ class Group extends Equatable {
     String? chatId,
     List<Map<String, dynamic>>? members,
     Location? location,
-    List<dynamic>? pictures,
-    List<dynamic>? interests,
-    List<String>? genderPreference,
-    List<int>? ageRangePreference,
-    int? distancePreference,
+    List<dynamic>? places,
     List<String>? swipeLeft,
     List<String>? swipeRight,
     List<Map<String, dynamic>>? matches,
+    // List<dynamic>? pictures,
+    // List<String>? genderPreference,
+    // List<int>? ageRangePreference,
+    // int? distancePreference,
   }) {
     return Group(
       id: id ?? this.id,
@@ -147,14 +152,14 @@ class Group extends Equatable {
       chatId: chatId ?? this.chatId,
       members: members ?? this.members,
       location: location ?? this.location,
-      pictures: pictures ?? this.pictures,
-      interests: interests ?? this.interests,
-      genderPreference: genderPreference ?? this.genderPreference,
-      ageRangePreference: ageRangePreference ?? this.ageRangePreference,
-      distancePreference: distancePreference ?? this.distancePreference,
+      places: places ?? this.places,
       swipeLeft: swipeLeft ?? this.swipeLeft,
       swipeRight: swipeRight ?? this.swipeRight,
       matches: matches ?? this.matches,
+      // pictures: pictures ?? this.pictures,
+      // genderPreference: genderPreference ?? this.genderPreference,
+      // ageRangePreference: ageRangePreference ?? this.ageRangePreference,
+      // distancePreference: distancePreference ?? this.distancePreference,
     );
   }
 
@@ -167,13 +172,13 @@ class Group extends Equatable {
         chatId,
         members,
         location,
-        pictures,
-        interests,
-        genderPreference,
-        ageRangePreference,
-        distancePreference,
+        places,
         swipeLeft,
         swipeRight,
         matches,
+        // pictures,
+        // genderPreference,
+        // ageRangePreference,
+        // distancePreference,
       ];
 }

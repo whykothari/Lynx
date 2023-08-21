@@ -1,3 +1,4 @@
+
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 
 import 'package:flip_card/flip_card.dart';
@@ -78,17 +79,17 @@ class GroupSquares extends StatelessWidget {
                   style: Theme.of(context).textTheme.titleSmall!),
             ],
           ),
+          // Row(
+          //   mainAxisAlignment: MainAxisAlignment.center,
+          //   children: [
+          //     Text('${group.distancePreference}',
+          //         style: Theme.of(context).textTheme.titleSmall!),
+          //   ],
+          // ),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text('${group.distancePreference}',
-                  style: Theme.of(context).textTheme.titleSmall!),
-            ],
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text('${group.interests}',
+              Text('${group.places}',
                   style: TextStyle(color: Colors.black.withOpacity(1.0))),
             ],
           ),

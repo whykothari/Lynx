@@ -2,8 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:lynx/blocs/profile/profile_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
-import 'package:lynx/widgets/profile/settings.dart';
-import 'package:lynx/widgets/profile/show_profile.dart';
+import 'package:lynx/screens/profile/settings.dart';
+import 'package:lynx/screens/profile/show_profile.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});

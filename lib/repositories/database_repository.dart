@@ -359,7 +359,7 @@ class DatabaseRepository {
             return Match(
               groupId: group.id!,
               matchGroup: matchGroup,
-              chat: chat,
+              chatId: chat.id,
             );
           },
         ).toList();

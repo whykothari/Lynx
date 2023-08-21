@@ -10,9 +10,11 @@ class SplashScreen extends StatelessWidget {
   // const SplashScreen({Key? key}) : super(key: key);
   static const String routeName = '/splash';
 
+  const SplashScreen({super.key});
+
   static Route route() => MaterialPageRoute(
         settings: const RouteSettings(name: routeName),
-        builder: (context) => SplashScreen(),
+        builder: (context) => const SplashScreen(),
         // {
         //   AuthState state = BlocProvider.of<AuthCubit>(context).state;
         //   print(state);

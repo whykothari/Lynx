@@ -3,10 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_chat_ui/flutter_chat_ui.dart' as chat_ui;
 import 'package:flutter_chat_types/flutter_chat_types.dart' as chat_ui_types;
 
-import '../../../blocs/blocs.dart';
+import '../../../../blocs/blocs.dart';
 
-class GroupChatScreen extends StatelessWidget {
-  const GroupChatScreen({super.key});
+class ChatsScreen extends StatelessWidget {
+  const ChatsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -27,8 +27,6 @@ class GroupChatScreen extends StatelessWidget {
           final user = profile.user.toChatUser();
 
           return chat_ui.Chat(
-            theme: const chat_ui.DefaultChatTheme(
-                inputBackgroundColor: Color(0xFFA89686)),
             // TODO: Convert our message to chat_ui_messages
             messages: state.chat.messages,
             // onAttachmentPressed: _handleAttachmentPressed,

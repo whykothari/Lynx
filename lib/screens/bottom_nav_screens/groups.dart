@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/repositories/repositories.dart';
 
-import 'package:lynx/widgets/groups/current_group/edit_group.dart';
-import 'package:lynx/widgets/groups/current_group/group_chat.dart';
-import 'package:lynx/widgets/groups/create_group/create_group.dart'
+import 'package:lynx/screens/groups/current_group/edit_group.dart';
+import 'package:lynx/screens/groups/current_group/group_chat.dart';
+import 'package:lynx/screens/groups/create_group/create_group.dart'
     as create_group_screen;
 
 import '../../blocs/blocs.dart';

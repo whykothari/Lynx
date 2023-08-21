@@ -92,7 +92,7 @@ class _RegisterGenderState extends State<RegisterGender> {
                       user: (BlocProvider.of<RegisterBloc>(context).state
                               as RegisterLoaded)
                           .user
-                          .copyWith(sex: value)));
+                          .copyWith(gender: value)));
                 },
               ),
               // RestrictedInput(length: 8, textEditController: genderController,),

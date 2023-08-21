@@ -65,7 +65,7 @@ class _ActivitiesState extends State<Activities> {
                     group: (BlocProvider.of<RegisterGroupBloc>(context).state
                             as RegisterGroupLoaded)
                         .group
-                        .copyWith(interests: ["Club"])));
+                        .copyWith(places: ["Club"])));
               },
             ),
             _buildDivider(),
@@ -80,7 +80,7 @@ class _ActivitiesState extends State<Activities> {
                     group: (BlocProvider.of<RegisterGroupBloc>(context).state
                             as RegisterGroupLoaded)
                         .group
-                        .copyWith(interests: ["Comedy Club"])));
+                        .copyWith(places: ["Comedy Club"])));
               },
             ),
             CheckboxListTile(
@@ -94,7 +94,7 @@ class _ActivitiesState extends State<Activities> {
                     group: (BlocProvider.of<RegisterGroupBloc>(context).state
                             as RegisterGroupLoaded)
                         .group
-                        .copyWith(interests: ["Lowkey Bar"])));
+                        .copyWith(places: ["Lowkey Bar"])));
               },
             ),
             _buildDivider(),
@@ -109,7 +109,7 @@ class _ActivitiesState extends State<Activities> {
                     group: (BlocProvider.of<RegisterGroupBloc>(context).state
                             as RegisterGroupLoaded)
                         .group
-                        .copyWith(interests: ["Sports Bar"])));
+                        .copyWith(places: ["Sports Bar"])));
               },
             ),
             _buildDivider(),
@@ -124,7 +124,7 @@ class _ActivitiesState extends State<Activities> {
                     group: (BlocProvider.of<RegisterGroupBloc>(context).state
                             as RegisterGroupLoaded)
                         .group
-                        .copyWith(interests: ["Karaoke"])));
+                        .copyWith(places: ["Karaoke"])));
               },
             ),
             _buildDivider(),
@@ -139,7 +139,7 @@ class _ActivitiesState extends State<Activities> {
                     group: (BlocProvider.of<RegisterGroupBloc>(context).state
                             as RegisterGroupLoaded)
                         .group
-                        .copyWith(interests: ["Shuffleboard"])));
+                        .copyWith(places: ["Shuffleboard"])));
               },
             ),
             const SizedBox(height: 30),

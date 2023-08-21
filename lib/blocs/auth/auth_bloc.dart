@@ -26,7 +26,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     _authUserSubscription = _authRepository.user.listen((authUser) {
       if (authUser != null) {
         _databaseRepository.getUser(authUser.uid).listen((user) {
-          add(AuthUserChanged(authUser: authUser, user: user));
+          if (user.id != '') {
+            add(AuthUserChanged(authUser: authUser, user: user));
+          } else {
+            add(const AuthUserChanged(authUser: null));
+          }
         });
       } else {
         add(AuthUserChanged(authUser: authUser));
