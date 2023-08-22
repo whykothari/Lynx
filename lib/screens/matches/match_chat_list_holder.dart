@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/models/models.dart' as lynx_models;
-import 'package:lynx/repositories/database_repository.dart';
+import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/screens/matches/match_list.dart';
 
 import 'match_chats.dart';

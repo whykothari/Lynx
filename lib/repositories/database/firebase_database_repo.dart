@@ -7,9 +7,10 @@ import 'package:flutter_chat_types/flutter_chat_types.dart' as chat_ui_types;
 import '/repositories/repositories.dart';
 import '/models/models.dart';
 
-class DatabaseRepository {
+class FirebaseDatabaseRepo implements DatabaseRepository {
   final FirebaseFirestore _firebaseFirestore = FirebaseFirestore.instance;
 
+  @override
   Stream<User> getUser(String userId) {
     return _firebaseFirestore
         .collection('users')
@@ -18,6 +19,7 @@ class DatabaseRepository {
         .map((snap) => User.fromSnapshot(snap));
   }
 
+  @override
   Future<void> createUser(User user) async {
     await _firebaseFirestore.collection('users').doc(user.id).set(user.toMap());
   }
@@ -36,7 +38,7 @@ class DatabaseRepository {
     });
     return isRegistered;
   }*/
-
+  @override
   Future<bool> checkIfUserRegistered(String uid) async {
     print("User reg check ID: $uid");
     bool isRegistered = false;
@@ -48,6 +50,7 @@ class DatabaseRepository {
     return isRegistered;
   }
 
+  @override
   Future<String?> getUserIdByPhoneNumber(String phoneNumber) async {
     String? userId;
     await _firebaseFirestore
@@ -62,6 +65,7 @@ class DatabaseRepository {
     return userId;
   }
 
+  @override
   Future<User?> getUserByPhoneNumber(String phoneNumber) async {
     User? user;
     await _firebaseFirestore
@@ -76,6 +80,7 @@ class DatabaseRepository {
     return user;
   }
 
+  @override
   Future<void> updateUser(User user) async {
     return _firebaseFirestore
         .collection('users')
@@ -86,6 +91,7 @@ class DatabaseRepository {
         );
   }
 
+  @override
   Future<void> updateUserPictures(User user, String imageName) async {
     String downloadUrl =
         await StorageRepository().getDownloadURL(user, imageName);
@@ -96,6 +102,7 @@ class DatabaseRepository {
   }
 
   // Handling all chats
+  @override
   Stream<Chat> getChat(String chatId) {
     return _firebaseFirestore
         .collection('chats')
@@ -109,6 +116,7 @@ class DatabaseRepository {
     });
   }
 
+  @override
   Stream<List<Chat>> getChats(String groupId) {
     return _firebaseFirestore
         .collection('chats')
@@ -121,6 +129,7 @@ class DatabaseRepository {
     });
   }
 
+  @override
   Future<void> addMessage(String chatId, chat_ui_types.Message message) {
     return _firebaseFirestore.collection('chats').doc(chatId).update({
       'messages': FieldValue.arrayUnion(
@@ -130,6 +139,7 @@ class DatabaseRepository {
   }
 
   // Handling all groups
+  @override
   Stream<Group> getGroup(String groupId) {
     return _firebaseFirestore
         .collection('groups')
@@ -138,11 +148,13 @@ class DatabaseRepository {
         .map((snap) => Group.fromSnapshot(snap));
   }
 
+  @override
   Stream<List<Group>> getGroups(Group group) {
     return _firebaseFirestore.collection('groups').snapshots().map(
         (snaps) => snaps.docs.map((doc) => Group.fromSnapshot(doc)).toList());
   }
 
+  @override
   Future<List<String>> createGroup(Group group) async {
     // Create a document in the chat collection to store the messages.
     String chatId = await _firebaseFirestore.collection('chats').add({
@@ -164,6 +176,7 @@ class DatabaseRepository {
     return [addedGroup.id, chatId];
   }
 
+  @override
   Future<void> updateGroup(Group group) async {
     return _firebaseFirestore
         .collection('groups')
@@ -174,6 +187,7 @@ class DatabaseRepository {
         );
   }
 
+  @override
   Future<void> addMemberToGroup(User user, Group group, String chatId) async {
     await _firebaseFirestore.collection('groups').doc(group.id).update({
       'members': FieldValue.arrayUnion([user.userCard()])
@@ -196,6 +210,7 @@ class DatabaseRepository {
     }
   }
 
+  @override
   Future<void> removeMemberFromGroup(
       User user, Group group, String chatId) async {
     await _firebaseFirestore.collection('groups').doc(group.id).update({
@@ -225,7 +240,7 @@ class DatabaseRepository {
       'groupIds': FieldValue.arrayRemove([groupId])
     });
   }*/
-
+  @override
   Future<void> deleteGroup(Group group) async {
     for (Map<String, dynamic> user in group.members!) {
       await _firebaseFirestore.collection('users').doc(user["id"]).update({
@@ -246,6 +261,7 @@ class DatabaseRepository {
   }
 
 // Swiping logics for groups
+  @override
   Stream<List<Group>> getGroupsToSwipe(Group group) {
     return Rx.combineLatest2(
       getGroup(group.id!),
@@ -281,6 +297,7 @@ class DatabaseRepository {
     );
   }
 
+  @override
   Future<void> updateGroupSwipe(
     String groupId,
     String matchId,
@@ -297,6 +314,7 @@ class DatabaseRepository {
     }
   }
 
+  @override
   Future<void> updateGroupMatch(
     Group group,
     Group matchGroup,
@@ -330,6 +348,7 @@ class DatabaseRepository {
     });
   }
 
+  @override
   Stream<List<Match>> getMatches(Group group) {
     return Rx.combineLatest3(
       getGroup(group.id!),
@@ -367,6 +386,7 @@ class DatabaseRepository {
     );
   }
 
+  @override
   Future<void> deleteMatch(
       String chatId, String groupId, String matchGroupId) async {
     // Remove the match from the user document
