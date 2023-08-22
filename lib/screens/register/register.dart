@@ -4,7 +4,7 @@ import 'package:lynx/blocs/blocs.dart';
 
 class Register extends StatefulWidget {
   int index = 0;
-  const Register({super.key, required this.index});
+  Register({super.key, required this.index});
 
   @override
   State<Register> createState() => _RegisterState();
@@ -15,11 +15,9 @@ class _RegisterState extends State<Register> {
   Widget build(BuildContext context) {
     return BlocBuilder<RegisterBloc, RegisterState>(
       builder: (context, state) {
-        
         return Container();
       },
-    )
+    );
     // TODO: implement build
-    // throw UnimplementedError();
   }
 }

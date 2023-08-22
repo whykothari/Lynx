@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/repositories/repositories.dart';
-
 import '../matches/match_chat_list_holder.dart';
 import '../matches/match_unavailable.dart';
 
