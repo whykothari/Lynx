@@ -34,13 +34,13 @@ class NotificationsScreen extends StatelessWidget {
               Text("NEW", style: Theme.of(context).textTheme.titleLarge!),
               const SizedBox(height: 15),
               ListTile(
-                leading: CircleAvatar(
+                leading: const CircleAvatar(
                     radius: 30,
                     backgroundImage:
                         AssetImage("assets/images/placeholder.png")),
                 title: Transform(
                   transform: Matrix4.translationValues(-13, 0.0, 0.0),
-                  child: Text("Maggie Lin",
+                  child: const Text("Maggie Lin",
                       style: TextStyle(fontSize: 20, color: Colors.black)),
                 ),
                 // const Text("Maggie Lin",
@@ -51,7 +51,7 @@ class NotificationsScreen extends StatelessWidget {
                 //       .copyWith(color: Colors.black),
                 subtitle: Transform(
                   transform: Matrix4.translationValues(-13, 0.0, 0.0),
-                  child: Text("New Friend Request",
+                  child: const Text("New Friend Request",
                       style: TextStyle(fontSize: 14, color: Colors.blueGrey)),
                 ),
                 // Text("Friend Request",
@@ -77,24 +77,24 @@ class NotificationsScreen extends StatelessWidget {
                         ))
                   ],
                 ),
-                contentPadding: EdgeInsets.only(),
+                contentPadding: const EdgeInsets.only(),
                 visualDensity: VisualDensity.comfortable,
                 horizontalTitleGap: 20,
                 isThreeLine: false,
               ),
               ListTile(
-                leading: CircleAvatar(
+                leading: const CircleAvatar(
                     radius: 30,
                     backgroundImage:
                         AssetImage("assets/images/placeholder.png")),
                 title: Transform(
                   transform: Matrix4.translationValues(-13, 0.0, 0.0),
-                  child: Text("Tyler Ross",
+                  child: const Text("Tyler Ross",
                       style: TextStyle(fontSize: 20, color: Colors.black)),
                 ),
                 subtitle: Transform(
                   transform: Matrix4.translationValues(-13, 0.0, 0.0),
-                  child: Text("New Group Invite",
+                  child: const Text("New Group Invite",
                       style: TextStyle(fontSize: 14, color: Colors.blueGrey)),
                 ),
                 trailing: Row(
@@ -115,7 +115,7 @@ class NotificationsScreen extends StatelessWidget {
                   ],
                 ),
                 visualDensity: VisualDensity.comfortable,
-                contentPadding: EdgeInsets.only(),
+                contentPadding: const EdgeInsets.only(),
                 horizontalTitleGap: 20,
                 isThreeLine: false,
               ),
@@ -138,12 +138,12 @@ class NotificationsScreen extends StatelessWidget {
                 ]),
                 title: Transform(
                   transform: Matrix4.translationValues(-13, 0.0, 0.0),
-                  child: Text("Bar Hopping",
+                  child: const Text("Bar Hopping",
                       style: TextStyle(fontSize: 20, color: Colors.black)),
                 ),
                 subtitle: Transform(
                   transform: Matrix4.translationValues(-13, 0.0, 0.0),
-                  child: Text("New Ping Request",
+                  child: const Text("New Ping Request",
                       style: TextStyle(fontSize: 14, color: Colors.blueGrey)),
                 ),
                 trailing: Row(
@@ -163,7 +163,7 @@ class NotificationsScreen extends StatelessWidget {
                         ))
                   ],
                 ),
-                contentPadding: EdgeInsets.only(),
+                contentPadding: const EdgeInsets.only(),
                 visualDensity: VisualDensity.comfortable,
                 horizontalTitleGap: 20,
                 isThreeLine: false,
@@ -187,12 +187,12 @@ class NotificationsScreen extends StatelessWidget {
                 ]),
                 title: Transform(
                   transform: Matrix4.translationValues(-13, 0.0, 0.0),
-                  child: Text("Midtown Links",
+                  child: const Text("Midtown Links",
                       style: TextStyle(fontSize: 20, color: Colors.black)),
                 ),
                 subtitle: Transform(
                   transform: Matrix4.translationValues(-13, 0.0, 0.0),
-                  child: Text("Tyrone invited you!",
+                  child: const Text("Tyrone invited you!",
                       style: TextStyle(fontSize: 14, color: Colors.blueGrey)),
                 ),
                 trailing: Row(
@@ -212,7 +212,7 @@ class NotificationsScreen extends StatelessWidget {
                         ))
                   ],
                 ),
-                contentPadding: EdgeInsets.only(),
+                contentPadding: const EdgeInsets.only(),
                 visualDensity: VisualDensity.comfortable,
                 horizontalTitleGap: 20,
                 isThreeLine: false,

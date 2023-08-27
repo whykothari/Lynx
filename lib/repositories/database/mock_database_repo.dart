@@ -258,7 +258,8 @@ class MockDatabaseRepo implements DatabaseRepository {
             bool isCurrentGroup = group.id == currentGroup.id;
             bool wasSwipedLeft = currentGroup.swipeLeft!.contains(group.id);
             bool wasSwipedRight = currentGroup.swipeRight!.contains(group.id);
-            bool isMatch = currentGroup.matches!.contains(group.id);
+            bool isMatch =
+                currentGroup.matches!.any((map) => map.containsKey(group.id));
 
             // bool isWithinAgeRange =
             //     user.age >= currentGroup.ageRangePreference![0] &&

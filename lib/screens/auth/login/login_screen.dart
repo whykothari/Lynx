@@ -6,7 +6,6 @@ import 'package:lynx/cubits/auth/auth_state.dart' as auth_cubit;
 import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/auth/login/phone_number_screen.dart';
 import 'package:lynx/screens/screens.dart';
-import 'package:lynx/widgets/widgets.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -35,9 +34,9 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
-    final screenWidth = MediaQuery.of(context).size.width;
-    final textSize = MediaQuery.of(context).size.height;
-    final margin = MediaQuery.of(context).size.height / 50;
+    // final screenWidth = MediaQuery.of(context).size.width;
+    // final textSize = MediaQuery.of(context).size.height;
+    // final margin = MediaQuery.of(context).size.height / 50;
 
     // return BlocConsumer<AuthCubit, AuthState>(
     //   listener: (context, state) {

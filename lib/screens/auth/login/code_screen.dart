@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
-import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
 
@@ -19,7 +18,7 @@ class CodeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
+    // final screenHeight = MediaQuery.of(context).size.height;
     final textSize = MediaQuery.of(context).size.height;
     final margin = MediaQuery.of(context).size.height / 50;
     // return BlocConsumer<AuthCubit, AuthState>(

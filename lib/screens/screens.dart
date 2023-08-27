@@ -1,11 +1,12 @@
+export 'bottom_nav.dart';
 export 'auth/login/splash_screen.dart';
 export 'auth/login/login_screen.dart';
 export 'auth/login/code_screen.dart';
-export 'bottom_nav_screens/home.dart';
-export 'bottom_nav_screens/matches.dart';
-export 'bottom_nav_screens/profile.dart';
-export 'bottom_nav_screens/groups.dart';
-export 'bottom_nav_screens/notifications.dart';
+export 'main_nav/home.dart';
+export 'main_nav/matches.dart';
+export 'main_nav/profile.dart';
+export 'main_nav/groups.dart';
+export 'main_nav/notifications.dart';
 // export 'register/create_profile.dart';
 export 'register/register_name.dart';
 export 'register/register_birthday.dart';

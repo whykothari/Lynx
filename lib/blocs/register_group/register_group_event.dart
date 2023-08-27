@@ -30,11 +30,11 @@ class ContinueGroupRegistration extends RegisterGroupEvent {
 }
 
 class AddToNewGroupByPhone extends RegisterGroupEvent {
-  Group group;
+  final Group group;
   final String phoneNumber;
   final ScaffoldMessengerState scaffoldMessenger;
 
-  AddToNewGroupByPhone({
+  const AddToNewGroupByPhone({
     required this.group,
     required this.phoneNumber,
     required this.scaffoldMessenger,

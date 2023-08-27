@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/models/models.dart' as lynx_models;
-import 'package:lynx/blocs/blocs.dart';
 
-import 'match_chats.dart';
-import 'match_chats/chat_list_item.dart';
+import 'chat_list_item.dart';
 
 class GroupMatchCard extends StatelessWidget {
   final lynx_models.Match match;

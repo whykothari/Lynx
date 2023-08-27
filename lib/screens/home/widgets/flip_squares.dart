@@ -11,7 +11,7 @@ class FlippableSquare extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  _FlippableSquareState createState() => _FlippableSquareState();
+  State<FlippableSquare> createState() => _FlippableSquareState();
 }
 
 class _FlippableSquareState extends State<FlippableSquare>

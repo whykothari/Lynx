@@ -10,8 +10,8 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool accept = false;
-    bool reject = false;
+    // bool accept = false;
+    // bool reject = false;
     return Scaffold(
       backgroundColor: Colors.grey.shade200,
       appBar: AppBar(

@@ -1,14 +1,8 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lynx/screens/register/register_gender.dart';
 import 'package:image_picker/image_picker.dart';
 
-import 'package:lynx/cubits/auth/auth_cubit.dart';
-import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
-import 'package:lynx/blocs/register/register_bloc.dart';
 
 class RegisterProfilePicture extends StatefulWidget {
   const RegisterProfilePicture({super.key});
@@ -16,18 +10,18 @@ class RegisterProfilePicture extends StatefulWidget {
 
   static Route route() {
     return MaterialPageRoute(
-        settings: RouteSettings(name: routeName),
+        settings: const RouteSettings(name: routeName),
         builder: (context) {
-          return RegisterProfilePicture();
+          return const RegisterProfilePicture();
         });
   }
+
   @override
   State<RegisterProfilePicture> createState() => _RegisterProfilePictureState();
 }
 
 class _RegisterProfilePictureState extends State<RegisterProfilePicture> {
-
-XFile? image;
+  XFile? image;
   List<XFile?> additionalImages = [];
   final ImagePicker picker = ImagePicker();
 
@@ -72,8 +66,7 @@ XFile? image;
     );
   }
 
-
-@override
+  @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
     final screenWidth = MediaQuery.of(context).size.width;
@@ -94,7 +87,7 @@ XFile? image;
             fit: BoxFit.fitHeight,
           ),
         ),
-        backgroundColor: Color(0x00000000),
+        backgroundColor: const Color(0x00000000),
         elevation: 0,
       ),
       body: SafeArea(
@@ -117,10 +110,10 @@ XFile? image;
               SizedBox(height: margin),
               // TODO: Make scroll_input.dart widget
               IconButton(
-              icon: Image.asset('assets/images/placeholder.png'),
-              iconSize: 250,
-              onPressed: chooseImage,
-            ),
+                icon: Image.asset('assets/images/placeholder.png'),
+                iconSize: 250,
+                onPressed: chooseImage,
+              ),
               // RestrictedInput(length: 8, textEditController: genderController,),
               SizedBox(
                 height: screenHeight / 10,
@@ -139,7 +132,7 @@ XFile? image;
                         RegisterBirthday.routeName,
                       ),
                   "CONTINUE"),
-              SizedBox(height: 50),
+              const SizedBox(height: 50),
             ],
           ),
         ),

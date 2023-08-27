@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/auth/auth_bloc.dart';
 import 'package:lynx/screens/screens.dart';
-import 'package:lynx/widgets/widgets.dart';
 
 class SplashScreen extends StatelessWidget {
   // const SplashScreen({Key? key}) : super(key: key);

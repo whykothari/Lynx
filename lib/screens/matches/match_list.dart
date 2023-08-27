@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/models/models.dart' as lynx_models;
 
-import 'match_card.dart';
+import 'widgets/match_card.dart';
 
 class MatchListScreen extends StatelessWidget {
   final MatchLoaded state;

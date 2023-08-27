@@ -90,7 +90,7 @@ class _GenderPreferencesState extends State<GenderPreferences> {
               },
             ),
             _buildDivider(),
-            SizedBox(height: 30),
+            const SizedBox(height: 30),
             Button(() {
               Navigator.of(context).pop();
             }, "Done"),

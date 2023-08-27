@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:lynx/screens/matches/match_chats.dart';
 import 'package:lynx/screens/register/register_profilepicture.dart';
 
-import '../widgets/bottom_nav.dart';
-import 'package:lynx/models/models.dart' as lynx_models;
 import '../screens/groups/groups.dart';
 import '/screens/screens.dart';
 
