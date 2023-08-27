@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
-import 'package:lynx/repositories/database_repository.dart';
+import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/screens/home_screen/group_squares.dart';
 import 'package:lynx/widgets/widgets.dart';
 import 'package:blurry/blurry.dart';

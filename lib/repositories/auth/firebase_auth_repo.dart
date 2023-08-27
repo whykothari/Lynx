@@ -1,12 +1,14 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:lynx/repositories/auth/auth_repo_factory.dart';
 
-class AuthRepository {
+class FirebaseAuthRepo implements AuthRepository {
   final FirebaseAuth _firebaseAuth;
   String? _verificationId;
 
-  AuthRepository({FirebaseAuth? firebaseAuth})
+  FirebaseAuthRepo({FirebaseAuth? firebaseAuth})
       : _firebaseAuth = firebaseAuth ?? FirebaseAuth.instance;
 
+  // Unused function?
   Future<User?> signInWithCredential(
       {required PhoneAuthCredential credential}) async {
     try {
@@ -18,6 +20,7 @@ class AuthRepository {
     return null;
   }
 
+  @override
   Future<User?> verifyCode({required String verificationCode}) async {
     try {
       final userCredential =
@@ -32,6 +35,7 @@ class AuthRepository {
     }
   }
 
+  @override
   Future<void> sendCode({required String phoneNumber}) async {
     try {
       await _firebaseAuth.verifyPhoneNumber(
@@ -58,10 +62,12 @@ class AuthRepository {
     } catch (_) {}
   }
 
+  @override
   Stream<User?> get user {
     return _firebaseAuth.userChanges();
   }
 
+  @override
   Future<void> signOut() async {
     await _firebaseAuth.signOut();
   }

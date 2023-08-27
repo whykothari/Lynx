@@ -56,6 +56,10 @@ dependencies:
   flip_card: ^0.7.0
   flutter_swipable: ^1.2.1
   swipe_widget: ^0.0.2+1
+  clean_dialog: ^0.0.16
+  blurry: ^1.4.2
+  firebase_auth_mocks: ^0.12.0
+  fake_cloud_firestore: ^2.4.1+1
 
 dev_dependencies:
   flutter_test:
