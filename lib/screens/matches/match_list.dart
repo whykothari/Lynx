@@ -26,13 +26,13 @@ class MatchListScreen extends StatelessWidget {
             height: MediaQuery.of(context).size.height * 0.13,
             color: headerColor,
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Stack(
+            child: const Stack(
               alignment: Alignment.center,
               children: [
                 // TODO: Use hamburger icon button instead
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
-                  children: const [
+                  children: [
                     Text(
                       '...',
                       style: TextStyle(
@@ -43,7 +43,7 @@ class MatchListScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                const Align(
+                Align(
                   alignment: Alignment(0, 0.6),
                   child: Text(
                     'Matches',

@@ -38,9 +38,9 @@ class _NeighborhoodState extends State<Neighborhood> {
         // elevation: 0,
         centerTitle: true,
       ),
-      body: Center(
+      body: const Center(
         child: Column(
-          children: const [
+          children: [
             SizedBox(
               height: 30,
             ),

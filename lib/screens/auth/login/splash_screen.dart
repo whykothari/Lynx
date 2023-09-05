@@ -30,12 +30,18 @@ class SplashScreen extends StatelessWidget {
           if (state.status == AuthStatus.unauthenticated) {
             Timer(
               const Duration(seconds: 1),
-              () => Navigator.of(context).pushNamed(LoginScreen.routeName),
+              () => Future.delayed(Duration.zero, () {
+                Navigator.of(context).pushNamed(LoginScreen.routeName);
+              }),
+              // () => Navigator.of(context).pushNamed(LoginScreen.routeName),
             );
           } else if (state.status == AuthStatus.authenticated) {
             Timer(
               const Duration(seconds: 1),
-              () => Navigator.of(context).pushNamed(BottomNav.routeName),
+              () => Future.delayed(Duration.zero, () {
+                Navigator.of(context).pushNamed(BottomNav.routeName);
+              }),
+              // () => Navigator.of(context).pushNamed(BottomNav.routeName),
             );
           }
         },

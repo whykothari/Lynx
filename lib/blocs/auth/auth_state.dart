@@ -17,7 +17,7 @@ class AuthState extends Equatable {
 
   const AuthState.authenticated({
     required auth.User authUser,
-    required User user,
+    required User? user,
   }) : this._(
           status: AuthStatus.authenticated,
           authUser: authUser,

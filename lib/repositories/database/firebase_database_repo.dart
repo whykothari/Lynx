@@ -24,21 +24,6 @@ class FirebaseDatabaseRepo implements DatabaseRepository {
     await _firebaseFirestore.collection('users').doc(user.id).set(user.toMap());
   }
 
-  // TODO: check if using ID from auth repo would be faster.
-  /*Future<bool> checkIfUserRegistered(String phoneNumber) async {
-    bool isRegistered = false;
-    await _firebaseFirestore
-        .collection('users')
-        .where('phoneNumber', isEqualTo: phoneNumber)
-        .get()
-        .then((value) {
-      if (value.docs.isNotEmpty) {
-        isRegistered = true;
-      }
-    });
-    return isRegistered;
-  }*/
-
   @override
   Future<bool> checkIfUserRegistered(String uid) async {
     print("User reg check ID: $uid");

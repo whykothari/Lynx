@@ -16,7 +16,6 @@ class BottomNav extends StatefulWidget {
     return MaterialPageRoute(
       settings: const RouteSettings(name: routeName),
       builder: (context) {
-        // print(BlocProvider.of<AuthBloc>(context).state);
         return BlocProvider.of<AuthBloc>(context).state.status ==
                 AuthStatus.unauthenticated
             ? const SplashScreen()
@@ -63,8 +62,10 @@ class _BottomNavState extends State<BottomNav> {
           create: (context) => GroupBloc(
             authBloc: context.read<AuthBloc>(),
             databaseRepository: context.read<DatabaseRepository>(),
-          )..add(
-              LoadGroup(groupId: context.read<AuthBloc>().state.user!.groupId)),
+          )..add(LoadGroup(
+              groupId: context.read<AuthBloc>().state.user != null
+                  ? context.read<AuthBloc>().state.user!.groupId
+                  : null)),
         ),
       ],
       child: Scaffold(

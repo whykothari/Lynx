@@ -14,10 +14,10 @@ class _CustomFriendNotificationState extends State<CustomFriendNotification> {
   @override
   Widget build(BuildContext context) {
     return Row(children: [
-      SizedBox(
+      const SizedBox(
           height: 80,
           width: 80,
-          child: Stack(children: const [
+          child: Stack(children: [
             Padding(
               padding: EdgeInsets.only(left: 0, top: 5),
               child: CircleAvatar(

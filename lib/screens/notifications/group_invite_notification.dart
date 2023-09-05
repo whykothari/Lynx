@@ -15,10 +15,10 @@ class _GroupInviteNotificationState extends State<GroupInviteNotification> {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        SizedBox(
+        const SizedBox(
             height: 80,
             width: 80,
-            child: Stack(children: const [
+            child: Stack(children: [
               Padding(
                 padding: EdgeInsets.only(left: 10),
                 child: CircleAvatar(

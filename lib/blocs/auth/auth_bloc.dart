@@ -29,7 +29,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           if (user.id != null && user.id!.isNotEmpty) {
             add(AuthUserChanged(authUser: authUser, user: user));
           } else {
-            add(const AuthUserChanged(authUser: null));
+            add(AuthUserChanged(authUser: authUser));
           }
         });
       } else {
@@ -45,7 +45,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     event.authUser != null
         ? emit(AuthState.authenticated(
             authUser: event.authUser!,
-            user: event.user!,
+            user: event.user,
           ))
         : emit(const AuthState.unauthenticated());
   }

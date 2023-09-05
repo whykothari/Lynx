@@ -38,9 +38,9 @@ class MatchesChatScreen extends StatelessWidget {
                     alignment: Alignment.center,
                     children: [
                       // TODO: Use hamburger icon button instead
-                      Row(
+                      const Row(
                         mainAxisAlignment: MainAxisAlignment.end,
-                        children: const [
+                        children: [
                           Text(
                             '...',
                             style: TextStyle(

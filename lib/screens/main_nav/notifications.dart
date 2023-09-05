@@ -120,7 +120,7 @@ class NotificationsScreen extends StatelessWidget {
                 isThreeLine: false,
               ),
               ListTile(
-                leading: Stack(children: const [
+                leading: const Stack(children: [
                   Padding(
                     padding: EdgeInsets.only(left: 10),
                     child: CircleAvatar(
@@ -169,7 +169,7 @@ class NotificationsScreen extends StatelessWidget {
                 isThreeLine: false,
               ),
               ListTile(
-                leading: Stack(children: const [
+                leading: const Stack(children: [
                   Padding(
                     padding: EdgeInsets.only(left: 10),
                     child: CircleAvatar(

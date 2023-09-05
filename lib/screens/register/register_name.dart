@@ -1,4 +1,3 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/register/register_bloc.dart';
@@ -7,8 +6,6 @@ import 'package:lynx/screens/register/register_profilepicture.dart';
 import 'package:lynx/widgets/text_input.dart';
 import 'package:lynx/widgets/button.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
-import 'package:lynx/repositories/repositories.dart';
-import 'package:lynx/screens/screens.dart';
 import 'package:lynx/models/user.dart' as lynx_user;
 
 class RegisterName extends StatefulWidget {
@@ -34,19 +31,6 @@ class RegisterName extends StatefulWidget {
 }
 
 class _RegisterNameState extends State<RegisterName> {
-  void _signOut() async {
-    try {
-      // Sign out the user
-      RepositoryProvider.of<AuthRepository>(context).signOut();
-
-      // Navigate to the signin screen
-      Navigator.pushNamedAndRemoveUntil(
-          context, LoginScreen.routeName, (route) => false);
-    } on FirebaseAuthException catch (e) {
-      print("Sign out error: ${e.message}");
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;

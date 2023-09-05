@@ -75,9 +75,15 @@ class _LoginScreenState extends State<LoginScreen> {
           } else if (state is AuthCodeSentState) {
             return CodeScreen();
           } else if (state is AuthNewUserRegistrationState) {
-            Navigator.of(context).pushNamed(RegisterName.routeName);
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              Navigator.of(context).pushNamed(RegisterName.routeName);
+            });
+            // Navigator.of(context).pushNamed(RegisterName.routeName);
           } else if (state is AuthLoggedInState) {
-            Navigator.of(context).pushReplacementNamed(BottomNav.routeName);
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              Navigator.of(context).pushReplacementNamed(BottomNav.routeName);
+            });
+            // Navigator.of(context).pushReplacementNamed(BottomNav.routeName);
           }
           return PhoneNumberScreen();
         },

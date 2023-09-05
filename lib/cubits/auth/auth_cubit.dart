@@ -49,13 +49,16 @@ class AuthCubit extends Cubit<AuthState> {
     emit(AuthLoadingState());
     try {
       User? user = await _authRepository.verifyCode(verificationCode: code);
-      _isUserRegistered = user != null
-          ? await _databaseRepository.checkIfUserRegistered(user.uid)
-          : false;
-      if (user != null && !_isUserRegistered) {
-        emit(AuthNewUserRegistrationState(user));
-      } else if (_isUserRegistered) {
-        emit(AuthLoggedInState(user!));
+      if (user != null) {
+        _isUserRegistered =
+            await _databaseRepository.checkIfUserRegistered(user.uid);
+        if (!_isUserRegistered) {
+          emit(AuthNewUserRegistrationState(user));
+        } else if (_isUserRegistered) {
+          emit(AuthLoggedInState(user));
+        }
+      } else {
+        throw FirebaseAuthException(code: "ERROR", message: "ERROR");
       }
     } on FirebaseAuthException catch (ex) {
       emit(AuthErrorState(ex.message.toString()));
