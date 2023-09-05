@@ -15,8 +15,6 @@ class RegisterGender extends StatefulWidget {
     return MaterialPageRoute(
         settings: const RouteSettings(name: routeName),
         builder: (context) {
-          // print(BlocProvider.of<AuthCubit>(context).state);
-
           return const RegisterGender();
         });
   }

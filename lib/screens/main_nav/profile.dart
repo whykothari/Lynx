@@ -11,14 +11,6 @@ class ProfileScreen extends StatefulWidget {
     return const ProfileScreen();
   }
 
-  // static Route route() => MaterialPageRoute(
-  //       settings: const RouteSettings(name: routeName),
-  //       builder: (context) {
-  //         print(BlocProvider.of<AuthCubit>(context).state);
-  //         return const ProfileScreen();
-  //       },
-  //     );
-
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
 }

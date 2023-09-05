@@ -69,7 +69,7 @@ class Group extends Equatable {
     // List<int> userAgeRangePreference = [16, 23];
     // int userDistancePreference = 10;
 
-    if (data != null) {
+    if (data.isNotEmpty) {
       //   groupGenderPreference = (data['genderPreference'] == null)
       //       ? groupGenderPreference
       //       : (data['genderPreference'] as List)

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
-// import 'package:lynx/blocs/group/group_bloc.dart' as group_bloc;
 import 'package:lynx/models/models.dart' as models;
 import 'package:lynx/widgets/widgets.dart';
 import 'activities.dart';
@@ -13,11 +12,6 @@ class CreateGroup extends StatefulWidget {
   const CreateGroup({super.key});
 
   static const String routeName = '/createGroup';
-
-  // static Route route() => MaterialPageRoute(
-  //       settings: const RouteSettings(name: routeName),
-  //       builder: (context) => const CreateGroup(),
-  //     );
 
   @override
   State<CreateGroup> createState() => _CreateGroupState();
@@ -170,46 +164,3 @@ class _CreateGroupState extends State<CreateGroup> {
     );
   }
 }
-
-
-/*
-    return MaterialPageRoute(
-        settings: const RouteSettings(name: routeName),
-        builder: (context) {
-          context.read<GroupsBloc.GroupBloc>().add(GroupsBloc.StartCreateGroup(
-                  group: models.Group.empty.copyWith(memberIds: [
-                (BlocProvider.of<AuthCubit>(context).state as AuthLoggedInState)
-                    .user
-                    .uid
-              ])));
-
-          return const CreateGroup();
-        });
-*/
-  /*
-        (context) {
-          print(BlocProvider.of<AuthCubit>(context).state);
-
-          return BlocProvider<RegisterBloc>(
-            create: (context) => RegisterBloc(
-              databaseRepository: context.read<DatabaseRepository>(),
-              storageRepository: context.read<StorageRepository>(),
-            ),
-            child: const CreateGroup(),
-          );
-        }); 
-  }*/
-
-  // Get.lazyPut(() => ImageController());
-
-    // Only create/load group if we have not done so yet
-    /*if (context.read<GroupsBloc.GroupBloc>().state
-        is GroupsBloc.CreateGroupLoading) {
-      context.read<GroupsBloc.GroupBloc>().add(GroupsBloc.LoadGroup(
-          userId:
-              (BlocProvider.of<AuthCubit>(context).state as AuthLoggedInState)
-                  .user
-                  .uid));
-    }*/
-    // TODO: Add check / wait until it has been determined that no group
-    // exists

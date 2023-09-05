@@ -34,31 +34,6 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
-    // final screenWidth = MediaQuery.of(context).size.width;
-    // final textSize = MediaQuery.of(context).size.height;
-    // final margin = MediaQuery.of(context).size.height / 50;
-
-    // return BlocConsumer<AuthCubit, AuthState>(
-    //   listener: (context, state) {
-    //     print(state);
-    //     if (state is AuthLoggedOutState) {
-    //       Navigator.of(context).pushNamedAndRemoveUntil(LoginScreen.routeName,
-    //           ModalRoute.withName(SplashScreen.routeName));
-    //     } else if (state is AuthCodeSentState) {
-    //       Navigator.of(context).pushNamed(CodeScreen.routeName);
-    //     } else if (state is AuthNewUserRegistrationState) {
-    //       Navigator.of(context).pushNamed(RegisterName.routeName);
-    //       // Navigator.of(context).pushNamed(RegisterBirthday.routeName);
-    //     } else if (state is AuthLoggedInState) {
-    //       // Navigator.of(context)
-    //       //     .pushNamedAndRemoveUntil(HomeScreen.routeName, (route) => false);
-    //       Navigator.of(context)
-    //           .pushNamedAndRemoveUntil(BottomNav.routeName, (route) => false);
-    //     }
-    //   },
-    //   builder: (context, state) {
-    //     // return BlocBuilder<AuthCubit, AuthState>(
-    //     //   builder: (context, state) {
     return Scaffold(
       backgroundColor: const Color(0xFFFFFFFF),
       extendBodyBehindAppBar: true,
@@ -99,7 +74,6 @@ class _LoginScreenState extends State<LoginScreen> {
             );
           } else if (state is AuthCodeSentState) {
             return CodeScreen();
-            // Navigator.of(context).pushNamed(CodeScreen.routeName);
           } else if (state is AuthNewUserRegistrationState) {
             Navigator.of(context).pushNamed(RegisterName.routeName);
           } else if (state is AuthLoggedInState) {

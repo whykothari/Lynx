@@ -62,6 +62,8 @@ class MockAuthRepo implements AuthRepository {
 
   @override
   Stream<User?> get user {
+    // Return auth user stream from fake DB
+    print("Mock DB getting user...");
     return _firebaseAuth.userChanges();
   }
 

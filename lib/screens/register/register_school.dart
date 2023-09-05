@@ -110,17 +110,7 @@ class _RegisterSchoolState extends State<RegisterSchool> {
                 ),
               ),
               // TODO: Make sure this is the proper way..Could maybe just pop
-              Button(
-                  /*() => BlocProvider.of<AuthCubit>(context)
-                      .checkIfUserRegistered()
-                      .then(
-                        (ctx) => Navigator.of(context).pushNamedAndRemoveUntil(
-                          SplashScreen.routeName,
-                          (route) => false,
-                        ),
-                      ),*/
-                  //() => BlocProvider.of<RegisterBloc>(context).add
-                  () {
+              Button(() {
                 context.read<RegisterBloc>().add(CreateUser(
                     user: (BlocProvider.of<RegisterBloc>(context).state
                             as RegisterLoaded)

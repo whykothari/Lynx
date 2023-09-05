@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:lynx/blocs/blocs.dart';
 
 class Register extends StatefulWidget {
   int index = 0;
-  Register({super.key, required this.index});
+  Register({
+    Key? key,
+    required this.index,
+  }) : super(key: key);
 
   @override
   State<Register> createState() => _RegisterState();
