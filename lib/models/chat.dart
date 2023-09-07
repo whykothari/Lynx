@@ -7,12 +7,16 @@ class Chat extends Equatable {
   final List<String> memberGroupIds;
   final List<String> memberIds;
   final List<types.Message> messages;
+  final types.Message? lastMessage;
+  final String? timestamp;
 
   const Chat({
     required this.id,
     required this.memberGroupIds,
     required this.memberIds,
     required this.messages,
+    required this.lastMessage,
+    required this.timestamp,
   });
 
   /// Create empty user
@@ -21,6 +25,8 @@ class Chat extends Equatable {
     memberIds: [],
     memberGroupIds: [],
     messages: [],
+    lastMessage: null,
+    timestamp: null,
   );
 
   factory Chat.fromJson(Map<String, dynamic> json, {String? id}) {
@@ -43,6 +49,10 @@ class Chat extends Equatable {
       memberGroupIds: memberGroupIds,
       memberIds: memberIds,
       messages: messages,
+      lastMessage: json['lastMessage'] != null
+          ? types.Message.fromJson(json['lastMessage'])
+          : null,
+      timestamp: json['timestamp'],
     );
   }
 
@@ -52,9 +62,18 @@ class Chat extends Equatable {
       'memberGroupIds': memberGroupIds,
       'memberIds': memberIds,
       'messages': messages,
+      'lastMessage': lastMessage,
+      'timestamp': timestamp,
     };
   }
 
   @override
-  List<Object> get props => [id, memberGroupIds, memberIds, messages];
+  List<Object?> get props => [
+        id,
+        memberGroupIds,
+        memberIds,
+        messages,
+        lastMessage,
+        timestamp,
+      ];
 }

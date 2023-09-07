@@ -45,7 +45,7 @@ class _MatchesChatListHolderScreenState
         : BlocProvider<ChatBloc>(
             create: (context) => ChatBloc(
               databaseRepository: context.read<DatabaseRepository>(),
-            )..add(LoadChat(_selectedMatch.chatId)),
+            )..add(LoadChat(_selectedMatch.chat.id)),
             child: MatchesChatScreen(match: _selectedMatch),
           );
   }

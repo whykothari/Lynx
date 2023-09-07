@@ -32,14 +32,12 @@ class AppRouter {
         return RegisterSchool.route();
       // case CreateGroup.routeName:
       //   return CreateGroup.route();
-      case Activities.routeName:
-        return Activities.route();
+      case PlanTonight.routeName:
+        return PlanTonight.route();
       case GroupName.routeName:
         return GroupName.route();
-      case GenderPreferences.routeName:
-        return GenderPreferences.route();
-      case Neighborhood.routeName:
-        return Neighborhood.route();
+      case City.routeName:
+        return City.route();
       case BottomNav.routeName:
         return BottomNav.route();
       // case MatchesChatScreen.routeName:

@@ -17,10 +17,24 @@ class ChatListItem extends StatelessWidget {
     return Column(
       children: [
         ListTile(
-          leading: CircleAvatar(
-            backgroundColor: const Color(0xFFA89686),
-            backgroundImage: NetworkImage(userIconUrl),
-          ),
+          leading: Stack(children: [
+            Padding(
+              padding: const EdgeInsets.only(left: 10),
+              child: CircleAvatar(
+                radius: 25,
+                backgroundColor: const Color(0xFFA89686),
+                backgroundImage: NetworkImage(userIconUrl),
+              ),
+            ),
+            Positioned(
+              bottom: 10,
+              child: CircleAvatar(
+                radius: 25,
+                backgroundColor: const Color(0xFFA89686),
+                backgroundImage: NetworkImage(userIconUrl),
+              ),
+            )
+          ]),
           title: Text(groupName),
           subtitle: Text(messagePreview),
           trailing: Column(

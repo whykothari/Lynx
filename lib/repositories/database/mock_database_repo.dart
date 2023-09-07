@@ -98,6 +98,7 @@ class MockDatabaseRepo implements DatabaseRepository {
         .doc(chatId)
         .snapshots()
         .map((doc) {
+      print(doc.data());
       return Chat.fromJson(
         doc.data() as Map<String, dynamic>,
         id: doc.id,
@@ -123,7 +124,9 @@ class MockDatabaseRepo implements DatabaseRepository {
     return _firebaseFirestore.collection('chats').doc(chatId).update({
       'messages': FieldValue.arrayUnion(
         [message.toJson()],
-      )
+      ),
+      'lastMessage': message.toJson(),
+      'timestamp': DateTime.now().toIso8601String(),
     });
   }
 
@@ -362,7 +365,7 @@ class MockDatabaseRepo implements DatabaseRepository {
             return Match(
               groupId: group.id!,
               matchGroup: matchGroup,
-              chatId: chat.id,
+              chat: chat,
             );
           },
         ).toList();
@@ -445,7 +448,7 @@ class MockDatabaseRepo implements DatabaseRepository {
           "sex": "Man"
         },
       ],
-      "name": "",
+      "name": "Group 1",
       "pictures": [],
       "swipeLeft": [],
       "swipeRight": [
@@ -458,7 +461,9 @@ class MockDatabaseRepo implements DatabaseRepository {
     await _firebaseFirestore.doc("chats/${"kxZRlnNjXvkkc8bplRwI"}").set({
       "memberGroupIds": [""],
       "memberIds": ["QPym0607ClVekJn42rwbAktoJGF3"],
-      "messages": []
+      "messages": [],
+      "lastMessage": null,
+      "timestamp": null,
     });
 
     await _firebaseFirestore.doc("chats/${"0wtCaMzkdC1eWwQMzBrI"}").set({
@@ -491,7 +496,19 @@ class MockDatabaseRepo implements DatabaseRepository {
           "text": "Hey yash",
           "type": "text"
         }
-      ]
+      ],
+      "lastMessage": {
+        "author": {
+          "firstName": "name3",
+          "id": "L4TCs4mz32d1xqYXC4z3FSE5KUz2",
+          "imageUrl": ""
+        },
+        "createdAt": 1692665413693,
+        "id": "df470c7e-cc10-4d3f-bdd8-2c7ec3c24224",
+        "text": "Hey yash",
+        "type": "text"
+      },
+      "timestamp": "2021-09-19T22:10:13.693Z",
     });
 
     await _firebaseFirestore.doc("groups/${"XXVho87rBhS5peZmj42g"}").set({
@@ -525,7 +542,7 @@ class MockDatabaseRepo implements DatabaseRepository {
           "sex": "m"
         },
       ],
-      "name": "",
+      "name": "Group 2",
       "pictures": [],
       "swipeLeft": [],
       "swipeRight": [
@@ -554,7 +571,20 @@ class MockDatabaseRepo implements DatabaseRepository {
           "text": "Hey",
           "type": "text"
         }
-      ]
+      ],
+      "lastMessage": {
+        "author": {
+          "firstName": "Yash",
+          "id": "QPym0607ClVekJn42rwbAktoJGF3",
+          "imageUrl":
+              "https://images.unsplash.com/photo-1595623238469-fc58b3839cf6?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=755&q=80",
+        },
+        "createdAt": 1692665623415,
+        "id": "9ad560f0-01f3-48c8-beb8-113718fe6f44",
+        "text": "Hey",
+        "type": "text"
+      },
+      "timestamp": "2021-09-19T22:13:43.415Z",
     });
 
     await _firebaseFirestore.doc("groups/${"VOo5ZgkacS5oJT1ZoLz9"}").set({
@@ -588,7 +618,7 @@ class MockDatabaseRepo implements DatabaseRepository {
           "sex": "m"
         },
       ],
-      "name": "",
+      "name": "Group 3",
       "pictures": [],
       "swipeLeft": [],
       "swipeRight": [
@@ -604,7 +634,9 @@ class MockDatabaseRepo implements DatabaseRepository {
         "6KXNsijtHTMxhbyv1o00yXR3iQT2",
         "QPym0607ClVekJn42rwbAktoJGF3"
       ],
-      "messages": []
+      "messages": [],
+      "lastMessage": null,
+      "timestamp": null,
     });
 
     await _firebaseFirestore.doc("groups/${"1i8IZv3oJh34IyVETCJV"}").set({
@@ -638,7 +670,7 @@ class MockDatabaseRepo implements DatabaseRepository {
           "sex": "m"
         },
       ],
-      "name": "",
+      "name": "Group 4",
       "pictures": [],
       "swipeLeft": [],
       "swipeRight": [
@@ -647,7 +679,6 @@ class MockDatabaseRepo implements DatabaseRepository {
         "3dmqnI0k9YTOUYqEOzrR"
       ]
     });
-
     return;
   }
 }

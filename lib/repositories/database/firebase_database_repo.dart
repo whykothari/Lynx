@@ -120,7 +120,9 @@ class FirebaseDatabaseRepo implements DatabaseRepository {
     return _firebaseFirestore.collection('chats').doc(chatId).update({
       'messages': FieldValue.arrayUnion(
         [message.toJson()],
-      )
+      ),
+      'lastMessage': message.toJson(),
+      'timestamp': DateTime.now().toIso8601String(),
     });
   }
 
@@ -366,7 +368,7 @@ class FirebaseDatabaseRepo implements DatabaseRepository {
             return Match(
               groupId: group.id!,
               matchGroup: matchGroup,
-              chatId: chat.id,
+              chat: chat,
             );
           },
         ).toList();

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:lynx/models/models.dart' as lynx_models;
+import 'package:flutter_chat_types/flutter_chat_types.dart' as types;
 
 import 'chat_list_item.dart';
 
@@ -34,8 +36,14 @@ class GroupMatchCard extends StatelessWidget {
       child: ChatListItem(
         userIconUrl: 'http://www.gravatar.com/avatar/?d=identicon',
         groupName: match.matchGroup.name,
-        messagePreview: 'Hello everyone!',
-        time: '9:30 PM',
+        messagePreview: match.chat.lastMessage != null
+            ? (match.chat.lastMessage!.type == types.MessageType.text
+                ? (match.chat.lastMessage as types.TextMessage).text
+                : "Sent a ${match.chat.lastMessage!.type}")
+            : 'Send a message now!',
+        time: match.chat.timestamp != null
+            ? DateFormat('HH:mm').format(DateTime.parse(match.chat.timestamp!))
+            : '',
       ),
     );
   }

@@ -3,10 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/models/models.dart' as models;
 import 'package:lynx/widgets/widgets.dart';
-import 'activities.dart';
-import 'genderpreferences.dart';
+import 'plantonight.dart';
 import 'groupname.dart';
-import 'neighborhood.dart';
+import 'city.dart';
 
 class CreateGroup extends StatefulWidget {
   const CreateGroup({super.key});
@@ -22,8 +21,10 @@ class _CreateGroupState extends State<CreateGroup> {
   Widget build(BuildContext context) {
     if (context.read<RegisterGroupBloc>().state is RegisterGroupLoading) {
       final user = BlocProvider.of<AuthBloc>(context).state.user;
-      context.read<RegisterGroupBloc>().add(StartGroupRegistration(
-          group: models.Group.empty.copyWith(members: [user!.userCard()])));
+      if (user != null) {
+        context.read<RegisterGroupBloc>().add(StartGroupRegistration(
+            group: models.Group.empty.copyWith(members: [user.userCard()])));
+      }
     } else {
       return const Center(child: CircularProgressIndicator());
     }
@@ -56,42 +57,6 @@ class _CreateGroupState extends State<CreateGroup> {
               ),
               child: ListTile(
                 trailing: const Icon(Icons.arrow_forward_ios_rounded),
-                title: const Text("Activities"),
-                onTap: () {
-                  Navigator.of(context).pushNamed(
-                    Activities.routeName,
-                  );
-                },
-              ),
-            ),
-            _buildDivider(),
-            Card(
-              color: const Color(0XFFEEEEE),
-              elevation: 0,
-              margin: const EdgeInsets.symmetric(
-                vertical: 8.0,
-                horizontal: 0,
-              ),
-              child: ListTile(
-                trailing: const Icon(Icons.arrow_forward_ios_rounded),
-                title: const Text("Neighborhood"),
-                onTap: () {
-                  Navigator.of(context).pushNamed(
-                    Neighborhood.routeName,
-                  );
-                },
-              ),
-            ),
-            _buildDivider(),
-            Card(
-              color: const Color(0XFFEEEEE),
-              elevation: 0,
-              margin: const EdgeInsets.symmetric(
-                vertical: 8.0,
-                horizontal: 0,
-              ),
-              child: ListTile(
-                trailing: const Icon(Icons.arrow_forward_ios_rounded),
                 title: const Text("Group Name"),
                 onTap: () {
                   Navigator.of(context).pushNamed(
@@ -110,15 +75,51 @@ class _CreateGroupState extends State<CreateGroup> {
               ),
               child: ListTile(
                 trailing: const Icon(Icons.arrow_forward_ios_rounded),
-                title: const Text("Gender Preferences"),
+                title: const Text("Tonight's Plan"),
                 onTap: () {
                   Navigator.of(context).pushNamed(
-                    GenderPreferences.routeName,
+                    PlanTonight.routeName,
                   );
                 },
               ),
             ),
             _buildDivider(),
+            Card(
+              color: const Color(0XFFEEEEE),
+              elevation: 0,
+              margin: const EdgeInsets.symmetric(
+                vertical: 8.0,
+                horizontal: 0,
+              ),
+              child: ListTile(
+                trailing: const Icon(Icons.arrow_forward_ios_rounded),
+                title: const Text("City"),
+                onTap: () {
+                  Navigator.of(context).pushNamed(
+                    City.routeName,
+                  );
+                },
+              ),
+            ),
+            _buildDivider(),
+            // Card(
+            //   color: const Color(0XFFEEEEE),
+            //   elevation: 0,
+            //   margin: const EdgeInsets.symmetric(
+            //     vertical: 8.0,
+            //     horizontal: 0,
+            //   ),
+            //   child: ListTile(
+            //     trailing: const Icon(Icons.arrow_forward_ios_rounded),
+            //     title: const Text("Gender Preferences"),
+            //     onTap: () {
+            //       Navigator.of(context).pushNamed(
+            //         GenderPreferences.routeName,
+            //       );
+            //     },
+            //   ),
+            // ),
+            // _buildDivider(),
             const SizedBox(height: 30),
             const Text("Invite Friends",
                 style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),

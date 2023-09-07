@@ -2,29 +2,29 @@ import 'package:flutter/material.dart';
 
 import 'package:lynx/widgets/widgets.dart';
 
-class Neighborhood extends StatefulWidget {
-  const Neighborhood({super.key});
+class City extends StatefulWidget {
+  const City({super.key});
 
-  static const String routeName = '/neighborhood';
+  static const String routeName = '/city';
 
   static Route route() {
     return MaterialPageRoute(
         settings: const RouteSettings(name: routeName),
         builder: (context) {
-          return const Neighborhood();
+          return const City();
         });
   }
 
   @override
-  State<Neighborhood> createState() => _NeighborhoodState();
+  State<City> createState() => _CityState();
 }
 
-class _NeighborhoodState extends State<Neighborhood> {
+class _CityState extends State<City> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: const Color(0x00000000),
+        backgroundColor: const Color(0xFFA89686),
         title: const Text(
           'Neighborhood',
           style: TextStyle(
@@ -44,11 +44,11 @@ class _NeighborhoodState extends State<Neighborhood> {
             SizedBox(
               height: 30,
             ),
-            Text("Type or select the neighborhood your group is located."),
+            Text("Type or select the city your group is located."),
             SizedBox(
               height: 30,
             ),
-            TextInput(inputLabel: "Neighborhood Name"),
+            TextInput(inputLabel: "City Name"),
             // TODO: Make this a function that returns a list instead of hardcoding each one.
           ],
         ),

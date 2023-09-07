@@ -5,26 +5,26 @@ import 'models.dart';
 class Match extends Equatable {
   final String groupId;
   final Group matchGroup;
-  final String chatId;
+  final Chat chat;
 
   const Match({
     required this.groupId,
     required this.matchGroup,
-    required this.chatId,
+    required this.chat,
   });
 
   Match copyWith({
     String? groupId,
     Group? matchGroup,
-    String? chatId,
+    Chat? chat,
   }) {
     return Match(
       groupId: groupId ?? this.groupId,
       matchGroup: matchGroup ?? this.matchGroup,
-      chatId: chatId ?? this.chatId,
+      chat: chat ?? this.chat,
     );
   }
 
   @override
-  List<Object?> get props => [groupId, matchGroup, chatId];
+  List<Object?> get props => [groupId, matchGroup, chat];
 }
