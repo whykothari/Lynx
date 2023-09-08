@@ -1,42 +1,28 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:equatable/equatable.dart';
 import 'package:lynx/models/notifications/notification_payload.dart';
-
-import 'new_match_notification_payload.dart';
 
 enum NotificationType { groupInvite, match }
 
 class Notification extends Equatable {
+  final String id;
   final String userId;
   final NotificationType type;
   final NotificationPayload payload;
-  final bool isSeen;
+  bool isSeen;
   final DateTime createdAt;
 
-  const Notification({
+  Notification({
+    required this.id,
     required this.userId,
     required this.type,
     required this.payload,
     this.isSeen = false,
-    required this.createdAt,
-  });
+    DateTime? createdAt,
+  }) : createdAt = createdAt ?? DateTime.now();
 
   factory Notification.fromJson(Map<String, dynamic> json) {
-    // List<String> memberIds = (json['memberIds'] as List)
-    //     .map((memberId) => memberId as String)
-    //     .toList();
-
-    // List<String> memberGroupIds = (json['memberGroupIds'] as List)
-    //     .map((memberGroupId) => memberGroupId as String)
-    //     .toList();
-
-    // List<types.Message> messages = (json['messages'] as List)
-    //     .map((message) => types.Message.fromJson(message))
-    //     .toList();
-
-    // messages.sort((a, b) => b.createdAt!.compareTo(a.createdAt!));
-
     return Notification(
+      id: json["id"],
       userId: json['user_id'],
       type: NotificationType.values[json['type']],
       payload: NotificationPayload.fromJson(
@@ -49,6 +35,7 @@ class Notification extends Equatable {
 
   Map<String, dynamic> toJson() {
     return {
+      'id': id,
       'user_id': userId,
       'type': type.index,
       'payload': payload.toJson(),
@@ -58,5 +45,5 @@ class Notification extends Equatable {
   }
 
   @override
-  List<Object?> get props => [userId, type, payload];
+  List<Object?> get props => [id, userId, type, payload, createdAt];
 }

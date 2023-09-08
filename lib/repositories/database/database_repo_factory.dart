@@ -1,9 +1,8 @@
-import 'package:flutter_chat_types/flutter_chat_types.dart' as chat_ui_types;
-
 import '../../config/globals.dart' as globals;
-import '/models/models.dart';
+import 'package:flutter_chat_types/flutter_chat_types.dart' as chat_ui_types;
 import 'firebase_database_repo.dart';
 import 'mock_database_repo.dart';
+import '/models/models.dart';
 
 abstract class DatabaseRepository {
   factory DatabaseRepository() {
@@ -52,10 +51,13 @@ abstract class DatabaseRepository {
 
 // Swiping logics for groups
   Stream<List<Group>> getGroupsToSwipe(Group group);
+
   Future<void> updateGroupSwipe(
       String groupId, String matchId, bool isSwipeRight);
 
   Future<void> updateGroupMatch(Group group, Group matchGroup);
+
   Stream<List<Match>> getMatches(Group group);
+
   Future<void> deleteMatch(String chatId, String groupId, String matchGroupId);
 }

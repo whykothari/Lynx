@@ -1,5 +1,3 @@
-import 'package:lynx/models/notifications/notification.dart';
-
 import 'notification_payload.dart';
 
 class NewMatchNotificationPayload extends NotificationPayload {

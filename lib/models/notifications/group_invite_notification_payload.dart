@@ -1,4 +1,3 @@
-import 'package:lynx/models/notifications/notification.dart';
 import 'package:lynx/models/notifications/notification_payload.dart';
 
 class GroupInviteNotificationPayload extends NotificationPayload {
