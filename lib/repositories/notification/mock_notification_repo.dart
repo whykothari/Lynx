@@ -1,42 +1,102 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
+import 'package:lynx/repositories/repositories.dart';
 
-import '/models/models.dart';
-import 'notifcation_repo_factory.dart';
+import '/models/models.dart' as models;
 
 class MockNotificationRepo implements NotificationRepository {
+  final GroupRepository _groupRepository = GroupRepository();
   final FakeFirebaseFirestore _firebaseFirestore = FakeFirebaseFirestore();
 
   @override
-  Future<void> createNotification(
-      User user, NotificationType type, NotificationPayload payload) async {
-    String notificationId =
-        await _firebaseFirestore.collection('notifications').add({
-      'userId': user.id,
-      'type': type.toString(),
-      'payload': payload.toJson(),
-    }).then((value) => value.id);
-    print("New notification created with ID: $notificationId");
-  }
-
-  @override
-  Stream<List<Notification>> getNotifications(User user) {
-    return _firebaseFirestore
-        .collection('chats')
+  Future<void> createNotification(models.User user,
+      models.NotificationType type, models.NotificationPayload payload) async {
+    // check if notification from the user in the payload already exists
+    // if it does, update the notification
+    // else create a new notification
+    await _firebaseFirestore
+        .collection('notifications')
         .where('userId', isEqualTo: user.id)
-        .where('isSeen', isNotEqualTo: true)
-        .snapshots()
-        .map((snap) {
-      return snap.docs.map((doc) => Notification.fromJson(doc.data())).toList();
+        .where('isSeen', isEqualTo: false)
+        .where('payload', isEqualTo: payload.toJson())
+        .get()
+        .then((value) async {
+      if (value.docs.isNotEmpty) {
+        return models.Notification.fromSnapshot(value.docs.first);
+      } else {
+        String notificationId =
+            await _firebaseFirestore.collection('notifications').add({
+          'userId': user.id,
+          'type': type.toString(),
+          'payload': payload.toJson(),
+        }).then((value) => value.id);
+        print("New notification created with ID: $notificationId");
+      }
     });
   }
 
   @override
-  Future<void> deleteNotifications(Notification notification) async {
+  Stream<List<models.Notification>> getNotifications(models.User user) {
+    return _firebaseFirestore
+        .collection('chats')
+        .where('userId', isEqualTo: user.id)
+        .where('isSeen', isNotEqualTo: false)
+        .snapshots()
+        .map((snap) => snap.docs
+            .map((doc) => models.Notification.fromSnapshot(doc))
+            .toList());
+  }
+
+  @override
+  Future<void> deleteNotifications(models.Notification notification) async {
     notification.isSeen = true;
     return _firebaseFirestore
         .collection('notifications')
         .doc(notification.id)
-        .update(notification.toJson())
+        .update(notification.toMap())
+        .then(
+          (value) => print('Notification marked seen.'),
+        );
+  }
+
+  @override
+  Future<void> acceptGroupInvite(String groupId, models.User user) async {
+    _groupRepository.getGroup(groupId).listen((group) async {
+      if (group.members!.length == 5) {
+        await _firebaseFirestore.collection('groups').doc(groupId).update({
+          'isFull': true,
+        });
+      } else {
+        await _firebaseFirestore.collection('groups').doc(groupId).update({
+          'members': FieldValue.arrayUnion([user.userCard()])
+        });
+        await _firebaseFirestore.collection('users').doc(user.id).update({
+          'groupIds': FieldValue.arrayRemove([groupId])
+        });
+        // Update the chat document
+        await _firebaseFirestore.collection('chats').doc(group.chatId).update({
+          'memberIds': FieldValue.arrayRemove([user.id])
+        });
+        // Update the chat document of all matches
+        for (Map<String, dynamic> matchedGroup in group.matches!) {
+          await _firebaseFirestore
+              .collection('chats')
+              .doc(matchedGroup['chatId'])
+              .update({
+            'memberIds': FieldValue.arrayRemove([user.id])
+          });
+        }
+      }
+    });
+  }
+
+  @override
+  Future<void> rejectGroupInvite(models.Notification notification) async {
+    notification.isSeen = true;
+    return _firebaseFirestore
+        .collection('notifications')
+        .doc(notification.id)
+        .update(notification.toMap())
         .then(
           (value) => print('Notification marked seen.'),
         );

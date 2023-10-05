@@ -48,7 +48,7 @@ class _CustomFriendNotificationState extends State<CustomFriendNotification> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "New Friend Request",
+                "New Group Request",
                 style: Theme.of(context)
                     .textTheme
                     .titleMedium!

@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lynx/blocs/blocs.dart';
+import 'package:lynx/models/models.dart' as models;
+import 'package:lynx/repositories/repositories.dart';
 
 class GroupInviteNotification extends StatefulWidget {
-  const GroupInviteNotification({Key? key}) : super(key: key);
+  final models.Notification notification;
+  const GroupInviteNotification({Key? key, required this.notification})
+      : super(key: key);
 
   @override
   State<GroupInviteNotification> createState() =>
@@ -13,87 +19,66 @@ class _GroupInviteNotificationState extends State<GroupInviteNotification> {
   bool reject = false;
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        const SizedBox(
-            height: 80,
-            width: 80,
-            child: Stack(children: [
-              Padding(
-                padding: EdgeInsets.only(left: 10),
-                child: CircleAvatar(
-                    radius: 25,
-                    backgroundImage:
-                        AssetImage("assets/images/placeholder.png")),
-              ),
-              Positioned(
-                bottom: 10,
-                child: CircleAvatar(
-                    radius: 25,
-                    backgroundImage:
-                        AssetImage("assets/images/placeholder.png")),
-              )
-            ])),
-        const SizedBox(
-          width: 0,
+    final models.Notification notification = widget.notification;
+    final models.GroupInviteNotificationPayload payload =
+        notification.payload as models.GroupInviteNotificationPayload;
+    return ListTile(
+      leading: const Stack(children: [
+        Padding(
+          padding: EdgeInsets.only(left: 10),
+          child: CircleAvatar(
+              radius: 25,
+              backgroundImage: AssetImage("assets/images/placeholder.png")),
         ),
-        Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "Midtown Ragers",
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleLarge!
-                      .copyWith(color: Colors.black),
-                ),
-              ],
-            ),
-            const SizedBox(height: 5),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "Tyrone invited you!",
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleMedium!
-                      .copyWith(color: Colors.blueGrey),
-                ),
-              ],
-            ),
-          ],
-        ),
-        Expanded(
-            child: Padding(
-                padding: const EdgeInsets.only(left: 20),
-                child: IconButton(
-                    onPressed: () {
-                      setState(() {
-                        accept = !accept;
-                      });
-                    },
-                    icon: const Icon(
-                      Icons.check,
-                      color: Color(0xFFA89686),
-                    )))),
-        Expanded(
-            child: Padding(
-                padding: const EdgeInsets.only(left: 15),
-                child: IconButton(
-                    onPressed: () {
-                      setState(() {
-                        reject = !reject;
-                      });
-                    },
-                    icon: const Icon(
-                      Icons.close,
-                      color: Colors.red,
-                    )))),
-      ],
+        Positioned(
+          bottom: 10,
+          child: CircleAvatar(
+              radius: 25,
+              backgroundImage: AssetImage("assets/images/placeholder.png")),
+        )
+      ]),
+      title: Transform(
+        transform: Matrix4.translationValues(-13, 0.0, 0.0),
+        child: Text(
+            payload.groupName != '' ? payload.groupName : "Midtown Links",
+            style: const TextStyle(fontSize: 20, color: Colors.black)),
+      ),
+      subtitle: Transform(
+        transform: Matrix4.translationValues(-13, 0.0, 0.0),
+        child: Text("${payload.inviterName} invited you!",
+            style: const TextStyle(fontSize: 14, color: Colors.blueGrey)),
+      ),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconButton(
+              onPressed: () =>
+                  RepositoryProvider.of<NotificationRepository>(context)
+                      .acceptGroupInvite(
+                          payload.groupId,
+                          (BlocProvider.of<ProfileBloc>(context).state
+                                  as ProfileLoaded)
+                              .user),
+              icon: const Icon(
+                Icons.check,
+                color: Color(0xFFA89686),
+              )),
+          IconButton(
+              onPressed: () =>
+                  RepositoryProvider.of<NotificationRepository>(context)
+                      .rejectGroupInvite(
+                    notification,
+                  ),
+              icon: const Icon(
+                Icons.close,
+                color: Colors.red,
+              ))
+        ],
+      ),
+      contentPadding: const EdgeInsets.only(),
+      visualDensity: VisualDensity.comfortable,
+      horizontalTitleGap: 20,
+      isThreeLine: false,
     );
   }
 }

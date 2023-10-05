@@ -6,22 +6,22 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AuthCubit extends Cubit<AuthState> {
   final AuthRepository _authRepository;
-  final DatabaseRepository _databaseRepository;
+  final UserRepository _userRepository;
   bool _isUserRegistered = false;
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
   AuthCubit(
       {required AuthRepository authRepository,
-      required DatabaseRepository databaseRepository})
+      required UserRepository userRepository})
       : _authRepository = authRepository,
-        _databaseRepository = databaseRepository,
+        _userRepository = userRepository,
         super(AuthInitialState());
 
   Future<void> checkIfUserRegistered() async {
     User? currentUser = _auth.currentUser;
     if (currentUser != null) {
       _isUserRegistered =
-          await _databaseRepository.checkIfUserRegistered(currentUser.uid);
+          await _userRepository.checkIfUserRegistered(currentUser.uid);
       if (_isUserRegistered) {
         emit(AuthLoggedInState(currentUser));
       } else {
@@ -51,7 +51,7 @@ class AuthCubit extends Cubit<AuthState> {
       User? user = await _authRepository.verifyCode(verificationCode: code);
       if (user != null) {
         _isUserRegistered =
-            await _databaseRepository.checkIfUserRegistered(user.uid);
+            await _userRepository.checkIfUserRegistered(user.uid);
         if (!_isUserRegistered) {
           emit(AuthNewUserRegistrationState(user));
         } else if (_isUserRegistered) {

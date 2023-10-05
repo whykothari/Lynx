@@ -14,7 +14,7 @@ class MatchesScreen extends StatefulWidget {
     return BlocProvider<MatchBloc>(
       create: (context) => MatchBloc(
         groupBloc: context.read<GroupBloc>(),
-        databaseRepository: context.read<DatabaseRepository>(),
+        matchRepository: context.read<MatchRepository>(),
       )..add(LoadMatches()),
       child: const MatchesScreen(),
     );

@@ -1,26 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
+import 'package:lynx/blocs/register/register_bloc.dart';
+import 'package:lynx/models/location.dart';
 
-class RegisterHometown extends StatefulWidget {
-  const RegisterHometown({super.key});
-  static const String routeName = '/registerHometown';
-
-  static Route route() {
-    return MaterialPageRoute(
-        settings: const RouteSettings(name: routeName),
-        builder: (context) {
-          return const RegisterHometown();
-        });
-  }
+class RegisterLocation extends StatefulWidget {
+  const RegisterLocation({super.key});
+  static const String routeName = '/registerLocation';
 
   @override
-  State<RegisterHometown> createState() => _RegisterHometownState();
+  State<RegisterLocation> createState() => _RegisterLocationState();
 }
 
-class _RegisterHometownState extends State<RegisterHometown> {
-  final TextEditingController nameController = TextEditingController();
+class _RegisterLocationState extends State<RegisterLocation> {
+  final TextEditingController locationController = TextEditingController();
+
+  void updateLocation(BuildContext context, String value) {
+    context.read<RegisterBloc>().add(ContinueRegistration(
+        user: (BlocProvider.of<RegisterBloc>(context).state as RegisterLoaded)
+            .user
+            .copyWith(
+                location: const Location(latitude: 0, longitude: 0)
+                    .copyWith(name: value))));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -50,30 +53,28 @@ class _RegisterHometownState extends State<RegisterHometown> {
         child: Center(
           child: Column(
             children: [
-              SizedBox(height: margin),
-              SizedBox(height: margin),
-              SizedBox(height: margin),
-              SizedBox(height: margin),
-              SizedBox(height: margin),
+              SizedBox(height: 5 * margin),
               Text(
-                "Hometown",
+                "Location",
                 style: TextStyle(
                   fontSize: textSize / 30,
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              SizedBox(height: margin),
-              SizedBox(height: margin),
+              SizedBox(height: 2 * margin),
+              // TODO: Make scroll_input.dart widget
               TextInput(
-                inputLabel: "Enter your Hometown",
-                textEditController: nameController,
+                inputLabel: "Enter your location",
+                onChanged: (value) {
+                  updateLocation(context, value);
+                },
               ),
-              // RestrictedInput(length: 8, textEditController: nameController,),
+              // RestrictedInput(length: 8, textEditController: locationController,),
               SizedBox(
                 height: screenHeight / 10,
                 width: screenWidth / 1.2,
                 child: Text(
-                  "Your age will be public.",
+                  "Your location will appear on Lynx.",
                   style: TextStyle(
                     fontSize: textSize / 60,
                     color: Colors.grey,
@@ -81,12 +82,6 @@ class _RegisterHometownState extends State<RegisterHometown> {
                   textAlign: TextAlign.center,
                 ),
               ),
-              Button(
-                  () => Navigator.of(context).pushNamed(
-                        RegisterSchool.routeName,
-                      ),
-                  "CONTINUE"),
-              const SizedBox(height: 50),
             ],
           ),
         ),

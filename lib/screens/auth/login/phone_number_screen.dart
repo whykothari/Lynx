@@ -18,11 +18,7 @@ class PhoneNumberScreen extends StatelessWidget {
       child: Center(
         child: Column(
           children: [
-            SizedBox(height: margin),
-            SizedBox(height: margin),
-            SizedBox(height: margin),
-            SizedBox(height: margin),
-            SizedBox(height: margin),
+            SizedBox(height: 5 * margin),
             Text(
               "Phone Number",
               style: TextStyle(
@@ -30,8 +26,7 @@ class PhoneNumberScreen extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(height: margin),
-            SizedBox(height: margin),
+            SizedBox(height: 2 * margin),
             TextInput(
               inputLabel: "Enter your phone number",
               textEditController: numberController,

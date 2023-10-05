@@ -12,14 +12,17 @@ part 'group_state.dart';
 
 class GroupBloc extends Bloc<GroupEvent, GroupState> {
   final AuthBloc _authBloc;
-  final DatabaseRepository _databaseRepository;
+  final UserRepository _userRepository;
+  final GroupRepository _groupRepository;
   StreamSubscription? _authSubscription;
 
   GroupBloc({
     required AuthBloc authBloc,
-    required DatabaseRepository databaseRepository,
+    required UserRepository userRepository,
+    required GroupRepository groupRepository,
   })  : _authBloc = authBloc,
-        _databaseRepository = databaseRepository,
+        _userRepository = userRepository,
+        _groupRepository = groupRepository,
         super(GroupLoading()) {
     on<LoadGroup>(_onLoadGroup);
     on<UpdateGroup>(_onUpdateGroup);
@@ -59,7 +62,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
   ) async {
     print("LOAD GROUP: ${event.groupId}");
     if (event.groupId != null && event.groupId!.isNotEmpty) {
-      Group? group = await _databaseRepository.getGroup(event.groupId!).first;
+      Group? group = await _groupRepository.getGroup(event.groupId!).first;
       print("LOAD GROUP: ${event.groupId}");
       if (group.id != null && group.id!.isNotEmpty) {
         emit(GroupLoaded(group: group));
@@ -80,7 +83,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     Emitter<GroupState> emit,
   ) async {
     if (state is GroupLoaded) {
-      _databaseRepository.updateGroup(event.group);
+      _groupRepository.updateGroup(event.group);
       emit(GroupLoaded(group: event.group));
     }
   }
@@ -89,24 +92,23 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     AddUserByPhone event,
     Emitter<GroupState> emit,
   ) async {
-    await _databaseRepository
-        .getUserByPhoneNumber(event.phoneNumber)
-        .then((value) {
+    await _userRepository.getUserByPhoneNumber(event.phoneNumber).then((value) {
       if (value != null) {
         // Use copywith back to create_group.dart, find better way of appending to dynamic list
-        if (value.groupId != null) {
-          print("${event.phoneNumber} is  already part of a group");
+        if (value.groupId != null && value.groupId!.isNotEmpty) {
+          print("${value.groupId!.isEmpty}");
+          print(
+              "${event.phoneNumber} is  already part of a group ${value.groupId}.");
           event.scaffoldMessenger.showSnackBar(
             SnackBar(content: Text("${value.name} is already part of a group")),
           );
         } else {
-          _databaseRepository.addMemberToGroup(
-              value, event.group, event.group.chatId);
+          _groupRepository.addMemberToGroup(event.inviter, event.group, value);
           // event.group.members!.add(value.userCard());
         }
       } else {
         // User does not exit -> create blank user and add to group
-        _databaseRepository
+        _userRepository
             .createUser(User.empty.copyWith(phoneNumber: event.phoneNumber));
         // TODO: Add user to group, how to get user ID?
         // First add user to auth database, then use that ID and add it
@@ -124,7 +126,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     DeleteGroup event,
     Emitter<GroupState> emit,
   ) async {
-    _databaseRepository.deleteGroup(event.group);
+    _groupRepository.deleteGroup(event.group);
     emit(NoActiveGroup());
   }
 

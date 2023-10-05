@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lynx/blocs/auth/auth_bloc.dart';
+import 'package:lynx/blocs/blocs.dart' as blocs;
+import 'package:lynx/cubits/auth/auth_cubit.dart';
+import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
 
 class SplashScreen extends StatelessWidget {
@@ -21,28 +23,35 @@ class SplashScreen extends StatelessWidget {
 
     return WillPopScope(
       onWillPop: () async => false,
-      child: BlocListener<AuthBloc, AuthState>(
+      child: BlocListener<blocs.AuthBloc, blocs.AuthState>(
         listenWhen: (previos, current) {
           return previos.authUser != current.authUser ||
               current.authUser == null;
         },
         listener: (context, state) {
-          if (state.status == AuthStatus.unauthenticated) {
+          if (state.status == blocs.AuthStatus.unauthenticated) {
             Timer(
               const Duration(seconds: 1),
-              () => Future.delayed(Duration.zero, () {
-                Navigator.of(context).pushNamed(LoginScreen.routeName);
-              }),
+              () => Future.delayed(Duration.zero,
+                  () => Navigator.of(context).pushNamed(LoginScreen.routeName)),
               // () => Navigator.of(context).pushNamed(LoginScreen.routeName),
             );
-          } else if (state.status == AuthStatus.authenticated) {
-            Timer(
-              const Duration(seconds: 1),
-              () => Future.delayed(Duration.zero, () {
-                Navigator.of(context).pushNamed(BottomNav.routeName);
-              }),
-              // () => Navigator.of(context).pushNamed(BottomNav.routeName),
-            );
+          } else if (state.status == blocs.AuthStatus.authenticated) {
+            if (BlocProvider.of<AuthCubit>(context).state
+                is AuthNewUserRegistrationState) {
+              Timer(
+                const Duration(seconds: 1),
+                () => Future.delayed(Duration.zero,
+                    () => Navigator.of(context).pushNamed(Register.routeName)),
+              );
+            } else {
+              Timer(
+                const Duration(seconds: 1),
+                () => Future.delayed(Duration.zero,
+                    () => Navigator.of(context).pushNamed(BottomNav.routeName)),
+                // () => Navigator.of(context).pushNamed(BottomNav.routeName),
+              );
+            }
           }
         },
         child: Scaffold(

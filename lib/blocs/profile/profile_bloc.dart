@@ -14,14 +14,14 @@ part 'profile_state.dart';
 
 class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   final AuthBloc _authBloc;
-  final DatabaseRepository _databaseRepository;
+  final UserRepository _userRepository;
   StreamSubscription? _authSubscription;
 
   ProfileBloc({
     required AuthBloc authBloc,
-    required DatabaseRepository databaseRepository,
+    required UserRepository userRepository,
   })  : _authBloc = authBloc,
-        _databaseRepository = databaseRepository,
+        _userRepository = userRepository,
         super(ProfileLoading()) {
     on<LoadProfile>(_onLoadProfile);
     on<EditProfile>(_onEditProfile);
@@ -39,7 +39,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     LoadProfile event,
     Emitter<ProfileState> emit,
   ) async {
-    User user = await _databaseRepository.getUser(event.userId).first;
+    User user = await _userRepository.getUser(event.userId).first;
     emit(ProfileLoaded(user: user));
   }
 
@@ -63,7 +63,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     Emitter<ProfileState> emit,
   ) {
     if (state is ProfileLoaded) {
-      _databaseRepository.updateUser((state as ProfileLoaded).user);
+      _userRepository.updateUser((state as ProfileLoaded).user);
       emit(
         ProfileLoaded(
           user: (state as ProfileLoaded).user,

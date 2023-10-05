@@ -8,11 +8,14 @@ part 'register_group_event.dart';
 part 'register_group_state.dart';
 
 class RegisterGroupBloc extends Bloc<RegisterGroupEvent, RegisterGroupState> {
-  final DatabaseRepository _databaseRepository;
+  final UserRepository _userRepository;
+  final GroupRepository _groupRepository;
 
   RegisterGroupBloc({
-    required DatabaseRepository databaseRepository,
-  })  : _databaseRepository = databaseRepository,
+    required UserRepository userRepository,
+    required GroupRepository groupRepository,
+  })  : _userRepository = userRepository,
+        _groupRepository = groupRepository,
         super(RegisterGroupLoading()) {
     on<StartGroupRegistration>(_onStartGroupRegistration);
     on<ContinueGroupRegistration>(_onContinueGroupRegistration);
@@ -41,9 +44,7 @@ class RegisterGroupBloc extends Bloc<RegisterGroupEvent, RegisterGroupState> {
     AddToNewGroupByPhone event,
     Emitter<RegisterGroupState> emit,
   ) async {
-    await _databaseRepository
-        .getUserByPhoneNumber(event.phoneNumber)
-        .then((value) {
+    await _userRepository.getUserByPhoneNumber(event.phoneNumber).then((value) {
       if (value != null) {
         // Use copywith back to create_group.dart, find better way of appending to dynamic list
         if (value.groupId != null) {
@@ -58,7 +59,7 @@ class RegisterGroupBloc extends Bloc<RegisterGroupEvent, RegisterGroupState> {
         }
       } else {
         // User does not exit -> create blank user and add to group
-        _databaseRepository
+        _userRepository
             .createUser(User.empty.copyWith(phoneNumber: event.phoneNumber));
         // TODO: Add user to group, how to get user ID?
         // First add user to auth database, then use that ID and add it
@@ -76,7 +77,7 @@ class RegisterGroupBloc extends Bloc<RegisterGroupEvent, RegisterGroupState> {
     UpdateNewGroup event,
     Emitter<RegisterGroupState> emit,
   ) async {
-    _databaseRepository.updateGroup(event.group);
+    _groupRepository.updateGroup(event.group);
     emit(RegisterGroupLoaded(group: event.group));
   }
 
@@ -85,7 +86,7 @@ class RegisterGroupBloc extends Bloc<RegisterGroupEvent, RegisterGroupState> {
     CreateNewGroup event,
     Emitter<RegisterGroupState> emit,
   ) async {
-    var group = await _databaseRepository.createGroup(event.group);
+    var group = await _groupRepository.createGroup(event.group);
     emit(RegisterGroupLoaded(
         group: event.group.copyWith(id: group[0], chatId: group[1])));
   }

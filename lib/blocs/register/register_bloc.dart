@@ -9,13 +9,13 @@ part 'register_event.dart';
 part 'register_state.dart';
 
 class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
-  final DatabaseRepository _databaseRepository;
+  final UserRepository _userRepository;
   final StorageRepository _storageRepository;
 
   RegisterBloc({
-    required DatabaseRepository databaseRepository,
+    required UserRepository userRepository,
     required StorageRepository storageRepository,
-  })  : _databaseRepository = databaseRepository,
+  })  : _userRepository = userRepository,
         _storageRepository = storageRepository,
         super(RegisterLoading()) {
     on<StartRegisteration>(_onStartRegisteration);
@@ -28,8 +28,7 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
   void _onStartRegisteration(
     StartRegisteration event,
     Emitter<RegisterState> emit,
-  ) async {
-    //_databaseRepository.createUser(event.user);
+  ) {
     emit(RegisterLoaded(user: event.user));
   }
 
@@ -47,7 +46,7 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
     Emitter<RegisterState> emit,
   ) async {
     if (state is RegisterLoaded) {
-      _databaseRepository.updateUser(event.user);
+      _userRepository.updateUser(event.user);
       emit(RegisterLoaded(user: event.user));
     }
   }
@@ -57,7 +56,7 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
     CreateUser event,
     Emitter<RegisterState> emit,
   ) async {
-    _databaseRepository.createUser(event.user);
+    _userRepository.createUser(event.user);
     emit(RegisterLoaded(user: event.user));
   }
 
@@ -68,7 +67,7 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
     if (state is RegisterLoaded) {
       User user = (state as RegisterLoaded).user;
       await _storageRepository.uploadImage(user, event.image);
-      _databaseRepository.getUser(user.id!).listen((user) {
+      _userRepository.getUser(user.id!).listen((user) {
         add(UpdateUser(user: user));
       });
     }

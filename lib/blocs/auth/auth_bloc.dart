@@ -11,21 +11,21 @@ part 'auth_state.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final AuthRepository _authRepository;
-  final DatabaseRepository _databaseRepository;
+  final UserRepository _userRepository;
   StreamSubscription<auth.User?>? _authUserSubscription;
   StreamSubscription<User?>? _userSubscription;
 
   AuthBloc({
     required AuthRepository authRepository,
-    required DatabaseRepository databaseRepository,
+    required UserRepository userRepository,
   })  : _authRepository = authRepository,
-        _databaseRepository = databaseRepository,
+        _userRepository = userRepository,
         super(const AuthState.unknown()) {
     on<AuthUserChanged>(_onAuthUserChanged);
 
     _authUserSubscription = _authRepository.user.listen((authUser) {
       if (authUser != null) {
-        _databaseRepository.getUser(authUser.uid).listen((user) {
+        _userRepository.getUser(authUser.uid).listen((user) {
           if (user.id != null && user.id!.isNotEmpty) {
             add(AuthUserChanged(authUser: authUser, user: user));
           } else {

@@ -16,11 +16,13 @@ class LoadGroup extends GroupEvent {
 }
 
 class AddUserByPhone extends GroupEvent {
+  final User inviter;
   final Group group;
   final String phoneNumber;
   final ScaffoldMessengerState scaffoldMessenger;
 
   const AddUserByPhone({
+    required this.inviter,
     required this.group,
     required this.phoneNumber,
     required this.scaffoldMessenger,

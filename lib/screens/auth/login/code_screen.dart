@@ -31,17 +31,12 @@ class CodeScreen extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(height: margin),
-            SizedBox(height: margin),
+            SizedBox(height: 2 * margin),
             RestrictedInput(
               length: 6,
               textEditController: codeConfirmController,
             ),
-            SizedBox(height: margin),
-            SizedBox(height: margin),
-            SizedBox(height: margin),
-            SizedBox(height: margin),
-            SizedBox(height: margin),
+            SizedBox(height: 5 * margin),
             Button(
               () {
                 BlocProvider.of<AuthCubit>(context)

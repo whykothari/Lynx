@@ -20,7 +20,7 @@ class EditProfileWidget extends StatelessWidget {
                 SizedBox(height: margin),
                 Image.network(
                   state.user.profilePicture!.isEmpty
-                      ? "http://www.gravatar.com/avatar/?d=identicon"
+                      ? "http:/https://avatars.githubusercontent.com/u/13423041?s=400&v=4"
                       : state.user.profilePicture!,
                   height: 300,
                   width: 300,

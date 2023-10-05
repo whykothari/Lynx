@@ -1,0 +1,108 @@
+import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+
+import 'package:lynx/widgets/widgets.dart';
+
+class RegisterProfilePicture extends StatefulWidget {
+  const RegisterProfilePicture({super.key});
+  static const String routeName = '/registerProfiePicture';
+
+  @override
+  State<RegisterProfilePicture> createState() => _RegisterProfilePictureState();
+}
+
+class _RegisterProfilePictureState extends State<RegisterProfilePicture> {
+  XFile? image;
+  List<XFile?> additionalImages = [];
+  final ImagePicker picker = ImagePicker();
+
+  Future getImage(ImageSource media) async {
+    var selectImage = await picker.pickImage(source: media);
+
+    setState(() {
+      // image = XFile(selectImage!.path);
+      image = selectImage;
+    });
+  }
+
+  void chooseImage() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+          ),
+          title: const Text("Select image from"),
+          content: Column(
+            children: [
+              Button(
+                () => {
+                  Navigator.pop(context),
+                  getImage(ImageSource.camera),
+                },
+                "Camera",
+              ),
+              Button(
+                () => {
+                  Navigator.pop(context),
+                  getImage(ImageSource.gallery),
+                },
+                "Gallery",
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
+    final screenWidth = MediaQuery.of(context).size.width;
+    final textSize = MediaQuery.of(context).size.height;
+    final margin = MediaQuery.of(context).size.height / 50;
+    return SafeArea(
+      child: Center(
+        child: Column(
+          children: [
+            SizedBox(height: margin),
+            SizedBox(height: margin),
+            SizedBox(height: margin),
+            SizedBox(height: margin),
+            SizedBox(height: margin),
+            Text(
+              "Profile Picture",
+              style: TextStyle(
+                fontSize: textSize / 30,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            SizedBox(height: margin),
+            SizedBox(height: margin),
+            // TODO: Make scroll_input.dart widget
+            IconButton(
+              icon: Image.asset('assets/images/placeholder.png'),
+              iconSize: 250,
+              onPressed: chooseImage,
+            ),
+            // RestrictedInput(length: 8, textEditController: genderController,),
+            SizedBox(
+              height: screenHeight / 10,
+              width: screenWidth / 1.2,
+              child: Text(
+                "Your picture will be public.",
+                style: TextStyle(
+                  fontSize: textSize / 60,
+                  color: Colors.grey,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

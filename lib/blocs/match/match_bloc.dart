@@ -12,14 +12,14 @@ part 'match_state.dart';
 
 class MatchBloc extends Bloc<MatchEvent, MatchState> {
   final GroupBloc _groupBloc;
-  final DatabaseRepository _databaseRepository;
+  final MatchRepository _matchRepository;
   StreamSubscription? _databaseSubscription;
 
   MatchBloc({
     required GroupBloc groupBloc,
-    required DatabaseRepository databaseRepository,
+    required MatchRepository matchRepository,
   })  : _groupBloc = groupBloc,
-        _databaseRepository = databaseRepository,
+        _matchRepository = matchRepository,
         super(MatchLoading()) {
     on<LoadMatches>(_onLoadMatches);
     on<UpdateMatches>(_onUpdateMatches);
@@ -31,7 +31,7 @@ class MatchBloc extends Bloc<MatchEvent, MatchState> {
   ) {
     if (_groupBloc.state is GroupLoaded) {
       Group currentGroup = (_groupBloc.state as GroupLoaded).group;
-      _databaseRepository.getMatches(currentGroup).listen((matchedGroups) {
+      _matchRepository.getMatches(currentGroup).listen((matchedGroups) {
         print('Matched Groups: $matchedGroups');
         add(UpdateMatches(matchedGroups: matchedGroups));
       });

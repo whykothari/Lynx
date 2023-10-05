@@ -45,7 +45,8 @@ class _GroupsScreenState extends State<GroupsScreen> {
       // print(state);
       return BlocProvider<RegisterGroupBloc>(
         create: (context) => RegisterGroupBloc(
-          databaseRepository: context.read<DatabaseRepository>(),
+          userRepository: context.read<UserRepository>(),
+          groupRepository: context.read<GroupRepository>(),
         ),
         child: state is NoActiveGroup
             ? const create_group_screen.CreateGroup()
@@ -82,8 +83,7 @@ class _GroupsScreenState extends State<GroupsScreen> {
                         children: <Widget>[
                           BlocProvider<ChatBloc>(
                             create: (context) => ChatBloc(
-                              databaseRepository:
-                                  context.read<DatabaseRepository>(),
+                              chatRepository: context.read<ChatRepository>(),
                             )..add(LoadChat(state.group.chatId)),
                             child: const GroupChatScreen(),
                           ),

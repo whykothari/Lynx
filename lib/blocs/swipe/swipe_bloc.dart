@@ -12,14 +12,17 @@ part 'swipe_state.dart';
 
 class SwipeBloc extends Bloc<SwipeEvent, SwipeState> {
   final GroupBloc _groupBloc;
-  final DatabaseRepository _databaseRepository;
+  final SwipeRepository _swipeRepository;
+  final MatchRepository _matchRepository;
   StreamSubscription? _groupSubscription;
 
   SwipeBloc({
     required GroupBloc groupBloc,
-    required DatabaseRepository databaseRepository,
+    required SwipeRepository swipeRepository,
+    required MatchRepository matchRepository,
   })  : _groupBloc = groupBloc,
-        _databaseRepository = databaseRepository,
+        _swipeRepository = swipeRepository,
+        _matchRepository = matchRepository,
         super(SwipeLoading()) {
     on<LoadGroups>(_onLoadGroups);
     on<UpdateHome>(_onUpdateHome);
@@ -39,7 +42,7 @@ class SwipeBloc extends Bloc<SwipeEvent, SwipeState> {
   ) {
     if (_groupBloc.state is GroupLoaded) {
       Group currentGroup = (_groupBloc.state as GroupLoaded).group;
-      _databaseRepository.getGroupsToSwipe(currentGroup).listen((groups) {
+      _swipeRepository.getGroupsToSwipe(currentGroup).listen((groups) {
         print('Loading groups: $groups');
         add(UpdateHome(groups: groups));
       });
@@ -67,7 +70,7 @@ class SwipeBloc extends Bloc<SwipeEvent, SwipeState> {
 
       List<Group> groups = List.from(state.groups)..remove(event.group);
 
-      _databaseRepository.updateGroupSwipe(
+      _swipeRepository.updateGroupSwipe(
         ((_groupBloc.state as GroupLoaded).group).id!,
         event.group.id!,
         false,
@@ -90,14 +93,14 @@ class SwipeBloc extends Bloc<SwipeEvent, SwipeState> {
       Group group = (_groupBloc.state as GroupLoaded).group;
       List<Group> groups = List.from(state.groups)..remove(event.group);
 
-      _databaseRepository.updateGroupSwipe(
+      _swipeRepository.updateGroupSwipe(
         (group).id!,
         event.group.id!,
         true,
       );
 
       if (event.group.swipeRight!.contains(group.id!)) {
-        await _databaseRepository.updateGroupMatch(
+        await _matchRepository.updateGroupMatch(
           group,
           event.group,
         );

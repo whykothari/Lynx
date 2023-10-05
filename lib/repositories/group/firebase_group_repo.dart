@@ -57,27 +57,59 @@ class FirebaseGroupRepo implements GroupRepository {
   }
 
   @override
-  Future<void> addMemberToGroup(User user, Group group, String chatId) async {
-    await _firebaseFirestore.collection('groups').doc(group.id).update({
-      'members': FieldValue.arrayUnion([user.userCard()])
+  Future<void> addMemberToGroup(
+      User inviter, Group group, User invitedUser) async {
+    NotificationPayload groupInviteNotificationPayload =
+        GroupInviteNotificationPayload(
+            groupId: group.id!,
+            groupName: group.name,
+            inviterId: inviter.id!,
+            inviterName: inviter.name);
+    await _firebaseFirestore
+        .collection('notifications')
+        .where('user_id', isEqualTo: invitedUser.id)
+        .where('isSeen', isEqualTo: false)
+        .where('payload', isEqualTo: groupInviteNotificationPayload.toJson())
+        .get()
+        .then((value) async {
+      if (value.docs.isNotEmpty) {
+        return Notification.fromSnapshot(value.docs.first);
+      } else {
+        String notificationId =
+            await _firebaseFirestore.collection('notifications').add({
+          'user_id': invitedUser.id,
+          'type': NotificationType.groupInvite.index,
+          'payload': groupInviteNotificationPayload.toJson(),
+          'isSeen': false,
+          'createdAt': DateTime.now().toIso8601String(),
+        }).then((value) => value.id);
+        print("New notification created with ID: $notificationId");
+      }
     });
-    await _firebaseFirestore.collection('users').doc(user.id).update({
-      'groupIds': FieldValue.arrayUnion([group.id])
-    });
-    // Update the chat document
-    await _firebaseFirestore.collection('chats').doc(chatId).update({
-      'memberIds': FieldValue.arrayUnion([user.id])
-    });
-    // Update the chat document of all matched groups
-    for (Map<String, dynamic> matchedGroup in group.matches!) {
-      await _firebaseFirestore
-          .collection('chats')
-          .doc(matchedGroup['chatId'])
-          .update({
-        'memberIds': FieldValue.arrayUnion([user.id])
-      });
-    }
   }
+
+  // @override
+  // Future<void> addMemberToGroup(User user, Group group, String chatId) async {
+  //   await _firebaseFirestore.collection('groups').doc(group.id).update({
+  //     'members': FieldValue.arrayUnion([user.userCard()])
+  //   });
+  //   await _firebaseFirestore.collection('users').doc(user.id).update({
+  //     'groupIds': FieldValue.arrayUnion([group.id])
+  //   });
+  //   // Update the chat document
+  //   await _firebaseFirestore.collection('chats').doc(chatId).update({
+  //     'memberIds': FieldValue.arrayUnion([user.id])
+  //   });
+  //   // Update the chat document of all matched groups
+  //   for (Map<String, dynamic> matchedGroup in group.matches!) {
+  //     await _firebaseFirestore
+  //         .collection('chats')
+  //         .doc(matchedGroup['chatId'])
+  //         .update({
+  //       'memberIds': FieldValue.arrayUnion([user.id])
+  //     });
+  //   }
+  // }
 
   @override
   Future<void> removeMemberFromGroup(

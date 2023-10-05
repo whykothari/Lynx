@@ -34,7 +34,8 @@ class GroupMatchCard extends StatelessWidget {
         selectMatchChat(match);
       },
       child: ChatListItem(
-        userIconUrl: 'http://www.gravatar.com/avatar/?d=identicon',
+        userIconUrl:
+            'http:/https://avatars.githubusercontent.com/u/13423041?s=400&v=4',
         groupName: match.matchGroup.name,
         messagePreview: match.chat.lastMessage != null
             ? (match.chat.lastMessage!.type == types.MessageType.text

@@ -1,4 +1,6 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:equatable/equatable.dart';
+import 'package:lynx/models/notifications/group_invite_notification_payload.dart';
 import 'package:lynx/models/notifications/notification_payload.dart';
 
 enum NotificationType { groupInvite, match }
@@ -20,27 +22,74 @@ class Notification extends Equatable {
     DateTime? createdAt,
   }) : createdAt = createdAt ?? DateTime.now();
 
-  factory Notification.fromJson(Map<String, dynamic> json) {
-    return Notification(
-      id: json["id"],
-      userId: json['user_id'],
-      type: NotificationType.values[json['type']],
+  // factory Notification.fromJson(Map<String, dynamic> json) {
+  //   return Notification(
+  //     id: json["id"],
+  //     userId: json['user_id'],
+  //     type: NotificationType.values[json['type']],
+  //     payload: NotificationPayload.fromJson(
+  //         json['payload'] as Map<String, dynamic>,
+  //         NotificationType.values[json['type']]),
+  //     isSeen: json['is_seen'],
+  //     createdAt: DateTime.parse(json['created_at']),
+  //   );
+  // }
+
+  static Notification empty = Notification(
+    id: '',
+    userId: '',
+    type: NotificationType.groupInvite,
+    payload: GroupInviteNotificationPayload(
+        groupId: '', groupName: '', inviterId: '', inviterName: ''),
+    isSeen: false,
+  );
+
+  /// Get user from Firebase snapshot
+  static Notification fromSnapshot(DocumentSnapshot snap) {
+    var data = snap.data() as Map<String, dynamic>?;
+    if (data == null) {
+      return Notification.empty;
+    }
+    // List<String> usergenderPreference = ['Male', 'Female', 'Other'];
+    // List<int> userAgeRangePreference = [16, 23];
+    // int userDistancePreference = 10;
+
+    // if (data != null) {
+    //   usergenderPreference = (data['genderPreference'] == null)
+    //       ? usergenderPreference
+    //       : (data['genderPreference'] as List)
+    //           .map((gender) => gender as String)
+    //           .toList();
+    //   userAgeRangePreference = (data['ageRangePreference'] == null)
+    //       ? userAgeRangePreference
+    //       : (data['ageRangePreference'] as List)
+    //           .map((age) => age as int)
+    //           .toList();
+    //   userDistancePreference = (data['distancePreference'] == null)
+    //       ? userDistancePreference
+    //       : data['distancePreference'];
+    // }
+
+    Notification notification = Notification(
+      id: snap.id,
+      userId: snap['user_id'],
+      type: NotificationType.values[snap['type']],
       payload: NotificationPayload.fromJson(
-          json['payload'] as Map<String, dynamic>,
-          NotificationType.values[json['type']]),
-      isSeen: json['is_seen'],
-      createdAt: DateTime.parse(json['created_at']),
+          snap['payload'] as Map<String, dynamic>,
+          NotificationType.values[snap['type']]),
+      isSeen: snap['isSeen'],
+      createdAt: DateTime.parse(snap['createdAt']),
     );
+    return notification;
   }
 
-  Map<String, dynamic> toJson() {
+  Map<String, dynamic> toMap() {
     return {
-      'id': id,
       'user_id': userId,
       'type': type.index,
       'payload': payload.toJson(),
-      'is_seen': isSeen,
-      'created_at': createdAt.toIso8601String(),
+      'isSeen': isSeen,
+      'createdAt': createdAt.toIso8601String(),
     };
   }
 

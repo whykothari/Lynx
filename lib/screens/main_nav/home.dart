@@ -16,7 +16,8 @@ class HomeScreen extends StatefulWidget {
     return BlocProvider<SwipeBloc>(
       create: (context) => SwipeBloc(
         groupBloc: context.read<GroupBloc>(),
-        databaseRepository: context.read<DatabaseRepository>(),
+        swipeRepository: context.read<SwipeRepository>(),
+        matchRepository: context.read<MatchRepository>(),
       )..add(LoadGroups()),
       child: const HomeScreen(),
     );

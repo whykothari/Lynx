@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:lynx/repositories/notification/notifcation_repo_factory.dart';
 import 'package:lynx/screens/auth/login/splash_screen.dart';
 
 import 'blocs/blocs.dart';
@@ -28,7 +29,22 @@ class LynxApp extends StatelessWidget {
           create: (_) => AuthRepository(),
         ),
         RepositoryProvider(
-          create: (_) => DatabaseRepository(),
+          create: (_) => UserRepository(),
+        ),
+        RepositoryProvider(
+          create: (_) => GroupRepository(),
+        ),
+        RepositoryProvider(
+          create: (_) => ChatRepository(),
+        ),
+        RepositoryProvider(
+          create: (_) => SwipeRepository(),
+        ),
+        RepositoryProvider(
+          create: (_) => MatchRepository(),
+        ),
+        RepositoryProvider(
+          create: (_) => NotificationRepository(),
         ),
         RepositoryProvider(
           create: (_) => StorageRepository(),
@@ -42,13 +58,13 @@ class LynxApp extends StatelessWidget {
           BlocProvider(
             create: (context) => AuthCubit(
               authRepository: context.read<AuthRepository>(),
-              databaseRepository: context.read<DatabaseRepository>(),
+              userRepository: context.read<UserRepository>(),
             ),
           ),
           BlocProvider(
             create: (context) => AuthBloc(
               authRepository: context.read<AuthRepository>(),
-              databaseRepository: context.read<DatabaseRepository>(),
+              userRepository: context.read<UserRepository>(),
             ),
           ),
         ],

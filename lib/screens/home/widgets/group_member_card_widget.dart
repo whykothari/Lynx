@@ -24,7 +24,7 @@ class MemberCardViewWidget extends StatelessWidget {
         width: 150,
         child: Image.network(
             member['profilePicture'].isEmpty
-                ? "http://www.gravatar.com/avatar/?d=identicon"
+                ? "http:/https://avatars.githubusercontent.com/u/13423041?s=400&v=4"
                 : member['profilePicture'],
             fit: BoxFit.cover),
       ),

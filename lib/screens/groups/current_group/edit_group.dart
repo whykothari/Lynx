@@ -102,10 +102,13 @@ class EditGroupScreen extends StatelessWidget {
             // Passing ScaffoldMessengerState here. Could avoid by first
             // Checking database directly before firing addUserByPhone event
             if (value.length >= 10) {
-              context.read<RegisterGroupBloc>().add(AddToNewGroupByPhone(
-                  group: (BlocProvider.of<RegisterGroupBloc>(context).state
-                          as RegisterGroupLoaded)
-                      .group,
+              context.read<GroupBloc>().add(AddUserByPhone(
+                  inviter: (BlocProvider.of<ProfileBloc>(context).state
+                          as ProfileLoaded)
+                      .user,
+                  group:
+                      (BlocProvider.of<GroupBloc>(context).state as GroupLoaded)
+                          .group,
                   phoneNumber: value,
                   scaffoldMessenger: ScaffoldMessenger.of(context)));
             }

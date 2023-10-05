@@ -21,7 +21,7 @@ class BottomNav extends StatefulWidget {
             ? const SplashScreen()
             : BlocProvider.of<AuthCubit>(context).state
                     is AuthNewUserRegistrationState
-                ? const RegisterName()
+                ? const Register()
                 : const BottomNav();
       },
     );
@@ -54,14 +54,15 @@ class _BottomNavState extends State<BottomNav> {
         BlocProvider<ProfileBloc>(
           create: (context) => ProfileBloc(
             authBloc: context.read<AuthBloc>(),
-            databaseRepository: context.read<DatabaseRepository>(),
+            userRepository: context.read<UserRepository>(),
           )..add(LoadProfile(
               userId: context.read<AuthBloc>().state.authUser!.uid)),
         ),
         BlocProvider<GroupBloc>(
           create: (context) => GroupBloc(
             authBloc: context.read<AuthBloc>(),
-            databaseRepository: context.read<DatabaseRepository>(),
+            userRepository: context.read<UserRepository>(),
+            groupRepository: context.read<GroupRepository>(),
           )..add(LoadGroup(
               groupId: context.read<AuthBloc>().state.user != null
                   ? context.read<AuthBloc>().state.user!.groupId
@@ -102,48 +103,3 @@ class _BottomNavState extends State<BottomNav> {
     );
   }
 }
-    /*
-    BlocProvider<ProfileBloc>(
-      create: (context) => ProfileBloc(
-        authCubit: BlocProvider.of<AuthCubit>(context),
-        databaseRepository: context.read<DatabaseRepository>(),
-      )..add(
-          LoadProfile(
-              userId: (BlocProvider.of<AuthCubit>(context).state
-                      as AuthLoggedInState)
-                  .user
-                  .uid),
-        ),
-      child: Scaffold(
-        body: tabs.elementAt(_selectedIndex),
-        bottomNavigationBar: BottomNavigationBar(
-          items: const <BottomNavigationBarItem>[
-            BottomNavigationBarItem(
-              icon: Icon(Icons.home),
-              label: 'Home',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.notifications),
-              label: 'Ping',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.chat),
-              label: 'Chats',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.group),
-              label: 'Groups',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.person),
-              label: 'Profile',
-            ),
-          ],
-          currentIndex: _selectedIndex,
-          selectedItemColor: Colors.amber[800],
-          onTap: _onItemTapped,
-          unselectedItemColor: Colors.grey,
-        ),
-      ),
-    );*/
-  

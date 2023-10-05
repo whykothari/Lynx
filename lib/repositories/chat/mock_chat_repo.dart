@@ -49,73 +49,8 @@ class MockChatRepo implements ChatRepository {
   }
 
   Future<void> setupMockDatabase() async {
-    await _firebaseFirestore
-        .doc("users/${"QPym0607ClVekJn42rwbAktoJGF3"}")
-        .set({
-      "additionalPictures": [],
-      "age": 0,
-      "ageRangePreference": [],
-      "birthday": "05092023",
-      "distancePreference": 0,
-      "gender": "m",
-      "genderPreference": [],
-      "groupId": "3dmqnI0k9YTOUYqEOzrR",
-      "hometown": "",
-      "location": "Boston",
-      "interests": [],
-      "name": "Yash",
-      "occupation": "Lynx CTO",
-      "phoneNumber": "+15555550100",
-      "profilePicture":
-          "https://images.unsplash.com/photo-1595623238469-fc58b3839cf6?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=755&q=80",
-      "school": "NEU",
-      "sexualOrientation": ""
-    });
-
-    await _firebaseFirestore.doc("groups/${"3dmqnI0k9YTOUYqEOzrR"}").set({
-      "ageRangePreference": [],
-      "chatId": "kxZRlnNjXvkkc8bplRwI",
-      "distancePreference": 0,
-      "genderPreference": [],
-      "interests": [],
-      "matches": [
-        {
-          "chatId": "0wtCaMzkdC1eWwQMzBrI",
-          "matchId": "XXVho87rBhS5peZmj42g",
-        },
-        {
-          "chatId": "CnpYyJYdlCPvl7kJQ8DW",
-          "matchId": "VOo5ZgkacS5oJT1ZoLz9",
-        },
-        {
-          "chatId": "LIjgE2OBsQZihkClzNaL",
-          "matchId": "1i8IZv3oJh34IyVETCJV",
-        },
-      ],
-      "members": [
-        {
-          "age": 0,
-          "id": "QPym0607ClVekJn42rwbAktoJGF3",
-          "name": "Yash",
-          "occupation": "Lynx CTO",
-          "profilePicture":
-              "https://images.unsplash.com/photo-1595623238469-fc58b3839cf6?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=755&q=80",
-          "school": "NEU",
-          "sex": "Man"
-        },
-      ],
-      "name": "Group 1",
-      "pictures": [],
-      "swipeLeft": [],
-      "swipeRight": [
-        "XXVho87rBhS5peZmj42g",
-        "VOo5ZgkacS5oJT1ZoLz9",
-        "1i8IZv3oJh34IyVETCJV"
-      ]
-    });
-
     await _firebaseFirestore.doc("chats/${"kxZRlnNjXvkkc8bplRwI"}").set({
-      "memberGroupIds": [""],
+      "memberGroupIds": ["3dmqnI0k9YTOUYqEOzrR"],
       "memberIds": ["QPym0607ClVekJn42rwbAktoJGF3"],
       "messages": [],
       "lastMessage": null,
@@ -167,47 +102,6 @@ class MockChatRepo implements ChatRepository {
       "timestamp": "2021-09-19T22:10:13.693Z",
     });
 
-    await _firebaseFirestore.doc("groups/${"XXVho87rBhS5peZmj42g"}").set({
-      "ageRangePreference": [],
-      "chatId": "7Ov8BC37uwaL1Gs6tZBd",
-      "distancePreference": 0,
-      "genderPreference": [],
-      "interests": [],
-      "matches": [
-        {
-          "chatId": "VuF9di5HHaxbJSIcAE8K",
-          "matchId": "VOo5ZgkacS5oJT1ZoLz9",
-        },
-        {
-          "chatId": "CRrccm5WdezKKzbX3jO5",
-          "matchId": "1i8IZv3oJh34IyVETCJV",
-        },
-        {
-          "chatId": "0wtCaMzkdC1eWwQMzBrI",
-          "matchId": "3dmqnI0k9YTOUYqEOzrR",
-        },
-      ],
-      "members": [
-        {
-          "age": 0,
-          "id": "L4TCs4mz32d1xqYXC4z3FSE5KUz2",
-          "name": "name3",
-          "occupation": "",
-          "profilePicture": "",
-          "school": "school",
-          "sex": "m"
-        },
-      ],
-      "name": "Group 2",
-      "pictures": [],
-      "swipeLeft": [],
-      "swipeRight": [
-        "VOo5ZgkacS5oJT1ZoLz9",
-        "1i8IZv3oJh34IyVETCJV",
-        "3dmqnI0k9YTOUYqEOzrR"
-      ]
-    });
-
     await _firebaseFirestore.doc("chats/${"CnpYyJYdlCPvl7kJQ8DW"}").set({
       "memberGroupIds": ["VOo5ZgkacS5oJT1ZoLz9", "3dmqnI0k9YTOUYqEOzrR"],
       "memberIds": [
@@ -243,47 +137,6 @@ class MockChatRepo implements ChatRepository {
       "timestamp": "2021-09-19T22:13:43.415Z",
     });
 
-    await _firebaseFirestore.doc("groups/${"VOo5ZgkacS5oJT1ZoLz9"}").set({
-      "ageRangePreference": [],
-      "chatId": "lX95nOlSiZMzAHPAUjU0",
-      "distancePreference": 0,
-      "genderPreference": [],
-      "interests": [],
-      "matches": [
-        {
-          "chatId": "xb8bfA3wbCTSjTLFlREP",
-          "matchId": "1i8IZv3oJh34IyVETCJV",
-        },
-        {
-          "chatId": "VuF9di5HHaxbJSIcAE8K",
-          "matchId": "XXVho87rBhS5peZmj42g",
-        },
-        {
-          "chatId": "CnpYyJYdlCPvl7kJQ8DW",
-          "matchId": "3dmqnI0k9YTOUYqEOzrR",
-        },
-      ],
-      "members": [
-        {
-          "age": 0,
-          "id": "SzuElqCUpZWQrMT3p3xlifijgPC2",
-          "name": "Davide",
-          "occupation": "",
-          "profilePicture": "",
-          "school": "school",
-          "sex": "m"
-        },
-      ],
-      "name": "Group 3",
-      "pictures": [],
-      "swipeLeft": [],
-      "swipeRight": [
-        "XXVho87rBhS5peZmj42g",
-        "1i8IZv3oJh34IyVETCJV",
-        "3dmqnI0k9YTOUYqEOzrR"
-      ]
-    });
-
     await _firebaseFirestore.doc("chats/${"LIjgE2OBsQZihkClzNaL"}").set({
       "memberGroupIds": ["1i8IZv3oJh34IyVETCJV", "3dmqnI0k9YTOUYqEOzrR"],
       "memberIds": [
@@ -294,47 +147,5 @@ class MockChatRepo implements ChatRepository {
       "lastMessage": null,
       "timestamp": null,
     });
-
-    await _firebaseFirestore.doc("groups/${"1i8IZv3oJh34IyVETCJV"}").set({
-      "ageRangePreference": [],
-      "chatId": "ZIPQtq27wVWkIHgEojX1",
-      "distancePreference": 0,
-      "genderPreference": [],
-      "interests": [],
-      "matches": [
-        {
-          "chatId": "xb8bfA3wbCTSjTLFlREP",
-          "matchId": "VOo5ZgkacS5oJT1ZoLz9",
-        },
-        {
-          "chatId": "CRrccm5WdezKKzbX3jO5",
-          "matchId": "XXVho87rBhS5peZmj42g",
-        },
-        {
-          "chatId": "LIjgE2OBsQZihkClzNaL",
-          "matchId": "3dmqnI0k9YTOUYqEOzrR",
-        },
-      ],
-      "members": [
-        {
-          "age": 0,
-          "id": "6KXNsijtHTMxhbyv1o00yXR3iQT2",
-          "name": "name2",
-          "occupation": "",
-          "profilePicture": "",
-          "school": "school",
-          "sex": "m"
-        },
-      ],
-      "name": "Group 4",
-      "pictures": [],
-      "swipeLeft": [],
-      "swipeRight": [
-        "XXVho87rBhS5peZmj42g",
-        "VOo5ZgkacS5oJT1ZoLz9",
-        "3dmqnI0k9YTOUYqEOzrR"
-      ]
-    });
-    return;
   }
 }

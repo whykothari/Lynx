@@ -12,14 +12,14 @@ part 'chat_event.dart';
 part 'chat_state.dart';
 
 class ChatBloc extends Bloc<ChatEvent, ChatState> {
-  final DatabaseRepository _databaseRepository;
+  final ChatRepository _chatRepository;
   // final StorageRepository _storageRepository;
   StreamSubscription? _chatSubscription;
 
   ChatBloc({
-    required DatabaseRepository databaseRepository,
+    required ChatRepository chatRepository,
     // required StorageRepository storageRepository,
-  })  : _databaseRepository = databaseRepository,
+  })  : _chatRepository = chatRepository,
         // _storageRepository = storageRepository,
         super(ChatLoading()) {
     on<LoadChat>(_onLoadChat);
@@ -32,8 +32,7 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
     LoadChat event,
     Emitter<ChatState> emit,
   ) {
-    _chatSubscription =
-        _databaseRepository.getChat(event.chatId!).listen((chat) {
+    _chatSubscription = _chatRepository.getChat(event.chatId!).listen((chat) {
       add(UpdateChat(chat: chat));
     });
   }
@@ -60,7 +59,7 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
       //   timeString: DateFormat("HH:mm").format(DateTime.now()),
       // );
 
-      _databaseRepository.addMessage(state.chat.id, message);
+      _chatRepository.addMessage(state.chat.id, message);
       emit(ChatLoaded(chat: state.chat));
     }
   }
