@@ -6,5 +6,6 @@ export 'main_nav/home.dart';
 export 'main_nav/matches.dart';
 export 'main_nav/profile.dart';
 export 'main_nav/groups.dart';
-export 'main_nav/notifications.dart';
+export 'notifications.dart';
+export 'main_nav/explore.dart';
 export 'register/register.dart';

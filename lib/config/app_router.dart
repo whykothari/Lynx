@@ -13,10 +13,6 @@ class AppRouter {
         return SplashScreen.route();
       case LoginScreen.routeName:
         return LoginScreen.route();
-      // case CodeScreen.routeName:
-      //   return CodeScreen.route();
-      // case CreateGroup.routeName:
-      //   return CreateGroup.route();
       case PlanTonight.routeName:
         return PlanTonight.route();
       case GroupName.routeName:
@@ -27,13 +23,8 @@ class AppRouter {
         return Register.route();
       case BottomNav.routeName:
         return BottomNav.route();
-      // case MatchesChatScreen.routeName:
-      //   return MatchesChatScreen.route(
-      //     match: (settings.arguments as Map<String, dynamic>)['match']
-      //         as lynx_models.Match,
-      //     user: (settings.arguments as Map<String, dynamic>)['user']
-      //         as lynx_models.User,
-      //   );
+      case NotificationsScreen.routeName:
+        return NotificationsScreen.route();
       default:
         return _errorRoute();
     }

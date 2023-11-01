@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/repositories/repositories.dart';
 
-import 'package:lynx/screens/groups/current_group/edit_group.dart';
-import 'package:lynx/screens/groups/current_group/group_chat.dart';
-import 'package:lynx/screens/groups/create_group/create_group.dart'
-    as create_group_screen;
-
-import '../../blocs/blocs.dart';
+import 'package:lynx/screens/groups/create_group.dart' as create_group_screen;
+import 'package:lynx/screens/groups/group_loaded.dart';
+import 'package:lynx/screens/screens.dart';
 
 class GroupsScreen extends StatefulWidget {
   const GroupsScreen({super.key});
@@ -41,59 +39,50 @@ class _GroupsScreenState extends State<GroupsScreen> {
     //   }
     // }
 
-    return BlocBuilder<GroupBloc, GroupState>(builder: (context, state) {
-      // print(state);
-      return BlocProvider<RegisterGroupBloc>(
-        create: (context) => RegisterGroupBloc(
-          userRepository: context.read<UserRepository>(),
-          groupRepository: context.read<GroupRepository>(),
-        ),
-        child: state is NoActiveGroup
-            ? const create_group_screen.CreateGroup()
-            : state is GroupLoaded
-                ? DefaultTabController(
-                    length: 2,
-                    child: Scaffold(
-                      appBar: AppBar(
-                        centerTitle: true,
-                        automaticallyImplyLeading: false,
-                        title: SizedBox(
-                          height: screenHeight / 15,
-                          child: Image.asset(
-                            'assets/images/logo_black.png',
-                            fit: BoxFit.fitHeight,
+    return BlocBuilder<GroupBloc, GroupState>(
+      builder: (context, state) {
+        // print(state);
+        return Scaffold(
+          appBar: AppBar(
+            centerTitle: true,
+            automaticallyImplyLeading: false,
+            title: SizedBox(
+              height: screenHeight / 15,
+              child: Image.asset(
+                'assets/images/logo_black.png',
+                fit: BoxFit.fitHeight,
+              ),
+            ),
+            backgroundColor: const Color(0xFFA89686),
+            elevation: 0,
+            actions:
+                (BlocProvider.of<GroupBloc>(context).state is NoActiveGroup)
+                    ? <Widget>[
+                        IconButton(
+                          icon: const Icon(Icons.notifications),
+                          // iconSize: screenHeight / 22,
+                          onPressed: () => Navigator.of(context).pushNamed(
+                            NotificationsScreen.routeName,
                           ),
                         ),
-                        backgroundColor: const Color(0xFFA89686),
-                        elevation: 0,
-                        bottom: const TabBar(
-                          tabs: [
-                            Tab(
-                              text: 'Group Chat',
-                            ),
-                            Tab(
-                              text: 'Edit Group',
-                            ),
-                          ],
-                        ),
-                      ),
-                      // body: SafeArea(
-                      //   child: const TabBarView(
-                      body: TabBarView(
-                        children: <Widget>[
-                          BlocProvider<ChatBloc>(
-                            create: (context) => ChatBloc(
-                              chatRepository: context.read<ChatRepository>(),
-                            )..add(LoadChat(state.group.chatId)),
-                            child: const GroupChatScreen(),
-                          ),
-                          const EditGroupScreen(),
-                        ],
-                      ),
-                    ),
-                  )
-                : const CircularProgressIndicator(),
-      );
-    });
+                      ]
+                    : null,
+          ),
+          // body: SafeArea(
+          //   child: const TabBarView(
+          body: BlocProvider<RegisterGroupBloc>(
+            create: (context) => RegisterGroupBloc(
+              userRepository: context.read<UserRepository>(),
+              groupRepository: context.read<GroupRepository>(),
+            ),
+            child: state is NoActiveGroup
+                ? const create_group_screen.CreateGroup()
+                : state is GroupLoaded
+                    ? GroupLoadedScreen(groupLoadedState: state)
+                    : const CircularProgressIndicator(),
+          ),
+        );
+      },
+    );
   }
 }

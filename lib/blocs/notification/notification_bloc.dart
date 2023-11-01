@@ -10,26 +10,43 @@ part 'notification_event.dart';
 part 'notification_state.dart';
 
 class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
-  final ProfileBloc _profileBloc;
+  final AuthBloc _authBloc;
+  // GroupBloc _groupBloc;
   final NotificationRepository _notificationRepository;
+  StreamSubscription? _authSubscription;
+  // StreamSubscription? _groupSubscription;
 
   NotificationBloc({
-    required ProfileBloc profileBloc,
+    required AuthBloc authBloc,
     required NotificationRepository notificationRepository,
-  })  : _profileBloc = profileBloc,
+  })  : _authBloc = authBloc,
         _notificationRepository = notificationRepository,
         super(NotificationLoading()) {
     on<LoadNotifications>(_onLoadNotifications);
     on<UpdateNotifications>(_onUpdateNotifications);
+
+    _authSubscription = _authBloc.stream.listen((state) {
+      print("Notification bloc user: ${state.user}");
+      if (state is AuthUserChanged && state.user != null) {
+        add(LoadNotifications(user: state.user!));
+      }
+    });
+
+    // _groupSubscription = _groupBloc.stream.listen((state) {
+    //   if (state is GroupLoaded) {
+    //     add(UpdateNotifications(groupId: state.group.id));
+    //   }
+    // });
   }
 
   void _onLoadNotifications(
     LoadNotifications event,
     Emitter<NotificationState> emit,
   ) {
-    if (_profileBloc.state is ProfileLoaded) {
-      User user = (_profileBloc.state as ProfileLoaded).user;
-      _notificationRepository.getNotifications(user).listen((notifications) {
+    if (event.user != null) {
+      _notificationRepository
+          .getNotifications(event.user!)
+          .listen((notifications) {
         print('Group Notifications : $notifications');
         add(UpdateNotifications(notifications: notifications));
       });
@@ -49,6 +66,8 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
 
   @override
   Future<void> close() async {
+    _authSubscription?.cancel();
+    // _groupSubscription?.cancel();
     super.close();
   }
 }

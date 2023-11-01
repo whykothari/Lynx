@@ -2,11 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/repositories/repositories.dart';
-import 'package:blurry/blurry.dart';
 
-import 'package:lynx/screens/home/swipe_matched.dart';
+import 'package:lynx/screens/home/swipes.dart';
 
-import '../home/swipe_loaded.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -47,17 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
           return SwipeMatchedHomeScreen(state: state);
         }
         if (state is SwipeError) {
-          return Scaffold(
-            body: Center(
-              child: Blurry.error(
-                title: 'There aren\'t any groups to swipe on.',
-                description:
-                    'We\'ll be back soon with more groups to swipe on!',
-                confirmButtonText: 'Well notify you.',
-                onConfirmButtonPressed: () {},
-              ),
-            ),
-          );
+          return const SwipeUnavailableScreen();
         } else {
           return const Scaffold(
             body: Center(

@@ -60,8 +60,10 @@ dependencies:
   blurry: ^1.4.2
   firebase_auth_mocks: ^0.12.0
   fake_cloud_firestore: ^2.4.1+1
+  video_player: ^2.7.2
 
 dev_dependencies:
+  flutter_launcher_icons: "^0.13.1"
   flutter_test:
     sdk: flutter
 
@@ -74,6 +76,11 @@ dev_dependencies:
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/images/logo_and_name_white.png"
 
 # The following section is specific to Flutter packages.
 flutter:

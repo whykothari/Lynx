@@ -29,7 +29,6 @@ class MatchListScreen extends StatelessWidget {
             child: const Stack(
               alignment: Alignment.center,
               children: [
-                // TODO: Use hamburger icon button instead
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
@@ -37,7 +36,7 @@ class MatchListScreen extends StatelessWidget {
                       '...',
                       style: TextStyle(
                         color: Colors.white,
-                        fontSize: 40,
+                        fontSize: 30,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -58,26 +57,26 @@ class MatchListScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: //TODO: Use a search bar widget here instead
-                TextField(
-              decoration: InputDecoration(
-                hintText: 'Search',
-                hintStyle: const TextStyle(color: headerColor),
-                prefixIcon: const Icon(
-                  Icons.search,
-                  color: headerColor,
-                ),
-                filled: true,
-                fillColor: headerColor.withOpacity(0.1),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(30),
-                  borderSide: const BorderSide(color: Color(0xFFA89686)),
-                ),
-              ),
-            ),
-          ),
+          // Padding(
+          //   padding: const EdgeInsets.symmetric(horizontal: 16),
+          //   child: //TODO: Use a search bar widget here instead
+          //       TextField(
+          //     decoration: InputDecoration(
+          //       hintText: 'Search',
+          //       hintStyle: const TextStyle(color: headerColor),
+          //       prefixIcon: const Icon(
+          //         Icons.search,
+          //         color: headerColor,
+          //       ),
+          //       filled: true,
+          //       fillColor: headerColor.withOpacity(0.1),
+          //       border: OutlineInputBorder(
+          //         borderRadius: BorderRadius.circular(30),
+          //         borderSide: const BorderSide(color: Color(0xFFA89686)),
+          //       ),
+          //     ),
+          //   ),
+          // ),
           const SizedBox(height: 16),
           Expanded(
             child: ListView.builder(

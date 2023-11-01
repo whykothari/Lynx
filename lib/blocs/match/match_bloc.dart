@@ -13,7 +13,7 @@ part 'match_state.dart';
 class MatchBloc extends Bloc<MatchEvent, MatchState> {
   final GroupBloc _groupBloc;
   final MatchRepository _matchRepository;
-  StreamSubscription? _databaseSubscription;
+  StreamSubscription? _groupSubscription;
 
   MatchBloc({
     required GroupBloc groupBloc,
@@ -23,6 +23,12 @@ class MatchBloc extends Bloc<MatchEvent, MatchState> {
         super(MatchLoading()) {
     on<LoadMatches>(_onLoadMatches);
     on<UpdateMatches>(_onUpdateMatches);
+
+    _groupSubscription = _groupBloc.stream.listen((state) {
+      if (state is GroupLoaded) {
+        add(LoadMatches());
+      }
+    });
   }
 
   void _onLoadMatches(
@@ -51,7 +57,7 @@ class MatchBloc extends Bloc<MatchEvent, MatchState> {
 
   @override
   Future<void> close() async {
-    _databaseSubscription?.cancel();
+    _groupSubscription?.cancel();
     super.close();
   }
 }

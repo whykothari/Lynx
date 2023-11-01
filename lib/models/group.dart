@@ -10,6 +10,7 @@ class Group extends Equatable {
   final String name;
   final String chatId;
   final List<Map<String, dynamic>>? members;
+  final bool isFull;
 
   // Required to show
   final Location? location;
@@ -37,6 +38,7 @@ class Group extends Equatable {
     this.swipeLeft,
     this.swipeRight,
     this.matches,
+    this.isFull = false,
     // this.pictures,
     // this.genderPreference,
     // this.ageRangePreference,
@@ -54,6 +56,7 @@ class Group extends Equatable {
     swipeLeft: [],
     swipeRight: [],
     matches: [],
+    isFull: false,
     // pictures: [],
     // genderPreference: [],
     // ageRangePreference: [],
@@ -62,6 +65,9 @@ class Group extends Equatable {
 
   /// Get user from Firebase snapshot
   static Group fromSnapshot(DocumentSnapshot snap) {
+    if (!snap.exists) {
+      return Group.empty;
+    }
     var data = snap.data() as Map<String, dynamic>;
     String dataAsStr = data.toString();
 
@@ -102,6 +108,7 @@ class Group extends Equatable {
         matches: (snap['matches'] as List)
             .map((match) => match as Map<String, dynamic>)
             .toList(),
+        isFull: snap['isFull'],
         //pictures: data.toString().contains('pictures') ? snap['pictures'] : '',
         // genderPreference: groupGenderPreference,
         // ageRangePreference: userAgeRangePreference,
@@ -123,6 +130,7 @@ class Group extends Equatable {
       'swipeLeft': swipeLeft,
       'swipeRight': swipeRight,
       'matches': matches,
+      'isFull': isFull,
       // 'pictures': pictures,
       // 'genderPreference': genderPreference,
       // 'ageRangePreference': ageRangePreference,
@@ -141,6 +149,7 @@ class Group extends Equatable {
     List<String>? swipeLeft,
     List<String>? swipeRight,
     List<Map<String, dynamic>>? matches,
+    bool? isFull,
     // List<dynamic>? pictures,
     // List<String>? genderPreference,
     // List<int>? ageRangePreference,
@@ -156,6 +165,7 @@ class Group extends Equatable {
       swipeLeft: swipeLeft ?? this.swipeLeft,
       swipeRight: swipeRight ?? this.swipeRight,
       matches: matches ?? this.matches,
+      isFull: isFull ?? this.isFull,
       // pictures: pictures ?? this.pictures,
       // genderPreference: genderPreference ?? this.genderPreference,
       // ageRangePreference: ageRangePreference ?? this.ageRangePreference,
@@ -176,6 +186,7 @@ class Group extends Equatable {
         swipeLeft,
         swipeRight,
         matches,
+        isFull,
         // pictures,
         // genderPreference,
         // ageRangePreference,

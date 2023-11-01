@@ -27,9 +27,10 @@ class GroupSquares extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
+          const SizedBox(height: 40),
           SizedBox(
-            height: 200,
-            width: 200,
+            height: 450,
+            width: 400,
             child: ListView.builder(
               itemCount: (members!.length / 2).ceil(),
               itemBuilder: (BuildContext context, int rowIndex) {
@@ -46,26 +47,29 @@ class GroupSquares extends StatelessWidget {
                   // Center align the single card in the last row
                   return Column(
                     children: [
-                      const SizedBox(height: 30),
+                      const SizedBox(height: 20),
                       Row(
                         children: [
                           MemberCardViewWidget(member: rowCards[0]),
                         ],
                       ),
-                      const SizedBox(height: 30),
+                      const SizedBox(height: 20),
                     ],
                   );
                 }
-
                 return Column(
                   children: [
-                    const SizedBox(height: 30),
+                    const SizedBox(height: 20),
                     Row(
-                      children: rowCards
-                          .map((card) => MemberCardViewWidget(member: card))
-                          .toList(),
+                      children: [
+                        const SizedBox(width: 30),
+                        MemberCardViewWidget(member: rowCards[0]),
+                        const SizedBox(width: 40),
+                        MemberCardViewWidget(member: rowCards[1]),
+                        const SizedBox(width: 30),
+                      ],
                     ),
-                    const SizedBox(height: 30),
+                    const SizedBox(height: 20),
                   ],
                 );
               },
@@ -74,29 +78,23 @@ class GroupSquares extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text('${group.location}',
-                  style: Theme.of(context).textTheme.titleSmall!),
+              Text(group.name, style: Theme.of(context).textTheme.titleMedium),
             ],
           ),
-          // Row(
-          //   mainAxisAlignment: MainAxisAlignment.center,
-          //   children: [
-          //     Text('${group.distancePreference}',
-          //         style: Theme.of(context).textTheme.titleSmall!),
-          //   ],
-          // ),
+          const SizedBox(height: 10),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text('${group.places}',
+              Text('${group.location}',
                   style: TextStyle(color: Colors.black.withOpacity(1.0))),
             ],
           ),
+          const SizedBox(height: 20),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               IconButton(
-                  iconSize: 48.0,
+                  iconSize: 50.0,
                   onPressed: () => BlocProvider.of<SwipeBloc>(context)
                       .add(SwipeLeft(group: group)),
                   icon: const Icon(
@@ -104,11 +102,11 @@ class GroupSquares extends StatelessWidget {
                     color: Colors.red,
                   )),
               const SizedBox(
-                width: 80,
-                height: 100,
+                width: 150,
+                height: 150,
               ),
               IconButton(
-                  iconSize: 48.0,
+                  iconSize: 50.0,
                   onPressed: () => BlocProvider.of<SwipeBloc>(context)
                       .add(SwipeRight(group: group)),
                   icon: const Icon(

@@ -1,12 +1,17 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
-import 'package:lynx/models/notifications/group_invite_notification_payload.dart';
 
 import '/models/models.dart';
 import 'group_repo_factory.dart';
 
 class MockGroupRepo implements GroupRepository {
   final FakeFirebaseFirestore _firebaseFirestore = FakeFirebaseFirestore();
+
+  // Constructor
+  MockGroupRepo() : super() {
+    setupMockDatabase();
+  }
+
   // Handling all groups
   @override
   Stream<Group> getGroup(String groupId) {
@@ -134,169 +139,329 @@ class MockGroupRepo implements GroupRepository {
   }
 
   Future<void> setupMockDatabase() async {
-    await _firebaseFirestore.doc("groups/${"3dmqnI0k9YTOUYqEOzrR"}").set({
+    await _firebaseFirestore.doc("groups/${"group1"}").set({
       "ageRangePreference": [],
-      "chatId": "kxZRlnNjXvkkc8bplRwI",
+      "chatId": "chat1",
       "distancePreference": 0,
       "genderPreference": [],
       "interests": [],
       "matches": [
-        {
-          "chatId": "0wtCaMzkdC1eWwQMzBrI",
-          "matchId": "XXVho87rBhS5peZmj42g",
-        },
-        {
-          "chatId": "CnpYyJYdlCPvl7kJQ8DW",
-          "matchId": "VOo5ZgkacS5oJT1ZoLz9",
-        },
-        {
-          "chatId": "LIjgE2OBsQZihkClzNaL",
-          "matchId": "1i8IZv3oJh34IyVETCJV",
-        },
+        {"chatId": "chat12", "matchId": "group2"},
+        {"chatId": "chat13", "matchId": "group3"},
       ],
       "members": [
         {
           "age": 0,
-          "id": "QPym0607ClVekJn42rwbAktoJGF3",
-          "name": "Yash",
-          "occupation": "Lynx CTO",
+          "id": "user1",
+          "name": "Name1",
+          "occupation": "Job1",
           "profilePicture":
               "https://images.unsplash.com/photo-1595623238469-fc58b3839cf6?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=755&q=80",
           "school": "NEU",
-          "sex": "Man"
+          "gender": "m"
+        },
+        {
+          "age": 0,
+          "id": "user2",
+          "name": "Name2",
+          "occupation": "Job2",
+          "profilePicture":
+              "https://images.unsplash.com/photo-1595623238469-fc58b3839cf6?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=755&q=80",
+          "school": "NEU",
+          "gender": "m"
         },
       ],
-      "name": "Group 1",
+      "name": "group1",
       "pictures": [],
-      "swipeLeft": [],
-      "swipeRight": [
-        "XXVho87rBhS5peZmj42g",
-        "VOo5ZgkacS5oJT1ZoLz9",
-        "1i8IZv3oJh34IyVETCJV"
-      ]
+      "swipeLeft": ["group5"],
+      "swipeRight": ["group2", "group3", "group4"],
+      'isFull': false,
     });
 
-    await _firebaseFirestore.doc("groups/${"XXVho87rBhS5peZmj42g"}").set({
+    await _firebaseFirestore.doc("groups/${"group2"}").set({
       "ageRangePreference": [],
-      "chatId": "7Ov8BC37uwaL1Gs6tZBd",
+      "chatId": "chat2",
       "distancePreference": 0,
       "genderPreference": [],
       "interests": [],
       "matches": [
-        {
-          "chatId": "VuF9di5HHaxbJSIcAE8K",
-          "matchId": "VOo5ZgkacS5oJT1ZoLz9",
-        },
-        {
-          "chatId": "CRrccm5WdezKKzbX3jO5",
-          "matchId": "1i8IZv3oJh34IyVETCJV",
-        },
-        {
-          "chatId": "0wtCaMzkdC1eWwQMzBrI",
-          "matchId": "3dmqnI0k9YTOUYqEOzrR",
-        },
+        {"chatId": "chat12", "matchId": "group1"},
       ],
       "members": [
         {
           "age": 0,
-          "id": "L4TCs4mz32d1xqYXC4z3FSE5KUz2",
-          "name": "name3",
-          "occupation": "",
-          "profilePicture": "",
-          "school": "school",
-          "sex": "m"
+          "id": "user3",
+          "name": "Name3",
+          "occupation": "Job3",
+          "profilePicture":
+              "https://images.unsplash.com/photo-1595623238469-fc58b3839cf6?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=755&q=80",
+          "school": "NEU",
+          "gender": "m"
+        },
+        {
+          "age": 0,
+          "id": "user4",
+          "name": "Name4",
+          "occupation": "Job4",
+          "profilePicture":
+              "https://images.unsplash.com/photo-1595623238469-fc58b3839cf6?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=755&q=80",
+          "school": "NEU",
+          "gender": "m"
+        },
+        {
+          "age": 0,
+          "id": "user5",
+          "name": "Name5",
+          "occupation": "Job5",
+          "profilePicture":
+              "https://images.unsplash.com/photo-1595623238469-fc58b3839cf6?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=755&q=80",
+          "school": "NEU",
+          "gender": "m"
         },
       ],
-      "name": "Group 2",
+      "name": "group2",
       "pictures": [],
       "swipeLeft": [],
-      "swipeRight": [
-        "VOo5ZgkacS5oJT1ZoLz9",
-        "1i8IZv3oJh34IyVETCJV",
-        "3dmqnI0k9YTOUYqEOzrR"
-      ]
+      "swipeRight": ["group1"],
+      'isFull': false,
     });
 
-    await _firebaseFirestore.doc("groups/${"VOo5ZgkacS5oJT1ZoLz9"}").set({
+    await _firebaseFirestore.doc("groups/${"group3"}").set({
       "ageRangePreference": [],
-      "chatId": "lX95nOlSiZMzAHPAUjU0",
+      "chatId": "chat3",
       "distancePreference": 0,
       "genderPreference": [],
       "interests": [],
       "matches": [
-        {
-          "chatId": "xb8bfA3wbCTSjTLFlREP",
-          "matchId": "1i8IZv3oJh34IyVETCJV",
-        },
-        {
-          "chatId": "VuF9di5HHaxbJSIcAE8K",
-          "matchId": "XXVho87rBhS5peZmj42g",
-        },
-        {
-          "chatId": "CnpYyJYdlCPvl7kJQ8DW",
-          "matchId": "3dmqnI0k9YTOUYqEOzrR",
-        },
+        {"chatId": "chat13", "matchId": "group1"},
       ],
       "members": [
         {
           "age": 0,
-          "id": "SzuElqCUpZWQrMT3p3xlifijgPC2",
-          "name": "Davide",
-          "occupation": "",
-          "profilePicture": "",
-          "school": "school",
-          "sex": "m"
+          "id": "user6",
+          "name": "Name6",
+          "occupation": "Job6",
+          "profilePicture":
+              "https://images.unsplash.com/photo-1595623238469-fc58b3839cf6?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=755&q=80",
+          "school": "NEU",
+          "gender": "m"
+        },
+        {
+          "age": 0,
+          "id": "user7",
+          "name": "Name7",
+          "occupation": "Job7",
+          "profilePicture":
+              "https://images.unsplash.com/photo-1595623238469-fc58b3839cf6?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=755&q=80",
+          "school": "NEU",
+          "gender": "m"
         },
       ],
-      "name": "Group 3",
+      "name": "group3",
       "pictures": [],
       "swipeLeft": [],
-      "swipeRight": [
-        "XXVho87rBhS5peZmj42g",
-        "1i8IZv3oJh34IyVETCJV",
-        "3dmqnI0k9YTOUYqEOzrR"
-      ]
+      "swipeRight": ["group1"],
+      'isFull': false,
     });
 
-    await _firebaseFirestore.doc("groups/${"1i8IZv3oJh34IyVETCJV"}").set({
+    await _firebaseFirestore.doc("groups/${"group4"}").set({
       "ageRangePreference": [],
-      "chatId": "ZIPQtq27wVWkIHgEojX1",
+      "chatId": "chat4",
       "distancePreference": 0,
       "genderPreference": [],
       "interests": [],
-      "matches": [
-        {
-          "chatId": "xb8bfA3wbCTSjTLFlREP",
-          "matchId": "VOo5ZgkacS5oJT1ZoLz9",
-        },
-        {
-          "chatId": "CRrccm5WdezKKzbX3jO5",
-          "matchId": "XXVho87rBhS5peZmj42g",
-        },
-        {
-          "chatId": "LIjgE2OBsQZihkClzNaL",
-          "matchId": "3dmqnI0k9YTOUYqEOzrR",
-        },
-      ],
+      "matches": [],
       "members": [
         {
           "age": 0,
-          "id": "6KXNsijtHTMxhbyv1o00yXR3iQT2",
-          "name": "name2",
-          "occupation": "",
-          "profilePicture": "",
-          "school": "school",
-          "sex": "m"
+          "id": "user8",
+          "name": "Name8",
+          "occupation": "Job8",
+          "profilePicture":
+              "https://images.unsplash.com/photo-1595623238469-fc58b3839cf6?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=755&q=80",
+          "school": "NEU",
+          "gender": "m"
+        },
+        {
+          "age": 0,
+          "id": "user9",
+          "name": "Name9",
+          "occupation": "Job5",
+          "profilePicture":
+              "https://images.unsplash.com/photo-1595623238469-fc58b3839cf6?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=755&q=80",
+          "school": "NEU",
+          "gender": "m"
         },
       ],
-      "name": "Group 4",
+      "name": "group4",
+      "pictures": [],
+      "swipeLeft": ["group1"],
+      "swipeRight": [],
+      'isFull': false,
+    });
+
+    await _firebaseFirestore.doc("groups/${"group5"}").set({
+      "ageRangePreference": [],
+      "chatId": "chat5",
+      "distancePreference": 0,
+      "genderPreference": [],
+      "interests": [],
+      "matches": [],
+      "members": [
+        {
+          "age": 0,
+          "id": "user10",
+          "name": "Name10",
+          "occupation": "Job5",
+          "profilePicture":
+              "https://images.unsplash.com/photo-1595623238469-fc58b3839cf6?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=755&q=80",
+          "school": "NEU",
+          "gender": "m"
+        },
+        {
+          "age": 0,
+          "id": "user11",
+          "name": "Name11",
+          "occupation": "Job5",
+          "profilePicture":
+              "https://images.unsplash.com/photo-1595623238469-fc58b3839cf6?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=755&q=80",
+          "school": "NEU",
+          "gender": "m"
+        },
+      ],
+      "name": "group5",
+      "pictures": [],
+      "swipeLeft": ["group1"],
+      "swipeRight": [],
+      'isFull': false,
+    });
+
+    await _firebaseFirestore.doc("groups/${"group6"}").set({
+      "ageRangePreference": [],
+      "chatId": "chat6",
+      "distancePreference": 0,
+      "genderPreference": [],
+      "interests": [],
+      "matches": [],
+      "members": [
+        {
+          "age": 0,
+          "id": "user12",
+          "name": "Name12",
+          "occupation": "Job5",
+          "profilePicture":
+              "https://images.unsplash.com/photo-1595623238469-fc58b3839cf6?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=755&q=80",
+          "school": "NEU",
+          "gender": "m"
+        },
+        {
+          "age": 0,
+          "id": "user13",
+          "name": "Name13",
+          "occupation": "Job5",
+          "profilePicture":
+              "https://images.unsplash.com/photo-1595623238469-fc58b3839cf6?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=755&q=80",
+          "school": "NEU",
+          "gender": "m"
+        },
+      ],
+      "name": "group6",
       "pictures": [],
       "swipeLeft": [],
-      "swipeRight": [
-        "XXVho87rBhS5peZmj42g",
-        "VOo5ZgkacS5oJT1ZoLz9",
-        "3dmqnI0k9YTOUYqEOzrR"
-      ]
+      "swipeRight": [],
+      'isFull': false,
+    });
+
+    await _firebaseFirestore.doc("groups/${"group7"}").set({
+      "ageRangePreference": [],
+      "chatId": "chat7",
+      "distancePreference": 0,
+      "genderPreference": [],
+      "interests": [],
+      "matches": [],
+      "members": [
+        {
+          "age": 0,
+          "id": "user14",
+          "name": "Name14",
+          "occupation": "Job5",
+          "profilePicture":
+              "https://images.unsplash.com/photo-1595623238469-fc58b3839cf6?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=755&q=80",
+          "school": "NEU",
+          "gender": "m"
+        },
+        {
+          "age": 0,
+          "id": "user15",
+          "name": "Name15",
+          "occupation": "Job5",
+          "profilePicture":
+              "https://images.unsplash.com/photo-1595623238469-fc58b3839cf6?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=755&q=80",
+          "school": "NEU",
+          "gender": "m"
+        },
+      ],
+      "name": "group7",
+      "pictures": [],
+      "swipeLeft": [],
+      "swipeRight": [],
+      'isFull': false,
+    });
+
+    await _firebaseFirestore.doc("groups/${"group8"}").set({
+      "ageRangePreference": [],
+      "chatId": "chat8",
+      "distancePreference": 0,
+      "genderPreference": [],
+      "interests": [],
+      "matches": [],
+      "members": [
+        {
+          "age": 0,
+          "id": "user16",
+          "name": "Name16",
+          "occupation": "Job5",
+          "profilePicture":
+              "https://images.unsplash.com/photo-1595623238469-fc58b3839cf6?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=755&q=80",
+          "school": "NEU",
+          "gender": "m"
+        },
+        {
+          "age": 0,
+          "id": "user17",
+          "name": "Name17",
+          "occupation": "Job5",
+          "profilePicture":
+              "https://images.unsplash.com/photo-1595623238469-fc58b3839cf6?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=755&q=80",
+          "school": "NEU",
+          "gender": "m"
+        },
+        {
+          "age": 0,
+          "id": "user18",
+          "name": "Name18",
+          "occupation": "Job5",
+          "profilePicture":
+              "https://images.unsplash.com/photo-1595623238469-fc58b3839cf6?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=755&q=80",
+          "school": "NEU",
+          "gender": "m"
+        },
+        {
+          "age": 0,
+          "id": "user19",
+          "name": "Name19",
+          "occupation": "Job5",
+          "profilePicture":
+              "https://images.unsplash.com/photo-1595623238469-fc58b3839cf6?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=755&q=80",
+          "school": "NEU",
+          "gender": "m"
+        },
+      ],
+      "name": "group8",
+      "pictures": [],
+      "swipeLeft": [],
+      "swipeRight": [],
+      'isFull': false,
     });
     return;
   }

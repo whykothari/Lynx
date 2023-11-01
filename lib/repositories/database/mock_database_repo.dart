@@ -445,7 +445,7 @@
 //           "profilePicture":
 //               "https://images.unsplash.com/photo-1595623238469-fc58b3839cf6?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=755&q=80",
 //           "school": "NEU",
-//           "sex": "Man"
+//           "gender": "m"
 //         },
 //       ],
 //       "name": "Group 1",
@@ -539,7 +539,7 @@
 //           "occupation": "",
 //           "profilePicture": "",
 //           "school": "school",
-//           "sex": "m"
+//           "gender": "m"
 //         },
 //       ],
 //       "name": "Group 2",
@@ -615,7 +615,7 @@
 //           "occupation": "",
 //           "profilePicture": "",
 //           "school": "school",
-//           "sex": "m"
+//           "gender": "m"
 //         },
 //       ],
 //       "name": "Group 3",
@@ -667,7 +667,7 @@
 //           "occupation": "",
 //           "profilePicture": "",
 //           "school": "school",
-//           "sex": "m"
+//           "gender": "m"
 //         },
 //       ],
 //       "name": "Group 4",

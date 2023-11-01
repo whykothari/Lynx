@@ -52,13 +52,11 @@ class _GroupInviteNotificationState extends State<GroupInviteNotification> {
         mainAxisSize: MainAxisSize.min,
         children: [
           IconButton(
-              onPressed: () =>
-                  RepositoryProvider.of<NotificationRepository>(context)
-                      .acceptGroupInvite(
-                          payload.groupId,
-                          (BlocProvider.of<ProfileBloc>(context).state
-                                  as ProfileLoaded)
-                              .user),
+              onPressed: () {
+                RepositoryProvider.of<NotificationRepository>(context)
+                    .acceptGroupInvite(payload.groupId,
+                        (BlocProvider.of<AuthBloc>(context).state).user!);
+              },
               icon: const Icon(
                 Icons.check,
                 color: Color(0xFFA89686),

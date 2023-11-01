@@ -11,12 +11,19 @@ class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});
   static const String routeName = '/notifications';
 
+  static Route route() => MaterialPageRoute(
+        settings: const RouteSettings(name: routeName),
+        builder: (context) => notificationScreen(),
+      );
+
   static Widget notificationScreen() {
     return BlocProvider<NotificationBloc>(
       create: (context) => NotificationBloc(
-        profileBloc: context.read<ProfileBloc>(),
+        authBloc: context.read<AuthBloc>(),
         notificationRepository: context.read<NotificationRepository>(),
-      )..add(LoadNotifications()),
+      )..add(
+          LoadNotifications(user: context.read<AuthBloc>().state.user),
+        ),
       child: const NotificationsScreen(),
     );
   }
@@ -43,7 +50,6 @@ class NotificationsScreen extends StatelessWidget {
             backgroundColor: Colors.grey.shade200,
             appBar: AppBar(
               backgroundColor: const Color(0xFFA89686),
-              automaticallyImplyLeading: false,
               title: const Text(
                 'Notifications',
               ),

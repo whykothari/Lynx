@@ -33,8 +33,8 @@ class BottomNav extends StatefulWidget {
 
 class _BottomNavState extends State<BottomNav> {
   static List<Widget> tabs = <Widget>[
+    ExploreScreen.exploreScreen(),
     HomeScreen.homeScreen(),
-    NotificationsScreen.notificationScreen(),
     MatchesScreen.matchesScreen(),
     GroupsScreen.groupScreen(),
     ProfileScreen.profileScreen(),
@@ -68,18 +68,24 @@ class _BottomNavState extends State<BottomNav> {
                   ? context.read<AuthBloc>().state.user!.groupId
                   : null)),
         ),
+        BlocProvider<ExploreBloc>(
+          create: (context) => ExploreBloc(
+            authBloc: context.read<AuthBloc>(),
+            exploreRepository: context.read<ExploreRepository>(),
+          )..add(LoadExplores()),
+        ),
       ],
       child: Scaffold(
         body: tabs.elementAt(_selectedIndex),
         bottomNavigationBar: BottomNavigationBar(
           items: const <BottomNavigationBarItem>[
             BottomNavigationBarItem(
-              icon: Icon(Icons.home),
-              label: 'Home',
+              icon: Icon(Icons.location_city),
+              label: 'Explore',
             ),
             BottomNavigationBarItem(
-              icon: Icon(Icons.notifications),
-              label: 'Ping',
+              icon: Icon(Icons.home),
+              label: 'Home',
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.chat),

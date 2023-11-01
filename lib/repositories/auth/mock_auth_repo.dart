@@ -8,9 +8,7 @@ class MockAuthRepo implements AuthRepository {
 
   MockAuthRepo({MockFirebaseAuth? firebaseAuth})
       : _firebaseAuth = MockFirebaseAuth(
-            mockUser: MockUser(
-                uid: "QPym0607ClVekJn42rwbAktoJGF3",
-                phoneNumber: "+15555550100")) {
+            mockUser: MockUser(uid: "user1", phoneNumber: "+15555550100")) {
     print('Instantiating Mock auth DB');
   }
 

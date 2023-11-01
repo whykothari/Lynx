@@ -4,7 +4,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '/repositories/repositories.dart';
 import '/models/models.dart';
-import 'user_repo_factory.dart';
 
 class FirebaseUserRepo implements UserRepository {
   final FirebaseFirestore _firebaseFirestore = FirebaseFirestore.instance;

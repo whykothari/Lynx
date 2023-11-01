@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:lynx/repositories/notification/notifcation_repo_factory.dart';
 import 'package:lynx/screens/auth/login/splash_screen.dart';
 
 import 'blocs/blocs.dart';
@@ -45,6 +44,9 @@ class LynxApp extends StatelessWidget {
         ),
         RepositoryProvider(
           create: (_) => NotificationRepository(),
+        ),
+        RepositoryProvider(
+          create: (_) => ExploreRepository(),
         ),
         RepositoryProvider(
           create: (_) => StorageRepository(),

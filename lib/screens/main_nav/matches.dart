@@ -38,7 +38,6 @@ class _MatchesScreenState extends State<MatchesScreen> {
         } else if (state is MatchLoaded) {
           return MatchesChatListHolderScreen(state: state);
         } else if (state is MatchUnavailable) {
-          // TODO: Add a screen for when there are no matches
           return const MatchUnavailableScreen();
         } else {
           return const Text(

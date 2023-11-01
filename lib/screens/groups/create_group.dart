@@ -3,9 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/models/models.dart' as models;
 import 'package:lynx/widgets/widgets.dart';
-import 'plantonight.dart';
-import 'groupname.dart';
-import 'city.dart';
+import 'create_group/plantonight.dart';
+import 'create_group/groupname.dart';
+import 'create_group/city.dart';
 
 class CreateGroup extends StatefulWidget {
   const CreateGroup({super.key});

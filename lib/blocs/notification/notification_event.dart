@@ -7,7 +7,13 @@ abstract class NotificationEvent extends Equatable {
   List<Object> get props => [];
 }
 
-class LoadNotifications extends NotificationEvent {}
+class LoadNotifications extends NotificationEvent {
+  final User? user;
+  const LoadNotifications({required this.user});
+
+  @override
+  List<Object> get props => [];
+}
 
 class UpdateNotifications extends NotificationEvent {
   final List<Notification> notifications;
