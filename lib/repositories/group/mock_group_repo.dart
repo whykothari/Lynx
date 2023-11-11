@@ -119,6 +119,32 @@ class MockGroupRepo implements GroupRepository {
   }
 
   @override
+  Future<void> addPlaceToGroup(Group group, String place) async {
+    getGroup(group.id!).listen((group) async {
+      if (group.places!.length == 5) {
+        print("Cant add more than 5 places");
+      } else {
+        await _firebaseFirestore.collection('groups').doc(group.id).update({
+          'places': FieldValue.arrayUnion([place])
+        });
+      }
+    });
+  }
+
+  @override
+  Future<void> removePlaceFromGroup(Group group, String place) async {
+    getGroup(group.id!).listen((group) async {
+      if (group.places!.isEmpty) {
+        print("No places to remove");
+      } else {
+        await _firebaseFirestore.collection('groups').doc(group.id).update({
+          'places': FieldValue.arrayRemove([place])
+        });
+      }
+    });
+  }
+
+  @override
   Future<void> deleteGroup(Group group) async {
     for (Map<String, dynamic> user in group.members!) {
       await _firebaseFirestore.collection('users').doc(user["id"]).update({

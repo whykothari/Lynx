@@ -73,7 +73,7 @@ class FirebaseGroupRepo implements GroupRepository {
         .get()
         .then((value) async {
       if (value.docs.isNotEmpty) {
-        return Notification.fromSnapshot(value.docs.first);
+        print("Notification already sent");
       } else {
         String notificationId =
             await _firebaseFirestore.collection('notifications').add({
@@ -133,6 +133,32 @@ class FirebaseGroupRepo implements GroupRepository {
         'memberIds': FieldValue.arrayRemove([user.id])
       });
     }
+  }
+
+  @override
+  Future<void> addPlaceToGroup(Group group, String place) async {
+    getGroup(group.id!).listen((group) async {
+      if (group.places!.length == 5) {
+        print("Cant add more than 5 places");
+      } else {
+        await _firebaseFirestore.collection('groups').doc(group.id).update({
+          'places': FieldValue.arrayUnion([place])
+        });
+      }
+    });
+  }
+
+  @override
+  Future<void> removePlaceFromGroup(Group group, String place) async {
+    getGroup(group.id!).listen((group) async {
+      if (group.places!.isEmpty) {
+        print("No places to remove");
+      } else {
+        await _firebaseFirestore.collection('groups').doc(group.id).update({
+          'places': FieldValue.arrayRemove([place])
+        });
+      }
+    });
   }
 
   /* Future<void> deleteGroup(User user, String groupId) async {

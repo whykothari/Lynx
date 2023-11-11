@@ -69,6 +69,19 @@ class LynxApp extends StatelessWidget {
               userRepository: context.read<UserRepository>(),
             ),
           ),
+          BlocProvider(
+            create: (context) => ProfileBloc(
+              authBloc: context.read<AuthBloc>(),
+              userRepository: context.read<UserRepository>(),
+            ),
+          ),
+          BlocProvider(
+            create: (context) => GroupBloc(
+              authBloc: context.read<AuthBloc>(),
+              userRepository: context.read<UserRepository>(),
+              groupRepository: context.read<GroupRepository>(),
+            ),
+          ),
         ],
         child: MaterialApp(
           title: 'Lynx',

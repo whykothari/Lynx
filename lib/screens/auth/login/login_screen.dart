@@ -82,6 +82,12 @@ class _LoginScreenState extends State<LoginScreen> {
               });
               // Navigator.of(context).pushNamed(RegisterName.routeName);
             } else if (state is AuthLoggedInState) {
+              context.read<ProfileBloc>().add(LoadProfile(
+                  userId: context.read<AuthBloc>().state.authUser!.uid));
+              context.read<GroupBloc>().add(LoadGroup(
+                  groupId: context.read<AuthBloc>().state.user != null
+                      ? context.read<AuthBloc>().state.user!.groupId
+                      : null));
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 Navigator.of(context).pushReplacementNamed(BottomNav.routeName);
               });

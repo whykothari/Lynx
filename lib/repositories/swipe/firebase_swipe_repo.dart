@@ -21,7 +21,8 @@ class FirebaseSwipeRepo implements SwipeRepository {
         Group currentGroup,
         List<Group> groups,
       ) {
-        return groups.where(
+        Set<String> placesCurrent = Set.from(currentGroup.places!);
+        List<Group> listGroups = groups.where(
           (group) {
             bool isCurrentGroup = group.id == currentGroup.id;
             bool wasSwipedLeft = currentGroup.swipeLeft!.contains(group.id);
@@ -45,6 +46,15 @@ class FirebaseSwipeRepo implements SwipeRepository {
             return true;
           },
         ).toList();
+        listGroups.sort((a, b) {
+          Set<String> placesa = Set.from(a.places!);
+          Set<String> placesb = Set.from(b.places!);
+          return placesCurrent
+              .intersection(placesa)
+              .length
+              .compareTo(placesCurrent.intersection(placesb).length);
+        });
+        return listGroups;
       },
     );
   }
