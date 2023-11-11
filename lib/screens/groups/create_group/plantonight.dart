@@ -52,7 +52,7 @@ class _PlanTonightState extends State<PlanTonight> {
             const SizedBox(
               height: 30,
             ),
-            const TextInput(inputLabel: "Group Name"),
+            const TextInput(inputLabel: "Tonight's Plan"),
             const SizedBox(height: 30),
             Button(() {
               Navigator.of(context).pop();

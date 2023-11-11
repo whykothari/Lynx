@@ -4,7 +4,7 @@ import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/models/models.dart' as models;
 import 'package:lynx/widgets/widgets.dart';
 import 'create_group/plantonight.dart';
-import 'create_group/groupname.dart';
+import 'create_group/groupmembers.dart';
 import 'create_group/city.dart';
 
 class CreateGroup extends StatefulWidget {
@@ -60,7 +60,7 @@ class _CreateGroupState extends State<CreateGroup> {
                 title: const Text("Group Name"),
                 onTap: () {
                   Navigator.of(context).pushNamed(
-                    GroupName.routeName,
+                    GroupMembers.routeName,
                   );
                 },
               ),
