@@ -59,6 +59,12 @@ class _RegisterState extends State<Register> {
       await BlocProvider.of<AuthCubit>(context).checkIfUserRegistered();
       print(BlocProvider.of<AuthCubit>(context).state.runtimeType.toString());
       if (BlocProvider.of<AuthCubit>(context).state is AuthLoggedInState) {
+        context.read<ProfileBloc>().add(
+            LoadProfile(userId: context.read<AuthBloc>().state.authUser!.uid));
+        context.read<GroupBloc>().add(LoadGroup(
+            groupId: context.read<AuthBloc>().state.user != null
+                ? context.read<AuthBloc>().state.user!.groupId
+                : null));
         Navigator.of(context).pushNamedAndRemoveUntil(
             BottomNav.routeName, (Route<dynamic> route) => false);
       }

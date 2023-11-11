@@ -51,23 +51,6 @@ class _BottomNavState extends State<BottomNav> {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<ProfileBloc>(
-          create: (context) => ProfileBloc(
-            authBloc: context.read<AuthBloc>(),
-            userRepository: context.read<UserRepository>(),
-          )..add(LoadProfile(
-              userId: context.read<AuthBloc>().state.authUser!.uid)),
-        ),
-        BlocProvider<GroupBloc>(
-          create: (context) => GroupBloc(
-            authBloc: context.read<AuthBloc>(),
-            userRepository: context.read<UserRepository>(),
-            groupRepository: context.read<GroupRepository>(),
-          )..add(LoadGroup(
-              groupId: context.read<AuthBloc>().state.user != null
-                  ? context.read<AuthBloc>().state.user!.groupId
-                  : null)),
-        ),
         BlocProvider<ExploreBloc>(
           create: (context) => ExploreBloc(
             authBloc: context.read<AuthBloc>(),

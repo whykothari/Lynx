@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart' as blocs;
+import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
@@ -45,6 +46,12 @@ class SplashScreen extends StatelessWidget {
                     () => Navigator.of(context).pushNamed(Register.routeName)),
               );
             } else {
+              context.read<ProfileBloc>().add(LoadProfile(
+                  userId: context.read<AuthBloc>().state.authUser!.uid));
+              context.read<GroupBloc>().add(LoadGroup(
+                  groupId: context.read<AuthBloc>().state.user != null
+                      ? context.read<AuthBloc>().state.user!.groupId
+                      : null));
               Timer(
                 const Duration(seconds: 1),
                 () => Future.delayed(Duration.zero,

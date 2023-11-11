@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
@@ -41,7 +42,12 @@ class CodeScreen extends StatelessWidget {
               () {
                 BlocProvider.of<AuthCubit>(context)
                     .verifyCode(codeConfirmController.text);
-
+                context.read<ProfileBloc>().add(LoadProfile(
+                    userId: context.read<AuthBloc>().state.authUser!.uid));
+                context.read<GroupBloc>().add(LoadGroup(
+                    groupId: context.read<AuthBloc>().state.user != null
+                        ? context.read<AuthBloc>().state.user!.groupId
+                        : null));
                 Navigator.of(context).pushNamedAndRemoveUntil(
                   BottomNav.routeName,
                   (Route<dynamic> route) => false,

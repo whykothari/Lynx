@@ -25,5 +25,9 @@ abstract class GroupRepository {
 
   Future<void> removeMemberFromGroup(User user, Group group, String chatId);
 
+  Future<void> addPlaceToGroup(Group group, String place);
+
+  Future<void> removePlaceFromGroup(Group group, String place);
+
   Future<void> deleteGroup(Group group);
 }
