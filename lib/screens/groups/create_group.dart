@@ -43,26 +43,23 @@ class _CreateGroupState extends State<CreateGroup> {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            const SizedBox(height: 120),
-            const Text("What are you looking to do?",
-                style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 30),
-            _buildDivider(),
-            Card(
-              color: const Color(0XFFEEEEE),
-              elevation: 0,
-              margin: const EdgeInsets.symmetric(
-                vertical: 8.0,
-                horizontal: 0,
-              ),
-              child: ListTile(
-                trailing: const Icon(Icons.arrow_forward_ios_rounded),
-                title: const Text("Group Name"),
-                onTap: () {
-                  Navigator.of(context).pushNamed(
-                    GroupMembers.routeName,
-                  );
-                },
+            CircleAvatar(
+              radius: 50,
+              backgroundImage: AssetImage("assets/images/placeholder.png"),
+            ),
+            IconButton(
+                onPressed: () {},
+                icon: const Icon(
+                  Icons.add_a_photo_outlined,
+                  color: Colors.black,
+                )),
+            TextFormField(
+              style: TextStyle(fontSize: 24),
+              decoration: const InputDecoration(
+                contentPadding: EdgeInsets.fromLTRB(20, 0, 20, 0),
+                labelStyle: TextStyle(fontSize: 18),
+                border: UnderlineInputBorder(),
+                labelText: 'Group Name',
               ),
             ),
             _buildDivider(),
@@ -102,6 +99,23 @@ class _CreateGroupState extends State<CreateGroup> {
               ),
             ),
             _buildDivider(),
+            Card(
+              color: const Color(0XFFEEEEE),
+              elevation: 0,
+              margin: const EdgeInsets.symmetric(
+                vertical: 8.0,
+                horizontal: 0,
+              ),
+              child: ListTile(
+                trailing: const Icon(Icons.arrow_forward_ios_rounded),
+                title: const Text("Group Members"),
+                onTap: () {
+                  Navigator.of(context).pushNamed(
+                    GroupMembers.routeName,
+                  );
+                },
+              ),
+            ),
             // Card(
             //   color: const Color(0XFFEEEEE),
             //   elevation: 0,
@@ -120,26 +134,6 @@ class _CreateGroupState extends State<CreateGroup> {
             //   ),
             // ),
             // _buildDivider(),
-            const SizedBox(height: 30),
-            const Text("Invite Friends",
-                style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 30),
-            TextInput(
-              inputLabel: "Search for friends",
-              onChanged: (value) {
-                // Passing ScaffoldMessengerState here. Could avoid by first
-                // Checking database directly before firing addUserByPhone event
-                if (value.length >= 10) {
-                  context.read<RegisterGroupBloc>().add(AddToNewGroupByPhone(
-                      group: (BlocProvider.of<RegisterGroupBloc>(context).state
-                              as RegisterGroupLoaded)
-                          .group,
-                      phoneNumber: value,
-                      scaffoldMessenger: ScaffoldMessenger.of(context)));
-                }
-              },
-              suffixIcon: const Icon(Icons.person_search_outlined),
-            ),
             const SizedBox(height: 30),
             Button(() {
               print("CREATING GROUP!");

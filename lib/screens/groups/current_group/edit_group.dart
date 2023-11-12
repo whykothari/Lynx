@@ -20,20 +20,31 @@ class EditGroupScreen extends StatelessWidget {
     final screenWidth = MediaQuery.of(context).size.width;
     final textSize = MediaQuery.of(context).size.height;
     final margin = MediaQuery.of(context).size.height / 50;
-    return Column(
+    return SingleChildScrollView(
+      child:
+    Column(
       children: <Widget>[
         SizedBox(height: margin),
         SizedBox(height: margin),
-        SizedBox(height: margin),
+        CircleAvatar(
+          radius: 50,
+          backgroundImage: AssetImage("assets/images/placeholder.png"),
+        ),
+        IconButton(
+            onPressed: () {},
+            icon: const Icon(
+              Icons.add_a_photo_outlined,
+              color: Colors.black,
+            )),
         TextFormField(
-    style: TextStyle(fontSize: 24),
-    decoration: const InputDecoration(
-    contentPadding: EdgeInsets.fromLTRB(20, 0, 20, 0),
-    labelStyle: TextStyle(fontSize: 18),
-    border: UnderlineInputBorder(),
-    labelText: 'Group Name',
-  ),
-),
+          style: TextStyle(fontSize: 24),
+          decoration: const InputDecoration(
+            contentPadding: EdgeInsets.fromLTRB(20, 0, 20, 0),
+            labelStyle: TextStyle(fontSize: 18),
+            border: UnderlineInputBorder(),
+            labelText: 'Group Name',
+          ),
+        ),
         SizedBox(height: margin),
         SizedBox(height: margin),
         _buildDivider(),
@@ -91,8 +102,6 @@ class EditGroupScreen extends StatelessWidget {
         ),
         _buildDivider(),
         SizedBox(height: margin),
-        SizedBox(height: margin),
-        SizedBox(height: margin),
         const SizedBox(height: 30),
         Button(() {
           BlocProvider.of<GroupBloc>(context).add(DeleteGroup(
@@ -101,7 +110,7 @@ class EditGroupScreen extends StatelessWidget {
                       .group));
         }, "Delete Group"),
       ],
-    );
+    ));
   }
 
   Container _buildDivider() {
