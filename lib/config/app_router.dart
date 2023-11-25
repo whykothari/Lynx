@@ -15,8 +15,8 @@ class AppRouter {
         return LoginScreen.route();
       case PlanTonight.routeName:
         return PlanTonight.route();
-      case GroupName.routeName:
-        return GroupName.route();
+      case GroupMembers.routeName:
+        return GroupMembers.route();
       case City.routeName:
         return City.route();
       case Register.routeName:

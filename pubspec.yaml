@@ -61,6 +61,7 @@ dependencies:
   firebase_auth_mocks: ^0.12.0
   fake_cloud_firestore: ^2.4.1+1
   video_player: ^2.7.2
+  textfield_tags: ^2.0.2
 
 dev_dependencies:
   flutter_launcher_icons: "^0.13.1"

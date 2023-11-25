@@ -20,39 +20,33 @@ class EditGroupScreen extends StatelessWidget {
     final screenWidth = MediaQuery.of(context).size.width;
     final textSize = MediaQuery.of(context).size.height;
     final margin = MediaQuery.of(context).size.height / 50;
-    return Column(
+    return SingleChildScrollView(
+      child:
+    Column(
       children: <Widget>[
         SizedBox(height: margin),
         SizedBox(height: margin),
-        SizedBox(height: margin),
-        SizedBox(height: margin),
-        SizedBox(height: margin),
-        Text(
-          "What are you looking to do?",
-          style: TextStyle(
-            fontSize: textSize / 45,
-            fontWeight: FontWeight.bold,
+        CircleAvatar(
+          radius: 50,
+          backgroundImage: AssetImage("assets/images/placeholder.png"),
+        ),
+        IconButton(
+            onPressed: () {},
+            icon: const Icon(
+              Icons.add_a_photo_outlined,
+              color: Colors.black,
+            )),
+        TextFormField(
+          style: TextStyle(fontSize: 24),
+          decoration: const InputDecoration(
+            contentPadding: EdgeInsets.fromLTRB(20, 0, 20, 0),
+            labelStyle: TextStyle(fontSize: 18),
+            border: UnderlineInputBorder(),
+            labelText: 'Group Name',
           ),
         ),
         SizedBox(height: margin),
         SizedBox(height: margin),
-        Card(
-          color: const Color(0XFFEEEEE),
-          elevation: 0,
-          margin: const EdgeInsets.symmetric(
-            vertical: 8.0,
-            horizontal: 0,
-          ),
-          child: ListTile(
-            trailing: const Icon(Icons.arrow_forward_ios_rounded),
-            title: const Text("Group Name"),
-            onTap: () {
-              Navigator.of(context).pushNamed(
-                GroupName.routeName,
-              );
-            },
-          ),
-        ),
         _buildDivider(),
         Card(
           color: const Color(0XFFEEEEE),
@@ -89,32 +83,25 @@ class EditGroupScreen extends StatelessWidget {
             },
           ),
         ),
+        Card(
+          color: const Color(0XFFEEEEE),
+          elevation: 0,
+          margin: const EdgeInsets.symmetric(
+            vertical: 8.0,
+            horizontal: 0,
+          ),
+          child: ListTile(
+            trailing: const Icon(Icons.arrow_forward_ios_rounded),
+            title: const Text("Group Members"),
+            onTap: () {
+              Navigator.of(context).pushNamed(
+                GroupMembers.routeName,
+              );
+            },
+          ),
+        ),
         _buildDivider(),
         SizedBox(height: margin),
-        SizedBox(height: margin),
-        SizedBox(height: margin),
-        const Text("Invite Friends",
-            style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 30),
-        TextInput(
-          inputLabel: "Search for friends",
-          onChanged: (value) {
-            // Passing ScaffoldMessengerState here. Could avoid by first
-            // Checking database directly before firing addUserByPhone event
-            if (value.length >= 10) {
-              context.read<GroupBloc>().add(AddUserByPhone(
-                  inviter: (BlocProvider.of<ProfileBloc>(context).state
-                          as ProfileLoaded)
-                      .user,
-                  group:
-                      (BlocProvider.of<GroupBloc>(context).state as GroupLoaded)
-                          .group,
-                  phoneNumber: value,
-                  scaffoldMessenger: ScaffoldMessenger.of(context)));
-            }
-          },
-          suffixIcon: const Icon(Icons.person_search_outlined),
-        ),
         const SizedBox(height: 30),
         Button(() {
           BlocProvider.of<GroupBloc>(context).add(DeleteGroup(
@@ -123,7 +110,7 @@ class EditGroupScreen extends StatelessWidget {
                       .group));
         }, "Delete Group"),
       ],
-    );
+    ));
   }
 
   Container _buildDivider() {
