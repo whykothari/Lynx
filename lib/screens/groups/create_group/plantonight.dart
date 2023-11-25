@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:lynx/widgets/widgets.dart';
-import 'package:textfield_tags/textfield_tags.dart';
 
 class PlanTonight extends StatefulWidget {
   const PlanTonight({super.key});
@@ -20,12 +19,66 @@ class PlanTonight extends StatefulWidget {
 }
 
 class _PlanTonightState extends State<PlanTonight> {
+  final TextEditingController _tagController = TextEditingController();
+  final int maxTags = 5;
+  List<String> tags = ['Afads', 'Bdasf', 'Cdfs'];
+
+  void addTag(String tag) {
+    if (tag.isNotEmpty && tags.length < maxTags) {
+      setState(() {
+        tags.add(tag);
+      });
+      _tagController.clear();
+    }
+  }
+
+  void confirmDelete(String tag) {
+    int index = tags.indexOf(tag);
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Confirm Delete'),
+          content: const Text('Are you sure you want to delete this tag?'),
+          actions: <Widget>[
+            TextButton(
+              child: const Text('Cancel'),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+            TextButton(
+              child: const Text('Delete'),
+              onPressed: () {
+                setState(() {
+                  tags.removeAt(index);
+                });
+                Navigator.of(context).pop();
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildChip(String tag) {
+    return GestureDetector(
+      onTap: () => confirmDelete(tag),
+      child: Chip(
+        label: Text(tag),
+        backgroundColor: const Color(0xFFA89686),
+        padding: const EdgeInsetsDirectional.all(15),
+        elevation: 1.0,
+      ),
+    );
+  }
+
   @override
-  final _controller = TextfieldTagsController();
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: const Color(0xFFA89686),
         title: const Text(
           "Tonight's Plan",
         ),
@@ -34,154 +87,64 @@ class _PlanTonightState extends State<PlanTonight> {
           onPressed: () => Navigator.of(context).pop(),
         ),
         centerTitle: true,
+        backgroundColor: const Color(0xFFA89686),
       ),
       body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            const SizedBox(
-              height: 30,
-            ),
-            const Text(
-              "Whats the plan tonight?",
-              style: TextStyle(fontWeight: FontWeight.w300, fontSize: 13),
-            ),
-            const Text(
-              "Type the names of the places you plan to go tonight!",
-              style: TextStyle(fontWeight: FontWeight.w300, fontSize: 13),
-            ),
-            const SizedBox(
-              height: 15,
-            ),
-          Column(
-          children: [
-            TextFieldTags(
-              textfieldTagsController: _controller,
-              initialTags: const [
-                'favorite',
-                'nightlife',
-                'spots'
-              ],
-              textSeparators: const [' ', ','],
-              letterCase: LetterCase.normal,
-              inputfieldBuilder:
-                  (context, tec, fn, error, onChanged, onSubmitted) {
-                return ((context, sc, tags, onTagDelete) {
-                  return Padding(
-                    padding: const EdgeInsets.all(10.0),
-                    child: TextField(
-                      controller: tec,
-                      focusNode: fn,
-                      decoration: InputDecoration(
-                        isDense: true,
-                        border: const OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Color(0xFFA89686),
-                            width: 3.0,
-                          ),
-                        ),
-                        focusedBorder: const OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Color(0xFFA89686),
-                            width: 3.0,
-                          ),
-                        ),
-                        helperText: 'Enter Locations...',
-                        helperStyle: const TextStyle(
-                          color: Color(0xFFA89686),
-                        ),
-                        hintText: _controller.hasTags ? '' : "Enter location...",
-                        errorText: error,
-                        prefixIcon: tags.isNotEmpty
-                            ? SingleChildScrollView(
-                                controller: sc,
-                                scrollDirection: Axis.horizontal,
-                                child: Row(
-                                    children: tags.map((String tag) {
-                                  return Container(
-                                    decoration: const BoxDecoration(
-                                      borderRadius: BorderRadius.all(
-                                        Radius.circular(20.0),
-                                      ),
-                                      color: Color(0xFFA89686),
-                                    ),
-                                    margin: const EdgeInsets.symmetric(
-                                        horizontal: 5.0),
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 10.0, vertical: 5.0),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        InkWell(
-                                          child: Text(
-                                            '#$tag',
-                                            style: const TextStyle(
-                                                color: Colors.white),
-                                          ),
-                                          onTap: () {
-                                            print("$tag selected");
-                                          },
-                                        ),
-                                        const SizedBox(width: 4.0),
-                                        InkWell(
-                                          child: const Icon(
-                                            Icons.cancel,
-                                            size: 14.0,
-                                            color: Color.fromARGB(
-                                                255, 233, 233, 233),
-                                          ),
-                                          onTap: () {
-                                            onTagDelete(tag);
-                                          },
-                                        )
-                                      ],
-                                    ),
-                                  );
-                                }).toList()),
-                              )
-                            : null,
-                      ),
-                      onChanged: onChanged,
-                      onSubmitted: onSubmitted,
-                    ),
-                  );
-                });
-              },
-            ),
-            ElevatedButton(
-              style: ButtonStyle(
-                backgroundColor: MaterialStateProperty.all<Color>(
-                  Color(0xFFA89686),
+        child: Expanded(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: <Widget>[
+              const SizedBox(
+                height: 30,
+              ),
+              const Text(
+                "Whats the plan tonight?",
+                style: TextStyle(fontWeight: FontWeight.w300, fontSize: 13),
+              ),
+              const Text(
+                "Type the names of the places you plan to go tonight!",
+                style: TextStyle(fontWeight: FontWeight.w300, fontSize: 13),
+              ),
+              const SizedBox(height: 15),
+              Container(
+                height: screenHeight * 0.5, // Half the screen height
+                child: Center(
+                  child: Wrap(
+                    spacing: 20.0, // Gap between adjacent chips
+                    runSpacing: 20.0, // Gap between lines
+                    alignment: WrapAlignment.start,
+                    children: tags.map((tag) => _buildChip(tag)).toList(),
+                  ),
                 ),
               ),
-              onPressed: () {
-                _controller.clearTags();
-              },
-              child: const Text('CLEAR TAGS'),
-            ),
-          ],
-        ),
-            const SizedBox(height: 30),
-            Button(() {
-              Navigator.of(context).pop();
-            }, "Done"),
-          ],
+              const SizedBox(height: 15),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                child: TextField(
+                  controller: _tagController,
+                  onSubmitted: (value) {
+                    addTag(value);
+                  },
+                  decoration: InputDecoration(
+                    labelText: 'Enter new tag',
+                    suffixIcon: IconButton(
+                      icon: const Icon(Icons.add),
+                      onPressed: () {
+                        addTag(_tagController.text);
+                      },
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 30),
+              Button(() {
+                // TODO: Add backend call to save tags
+              }, 'Save'),
+            ],
+          ),
         ),
       ),
-    );
-  }
-
-  Container _buildDivider() {
-    return Container(
-      margin: const EdgeInsets.symmetric(
-        horizontal: 8.0,
-      ),
-      width: double.infinity,
-      height: 1.0,
-      color: Colors.grey.shade300,
     );
   }
 }
-

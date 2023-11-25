@@ -45,7 +45,18 @@ class _CreateGroupState extends State<CreateGroup> {
           children: [
             CircleAvatar(
               radius: 50,
-              backgroundImage: AssetImage("assets/images/placeholder.png"),
+              backgroundColor: const Color(0xFFA89686),
+              backgroundImage: NetworkImage(((BlocProvider.of<ProfileBloc>(
+                                  context)
+                              .state as ProfileLoaded)
+                          .user
+                          .profilePicture as String)
+                      .isEmpty
+                  ? 'https://firebasestorage.googleapis.com/v0/b/lynx-f3169.appspot.com/o/placeholder_pfp.png?alt=media&token=5b8f7fb2-df2f-4b60-b88c-ca537c22d179&_gl=1*1ag2n86*_ga*MjE3OTQxMzMyLjE2ODgzMzA4ODY.*_ga_CW55HF8NVT*MTY5NzkzNDE2Mi4xMTIuMS4xNjk3OTM0MjI2LjYwLjAuMA..'
+                  : (BlocProvider.of<ProfileBloc>(context).state
+                          as ProfileLoaded)
+                      .user
+                      .profilePicture as String),
             ),
             IconButton(
                 onPressed: () {},
@@ -54,7 +65,7 @@ class _CreateGroupState extends State<CreateGroup> {
                   color: Colors.black,
                 )),
             TextFormField(
-              style: TextStyle(fontSize: 24),
+              style: const TextStyle(fontSize: 24),
               decoration: const InputDecoration(
                 contentPadding: EdgeInsets.fromLTRB(20, 0, 20, 0),
                 labelStyle: TextStyle(fontSize: 18),
@@ -116,24 +127,6 @@ class _CreateGroupState extends State<CreateGroup> {
                 },
               ),
             ),
-            // Card(
-            //   color: const Color(0XFFEEEEE),
-            //   elevation: 0,
-            //   margin: const EdgeInsets.symmetric(
-            //     vertical: 8.0,
-            //     horizontal: 0,
-            //   ),
-            //   child: ListTile(
-            //     trailing: const Icon(Icons.arrow_forward_ios_rounded),
-            //     title: const Text("Gender Preferences"),
-            //     onTap: () {
-            //       Navigator.of(context).pushNamed(
-            //         GenderPreferences.routeName,
-            //       );
-            //     },
-            //   ),
-            // ),
-            // _buildDivider(),
             const SizedBox(height: 30),
             Button(() {
               print("CREATING GROUP!");

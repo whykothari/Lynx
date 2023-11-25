@@ -5,6 +5,7 @@ import 'package:lynx/repositories/repositories.dart';
 
 import 'current_group/edit_group.dart';
 import 'current_group/group_chat.dart';
+import 'current_group/view_group.dart';
 
 class GroupLoadedScreen extends StatefulWidget {
   final GroupLoaded groupLoadedState;
@@ -32,7 +33,7 @@ class _GroupLoadedScreenState extends State<GroupLoadedScreen> {
                 text: 'Group Chat',
               ),
               Tab(
-                text: 'Edit Group',
+                text: 'View Group',
               ),
             ],
           ),
@@ -47,7 +48,7 @@ class _GroupLoadedScreenState extends State<GroupLoadedScreen> {
               )..add(LoadChat(widget.groupLoadedState.group.chatId)),
               child: const GroupChatScreen(),
             ),
-            const EditGroupScreen(),
+            ViewGroupScreen(groupLoadedState: widget.groupLoadedState),
           ],
         ),
       ),

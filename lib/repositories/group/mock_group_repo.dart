@@ -166,15 +166,8 @@ class MockGroupRepo implements GroupRepository {
 
   Future<void> setupMockDatabase() async {
     await _firebaseFirestore.doc("groups/${"group1"}").set({
-      "ageRangePreference": [],
+      "name": "group1",
       "chatId": "chat1",
-      "distancePreference": 0,
-      "genderPreference": [],
-      "interests": [],
-      "matches": [
-        {"chatId": "chat12", "matchId": "group2"},
-        {"chatId": "chat13", "matchId": "group3"},
-      ],
       "members": [
         {
           "age": 0,
@@ -197,11 +190,15 @@ class MockGroupRepo implements GroupRepository {
           "gender": "m"
         },
       ],
-      "name": "group1",
+      "places": ["Bar Nine", "Cafe 1369", "Cafe Nero", "Cafe 472", "Cafe 472"],
+      'isFull': false,
+      "matches": [
+        {"chatId": "chat12", "matchId": "group2"},
+        {"chatId": "chat13", "matchId": "group3"},
+      ],
       "pictures": [],
       "swipeLeft": ["group5"],
       "swipeRight": ["group2", "group3", "group4"],
-      'isFull': false,
     });
 
     await _firebaseFirestore.doc("groups/${"group2"}").set({
@@ -210,6 +207,7 @@ class MockGroupRepo implements GroupRepository {
       "distancePreference": 0,
       "genderPreference": [],
       "interests": [],
+      "places": ["Bar Nine", "Cafe 1369", "Cafe Nero", "Cafe 472", "Cafe 472"],
       "matches": [
         {"chatId": "chat12", "matchId": "group1"},
       ],
@@ -258,6 +256,7 @@ class MockGroupRepo implements GroupRepository {
       "distancePreference": 0,
       "genderPreference": [],
       "interests": [],
+      "places": ["Bar Nine", "Cafe 1369", "Cafe Nero", "Cafe 472", "Cafe 472"],
       "matches": [
         {"chatId": "chat13", "matchId": "group1"},
       ],
@@ -296,6 +295,7 @@ class MockGroupRepo implements GroupRepository {
       "distancePreference": 0,
       "genderPreference": [],
       "interests": [],
+      "places": ["Bar Nine", "Cafe 1369", "Cafe Nero", "Cafe 472", "Cafe 472"],
       "matches": [],
       "members": [
         {
@@ -332,6 +332,7 @@ class MockGroupRepo implements GroupRepository {
       "distancePreference": 0,
       "genderPreference": [],
       "interests": [],
+      "places": ["Bar Nine", "Cafe 1369", "Cafe Nero", "Cafe 472", "Cafe 472"],
       "matches": [],
       "members": [
         {
@@ -368,6 +369,7 @@ class MockGroupRepo implements GroupRepository {
       "distancePreference": 0,
       "genderPreference": [],
       "interests": [],
+      "places": ["Bar Nine", "Cafe 1369", "Cafe Nero", "Cafe 472", "Cafe 472"],
       "matches": [],
       "members": [
         {
@@ -404,6 +406,7 @@ class MockGroupRepo implements GroupRepository {
       "distancePreference": 0,
       "genderPreference": [],
       "interests": [],
+      "places": ["Bar Nine", "Cafe 1369", "Cafe Nero", "Cafe 472", "Cafe 472"],
       "matches": [],
       "members": [
         {
@@ -440,6 +443,7 @@ class MockGroupRepo implements GroupRepository {
       "distancePreference": 0,
       "genderPreference": [],
       "interests": [],
+      "places": ["Bar Nine", "Cafe 1369", "Cafe Nero", "Cafe 472", "Cafe 472"],
       "matches": [],
       "members": [
         {
