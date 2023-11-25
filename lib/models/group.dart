@@ -13,7 +13,8 @@ class Group extends Equatable {
   final bool isFull;
 
   // Required to show
-  final Location? location;
+  final String? location;
+  // final Location? location;
   final List<dynamic>? places;
 
   // Required for swiping and matching
@@ -51,7 +52,8 @@ class Group extends Equatable {
     name: '',
     chatId: '',
     members: [],
-    location: Location.initialLocation,
+    location: '',
+    // location: Location.initialLocation,
     places: [],
     swipeLeft: [],
     swipeRight: [],
@@ -125,7 +127,8 @@ class Group extends Equatable {
       'name': name,
       'chatId': chatId,
       'members': members,
-      'location': location!.toMap(),
+      'location': location,
+      // 'location': location!.toMap(),
       'places': places,
       'swipeLeft': swipeLeft,
       'swipeRight': swipeRight,
@@ -144,7 +147,8 @@ class Group extends Equatable {
     String? name,
     String? chatId,
     List<Map<String, dynamic>>? members,
-    Location? location,
+    String? location,
+    // Location? location,
     List<dynamic>? places,
     List<String>? swipeLeft,
     List<String>? swipeRight,
