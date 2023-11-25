@@ -21,7 +21,7 @@ class PlanTonight extends StatefulWidget {
 class _PlanTonightState extends State<PlanTonight> {
   final TextEditingController _tagController = TextEditingController();
   final int maxTags = 5;
-  List<String> tags = ['Afads', 'Bdasf', 'Cdfs'];
+  List<String> tags = [];
 
   void addTag(String tag) {
     if (tag.isNotEmpty && tags.length < maxTags) {

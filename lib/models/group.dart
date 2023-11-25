@@ -1,8 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:equatable/equatable.dart';
 
-import 'models.dart';
-
 /// User Model
 class Group extends Equatable {
   // Required for group

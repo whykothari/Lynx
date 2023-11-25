@@ -5,8 +5,6 @@ import 'package:lynx/models/models.dart';
 import 'package:lynx/repositories/group/group_repo_factory.dart';
 import 'package:lynx/widgets/widgets.dart';
 
-import 'edit_group.dart';
-
 class ViewGroupScreen extends StatefulWidget {
   final GroupLoaded groupLoadedState;
   const ViewGroupScreen({super.key, required this.groupLoadedState});
@@ -17,6 +15,7 @@ class ViewGroupScreen extends StatefulWidget {
 
 class _ViewGroupScreenState extends State<ViewGroupScreen> {
   Group? group;
+  final int maxTags = 5;
 
   @override
   void initState() {
@@ -118,6 +117,14 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
   }
 
   void _addNewLocation() {
+    if (group!.places!.isNotEmpty && group!.places!.length == maxTags) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('You have reached the maximum number of places.'),
+        ),
+      );
+      return;
+    }
     final TextEditingController tagController = TextEditingController();
     showDialog(
       context: context,
@@ -175,7 +182,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
                         .map((chipText) => _buildLocationChip(chipText))
                         .toList(),
                     IconButton(
-                      icon: Icon(Icons.add),
+                      icon: const Icon(Icons.add),
                       onPressed: _addNewLocation,
                       tooltip: 'Add New Item',
                     ),
@@ -210,8 +217,8 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
             TextButton(
               child: const Text('Edit'),
               onPressed: () {
-                RepositoryProvider.of<GroupRepository>(context)
-                    .updateGroup(group!.copyWith(location: tagController.text));
+                BlocProvider.of<GroupBloc>(context).add(UpdateGroup(
+                    group: group!.copyWith(location: tagController.text)));
                 setState(() {
                   group = group!.copyWith(location: tagController.text);
                 });
@@ -242,7 +249,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
             Text('${group!.location}', style: const TextStyle(fontSize: 20)),
             const SizedBox(width: 30),
             IconButton(
-              icon: Icon(Icons.edit),
+              icon: const Icon(Icons.edit),
               onPressed: _editCity,
               tooltip: 'Edit City',
             ),
@@ -262,7 +269,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
           content: TextField(
             controller: tagController,
             decoration: const InputDecoration(
-              hintText: 'Enter Name',
+              hintText: 'Enter Number',
             ),
           ),
           actions: <Widget>[
@@ -312,7 +319,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
                       .map((tag) => _buildMemberChip(tag['name']))
                       .toList(),
                   IconButton(
-                    icon: Icon(Icons.add),
+                    icon: const Icon(Icons.add),
                     onPressed: _addNewMember,
                     tooltip: 'Add New Item',
                   ),
@@ -327,9 +334,9 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
+    // final screenHeight = MediaQuery.of(context).size.height;
     final screenWidth = MediaQuery.of(context).size.width;
-    final textSize = MediaQuery.of(context).size.height;
+    // final textSize = MediaQuery.of(context).size.height;
     final margin = MediaQuery.of(context).size.height / 50;
     return SingleChildScrollView(
         padding: EdgeInsetsDirectional.all(screenWidth / 20),

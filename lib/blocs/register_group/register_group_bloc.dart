@@ -40,38 +40,38 @@ class RegisterGroupBloc extends Bloc<RegisterGroupEvent, RegisterGroupState> {
     emit(RegisterGroupLoaded(group: event.group));
   }
 
-  void _onAddUserByPhone(
-    AddToNewGroupByPhone event,
-    Emitter<RegisterGroupState> emit,
-  ) async {
-    await _userRepository.getUserByPhoneNumber(event.phoneNumber).then((value) {
-      if (value != null) {
-        // Use copywith back to create_group.dart, find better way of appending to dynamic list
-        if (value.groupId != null) {
-          print("${event.phoneNumber} is  already part of a group");
-          event.scaffoldMessenger.showSnackBar(
-            SnackBar(content: Text("${value.name} is already part of a group")),
-          );
-        } else {
-          // _databaseRepository.addMemberToGroup(
-          //     value, event.group, event.group.chatId);
-          event.group.members!.add(value.userCard());
-        }
-      } else {
-        // User does not exit -> create blank user and add to group
-        _userRepository
-            .createUser(User.empty.copyWith(phoneNumber: event.phoneNumber));
-        // TODO: Add user to group, how to get user ID?
-        // First add user to auth database, then use that ID and add it
-        // as the ID for the user in the user database
-        // ALTERNATIVE: Could just add groupID to this new user. Then when
-        // he logs in, we check if that group still exists and add his ID
-        // the members. Makes sense because why add him when he has never
-        // even logged in / made an acc?
-      }
-    });
-    emit(RegisterGroupLoaded(group: event.group));
-  }
+  // void _onAddUserByPhone(
+  //   AddToNewGroupByPhone event,
+  //   Emitter<RegisterGroupState> emit,
+  // ) async {
+  //   await _userRepository.getUserByPhoneNumber(event.phoneNumber).then((value) {
+  //     if (value != null) {
+  //       // Use copywith back to create_group.dart, find better way of appending to dynamic list
+  //       if (value.groupId != null) {
+  //         print("${event.phoneNumber} is  already part of a group");
+  //         event.scaffoldMessenger.showSnackBar(
+  //           SnackBar(content: Text("${value.name} is already part of a group")),
+  //         );
+  //       } else {
+  //         // _databaseRepository.addMemberToGroup(
+  //         //     value, event.group, event.group.chatId);
+  //         event.group.members!.add(value.userCard());
+  //       }
+  //     } else {
+  //       // User does not exit -> create blank user and add to group
+  //       _userRepository
+  //           .createUser(User.empty.copyWith(phoneNumber: event.phoneNumber));
+  //       // TODO: Add user to group, how to get user ID?
+  //       // First add user to auth database, then use that ID and add it
+  //       // as the ID for the user in the user database
+  //       // ALTERNATIVE: Could just add groupID to this new user. Then when
+  //       // he logs in, we check if that group still exists and add his ID
+  //       // the members. Makes sense because why add him when he has never
+  //       // even logged in / made an acc?
+  //     }
+  //   });
+  //   emit(RegisterGroupLoaded(group: event.group));
+  // }
 
   void _onUpdateNewGroup(
     UpdateNewGroup event,
