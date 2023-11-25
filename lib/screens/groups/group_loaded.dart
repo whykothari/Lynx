@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/repositories/repositories.dart';
 
-import 'current_group/edit_group.dart';
 import 'current_group/group_chat.dart';
 import 'current_group/view_group.dart';
 
@@ -18,7 +17,6 @@ class GroupLoadedScreen extends StatefulWidget {
 class _GroupLoadedScreenState extends State<GroupLoadedScreen> {
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
     return DefaultTabController(
       length: 2,
       child: Scaffold(
