@@ -58,7 +58,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
       child: Chip(
         label: Text(tag),
         backgroundColor: const Color(0xFFA89686),
-        padding: const EdgeInsetsDirectional.all(15),
+        padding: const EdgeInsetsDirectional.all(5),
         elevation: 1.0,
       ),
     );
@@ -166,7 +166,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
       color: const Color(0XFFEEEEE),
       elevation: 0,
       margin: const EdgeInsets.symmetric(
-        vertical: 8.0,
+        vertical: 6.0,
         horizontal: 0,
       ),
       child: Row(
@@ -175,7 +175,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
           Expanded(
             child: Center(
               child: Wrap(
-                  spacing: 10.0, // Gap between adjacent chips
+                  spacing: 6.0, // Gap between adjacent chips
                   alignment: WrapAlignment.center, // Center align the chips
                   children: [
                     ...chipsData
@@ -302,7 +302,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
       color: const Color(0XFFEEEEE),
       elevation: 0,
       margin: const EdgeInsets.symmetric(
-        vertical: 8.0,
+        vertical: 6.0,
         horizontal: 0,
       ),
       child: Container(
@@ -310,20 +310,22 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
         child: Row(
           children: [
             const Text('Group Members: ', style: TextStyle(fontSize: 18)),
-            Center(
-              child: Wrap(
-                spacing: 4.0, // Gap between adjacent chips
-                alignment: WrapAlignment.start,
-                children: [
-                  ...group!.members!
-                      .map((tag) => _buildMemberChip(tag['name']))
-                      .toList(),
-                  IconButton(
-                    icon: const Icon(Icons.add),
-                    onPressed: _addNewMember,
-                    tooltip: 'Add New Item',
-                  ),
-                ],
+            Expanded(
+              child: Center(
+                child: Wrap(
+                  spacing: 6.0, // Gap between adjacent chips
+                  alignment: WrapAlignment.start,
+                  children: [
+                    ...group!.members!
+                        .map((tag) => _buildMemberChip(tag['name']))
+                        .toList(),
+                    IconButton(
+                      icon: const Icon(Icons.add),
+                      onPressed: _addNewMember,
+                      tooltip: 'Add New Item',
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
