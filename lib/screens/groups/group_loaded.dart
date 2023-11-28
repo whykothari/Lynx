@@ -20,24 +20,25 @@ class _GroupLoadedScreenState extends State<GroupLoadedScreen> {
     return DefaultTabController(
       length: 2,
       child: Scaffold(
-        appBar: AppBar(
-          centerTitle: true,
-          automaticallyImplyLeading: false,
-          backgroundColor: const Color(0xFFA89686),
-          elevation: 0,
-          title: const TabBar(
-            tabs: [
-              Tab(
+        appBar: TabBar(
+          labelPadding: EdgeInsets.zero, // this one make 0
+          tabs: [
+            Container(
+              width: double.infinity,
+              color: const Color(0xFFA89686), // color same as background
+              child: const Tab(
                 text: 'Group Chat',
               ),
-              Tab(
+            ),
+            Container(
+              width: double.infinity,
+              color: const Color(0xFFA89686), // color same as background
+              child: const Tab(
                 text: 'View Group',
               ),
-            ],
-          ),
+            ),
+          ],
         ),
-        // body: SafeArea(
-        //   child: const TabBarView(
         body: TabBarView(
           children: <Widget>[
             BlocProvider<ChatBloc>(

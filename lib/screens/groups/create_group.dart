@@ -31,10 +31,15 @@ class _CreateGroupState extends State<CreateGroup> {
       groupLoadedState = BlocProvider.of<RegisterGroupBloc>(context).state
           as RegisterGroupLoaded;
       group = groupLoadedState!.group;
+    } else {
+      group = null;
     }
   }
 
   void confirmDelete(String tag) {
+    if (group == null) {
+      return;
+    }
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -64,6 +69,9 @@ class _CreateGroupState extends State<CreateGroup> {
   }
 
   Widget _buildLocationChip(String tag) {
+    if (group == null) {
+      return Container();
+    }
     return GestureDetector(
       onTap: () => confirmDelete(tag),
       child: Chip(
@@ -76,6 +84,9 @@ class _CreateGroupState extends State<CreateGroup> {
   }
 
   Widget _buildMemberChip(String tag) {
+    if (group == null) {
+      return Container();
+    }
     return Chip(
       label: Text(tag),
       backgroundColor: const Color(0xFFA89686),
@@ -84,50 +95,10 @@ class _CreateGroupState extends State<CreateGroup> {
     );
   }
 
-  Widget _buildGroupImage() {
-    var members = group!.members!;
-    return Stack(
-        children: members.length == 1
-            ? [
-                CircleAvatar(
-                  radius: 50,
-                  backgroundColor: const Color(0xFFA89686),
-                  backgroundImage: NetworkImage((members[0]['profilePicture']
-                              as String)
-                          .isEmpty
-                      ? 'https://firebasestorage.googleapis.com/v0/b/lynx-f3169.appspot.com/o/placeholder_pfp.png?alt=media&token=5b8f7fb2-df2f-4b60-b88c-ca537c22d179&_gl=1*1ag2n86*_ga*MjE3OTQxMzMyLjE2ODgzMzA4ODY.*_ga_CW55HF8NVT*MTY5NzkzNDE2Mi4xMTIuMS4xNjk3OTM0MjI2LjYwLjAuMA..'
-                      : members[0]['profilePicture']),
-                ),
-              ]
-            : [
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: CircleAvatar(
-                    radius: 45,
-                    backgroundColor: const Color(0xFFA89686),
-                    backgroundImage: NetworkImage((members[0]['profilePicture']
-                                as String)
-                            .isEmpty
-                        ? 'https://firebasestorage.googleapis.com/v0/b/lynx-f3169.appspot.com/o/placeholder_pfp.png?alt=media&token=5b8f7fb2-df2f-4b60-b88c-ca537c22d179&_gl=1*1ag2n86*_ga*MjE3OTQxMzMyLjE2ODgzMzA4ODY.*_ga_CW55HF8NVT*MTY5NzkzNDE2Mi4xMTIuMS4xNjk3OTM0MjI2LjYwLjAuMA..'
-                        : members[0]['profilePicture']),
-                  ),
-                ),
-                Positioned(
-                  bottom: 10,
-                  child: CircleAvatar(
-                    radius: 25,
-                    backgroundColor: const Color(0xFFA89686),
-                    backgroundImage: NetworkImage((members[0]['profilePicture']
-                                as String)
-                            .isEmpty
-                        ? 'https://firebasestorage.googleapis.com/v0/b/lynx-f3169.appspot.com/o/placeholder_pfp.png?alt=media&token=5b8f7fb2-df2f-4b60-b88c-ca537c22d179&_gl=1*1ag2n86*_ga*MjE3OTQxMzMyLjE2ODgzMzA4ODY.*_ga_CW55HF8NVT*MTY5NzkzNDE2Mi4xMTIuMS4xNjk3OTM0MjI2LjYwLjAuMA..'
-                        : members[0]['profilePicture']),
-                  ),
-                )
-              ]);
-  }
-
   void _addNewLocation() {
+    if (group == null) {
+      return;
+    }
     if (group!.places!.isNotEmpty && group!.places!.length == maxTags) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -172,6 +143,9 @@ class _CreateGroupState extends State<CreateGroup> {
   }
 
   Widget _buildTonightsPlanChipWidget(BuildContext context) {
+    if (group == null) {
+      return Container();
+    }
     var chipsData = group!.places!;
     return Card(
       color: const Color(0XFFEEEEE),
@@ -206,6 +180,9 @@ class _CreateGroupState extends State<CreateGroup> {
   }
 
   void _editCity() {
+    if (group == null) {
+      return;
+    }
     final TextEditingController tagController = TextEditingController();
     showDialog(
       context: context,
@@ -228,8 +205,9 @@ class _CreateGroupState extends State<CreateGroup> {
             TextButton(
               child: const Text('Edit'),
               onPressed: () {
-                BlocProvider.of<GroupBloc>(context).add(UpdateGroup(
-                    group: group!.copyWith(location: tagController.text)));
+                BlocProvider.of<RegisterGroupBloc>(context).add(
+                    ContinueGroupRegistration(
+                        group: group!.copyWith(location: tagController.text)));
                 setState(() {
                   group = group!.copyWith(location: tagController.text);
                 });
@@ -244,6 +222,9 @@ class _CreateGroupState extends State<CreateGroup> {
   }
 
   Widget _buildCityChipWidget() {
+    if (group == null) {
+      return Container();
+    }
     return Card(
       color: const Color(0XFFEEEEE),
       elevation: 0,
@@ -271,6 +252,9 @@ class _CreateGroupState extends State<CreateGroup> {
   }
 
   void _addNewMember() {
+    if (group == null) {
+      return;
+    }
     final TextEditingController tagController = TextEditingController();
     showDialog(
       context: context,
@@ -293,11 +277,11 @@ class _CreateGroupState extends State<CreateGroup> {
             TextButton(
               child: const Text('Add'),
               onPressed: () {
-                BlocProvider.of<GroupBloc>(context).add(AddUserByPhone(
-                    inviter: BlocProvider.of<AuthBloc>(context).state.user!,
-                    group: groupLoadedState!.group,
-                    phoneNumber: tagController.text,
-                    scaffoldMessenger: ScaffoldMessenger.of(context)));
+                BlocProvider.of<RegisterGroupBloc>(context).add(
+                    AddToNewGroupByPhone(
+                        group: groupLoadedState!.group,
+                        phoneNumber: tagController.text,
+                        scaffoldMessenger: ScaffoldMessenger.of(context)));
                 tagController.clear();
                 Navigator.of(context).pop();
               },
@@ -309,6 +293,9 @@ class _CreateGroupState extends State<CreateGroup> {
   }
 
   Widget _buildMembersChipWidget() {
+    if (group == null) {
+      return Container();
+    }
     return Card(
       color: const Color(0XFFEEEEE),
       elevation: 0,
@@ -345,18 +332,21 @@ class _CreateGroupState extends State<CreateGroup> {
 
   @override
   Widget build(BuildContext context) {
+    print(BlocProvider.of<RegisterGroupBloc>(context).state);
     if (BlocProvider.of<RegisterGroupBloc>(context).state
-            is RegisterGroupLoading ||
-        group == null) {
+        is RegisterGroupLoading) {
       final user = BlocProvider.of<AuthBloc>(context).state.user;
       if (user != null) {
-        context.read<RegisterGroupBloc>().add(StartGroupRegistration(
-            group: models.Group.empty.copyWith(members: [user.userCard()])));
+        setState(() {
+          group = models.Group.empty.copyWith(members: [user.userCard()]);
+        });
+        context
+            .read<RegisterGroupBloc>()
+            .add(StartGroupRegistration(group: group!));
       }
     } else {
       return const Center(child: CircularProgressIndicator());
     }
-
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -396,59 +386,6 @@ class _CreateGroupState extends State<CreateGroup> {
                 labelText: 'Group Name',
               ),
             ),
-            // Card(
-            //   color: const Color(0XFFEEEEE),
-            //   elevation: 0,
-            //   margin: const EdgeInsets.symmetric(
-            //     vertical: 8.0,
-            //     horizontal: 0,
-            //   ),
-            //   child: ListTile(
-            //     trailing: const Icon(Icons.arrow_forward_ios_rounded),
-            //     title: const Text("Tonight's Plan"),
-            //     onTap: () {
-            //       Navigator.of(context).pushNamed(
-            //         PlanTonight.routeName,
-            //       );
-            //     },
-            //   ),
-            // ),
-            // _buildDivider(),
-            // Card(
-            //   color: const Color(0XFFEEEEE),
-            //   elevation: 0,
-            //   margin: const EdgeInsets.symmetric(
-            //     vertical: 8.0,
-            //     horizontal: 0,
-            //   ),
-            //   child: ListTile(
-            //     trailing: const Icon(Icons.arrow_forward_ios_rounded),
-            //     title: const Text("City"),
-            //     onTap: () {
-            //       Navigator.of(context).pushNamed(
-            //         City.routeName,
-            //       );
-            //     },
-            //   ),
-            // ),
-            // _buildDivider(),
-            // Card(
-            //   color: const Color(0XFFEEEEE),
-            //   elevation: 0,
-            //   margin: const EdgeInsets.symmetric(
-            //     vertical: 8.0,
-            //     horizontal: 0,
-            //   ),
-            //   child: ListTile(
-            //     trailing: const Icon(Icons.arrow_forward_ios_rounded),
-            //     title: const Text("Group Members"),
-            //     onTap: () {
-            //       Navigator.of(context).pushNamed(
-            //         GroupMembers.routeName,
-            //       );
-            //     },
-            //   ),
-            // ),
             _buildDivider(),
             _buildCityChipWidget(),
             _buildDivider(),
@@ -470,6 +407,9 @@ class _CreateGroupState extends State<CreateGroup> {
   }
 
   Container _buildDivider() {
+    if (group == null) {
+      return Container();
+    }
     return Container(
       margin: const EdgeInsets.symmetric(
         horizontal: 8.0,
