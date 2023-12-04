@@ -81,7 +81,7 @@ dev_dependencies:
 flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
-  image_path: "assets/images/logo_and_name_white.png"
+  image_path: "assets/images/lynx_app_icon.png"
 
 # The following section is specific to Flutter packages.
 flutter:
