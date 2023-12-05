@@ -5,8 +5,7 @@ import 'package:lynx/blocs/blocs.dart';
 
 class OptionsWidgetList extends StatefulWidget {
   final Function changeOption;
-  const OptionsWidgetList({Key? key, required this.changeOption})
-      : super(key: key);
+  const OptionsWidgetList({super.key, required this.changeOption});
 
   @override
   State<OptionsWidgetList> createState() => _OptionsWidgetListState();

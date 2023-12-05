@@ -5,9 +5,9 @@ import 'package:lynx/screens/home/widgets/group_squares.dart';
 class SwipeLoadedHomeScreen extends StatelessWidget {
   final SwipeLoaded state;
   const SwipeLoadedHomeScreen({
-    Key? key,
+    super.key,
     required this.state,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

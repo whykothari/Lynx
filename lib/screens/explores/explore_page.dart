@@ -9,9 +9,9 @@ import 'package:lynx/models/models.dart';
 class ExplorePage extends StatefulWidget {
   final Explore explore;
   const ExplorePage({
-    Key? key,
+    super.key,
     required this.explore,
-  }) : super(key: key);
+  });
 
   @override
   State<ExplorePage> createState() => _ExplorePageState();

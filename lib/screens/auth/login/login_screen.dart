@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
@@ -16,10 +18,11 @@ class LoginScreen extends StatefulWidget {
       settings: const RouteSettings(name: routeName),
       builder: (context) {
         print(BlocProvider.of<AuthBloc>(context).state.status);
-        return BlocProvider.of<AuthBloc>(context).state.status ==
-                AuthStatus.unauthenticated
-            ? const LoginScreen()
-            : const BottomNav();
+        // return BlocProvider.of<AuthBloc>(context).state.status ==
+        //         AuthStatus.unauthenticated
+        //     ? const LoginScreen()
+        //     : const BottomNav();
+        return const LoginScreen();
       },
     );
   }
@@ -68,33 +71,37 @@ class _LoginScreenState extends State<LoginScreen> {
         },
         builder: (context, state) {
           print(state);
-          if (state is AuthLoadingState) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+          if (state is AuthInitialState) {
+            return PhoneNumberScreen();
           } else if (state is AuthCodeSentState) {
-            return CodeScreen();
+            return const CodeScreen();
           } else if (BlocProvider.of<AuthBloc>(context).state.status ==
               AuthStatus.authenticated) {
             if (state is AuthNewUserRegistrationState) {
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                Navigator.of(context).pushReplacementNamed(Register.routeName);
-              });
-              // Navigator.of(context).pushNamed(RegisterName.routeName);
+              Timer(
+                  const Duration(seconds: 1),
+                  () => Future.delayed(
+                      Duration.zero,
+                      () => Navigator.of(context)
+                          .pushReplacementNamed(Register.routeName)));
             } else if (state is AuthLoggedInState) {
-              context.read<ProfileBloc>().add(LoadProfile(
+              BlocProvider.of<ProfileBloc>(context).add(LoadProfile(
                   userId: context.read<AuthBloc>().state.authUser!.uid));
-              context.read<GroupBloc>().add(LoadGroup(
-                  groupId: context.read<AuthBloc>().state.user != null
-                      ? context.read<AuthBloc>().state.user!.groupId
-                      : null));
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                Navigator.of(context).pushReplacementNamed(BottomNav.routeName);
-              });
-              // Navigator.of(context).pushReplacementNamed(BottomNav.routeName);
+              BlocProvider.of<GroupBloc>(context).add(LoadGroup(
+                  groupId: context.read<AuthBloc>().state.user?.groupId));
+              Timer(
+                  const Duration(seconds: 1),
+                  () => Future.delayed(
+                      Duration.zero,
+                      () => Navigator.of(context)
+                          .pushReplacementNamed(BottomNav.routeName)));
             }
           }
-          return PhoneNumberScreen();
+          // else if (state is AuthLoadingState) {
+          return const Center(
+            child: CircularProgressIndicator(),
+          );
+          // }
         },
       ),
     );

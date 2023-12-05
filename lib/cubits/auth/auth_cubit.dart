@@ -61,6 +61,7 @@ class AuthCubit extends Cubit<AuthState> {
         throw FirebaseAuthException(code: "ERROR", message: "ERROR");
       }
     } on FirebaseAuthException catch (ex) {
+      print(ex.message.toString());
       emit(AuthErrorState(ex.message.toString()));
     }
   }

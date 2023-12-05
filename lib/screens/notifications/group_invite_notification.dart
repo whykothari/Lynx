@@ -6,8 +6,7 @@ import 'package:lynx/repositories/repositories.dart';
 
 class GroupInviteNotification extends StatefulWidget {
   final models.Notification notification;
-  const GroupInviteNotification({Key? key, required this.notification})
-      : super(key: key);
+  const GroupInviteNotification({super.key, required this.notification});
 
   @override
   State<GroupInviteNotification> createState() =>

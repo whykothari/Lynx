@@ -35,7 +35,7 @@ class FirebaseNotificationRepo implements NotificationRepository {
 
   @override
   Future<void> deleteNotifications(models.Notification notification) async {
-    notification.isSeen = true;
+    notification = notification.copyWith(isSeen: true);
     return _firebaseFirestore
         .collection('notifications')
         .doc(notification.id)
@@ -83,7 +83,7 @@ class FirebaseNotificationRepo implements NotificationRepository {
 
   @override
   Future<void> rejectGroupInvite(models.Notification notification) async {
-    notification.isSeen = true;
+    notification = notification.copyWith(isSeen: true);
     return _firebaseFirestore
         .collection('notifications')
         .doc(notification.id)

@@ -7,7 +7,7 @@ class ExploresPlayer extends StatefulWidget {
   // final List<Location> explores;
   final List<Explore> explores;
 
-  const ExploresPlayer({Key? key, required this.explores}) : super(key: key);
+  const ExploresPlayer({super.key, required this.explores});
 
   @override
   State<ExploresPlayer> createState() => _ExploresPlayerState();
