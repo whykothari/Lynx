@@ -5,10 +5,10 @@ class FlippableSquare extends StatefulWidget {
   final Color backColor;
 
   const FlippableSquare({
-    Key? key,
+    super.key,
     required this.frontColor,
     required this.backColor,
-  }) : super(key: key);
+  });
 
   @override
   State<FlippableSquare> createState() => _FlippableSquareState();

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class CustomPingNotifcation extends StatefulWidget {
-  const CustomPingNotifcation({Key? key}) : super(key: key);
+  const CustomPingNotifcation({super.key});
 
   @override
   State<CustomPingNotifcation> createState() => _CustomPingNotifcationState();

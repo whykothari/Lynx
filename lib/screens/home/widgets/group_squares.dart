@@ -12,9 +12,9 @@ class GroupSquares extends StatelessWidget {
   final Group group;
 
   const GroupSquares({
-    Key? key,
+    super.key,
     required this.group,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

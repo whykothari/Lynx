@@ -18,7 +18,7 @@ class RegistrationStep {
 }
 
 class Register extends StatefulWidget {
-  const Register({Key? key}) : super(key: key);
+  const Register({super.key});
   static const String routeName = '/register';
 
   static Route route() {
@@ -61,10 +61,8 @@ class _RegisterState extends State<Register> {
       if (BlocProvider.of<AuthCubit>(context).state is AuthLoggedInState) {
         context.read<ProfileBloc>().add(
             LoadProfile(userId: context.read<AuthBloc>().state.authUser!.uid));
-        context.read<GroupBloc>().add(LoadGroup(
-            groupId: context.read<AuthBloc>().state.user != null
-                ? context.read<AuthBloc>().state.user!.groupId
-                : null));
+        context.read<GroupBloc>().add(
+            LoadGroup(groupId: context.read<AuthBloc>().state.user?.groupId));
         Navigator.of(context).pushNamedAndRemoveUntil(
             BottomNav.routeName, (Route<dynamic> route) => false);
       }

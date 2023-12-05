@@ -10,7 +10,7 @@ class Notification extends Equatable {
   final String userId;
   final NotificationType type;
   final NotificationPayload payload;
-  bool isSeen;
+  final bool isSeen;
   final DateTime createdAt;
 
   Notification({
@@ -81,6 +81,23 @@ class Notification extends Equatable {
       createdAt: DateTime.parse(snap['createdAt']),
     );
     return notification;
+  }
+
+  Notification copyWith({
+    String? id,
+    String? userId,
+    NotificationType? type,
+    NotificationPayload? payload,
+    bool? isSeen,
+    DateTime? createdAt,
+  }) {
+    return Notification(
+        id: id ?? this.id,
+        userId: userId ?? this.userId,
+        type: type ?? this.type,
+        payload: payload ?? this.payload,
+        isSeen: isSeen ?? this.isSeen,
+        createdAt: createdAt ?? this.createdAt);
   }
 
   Map<String, dynamic> toMap() {

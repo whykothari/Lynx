@@ -21,21 +21,6 @@ class FirebaseAuthRepo implements AuthRepository {
   }
 
   @override
-  Future<User?> verifyCode({required String verificationCode}) async {
-    try {
-      final userCredential =
-          await _firebaseAuth.signInWithCredential(PhoneAuthProvider.credential(
-        verificationId: _verificationId!,
-        smsCode: verificationCode,
-      ));
-      final user = userCredential.user;
-      return user;
-    } on FirebaseAuthException {
-      rethrow;
-    }
-  }
-
-  @override
   Future<void> sendCode({required String phoneNumber}) async {
     try {
       await _firebaseAuth.verifyPhoneNumber(
@@ -60,6 +45,21 @@ class FirebaseAuthRepo implements AuthRepository {
           },
           timeout: const Duration(seconds: 120));
     } catch (_) {}
+  }
+
+  @override
+  Future<User?> verifyCode({required String verificationCode}) async {
+    try {
+      final userCredential =
+          await _firebaseAuth.signInWithCredential(PhoneAuthProvider.credential(
+        verificationId: _verificationId!,
+        smsCode: verificationCode,
+      ));
+      final user = userCredential.user;
+      return user;
+    } on FirebaseAuthException {
+      rethrow;
+    }
   }
 
   @override
