@@ -169,6 +169,8 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
         vertical: 6.0,
         horizontal: 0,
       ),
+      child: Container(
+        padding: const EdgeInsetsDirectional.all(10),
       child: Row(
         children: [
           const Text('Tonights Plan: ', style: TextStyle(fontSize: 18)),
@@ -191,7 +193,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
           ),
         ],
       ),
-    );
+   ));
   }
 
   void _editCity() {
@@ -231,6 +233,18 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
       },
     );
   }
+
+/* Widget _buildGroupNameWidget() {
+ return TextFormField(
+    style: TextStyle(fontSize: 24),
+    decoration: const InputDecoration(
+    contentPadding: EdgeInsets.fromLTRB(20, 0, 20, 0),
+    labelStyle: TextStyle(fontSize: 18),
+    border: UnderlineInputBorder(),
+    labelText: 'Group Name',
+  ),
+);
+} */
 
   Widget _buildCityChipWidget() {
     return Card(

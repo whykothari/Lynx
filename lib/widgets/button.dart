@@ -14,7 +14,7 @@ class _ButtonState extends State<Button> {
   @override
   Widget build(BuildContext context) {
     final buttonHeight = MediaQuery.of(context).size.height;
-    final buttonWidth = MediaQuery.of(context).size.width / 1.3;
+    final buttonWidth = MediaQuery.of(context).size.width / 1;
     final textSize = MediaQuery.of(context).size.height / 50;
 
     return SizedBox(
@@ -23,16 +23,16 @@ class _ButtonState extends State<Button> {
       child: ElevatedButton(
         onPressed: widget.selectHandler,
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFFA89686),
+          backgroundColor: Colors.grey[300],
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(50),
+            borderRadius: BorderRadius.circular(15),
           ),
         ),
         child: Align(
           alignment: Alignment.center,
           child: Text(
             widget.buttonLabel,
-            style: TextStyle(color: Colors.white, fontSize: textSize),
+            style: TextStyle(color: Colors.black, fontSize: textSize),
             textAlign: TextAlign.center,
           ),
         ),

@@ -5,12 +5,24 @@ class MatchUnavailableScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
+      appBar: AppBar(
+        centerTitle: true,
+        automaticallyImplyLeading: false,
+              backgroundColor: const Color(0xFFA89686),
+              title: Text(
+                'Matches',
+              ),
+            ),
       body: SingleChildScrollView(
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text('No matches to show'),
-            Text('Keep swiping to match with other groups'),
+            Text('No matches to show',
+            textAlign: TextAlign.center),
+            Text('Keep swiping to match with other groups',
+            textAlign: TextAlign.center),
           ],
         ),
         //     Blurry.info(
