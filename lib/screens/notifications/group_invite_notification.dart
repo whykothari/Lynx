@@ -52,9 +52,8 @@ class _GroupInviteNotificationState extends State<GroupInviteNotification> {
         children: [
           IconButton(
               onPressed: () {
-                RepositoryProvider.of<NotificationRepository>(context)
-                    .acceptGroupInvite(payload.groupId,
-                        (BlocProvider.of<AuthBloc>(context).state).user!);
+                context.read<NotificationRepository>().acceptGroupInvite(
+                    payload.groupId, (context.read<AuthBloc>().state).user!);
               },
               icon: const Icon(
                 Icons.check,
@@ -62,10 +61,9 @@ class _GroupInviteNotificationState extends State<GroupInviteNotification> {
               )),
           IconButton(
               onPressed: () =>
-                  RepositoryProvider.of<NotificationRepository>(context)
-                      .rejectGroupInvite(
-                    notification,
-                  ),
+                  context.read<NotificationRepository>().rejectGroupInvite(
+                        notification,
+                      ),
               icon: const Icon(
                 Icons.close,
                 color: Colors.red,

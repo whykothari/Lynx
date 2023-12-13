@@ -38,10 +38,10 @@ class MockGroupRepo implements GroupRepository {
       'messages': [],
     }).then((value) => value.id);
     group = group.copyWith(chatId: chatId);
-    print(group);
+    // print(group);
     var addedGroup =
         await _firebaseFirestore.collection('groups').add(group.toMap());
-    print(addedGroup);
+    // print(addedGroup);
     for (Map<String, dynamic> user in group.members!) {
       await _firebaseFirestore.collection('users').doc(user["id"]).update({
         'groupId': addedGroup.id

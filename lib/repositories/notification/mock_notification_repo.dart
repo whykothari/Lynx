@@ -204,9 +204,9 @@ class MockNotificationRepo implements NotificationRepository {
       'isSeen': false,
       'createdAt': "2023-10-03T02:07:57.736587",
     });
-    _firebaseFirestore.doc("notifications/").get().then((value) {
-      print(value.data());
-    });
+    // _firebaseFirestore.doc("notifications/").get().then((value) {
+    //   print(value.data());
+    // });
     return;
   }
 }

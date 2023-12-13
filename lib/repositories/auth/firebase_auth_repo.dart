@@ -21,12 +21,14 @@ class FirebaseAuthRepo implements AuthRepository {
   }
 
   @override
-  Future<void> sendCode({required String phoneNumber}) async {
+  Future<void> sendCode(
+      {required String phoneNumber, required Function codeSentCallback}) async {
     try {
       await _firebaseAuth.verifyPhoneNumber(
           phoneNumber: '+1$phoneNumber',
           codeSent: (verificationId, forceResendingToken) {
             _verificationId = verificationId;
+            codeSentCallback('Success');
           },
           verificationCompleted:
               (PhoneAuthCredential phoneAuthCredential) async {
@@ -44,7 +46,9 @@ class FirebaseAuthRepo implements AuthRepository {
             _verificationId = verificationId;
           },
           timeout: const Duration(seconds: 120));
-    } catch (_) {}
+    } catch (_) {
+      codeSentCallback('Failure');
+    }
   }
 
   @override

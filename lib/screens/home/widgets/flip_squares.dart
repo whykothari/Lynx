@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 class FlippableSquare extends StatefulWidget {
   final Color frontColor;
@@ -43,7 +44,7 @@ class _FlippableSquareState extends State<FlippableSquare>
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
+    final screenWidth = 100.w;
     return GestureDetector(
       onTap: () {
         _controller.reset();

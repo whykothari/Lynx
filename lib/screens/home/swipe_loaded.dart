@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/screens/home/widgets/group_squares.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 class SwipeLoadedHomeScreen extends StatelessWidget {
   final SwipeLoaded state;
@@ -11,7 +12,7 @@ class SwipeLoadedHomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
+    final screenHeight = 100.h;
     final groups = state.groups;
 
     return Scaffold(
@@ -20,7 +21,7 @@ class SwipeLoadedHomeScreen extends StatelessWidget {
           centerTitle: true,
           automaticallyImplyLeading: false,
           title: SizedBox(
-            height: screenHeight / 15,
+            height: 7.h,
             child: Image.asset(
               'assets/images/logo_black.png',
               fit: BoxFit.fitHeight,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lynx/widgets/widgets.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 class PlanTonight extends StatefulWidget {
   const PlanTonight({super.key});
@@ -76,7 +77,7 @@ class _PlanTonightState extends State<PlanTonight> {
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
+    final screenHeight = 100.h;
     return Scaffold(
       appBar: AppBar(
         title: const Text(

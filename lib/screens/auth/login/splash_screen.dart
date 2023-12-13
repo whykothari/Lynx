@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart' as blocs;
@@ -7,6 +5,7 @@ import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 class SplashScreen extends StatelessWidget {
   static const String routeName = '/splash';
@@ -20,7 +19,7 @@ class SplashScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
+    late String nextScreenRouteName = LoginScreen.routeName;
     return PopScope(
       canPop: false,
       child: BlocListener<blocs.AuthBloc, blocs.AuthState>(
@@ -30,36 +29,33 @@ class SplashScreen extends StatelessWidget {
         },
         listener: (context, state) {
           if (state.status == blocs.AuthStatus.unauthenticated) {
-            Timer(
-              const Duration(seconds: 1),
-              () => Future.delayed(Duration.zero,
-                  () => Navigator.of(context).pushNamed(LoginScreen.routeName)),
-            );
+            nextScreenRouteName = LoginScreen.routeName;
+            // Timer(
+            //   const Duration(seconds: 1),
+            //   () => Future.delayed(Duration.zero,
+            //       () => Navigator.of(context).pushNamed(LoginScreen.routeName)),
+            // );
           } else if (state.status == blocs.AuthStatus.authenticated) {
-            if (BlocProvider.of<AuthCubit>(context).state
+            if (context.read<AuthCubit>().state
                 is AuthNewUserRegistrationState) {
-              Timer(
-                const Duration(seconds: 1),
-                () => Future.delayed(Duration.zero,
-                    () => Navigator.of(context).pushNamed(Register.routeName)),
-              );
-            } else if (BlocProvider.of<AuthCubit>(context).state
-                is AuthLoggedInState) {
-              Timer(const Duration(seconds: 1), () {
-                BlocProvider.of<blocs.ProfileBloc>(context).add(
-                    blocs.LoadProfile(
-                        userId: BlocProvider.of<blocs.AuthBloc>(context)
-                            .state
-                            .authUser!
-                            .uid));
-                BlocProvider.of<blocs.GroupBloc>(context).add(blocs.LoadGroup(
-                    groupId: BlocProvider.of<blocs.AuthBloc>(context)
-                        .state
-                        .user
-                        ?.groupId));
-                Future.delayed(Duration.zero,
-                    () => Navigator.of(context).pushNamed(BottomNav.routeName));
-              });
+              nextScreenRouteName = Register.routeName;
+              // Timer(
+              //   const Duration(seconds: 1),
+              //   () => Future.delayed(Duration.zero,
+              //       () => Navigator.of(context).pushNamed(Register.routeName)),
+              // );
+            } else if (context.read<AuthCubit>().state is AuthLoggedInState) {
+              nextScreenRouteName = BottomNav.routeName;
+              // Timer(const Duration(seconds: 1), () {
+              //   context.read<blocs.ProfileBloc>().add(blocs.LoadProfile(
+              //       userId:
+              //           context.read<blocs.AuthBloc>().state.authUser!.uid));
+              //   context.read<blocs.GroupBloc>().add(blocs.LoadGroup(
+              //       groupId:
+              //           context.read<blocs.AuthBloc>().state.user?.groupId));
+              //   Future.delayed(Duration.zero,
+              //       () => Navigator.of(context).pushNamed(BottomNav.routeName));
+              // });
             }
           }
         },
@@ -69,21 +65,27 @@ class SplashScreen extends StatelessWidget {
             child: Column(
               children: [
                 Padding(
-                  padding: EdgeInsets.only(
-                      top: MediaQuery.of(context).size.height / 8),
+                  padding: EdgeInsets.only(top: 10.h),
                   child: Image.asset('assets/images/logo_and_name_white.png'),
                 ),
-                SizedBox(height: screenHeight / 10),
-                Button(
-                    () => Timer(
-                          const Duration(seconds: 1),
-                          () => Future.delayed(
-                              Duration.zero,
-                              () => Navigator.of(context)
-                                  .pushNamed(LoginScreen.routeName)),
-                        ),
-                    "Sign In"),
-                const SizedBox(height: 50),
+                SizedBox(height: 10.h),
+                Button(() {
+                  if (nextScreenRouteName == BottomNav.routeName) {
+                    context.read<blocs.ProfileBloc>().add(blocs.LoadProfile(
+                        userId: context
+                            .read<blocs.AuthBloc>()
+                            .state
+                            .authUser!
+                            .uid));
+                    context.read<blocs.GroupBloc>().add(blocs.LoadGroup(
+                        groupId: context
+                            .read<blocs.AuthBloc>()
+                            .state
+                            .user
+                            ?.groupId));
+                  }
+                  Navigator.of(context).pushNamed(nextScreenRouteName);
+                }, "Continue"),
               ],
             ),
           ),

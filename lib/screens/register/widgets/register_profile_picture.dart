@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
 import 'package:lynx/widgets/widgets.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 class RegisterProfilePicture extends StatefulWidget {
   const RegisterProfilePicture({super.key});
@@ -13,7 +14,6 @@ class RegisterProfilePicture extends StatefulWidget {
 
 class _RegisterProfilePictureState extends State<RegisterProfilePicture> {
   XFile? image;
-  List<XFile?> additionalImages = [];
   final ImagePicker picker = ImagePicker();
 
   Future getImage(ImageSource media) async {
@@ -59,28 +59,21 @@ class _RegisterProfilePictureState extends State<RegisterProfilePicture> {
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
-    final screenWidth = MediaQuery.of(context).size.width;
-    final textSize = MediaQuery.of(context).size.height;
-    final margin = MediaQuery.of(context).size.height / 50;
+    final screenHeight = 100.h;
+    final screenWidth = 100.w;
     return SafeArea(
       child: Center(
         child: Column(
           children: [
-            SizedBox(height: margin),
-            SizedBox(height: margin),
-            SizedBox(height: margin),
-            SizedBox(height: margin),
-            SizedBox(height: margin),
+            SizedBox(height: 1.5.h),
             Text(
               "Profile Picture",
               style: TextStyle(
-                fontSize: textSize / 30,
+                fontSize: 4.h,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(height: margin),
-            SizedBox(height: margin),
+            // SizedBox(height: 3.h),
             // TODO: Make scroll_input.dart widget
             IconButton(
               icon: Image.asset('assets/images/placeholder.png'),
@@ -89,12 +82,12 @@ class _RegisterProfilePictureState extends State<RegisterProfilePicture> {
             ),
             // RestrictedInput(length: 8, textEditController: genderController,),
             SizedBox(
-              height: screenHeight / 10,
-              width: screenWidth / 1.2,
+              height: 4.h,
+              width: 80.w,
               child: Text(
                 "Your picture will be public.",
                 style: TextStyle(
-                  fontSize: textSize / 60,
+                  fontSize: 2.3.h,
                   color: Colors.grey,
                 ),
                 textAlign: TextAlign.center,

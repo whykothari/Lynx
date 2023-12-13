@@ -43,7 +43,7 @@ class SwipeBloc extends Bloc<SwipeEvent, SwipeState> {
     if (_groupBloc.state is GroupLoaded) {
       Group currentGroup = (_groupBloc.state as GroupLoaded).group;
       _swipeRepository.getGroupsToSwipe(currentGroup).listen((groups) {
-        print('Loading groups: $groups');
+        print('Loading groups in Swipe bloc');
         add(UpdateHome(groups: groups));
       });
     }

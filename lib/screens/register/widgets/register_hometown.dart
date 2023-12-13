@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
 
 import 'package:lynx/widgets/widgets.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 class RegisterHometown extends StatefulWidget {
   const RegisterHometown({super.key});
@@ -15,30 +16,30 @@ class RegisterHometown extends StatefulWidget {
 class _RegisterHometownState extends State<RegisterHometown> {
   void updateHometown(BuildContext context, String value) {
     context.read<RegisterBloc>().add(ContinueRegistration(
-        user: (BlocProvider.of<RegisterBloc>(context).state as RegisterLoaded)
+        user: (context.read<RegisterBloc>().state as RegisterLoaded)
             .user
             .copyWith(hometown: value)));
+    print((context.read<RegisterBloc>().state as RegisterLoaded).user);
   }
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
-    final screenWidth = MediaQuery.of(context).size.width;
-    final textSize = MediaQuery.of(context).size.height;
-    final margin = MediaQuery.of(context).size.height / 50;
+    final screenHeight = 100.h;
+    final screenWidth = 100.w;
+    final margin = 2.h;
     return SafeArea(
       child: Center(
         child: Column(
           children: [
-            SizedBox(height: 5 * margin),
+            SizedBox(height: 8.h),
             Text(
               "Hometown",
               style: TextStyle(
-                fontSize: textSize / 30,
+                fontSize: 5.h,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(height: 2 * margin),
+            SizedBox(height: 3.h),
             TextInput(
               inputLabel: "Enter your Hometown",
               onChanged: (value) => updateHometown(context, value),
@@ -49,7 +50,7 @@ class _RegisterHometownState extends State<RegisterHometown> {
               child: Text(
                 "Your age will be public.",
                 style: TextStyle(
-                  fontSize: textSize / 60,
+                  fontSize: 2.h,
                   color: Colors.grey,
                 ),
                 textAlign: TextAlign.center,

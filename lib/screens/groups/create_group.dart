@@ -28,8 +28,8 @@ class _CreateGroupState extends State<CreateGroup> {
     super.initState();
     if (BlocProvider.of<RegisterGroupBloc>(context).state
         is RegisterGroupLoaded) {
-      groupLoadedState = BlocProvider.of<RegisterGroupBloc>(context).state
-          as RegisterGroupLoaded;
+      groupLoadedState =
+          context.read<RegisterGroupBloc>().state as RegisterGroupLoaded;
       group = groupLoadedState!.group;
     } else {
       group = null;
@@ -57,7 +57,8 @@ class _CreateGroupState extends State<CreateGroup> {
               child: const Text('Delete'),
               onPressed: () {
                 group!.places!.remove(tag);
-                RepositoryProvider.of<GroupRepository>(context)
+                context
+                    .read<GroupRepository>()
                     .removePlaceFromGroup(groupLoadedState!.group, tag);
                 Navigator.of(context).pop();
               },
@@ -130,7 +131,7 @@ class _CreateGroupState extends State<CreateGroup> {
               child: const Text('Add'),
               onPressed: () {
                 group!.places!.add(tagController.text);
-                RepositoryProvider.of<GroupRepository>(context).addPlaceToGroup(
+                context.read<GroupRepository>().addPlaceToGroup(
                     groupLoadedState!.group, tagController.text);
                 tagController.clear();
                 Navigator.of(context).pop();
@@ -205,9 +206,8 @@ class _CreateGroupState extends State<CreateGroup> {
             TextButton(
               child: const Text('Edit'),
               onPressed: () {
-                BlocProvider.of<RegisterGroupBloc>(context).add(
-                    ContinueGroupRegistration(
-                        group: group!.copyWith(location: tagController.text)));
+                context.read<RegisterGroupBloc>().add(ContinueGroupRegistration(
+                    group: group!.copyWith(location: tagController.text)));
                 setState(() {
                   group = group!.copyWith(location: tagController.text);
                 });
@@ -277,11 +277,10 @@ class _CreateGroupState extends State<CreateGroup> {
             TextButton(
               child: const Text('Add'),
               onPressed: () {
-                BlocProvider.of<RegisterGroupBloc>(context).add(
-                    AddToNewGroupByPhone(
-                        group: groupLoadedState!.group,
-                        phoneNumber: tagController.text,
-                        scaffoldMessenger: ScaffoldMessenger.of(context)));
+                context.read<RegisterGroupBloc>().add(AddToNewGroupByPhone(
+                    group: groupLoadedState!.group,
+                    phoneNumber: tagController.text,
+                    scaffoldMessenger: ScaffoldMessenger.of(context)));
                 tagController.clear();
                 Navigator.of(context).pop();
               },
@@ -332,6 +331,7 @@ class _CreateGroupState extends State<CreateGroup> {
 
   @override
   Widget build(BuildContext context) {
+    print("Create Group Screen");
     print(BlocProvider.of<RegisterGroupBloc>(context).state);
     if (BlocProvider.of<RegisterGroupBloc>(context).state
         is RegisterGroupLoading) {
@@ -396,7 +396,7 @@ class _CreateGroupState extends State<CreateGroup> {
             Button(() {
               print("CREATING GROUP!");
               context.read<RegisterGroupBloc>().add(CreateNewGroup(
-                  group: (BlocProvider.of<RegisterGroupBloc>(context).state
+                  group: (context.read<RegisterGroupBloc>().state
                           as RegisterGroupLoaded)
                       .group));
             }, "Create"),
@@ -405,6 +405,76 @@ class _CreateGroupState extends State<CreateGroup> {
       ),
     );
   }
+  //   return Scaffold(
+  //     appBar: AppBar(
+  //       title: const Text('CREATE A GROUP'),
+  //       centerTitle: true,
+  //     ),
+  //     body: const SingleChildScrollView(
+  //       child: Column(
+  //         crossAxisAlignment: CrossAxisAlignment.start,
+  //         children: [
+  //           ListTile(
+  //             title: Text('What are you looking to do?'),
+  //             trailing: Icon(Icons.arrow_forward_ios),
+  //           ),
+  //           Divider(),
+  //           ListTile(
+  //             title: Text('Locations of Interest'),
+  //             subtitle: Text('Downtown Social, Little Sister'),
+  //             trailing: Icon(Icons.arrow_forward_ios),
+  //           ),
+  //           Divider(),
+  //           ListTile(
+  //             title: Text('Neighborhood'),
+  //             subtitle: Text('Lower East Side'),
+  //             trailing: Icon(Icons.arrow_forward_ios),
+  //           ),
+  //           Divider(),
+  //           ListTile(
+  //             title: Text('Group Name'),
+  //             subtitle: Text('Downtown Bar Hopping'),
+  //             trailing: Icon(Icons.arrow_forward_ios),
+  //           ),
+  //           Divider(),
+  //           ListTile(
+  //             title: Text('Gender Preferences'),
+  //             subtitle: Text('Everyone'),
+  //             trailing: Icon(Icons.arrow_forward_ios),
+  //           ),
+  //           Divider(),
+  //           Padding(
+  //             padding: EdgeInsets.all(16.0),
+  //             child: Text(
+  //               'Invite friends',
+  //               style: TextStyle(fontWeight: FontWeight.bold),
+  //             ),
+  //           ),
+  //           Padding(
+  //             padding: EdgeInsets.symmetric(horizontal: 16.0),
+  //             child: TextField(
+  //               decoration: InputDecoration(
+  //                 border: OutlineInputBorder(),
+  //                 labelText: 'Search for friends',
+  //                 suffixIcon: Icon(Icons.search),
+  //               ),
+  //             ),
+  //           ),
+  //           Padding(
+  //             padding: EdgeInsets.all(16.0),
+  //             child: Text(
+  //               'Invited Group Members',
+  //               style: TextStyle(fontWeight: FontWeight.bold),
+  //             ),
+  //           ),
+  //           InvitedMember(name: 'Adam'),
+  //           InvitedMember(name: 'Amy'),
+  //           InvitedMember(name: 'Christine'),
+  //         ],
+  //       ),
+  //     ),
+  //   );
+  // }
 
   Container _buildDivider() {
     if (group == null) {
@@ -420,3 +490,22 @@ class _CreateGroupState extends State<CreateGroup> {
     );
   }
 }
+
+// class InvitedMember extends StatelessWidget {
+//   final String name;
+
+//   const InvitedMember({super.key, required this.name});
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return ListTile(
+//       title: Text(name),
+//       trailing: IconButton(
+//         icon: const Icon(Icons.close),
+//         onPressed: () {
+//           // Handle member removal
+//         },
+//       ),
+//     );
+//   }
+// }

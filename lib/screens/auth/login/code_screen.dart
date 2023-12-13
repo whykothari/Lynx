@@ -5,6 +5,7 @@ import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 class CodeScreen extends StatefulWidget {
   const CodeScreen({super.key});
@@ -21,19 +22,19 @@ class _CodeScreenState extends State<CodeScreen> {
   @override
   void initState() {
     super.initState();
-    codeConfirmController = TextEditingController(text: '0');
+    codeConfirmController = TextEditingController();
   }
 
   @override
   void dispose() {
-    codeConfirmController.dispose();
+    // codeConfirmController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final textSize = MediaQuery.of(context).size.height;
-    final margin = MediaQuery.of(context).size.height / 50;
+    final textSize = 15.sp;
+    final margin = 2.h;
     return SafeArea(
       child: Center(
         child: Column(
@@ -54,13 +55,13 @@ class _CodeScreenState extends State<CodeScreen> {
             SizedBox(height: 5 * margin),
             Button(
               () async {
-                print('Code: ${codeConfirmController.text}');
-                await BlocProvider.of<AuthCubit>(context)
+                await context
+                    .read<AuthCubit>()
                     .verifyCode(codeConfirmController.text)
                     .then((value) {
-                  codeConfirmController.dispose();
-                  if (BlocProvider.of<AuthCubit>(context).state
-                      is AuthLoggedInState) {
+                  codeConfirmController.clear();
+                  if (context.read<AuthCubit>().state is AuthLoggedInState) {
+                    print("Code Confirm");
                     context.read<ProfileBloc>().add(LoadProfile(
                         userId: context.read<AuthBloc>().state.authUser!.uid));
                     context.read<GroupBloc>().add(LoadGroup(

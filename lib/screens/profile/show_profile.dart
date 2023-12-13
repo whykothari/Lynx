@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/screens/profile/edit_profile.dart';
 import 'package:lynx/screens/profile/view_profile.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 class ShowProfileWidget extends StatelessWidget {
   final Function changeOption;
@@ -12,7 +13,7 @@ class ShowProfileWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
+    final screenHeight = 100.h;
 
     // return Scaffold(
     return DefaultTabController(

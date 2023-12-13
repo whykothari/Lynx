@@ -17,7 +17,7 @@ class LoginScreen extends StatefulWidget {
     return MaterialPageRoute(
       settings: const RouteSettings(name: routeName),
       builder: (context) {
-        print(BlocProvider.of<AuthBloc>(context).state.status);
+        // print(context.read<AuthBloc>().state.status);
         // return BlocProvider.of<AuthBloc>(context).state.status ==
         //         AuthStatus.unauthenticated
         //     ? const LoginScreen()
@@ -44,7 +44,7 @@ class _LoginScreenState extends State<LoginScreen> {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () {
-            BlocProvider.of<AuthCubit>(context).initialState();
+            context.read<AuthCubit>().initialState();
             Navigator.of(context).pop();
           },
         ),
@@ -70,6 +70,7 @@ class _LoginScreenState extends State<LoginScreen> {
           }
         },
         builder: (context, state) {
+          print("Login Screen");
           print(state);
           if (state is AuthInitialState) {
             return PhoneNumberScreen();
@@ -85,9 +86,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       () => Navigator.of(context)
                           .pushReplacementNamed(Register.routeName)));
             } else if (state is AuthLoggedInState) {
-              BlocProvider.of<ProfileBloc>(context).add(LoadProfile(
+              // TODO: move to listener
+              context.read<ProfileBloc>().add(LoadProfile(
                   userId: context.read<AuthBloc>().state.authUser!.uid));
-              BlocProvider.of<GroupBloc>(context).add(LoadGroup(
+              context.read<GroupBloc>().add(LoadGroup(
                   groupId: context.read<AuthBloc>().state.user?.groupId));
               Timer(
                   const Duration(seconds: 1),

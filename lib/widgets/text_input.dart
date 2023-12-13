@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 class TextInput extends StatefulWidget {
   const TextInput(
@@ -8,6 +9,7 @@ class TextInput extends StatefulWidget {
       this.onSubmitted,
       this.prefixIcon,
       this.suffixIcon,
+      this.keyboardType,
       super.key});
 
   final String inputLabel;
@@ -16,6 +18,7 @@ class TextInput extends StatefulWidget {
   final Function(String)? onSubmitted;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
+  final TextInputType? keyboardType;
 
   @override
   State<TextInput> createState() => _TextInputState();
@@ -24,8 +27,8 @@ class TextInput extends StatefulWidget {
 class _TextInputState extends State<TextInput> {
   @override
   Widget build(BuildContext context) {
-    final boxHeight = MediaQuery.of(context).size.height;
-    final boxWidth = MediaQuery.of(context).size.width;
+    final boxHeight = 100.h;
+    final boxWidth = 100.w;
     return SizedBox(
       height: boxHeight / 15,
       width: boxWidth / 1.2,
@@ -55,6 +58,7 @@ class _TextInputState extends State<TextInput> {
         ),
         onChanged: widget.onChanged,
         onSubmitted: widget.onSubmitted,
+        keyboardType: widget.keyboardType,
       ),
     );
   }

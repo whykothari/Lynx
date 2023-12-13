@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:lynx/screens/auth/login/splash_screen.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 import 'blocs/blocs.dart';
 import 'config/app_router.dart';
@@ -84,14 +85,16 @@ class LynxApp extends StatelessWidget {
             ),
           ),
         ],
-        child: MaterialApp(
-          title: 'Lynx',
-          debugShowCheckedModeBanner: false,
-          theme: ThemeData(
-            primarySwatch: Colors.blue,
+        child: ResponsiveSizer(
+          builder: (context, orientation, screenType) => MaterialApp(
+            title: 'Lynx',
+            debugShowCheckedModeBanner: false,
+            theme: ThemeData(
+              primarySwatch: Colors.blue,
+            ),
+            onGenerateRoute: AppRouter.onGenerateRoute,
+            initialRoute: SplashScreen.routeName,
           ),
-          onGenerateRoute: AppRouter.onGenerateRoute,
-          initialRoute: SplashScreen.routeName,
         ),
       ),
     );

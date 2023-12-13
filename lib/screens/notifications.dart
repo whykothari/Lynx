@@ -28,11 +28,6 @@ class NotificationsScreen extends StatelessWidget {
     );
   }
 
-  // static Route route() => MaterialPageRoute(
-  //       settings: const RouteSettings(name: routeName),
-  //       builder: (context) => const NotificationsScreen(),
-  //     );
-
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<NotificationBloc, NotificationState>(

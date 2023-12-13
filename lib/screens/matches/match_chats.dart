@@ -4,6 +4,7 @@ import 'package:flutter_chat_ui/flutter_chat_ui.dart' as chat_ui;
 import 'package:flutter_chat_types/flutter_chat_types.dart' as chat_ui_types;
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/models/models.dart' as lynx_models;
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 class MatchesChatScreen extends StatelessWidget {
   final lynx_models.Match match;
@@ -31,7 +32,7 @@ class MatchesChatScreen extends StatelessWidget {
             body: Column(
               children: [
                 Container(
-                  height: MediaQuery.of(context).size.height * 0.13,
+                  height: 13.h,
                   color: headerColor,
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: Stack(
@@ -66,7 +67,7 @@ class MatchesChatScreen extends StatelessWidget {
                   ),
                 ),
                 SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.77,
+                  height: 77.h,
                   child: chat_ui.Chat(
                     theme: const chat_ui.DefaultChatTheme(
                         inputBackgroundColor: Color(0xFFA89686)),

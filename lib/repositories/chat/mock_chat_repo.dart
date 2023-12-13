@@ -21,7 +21,7 @@ class MockChatRepo implements ChatRepository {
         .doc(chatId)
         .snapshots()
         .map((doc) {
-      print(doc.data());
+      // print(doc.data());
       return Chat.fromJson(
         doc.data() as Map<String, dynamic>,
         id: doc.id,
@@ -31,7 +31,7 @@ class MockChatRepo implements ChatRepository {
 
   @override
   Stream<List<Chat>> getChats(String groupId) {
-    print(groupId);
+    // print(groupId);
     return _firebaseFirestore
         .collection('chats')
         .where('memberGroupIds', arrayContains: groupId)

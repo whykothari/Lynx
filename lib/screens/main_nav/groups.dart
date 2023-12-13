@@ -6,6 +6,7 @@ import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/screens/groups/create_group.dart' as create_group_screen;
 import 'package:lynx/screens/groups/group_loaded.dart';
 import 'package:lynx/screens/screens.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 class GroupsScreen extends StatefulWidget {
   const GroupsScreen({super.key});
@@ -24,7 +25,7 @@ class _GroupsScreenState extends State<GroupsScreen> {
   // static Route route() => MaterialPageRoute(
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
+    final screenHeight = 100.h;
 
     // TODO: Loading icon or smth to avoid abrupt animation of group loading in
     // (screen switches)
@@ -60,7 +61,7 @@ class _GroupsScreenState extends State<GroupsScreen> {
                     ? <Widget>[
                         IconButton(
                           icon: const Icon(Icons.notifications),
-                          // iconSize: screenHeight / 22,
+                          iconSize: screenHeight / 22,
                           onPressed: () => Navigator.of(context).pushNamed(
                             NotificationsScreen.routeName,
                           ),

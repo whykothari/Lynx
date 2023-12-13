@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
+import 'package:lynx/repositories/explore/explore_repo_factory.dart';
 import 'package:lynx/screens/explores/explores.dart';
 
 class ExploreScreen extends StatelessWidget {
@@ -14,7 +15,7 @@ class ExploreScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => ExploreBloc(
-        exploreRepository: RepositoryProvider.of(context),
+        exploreRepository: context.read<ExploreRepository>(),
         authBloc: context.read<AuthBloc>(),
       )..add(LoadExplores()),
       child: BlocConsumer<ExploreBloc, ExploreState>(

@@ -62,6 +62,8 @@ dependencies:
   video_player: ^2.7.2
   textfield_tags: ^2.0.2
   firebase_ui_auth: ^1.11.0
+  url_launcher: ^6.2.1
+  responsive_sizer: ^3.2.0
 
 dev_dependencies:
   flutter_launcher_icons: "^0.13.1"

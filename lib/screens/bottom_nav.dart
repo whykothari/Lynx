@@ -13,16 +13,18 @@ class BottomNav extends StatefulWidget {
   static const String routeName = '/bottom_nav';
 
   static Route route() {
+    print('BottomNav route');
     return MaterialPageRoute(
       settings: const RouteSettings(name: routeName),
       builder: (context) {
-        return BlocProvider.of<AuthBloc>(context).state.status ==
-                AuthStatus.unauthenticated
-            ? const SplashScreen()
-            : BlocProvider.of<AuthCubit>(context).state
-                    is AuthNewUserRegistrationState
-                ? const Register()
-                : const BottomNav();
+        // return BlocProvider.of<AuthBloc>(context).state.status ==
+        //         AuthStatus.unauthenticated
+        //     ? const SplashScreen()
+        //     : BlocProvider.of<AuthCubit>(context).state
+        //             is AuthNewUserRegistrationState
+        //         ? const Register()
+        //         : const BottomNav();
+        return const BottomNav();
       },
     );
   }
@@ -32,6 +34,7 @@ class BottomNav extends StatefulWidget {
 }
 
 class _BottomNavState extends State<BottomNav> {
+  late int _selectedIndex;
   static List<Widget> tabs = <Widget>[
     ExploreScreen.exploreScreen(),
     HomeScreen.homeScreen(),
@@ -39,7 +42,12 @@ class _BottomNavState extends State<BottomNav> {
     GroupsScreen.groupScreen(),
     ProfileScreen.profileScreen(),
   ];
-  int _selectedIndex = tabs.length - 1;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedIndex = tabs.length - 1;
+  }
 
   void _onItemTapped(int index) {
     setState(() {
@@ -59,7 +67,10 @@ class _BottomNavState extends State<BottomNav> {
         ),
       ],
       child: Scaffold(
-        body: tabs.elementAt(_selectedIndex),
+        body: IndexedStack(
+          index: _selectedIndex,
+          children: tabs,
+        ),
         bottomNavigationBar: BottomNavigationBar(
           items: const <BottomNavigationBarItem>[
             BottomNavigationBarItem(

@@ -1,6 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:lynx/cubits/auth/auth_cubit.dart';
 
 import '/models/models.dart';
 import '/repositories/repositories.dart';
@@ -55,8 +56,11 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
   void _onCreateUser(
     CreateUser event,
     Emitter<RegisterState> emit,
-  ) async {
+  ) {
+    emit(RegisterLoading());
+    print("Creating new user.");
     _userRepository.createUser(event.user);
+    print("New user created.");
     emit(RegisterLoaded(user: event.user));
   }
 

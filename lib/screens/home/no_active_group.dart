@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 class NoActiveGroupPopup extends StatelessWidget {
   const NoActiveGroupPopup({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
+    final screenHeight = 100.h;
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(

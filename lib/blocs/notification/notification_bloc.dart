@@ -26,7 +26,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
     on<UpdateNotifications>(_onUpdateNotifications);
 
     _authSubscription = _authBloc.stream.listen((state) {
-      print("Notification bloc user: ${state.user}");
+      print("Notification bloc");
       if (state is AuthUserChanged && state.user != null) {
         add(LoadNotifications(user: state.user!));
       }

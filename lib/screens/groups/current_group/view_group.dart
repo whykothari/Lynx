@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/models/models.dart';
 import 'package:lynx/repositories/group/group_repo_factory.dart';
 import 'package:lynx/widgets/widgets.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 class ViewGroupScreen extends StatefulWidget {
   final GroupLoaded groupLoadedState;
@@ -14,8 +15,11 @@ class ViewGroupScreen extends StatefulWidget {
 }
 
 class _ViewGroupScreenState extends State<ViewGroupScreen> {
-  Group? group;
+  late Group group;
   final int maxTags = 5;
+  final TextEditingController locationTagController = TextEditingController();
+  final TextEditingController cityTagController = TextEditingController();
+  final TextEditingController memberTagController = TextEditingController();
 
   @override
   void initState() {
@@ -40,8 +44,8 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
             TextButton(
               child: const Text('Delete'),
               onPressed: () {
-                group!.places!.remove(tag);
-                RepositoryProvider.of<GroupRepository>(context)
+                context
+                    .read<GroupRepository>()
                     .removePlaceFromGroup(widget.groupLoadedState.group, tag);
                 Navigator.of(context).pop();
               },
@@ -117,7 +121,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
   }
 
   void _addNewLocation() {
-    if (group!.places!.isNotEmpty && group!.places!.length == maxTags) {
+    if (group.places!.isNotEmpty && group.places!.length == maxTags) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('You have reached the maximum number of places.'),
@@ -125,14 +129,13 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
       );
       return;
     }
-    final TextEditingController tagController = TextEditingController();
     showDialog(
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
           title: const Text('Add New Location'),
           content: TextField(
-            controller: tagController,
+            controller: locationTagController,
             decoration: const InputDecoration(
               hintText: 'Enter Location',
             ),
@@ -147,10 +150,10 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
             TextButton(
               child: const Text('Add'),
               onPressed: () {
-                group!.places!.add(tagController.text);
-                RepositoryProvider.of<GroupRepository>(context).addPlaceToGroup(
-                    widget.groupLoadedState.group, tagController.text);
-                tagController.clear();
+                group.places!.add(locationTagController.text);
+                context.read<GroupRepository>().addPlaceToGroup(
+                    widget.groupLoadedState.group, locationTagController.text);
+                locationTagController.clear();
                 Navigator.of(context).pop();
               },
             ),
@@ -195,14 +198,13 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
   }
 
   void _editCity() {
-    final TextEditingController tagController = TextEditingController();
     showDialog(
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
           title: const Text('Edit City'),
           content: TextField(
-            controller: tagController,
+            controller: cityTagController,
             decoration: const InputDecoration(
               hintText: 'Enter City',
             ),
@@ -217,12 +219,9 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
             TextButton(
               child: const Text('Edit'),
               onPressed: () {
-                BlocProvider.of<GroupBloc>(context).add(UpdateGroup(
-                    group: group!.copyWith(location: tagController.text)));
-                setState(() {
-                  group = group!.copyWith(location: tagController.text);
-                });
-                tagController.clear();
+                context.read<GroupBloc>().add(UpdateGroup(
+                    group: group.copyWith(location: cityTagController.text)));
+                cityTagController.clear();
                 Navigator.of(context).pop();
               },
             ),
@@ -246,7 +245,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
           children: [
             const Text("City:", style: TextStyle(fontSize: 20)),
             const SizedBox(width: 30),
-            Text('${group!.location}', style: const TextStyle(fontSize: 20)),
+            Text('${group.location}', style: const TextStyle(fontSize: 20)),
             const SizedBox(width: 30),
             IconButton(
               icon: const Icon(Icons.edit),
@@ -260,14 +259,13 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
   }
 
   void _addNewMember() {
-    final TextEditingController tagController = TextEditingController();
     showDialog(
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
           title: const Text('Add New Member'),
           content: TextField(
-            controller: tagController,
+            controller: memberTagController,
             decoration: const InputDecoration(
               hintText: 'Enter Number',
             ),
@@ -282,12 +280,12 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
             TextButton(
               child: const Text('Add'),
               onPressed: () {
-                BlocProvider.of<GroupBloc>(context).add(AddUserByPhone(
-                    inviter: BlocProvider.of<AuthBloc>(context).state.user!,
+                context.read<GroupBloc>().add(AddUserByPhone(
+                    inviter: context.read<AuthBloc>().state.user!,
                     group: widget.groupLoadedState.group,
-                    phoneNumber: tagController.text,
+                    phoneNumber: memberTagController.text,
                     scaffoldMessenger: ScaffoldMessenger.of(context)));
-                tagController.clear();
+                memberTagController.clear();
                 Navigator.of(context).pop();
               },
             ),
@@ -337,9 +335,9 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
   @override
   Widget build(BuildContext context) {
     // final screenHeight = MediaQuery.of(context).size.height;
-    final screenWidth = MediaQuery.of(context).size.width;
+    final screenWidth = 100.w;
     // final textSize = MediaQuery.of(context).size.height;
-    final margin = MediaQuery.of(context).size.height / 50;
+    final margin = 2.h;
     return SingleChildScrollView(
         padding: EdgeInsetsDirectional.all(screenWidth / 20),
         child: Column(
@@ -362,9 +360,8 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
             SizedBox(height: margin),
             const SizedBox(height: 25),
             Button(() {
-              BlocProvider.of<GroupBloc>(context).add(DeleteGroup(
-                  group: ((BlocProvider.of<GroupBloc>(context)).state
-                          as GroupLoaded)
+              context.read<GroupBloc>().add(DeleteGroup(
+                  group: ((context.read<GroupBloc>()).state as GroupLoaded)
                       .group));
             }, "Delete Group"),
           ],
@@ -384,6 +381,9 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
 
   @override
   void dispose() {
+    locationTagController.dispose();
+    cityTagController.dispose();
+    memberTagController.dispose();
     super.dispose();
   }
 }

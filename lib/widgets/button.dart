@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 class Button extends StatefulWidget {
   const Button(this.selectHandler, this.buttonLabel, {super.key});
@@ -13,9 +14,9 @@ class Button extends StatefulWidget {
 class _ButtonState extends State<Button> {
   @override
   Widget build(BuildContext context) {
-    final buttonHeight = MediaQuery.of(context).size.height;
-    final buttonWidth = MediaQuery.of(context).size.width / 1.3;
-    final textSize = MediaQuery.of(context).size.height / 50;
+    final buttonHeight = 100.h;
+    final buttonWidth = 77.w;
+    final textSize = 2.h;
 
     return SizedBox(
       height: buttonHeight / 15,

@@ -33,6 +33,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     _authSubscription = _authBloc.stream.listen((state) {
       print("Group bloc: ${state.user}");
       if (state.user is AuthUserChanged && state.user != null) {
+        print("Group bloc user changed: ${state.user!.groupId}");
         add(LoadGroup(groupId: state.user!.groupId));
       }
     });
@@ -60,7 +61,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     LoadGroup event,
     Emitter<GroupState> emit,
   ) async {
-    print("LOAD GROUP: ${event.groupId}");
+    print("TRY LOAD GROUP: ${event.groupId}");
     if (event.groupId != null && event.groupId!.isNotEmpty) {
       Group? group = await _groupRepository.getGroup(event.groupId!).first;
       print("LOAD GROUP: ${event.groupId}");
@@ -82,6 +83,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     UpdateGroup event,
     Emitter<GroupState> emit,
   ) async {
+    print("Update group");
     if (state is GroupLoaded) {
       _groupRepository.updateGroup(event.group);
       emit(GroupLoaded(group: event.group));
@@ -92,6 +94,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     AddUserByPhone event,
     Emitter<GroupState> emit,
   ) async {
+    print("Add user to group by phone");
     await _userRepository.getUserByPhoneNumber(event.phoneNumber).then((value) {
       if (value != null) {
         // Use copywith back to create_group.dart, find better way of appending to dynamic list
@@ -126,6 +129,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     DeleteGroup event,
     Emitter<GroupState> emit,
   ) async {
+    print("Delete group");
     _groupRepository.deleteGroup(event.group);
     emit(NoActiveGroup());
   }
@@ -134,6 +138,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     SignOutGroup event,
     Emitter<GroupState> emit,
   ) async {
+    print("Sign out group");
     emit(GroupLoading());
   }
 

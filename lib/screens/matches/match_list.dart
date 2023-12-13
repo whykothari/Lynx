@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/models/models.dart' as lynx_models;
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 import 'widgets/match_card.dart';
 
@@ -23,7 +24,7 @@ class MatchListScreen extends StatelessWidget {
       body: Column(
         children: [
           Container(
-            height: MediaQuery.of(context).size.height * 0.13,
+            height: 13.h,
             color: headerColor,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: const Stack(

@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:lynx/blocs/profile/profile_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 class OptionsWidgetList extends StatefulWidget {
   final Function changeOption;
@@ -15,7 +16,7 @@ class _OptionsWidgetListState extends State<OptionsWidgetList> {
   bool _activeStatus = false;
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
+    final screenHeight = 100.h;
     // final screenWidth = MediaQuery.of(context).size.width;
     // final margin = MediaQuery.of(context).size.height / 50;
 

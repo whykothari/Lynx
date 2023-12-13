@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/screens/home/widgets/group_squares.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 class SwipeLoadedHomeScreen extends StatelessWidget {
   final SwipeLoaded state;
@@ -11,7 +12,7 @@ class SwipeLoadedHomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
+    final screenHeight = 100.h;
     final groups = state.groups;
 
     return Scaffold(

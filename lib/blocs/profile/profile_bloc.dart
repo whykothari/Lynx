@@ -30,6 +30,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
 
     _authSubscription = _authBloc.stream.listen((state) {
       if (state is AuthUserChanged && state.user != null) {
+        print("Profile bloc user changed");
         add(LoadProfile(userId: state.authUser!.uid));
       }
     });
@@ -39,6 +40,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     LoadProfile event,
     Emitter<ProfileState> emit,
   ) async {
+    print("Profile bloc load profile");
     User user = await _userRepository.getUser(event.userId).first;
     emit(ProfileLoaded(user: user));
   }
@@ -47,6 +49,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     EditProfile event,
     Emitter<ProfileState> emit,
   ) {
+    print("Profile bloc edit profile");
     if (state is ProfileLoaded) {
       emit(
         ProfileLoaded(
@@ -62,6 +65,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     SaveProfile event,
     Emitter<ProfileState> emit,
   ) {
+    print("Profile bloc save profile");
     if (state is ProfileLoaded) {
       _userRepository.updateUser((state as ProfileLoaded).user);
       emit(
@@ -78,6 +82,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     UpdateUserProfile event,
     Emitter<ProfileState> emit,
   ) async {
+    print("Profile bloc update profile");
     if (state is ProfileLoaded) {
       emit(
         ProfileLoaded(

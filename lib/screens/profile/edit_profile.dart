@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/widgets/widgets.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 import '../../blocs/blocs.dart';
 
@@ -9,8 +10,8 @@ class EditProfileWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final margin = MediaQuery.of(context).size.height / 50;
-    final state = context.read<ProfileBloc>().state;
+    final margin = 2.h;
+    final state = BlocProvider.of<ProfileBloc>(context).state;
     return state is ProfileLoaded
         ? SingleChildScrollView(
             child: Column(

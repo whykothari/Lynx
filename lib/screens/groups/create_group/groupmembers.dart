@@ -42,26 +42,26 @@ class _GroupMembersState extends State<GroupMembers> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             const SizedBox(
-              height: 30,),
+              height: 30,
+            ),
             TextInput(
-          inputLabel: "Search for friends",
-          onChanged: (value) {
-            // Passing ScaffoldMessengerState here. Could avoid by first
-            // Checking database directly before firing addUserByPhone event
-            if (value.length >= 10) {
-              context.read<GroupBloc>().add(AddUserByPhone(
-                  inviter: (BlocProvider.of<ProfileBloc>(context).state
-                          as ProfileLoaded)
-                      .user,
-                  group:
-                      (BlocProvider.of<GroupBloc>(context).state as GroupLoaded)
+              inputLabel: "Search for friends",
+              onChanged: (value) {
+                // Passing ScaffoldMessengerState here. Could avoid by first
+                // Checking database directly before firing addUserByPhone event
+                if (value.length >= 10) {
+                  context.read<GroupBloc>().add(AddUserByPhone(
+                      inviter:
+                          (context.read<ProfileBloc>().state as ProfileLoaded)
+                              .user,
+                      group: (context.read<GroupBloc>().state as GroupLoaded)
                           .group,
-                  phoneNumber: value,
-                  scaffoldMessenger: ScaffoldMessenger.of(context)));
-            }
-          },
-          suffixIcon: const Icon(Icons.person_search_outlined),
-        ),
+                      phoneNumber: value,
+                      scaffoldMessenger: ScaffoldMessenger.of(context)));
+                }
+              },
+              suffixIcon: const Icon(Icons.person_search_outlined),
+            ),
             Button(() {
               Navigator.of(context).pop();
             }, "Done"),

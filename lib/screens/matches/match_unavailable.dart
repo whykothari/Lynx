@@ -1,25 +1,49 @@
 import 'package:flutter/material.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 class MatchUnavailableScreen extends StatelessWidget {
   const MatchUnavailableScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Text('No matches to show'),
-            Text('Keep swiping to match with other groups'),
-          ],
+    final screenHeight = 100.h;
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        centerTitle: true,
+        automaticallyImplyLeading: false,
+        toolbarHeight: screenHeight / 10,
+        title: SizedBox(
+          height: screenHeight / 15,
+          child: Image.asset(
+            'assets/images/logo_black.png',
+            fit: BoxFit.fitHeight,
+          ),
         ),
-        //     Blurry.info(
-        //   title: 'No matches to show',
-        //   description: 'Keep swiping to match with other groups',
-        //   displayCancelButton: false,
-        //   dismissable: false,
-        //   confirmButtonText: 'Start swiping',
-        // ),
+        backgroundColor: const Color(0xFFA89686),
+        elevation: 0,
+      ),
+      body: SafeArea(
+        child: Container(
+          color: const Color.fromARGB(255, 206, 193, 182),
+          child: const Center(
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  Text('No matches to show'),
+                  Text('Keep swiping to match with other groups'),
+                ],
+              ),
+              //     Blurry.info(
+              //   title: 'No matches to show',
+              //   description: 'Keep swiping to match with other groups',
+              //   displayCancelButton: false,
+              //   dismissable: false,
+              //   confirmButtonText: 'Start swiping',
+              // ),
+            ),
+          ),
+        ),
       ),
     );
   }

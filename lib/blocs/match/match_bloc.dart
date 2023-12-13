@@ -35,10 +35,10 @@ class MatchBloc extends Bloc<MatchEvent, MatchState> {
     LoadMatches event,
     Emitter<MatchState> emit,
   ) {
+    print('Matched Groups');
     if (_groupBloc.state is GroupLoaded) {
       Group currentGroup = (_groupBloc.state as GroupLoaded).group;
       _matchRepository.getMatches(currentGroup).listen((matchedGroups) {
-        print('Matched Groups: $matchedGroups');
         add(UpdateMatches(matchedGroups: matchedGroups));
       });
     }

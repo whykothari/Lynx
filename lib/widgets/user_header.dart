@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 class UserHeader extends StatelessWidget {
   final String userName;
@@ -10,7 +11,7 @@ class UserHeader extends StatelessWidget {
     Color goldColor = const Color(0xffD4AF37); // Custom gold color
 
     return Container(
-      height: MediaQuery.of(context).size.height * 0.12,
+      height: 12.h,
       width: double.infinity,
       color: goldColor,
       child: Center(

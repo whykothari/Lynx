@@ -1,8 +1,9 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:lynx/repositories/repositories.dart';
 
 import './auth_state.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AuthCubit extends Cubit<AuthState> {
   final AuthRepository _authRepository;
@@ -23,8 +24,10 @@ class AuthCubit extends Cubit<AuthState> {
       _isUserRegistered =
           await _userRepository.checkIfUserRegistered(currentUser.uid);
       if (_isUserRegistered) {
+        print('User registered logging in');
         emit(AuthLoggedInState(currentUser));
       } else {
+        print('User not registered yet');
         emit(AuthNewUserRegistrationState(currentUser));
       }
     } else {
@@ -34,15 +37,23 @@ class AuthCubit extends Cubit<AuthState> {
 
   Future<void> sendCode(String phoneNumber) async {
     emit(AuthLoadingState());
-    User? currentUser = _auth.currentUser;
-    print("Current User: $currentUser");
-    await _authRepository.sendCode(phoneNumber: phoneNumber);
+    // User? currentUser = _auth.currentUser;
+    // print("Current User: $currentUser");
+    await _authRepository.sendCode(
+        phoneNumber: phoneNumber,
+        codeSentCallback: (message) {
+          if (message == 'Success') {
+            emit(AuthCodeSentState());
+          } else {
+            print(message);
+          }
+        });
     // Removed because we only need to check when the code is getting verified
     //_isUserRegistered = currentUser != null
     //    ? await _databaseRepository.checkIfUserRegistered(currentUser.uid)
     //    : false;
     // print("User $phoneNumber Registered: $_isUserRegistered");
-    emit(AuthCodeSentState());
+    // emit(AuthCodeSentState());
   }
 
   Future<void> verifyCode(String code) async {

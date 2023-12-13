@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 class SwipeUnavailableScreen extends StatelessWidget {
   const SwipeUnavailableScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
+    final screenHeight = 100.h;
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         centerTitle: true,
         automaticallyImplyLeading: false,
+        toolbarHeight: screenHeight / 10,
         title: SizedBox(
           height: screenHeight / 15,
           child: Image.asset(
@@ -21,15 +23,19 @@ class SwipeUnavailableScreen extends StatelessWidget {
         backgroundColor: const Color(0xFFA89686),
         elevation: 0,
       ),
-      body: const SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                Text('There aren\'t any groups near you currently.'),
-                Text('We are constantly onboarding new users to the platform.'),
-                Text('We\'ll be back soon with more groups to lynx tonight!'),
-              ],
+      body: SafeArea(
+        child: Container(
+          color: const Color.fromARGB(255, 206, 193, 182),
+          child: const Center(
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  Text('There aren\'t any groups near you currently.'),
+                  Text(
+                      'We are constantly onboarding new users to the platform.'),
+                  Text('We\'ll be back soon with more groups to lynx tonight!'),
+                ],
+              ),
             ),
           ),
         ),

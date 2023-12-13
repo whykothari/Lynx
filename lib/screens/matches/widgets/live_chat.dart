@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_chat_ui/flutter_chat_ui.dart' as chat_ui;
 import 'package:flutter_chat_types/flutter_chat_types.dart' as chat_ui_types;
-
-import '../../../../blocs/blocs.dart';
+import 'package:lynx/blocs/blocs.dart';
 
 class ChatsScreen extends StatelessWidget {
   const ChatsScreen({super.key});

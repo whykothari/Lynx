@@ -9,6 +9,7 @@ import 'package:lynx/models/models.dart' as models;
 import 'package:lynx/screens/register/widgets/register_widgets.dart';
 import 'package:lynx/screens/screens.dart';
 import 'package:lynx/widgets/widgets.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 class RegistrationStep {
   final Widget widget;
@@ -33,7 +34,7 @@ class Register extends StatefulWidget {
 }
 
 class _RegisterState extends State<Register> {
-  int currentStep = 0; // Tracks the current registration step
+  late int currentStep; // Tracks the current registration step
 
   final List<Widget> registrationSteps = [
     const RegisterName(),
@@ -45,7 +46,13 @@ class _RegisterState extends State<Register> {
     const RegisterSchool(),
   ];
 
-  void _nextStep(context) async {
+  @override
+  void initState() {
+    super.initState();
+    currentStep = 0;
+  }
+
+  void _nextStep(BuildContext context) async {
     // Call the submit function for the current step
     if (currentStep < registrationSteps.length - 1) {
       setState(() {
@@ -53,19 +60,24 @@ class _RegisterState extends State<Register> {
       });
     } else if (currentStep == registrationSteps.length - 1) {
       // Submit data
-      BlocProvider.of<RegisterBloc>(context).add(CreateUser(
-          user: (BlocProvider.of<RegisterBloc>(context).state as RegisterLoaded)
-              .user));
-      await BlocProvider.of<AuthCubit>(context).checkIfUserRegistered();
-      print(BlocProvider.of<AuthCubit>(context).state.runtimeType.toString());
-      if (BlocProvider.of<AuthCubit>(context).state is AuthLoggedInState) {
-        context.read<ProfileBloc>().add(
-            LoadProfile(userId: context.read<AuthBloc>().state.authUser!.uid));
-        context.read<GroupBloc>().add(
-            LoadGroup(groupId: context.read<AuthBloc>().state.user?.groupId));
-        Navigator.of(context).pushNamedAndRemoveUntil(
-            BottomNav.routeName, (Route<dynamic> route) => false);
-      }
+      context.read<RegisterBloc>().add(CreateUser(
+          user: (context.read<RegisterBloc>().state as RegisterLoaded).user));
+      await context.read<AuthCubit>().checkIfUserRegistered();
+      // print("Register Screen");
+      // context.read<AuthCubit>().checkIfUserRegistered().then(
+      //   (value) {
+      //     print(context.read<AuthCubit>().state.runtimeType.toString());
+      //     if (context.read<AuthBloc>().state is AuthUserChanged &&
+      //         BlocProvider.of<AuthCubit>(context).state is AuthLoggedInState) {
+      //       context.read<ProfileBloc>().add(LoadProfile(
+      //           userId: context.read<AuthBloc>().state.authUser!.uid));
+      //       context.read<GroupBloc>().add(LoadGroup(
+      //           groupId: context.read<AuthBloc>().state.user?.groupId));
+      //       Navigator.of(context).pushNamedAndRemoveUntil(
+      //           BottomNav.routeName, (Route<dynamic> route) => false);
+      //     }
+      //   },
+      // );
     }
   }
 
@@ -81,8 +93,8 @@ class _RegisterState extends State<Register> {
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
-    final margin = MediaQuery.of(context).size.height / 50;
+    final screenHeight = 100.h;
+    final margin = 2.h;
     return BlocProvider(
       create: (context) => RegisterBloc(
         userRepository: context.read<UserRepository>(),
@@ -90,13 +102,32 @@ class _RegisterState extends State<Register> {
       )..add(
           StartRegisteration(
             user: models.User.empty.copyWith(
-              id: BlocProvider.of<AuthCubit>(context).getUserID(),
-              phoneNumber: BlocProvider.of<AuthCubit>(context).getPhoneNumber(),
+              id: context.read<AuthCubit>().getUserID(),
+              phoneNumber: context.read<AuthCubit>().getPhoneNumber(),
             ),
           ),
         ),
-      child: BlocBuilder<RegisterBloc, RegisterState>(
-        builder: (context, state) {
+      child: BlocConsumer<RegisterBloc, RegisterState>(
+        listener: (BuildContext context, RegisterState state) {
+          if (state is RegisterLoaded) {
+            print("Register Screen");
+            print(context.read<AuthCubit>().state.runtimeType.toString());
+            if (BlocProvider.of<AuthBloc>(context).state is AuthUserChanged &&
+                BlocProvider.of<AuthCubit>(context).state
+                    is AuthLoggedInState) {
+              print("Here");
+              context.read<ProfileBloc>().add(LoadProfile(
+                  userId: context.read<AuthBloc>().state.authUser!.uid));
+              print("Here2");
+              context.read<GroupBloc>().add(LoadGroup(
+                  groupId: context.read<AuthBloc>().state.user?.groupId));
+              print("Here3");
+              Navigator.of(context).pushNamedAndRemoveUntil(
+                  BottomNav.routeName, (Route<dynamic> route) => false);
+            }
+          }
+        },
+        builder: (BuildContext context, RegisterState state) {
           if (state is RegisterLoading) {
             return const CircularProgressIndicator();
           } else if (state is RegisterLoaded) {
@@ -122,8 +153,8 @@ class _RegisterState extends State<Register> {
                 children: [
                   Expanded(child: registrationSteps[currentStep]),
                   LinearProgressIndicator(
-                    value: (currentStep + 1) / registrationSteps.length,
-                    backgroundColor: Colors.grey,
+                    value: (currentStep + 1) / (registrationSteps.length + 1),
+                    backgroundColor: const Color(0xFFA89686),
                   ),
                   SizedBox(height: 1 * margin),
                   Button(

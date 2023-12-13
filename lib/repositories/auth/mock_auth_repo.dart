@@ -30,7 +30,8 @@ class MockAuthRepo implements AuthRepository {
   }
 
   @override
-  Future<void> sendCode({required String phoneNumber}) async {
+  Future<void> sendCode(
+      {required String phoneNumber, required Function codeSentCallback}) async {
     // Check if phone number is valid
     print("Mock DB sending code...");
     try {
@@ -38,6 +39,7 @@ class MockAuthRepo implements AuthRepository {
           phoneNumber: '+1$phoneNumber',
           codeSent: (verificationId, forceResendingToken) {
             _verificationId = verificationId;
+            codeSentCallback('Success');
           },
           verificationCompleted:
               (PhoneAuthCredential phoneAuthCredential) async {
@@ -55,7 +57,9 @@ class MockAuthRepo implements AuthRepository {
             _verificationId = verificationId;
           },
           timeout: const Duration(seconds: 120));
-    } catch (_) {}
+    } catch (_) {
+      codeSentCallback('Failure');
+    }
   }
 
   @override

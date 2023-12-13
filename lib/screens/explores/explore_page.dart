@@ -3,6 +3,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'package:lynx/models/models.dart';
 
@@ -46,6 +47,15 @@ class _ExplorePageState extends State<ExplorePage> {
     );
   }
 
+  void _launchURL(String url) async {
+    Uri uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri);
+    } else {
+      throw 'Could not launch $url';
+    }
+  }
+
   Widget _buildMediaContent() {
     if (widget.explore.mediaType == MediaType.video) {
       return _buildVideoPlayer();
@@ -78,28 +88,28 @@ class _ExplorePageState extends State<ExplorePage> {
 
   Widget _buildOverlayContent() {
     return Padding(
-      padding: const EdgeInsets.all(16.0),
+      padding: const EdgeInsets.all(15.0),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Column(
             children: [
-              SizedBox(height: MediaQuery.of(context).padding.top + 16),
+              SizedBox(height: MediaQuery.of(context).padding.top + 15),
               Text(
                 widget.explore.title,
                 style: const TextStyle(
                   fontFamily: AutofillHints.name,
-                  fontSize: 25,
+                  fontSize: 30,
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              const SizedBox(height: 9),
+              const SizedBox(height: 10),
               Text(
                 widget.explore.name,
                 style: const TextStyle(
                   fontFamily: AutofillHints.name,
-                  fontSize: 15,
+                  fontSize: 20,
                   color: Colors.white,
                 ),
               ),
@@ -107,7 +117,7 @@ class _ExplorePageState extends State<ExplorePage> {
                 widget.explore.promotion,
                 style: const TextStyle(
                   fontFamily: AutofillHints.name,
-                  fontSize: 15,
+                  fontSize: 20,
                   color: Colors.white,
                 ),
               ),
@@ -116,20 +126,17 @@ class _ExplorePageState extends State<ExplorePage> {
           Column(
             children: [
               Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  TextButton(
-                    onPressed: () {
-                      // Link to Instagram
-                    },
-                    child: const Text('Instagram'),
+                  // Instagram button
+                  TransparentButton(
+                    label: 'Instagram',
+                    onTap: () => _launchURL('https://instagram.com'),
                   ),
-                  const SizedBox(width: 16),
-                  TextButton(
-                    onPressed: () {
-                      // Link to Maps
-                    },
-                    child: const Text('Maps'),
+                  // Maps button
+                  TransparentButton(
+                    label: 'Maps',
+                    onTap: () => _launchURL('https://maps.google.com'),
                   ),
                 ],
               ),
@@ -139,13 +146,16 @@ class _ExplorePageState extends State<ExplorePage> {
                     _isExpanded = !_isExpanded;
                   });
                 },
-                child: Text(
-                  widget.explore.description,
-                  softWrap: _isExpanded,
-                  maxLines: _isExpanded ? null : 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Colors.white,
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 8.0, vertical: 8.0),
+                  child: Text(
+                    widget.explore.description,
+                    style: const TextStyle(color: Colors.white, fontSize: 20.0),
+                    maxLines: _isExpanded ? 10 : 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ),
@@ -160,5 +170,34 @@ class _ExplorePageState extends State<ExplorePage> {
   void dispose() {
     _controller?.dispose();
     super.dispose();
+  }
+}
+
+class TransparentButton extends StatelessWidget {
+  final String label;
+  final VoidCallback onTap;
+
+  const TransparentButton({
+    super.key,
+    required this.label,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(8.0),
+        child: Text(
+          label,
+          style: const TextStyle(
+            fontFamily: AutofillHints.name,
+            fontSize: 20,
+            color: Colors.white,
+          ),
+        ),
+      ),
+    );
   }
 }
