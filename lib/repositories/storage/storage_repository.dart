@@ -10,21 +10,17 @@ class StorageRepository {
   final FirebaseStorage storage = FirebaseStorage.instance;
 
   // Upload images for user profile and chats
-  Future<void> uploadImage(User user, XFile image) async {
+  Future<String?> uploadImage(User user, XFile image) async {
     try {
-      await storage
+      return await storage
           .ref('${user.id}/${image.name}')
           .putFile(
             File(image.path),
           )
-          .then(
-            (value) => UserRepository().updateUserPictures(
-              user,
-              image.name,
-            ),
-          );
+          .then((image) => image.ref.getDownloadURL());
     } catch (err) {
       print(err);
+      return null;
     }
   }
 

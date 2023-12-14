@@ -1,7 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:lynx/cubits/auth/auth_cubit.dart';
 
 import '/models/models.dart';
 import '/repositories/repositories.dart';
@@ -56,12 +55,12 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
   void _onCreateUser(
     CreateUser event,
     Emitter<RegisterState> emit,
-  ) {
+  ) async {
     emit(RegisterLoading());
     print("Creating new user.");
-    _userRepository.createUser(event.user);
+    await _userRepository.createUser(event.user);
     print("New user created.");
-    emit(RegisterLoaded(user: event.user));
+    emit(RegisterComplete(user: event.user));
   }
 
   void _onUpdateUserImages(
@@ -70,10 +69,13 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
   ) async {
     if (state is RegisterLoaded) {
       User user = (state as RegisterLoaded).user;
-      await _storageRepository.uploadImage(user, event.image);
-      _userRepository.getUser(user.id!).listen((user) {
-        add(UpdateUser(user: user));
-      });
+      String? profilePictureUrl =
+          await _storageRepository.uploadImage(user, event.image);
+      emit(RegisterLoaded(
+          user: user.copyWith(profilePicture: profilePictureUrl)));
+      // _userRepository.getUser(user.id!).listen((user) {
+      //   add(UpdateUser(user: user));
+      // });
     }
   }
 }

@@ -32,7 +32,8 @@ class _CreateGroupState extends State<CreateGroup> {
           context.read<RegisterGroupBloc>().state as RegisterGroupLoaded;
       group = groupLoadedState!.group;
     } else {
-      group = null;
+      BlocProvider.of<RegisterGroupBloc>(context)
+          .add(const StartGroupRegistration());
     }
   }
 
@@ -165,8 +166,7 @@ class _CreateGroupState extends State<CreateGroup> {
                   alignment: WrapAlignment.center, // Center align the chips
                   children: [
                     ...chipsData
-                        .map((chipText) => _buildLocationChip(chipText))
-                        .toList(),
+                        .map((chipText) => _buildLocationChip(chipText)),
                     IconButton(
                       icon: const Icon(Icons.add),
                       onPressed: _addNewLocation,
@@ -313,8 +313,7 @@ class _CreateGroupState extends State<CreateGroup> {
                 alignment: WrapAlignment.start,
                 children: [
                   ...group!.members!
-                      .map((tag) => _buildMemberChip(tag['name']))
-                      .toList(),
+                      .map((tag) => _buildMemberChip(tag['name'])),
                   IconButton(
                     icon: const Icon(Icons.add),
                     onPressed: _addNewMember,
@@ -364,17 +363,12 @@ class _CreateGroupState extends State<CreateGroup> {
             CircleAvatar(
               radius: 50,
               backgroundColor: const Color(0xFFA89686),
-              backgroundImage: NetworkImage(((BlocProvider.of<ProfileBloc>(
-                                  context)
-                              .state as ProfileLoaded)
-                          .user
-                          .profilePicture as String)
-                      .isEmpty
-                  ? 'https://firebasestorage.googleapis.com/v0/b/lynx-f3169.appspot.com/o/placeholder_pfp.png?alt=media&token=5b8f7fb2-df2f-4b60-b88c-ca537c22d179&_gl=1*1ag2n86*_ga*MjE3OTQxMzMyLjE2ODgzMzA4ODY.*_ga_CW55HF8NVT*MTY5NzkzNDE2Mi4xMTIuMS4xNjk3OTM0MjI2LjYwLjAuMA..'
-                  : (BlocProvider.of<ProfileBloc>(context).state
-                          as ProfileLoaded)
+              backgroundImage: NetworkImage(context
+                      .read<AuthBloc>()
+                      .state
                       .user
-                      .profilePicture as String),
+                      ?.profilePicture ??
+                  'https://firebasestorage.googleapis.com/v0/b/lynx-f3169.appspot.com/o/placeholder_pfp.png?alt=media&token=5b8f7fb2-df2f-4b60-b88c-ca537c22d179&_gl=1*1ag2n86*_ga*MjE3OTQxMzMyLjE2ODgzMzA4ODY.*_ga_CW55HF8NVT*MTY5NzkzNDE2Mi4xMTIuMS4xNjk3OTM0MjI2LjYwLjAuMA..'),
             ),
             const SizedBox(height: 30),
             TextFormField(

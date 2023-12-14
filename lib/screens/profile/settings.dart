@@ -116,7 +116,8 @@ class SettingsScreen extends StatelessWidget {
                   context.read<GroupBloc>().add(const SignOutGroup());
                   context.read<AuthCubit>().signOut().then((ctx) =>
                       Navigator.of(context).pushNamedAndRemoveUntil(
-                          SplashScreen.routeName, (route) => false));
+                          SplashScreen.routeName,
+                          (Route<dynamic> route) => false));
                 },
               ),
             ),

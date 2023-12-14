@@ -30,5 +30,5 @@ class AuthState extends Equatable {
         );
 
   @override
-  List<Object?> get props => [status, authUser, user];
+  List<Object?> get props => [status, authUser];
 }

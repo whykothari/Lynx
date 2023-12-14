@@ -27,6 +27,7 @@ class TextInput extends StatefulWidget {
 class _TextInputState extends State<TextInput> {
   @override
   Widget build(BuildContext context) {
+    FocusNode focusNode = FocusNode();
     final boxHeight = 100.h;
     final boxWidth = 100.w;
     return SizedBox(
@@ -35,6 +36,7 @@ class _TextInputState extends State<TextInput> {
       child: TextField(
         //User text input
         controller: widget.textEditController,
+        focusNode: focusNode,
 
         //Text style
         style: const TextStyle(color: Colors.black),
@@ -59,6 +61,7 @@ class _TextInputState extends State<TextInput> {
         onChanged: widget.onChanged,
         onSubmitted: widget.onSubmitted,
         keyboardType: widget.keyboardType,
+        onTapOutside: (event) => focusNode.unfocus(),
       ),
     );
   }

@@ -78,7 +78,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
   }
 
   Widget _buildGroupImage() {
-    var members = group!.members!;
+    var members = group.members!;
     return Stack(
         children: members.length == 1
             ? [
@@ -164,7 +164,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
   }
 
   Widget _buildTonightsPlanChipWidget(BuildContext context) {
-    var chipsData = group!.places!;
+    var chipsData = group.places!;
     return Card(
       color: const Color(0XFFEEEEE),
       elevation: 0,
@@ -314,7 +314,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
                   spacing: 6.0, // Gap between adjacent chips
                   alignment: WrapAlignment.start,
                   children: [
-                    ...group!.members!
+                    ...group.members!
                         .map((tag) => _buildMemberChip(tag['name']))
                         .toList(),
                     IconButton(
@@ -346,7 +346,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
             _buildGroupImage(),
             SizedBox(height: margin),
             Text(
-              group!.name,
+              group.name,
               style: const TextStyle(fontSize: 24),
               textAlign: TextAlign.center,
             ),

@@ -8,7 +8,6 @@ import './auth_state.dart';
 class AuthCubit extends Cubit<AuthState> {
   final AuthRepository _authRepository;
   final UserRepository _userRepository;
-  bool _isUserRegistered = false;
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
   AuthCubit(
@@ -19,24 +18,27 @@ class AuthCubit extends Cubit<AuthState> {
         super(AuthInitialState());
 
   Future<void> checkIfUserRegistered() async {
+    bool isUserRegistered = false;
     User? currentUser = _auth.currentUser;
     if (currentUser != null) {
-      _isUserRegistered =
+      isUserRegistered =
           await _userRepository.checkIfUserRegistered(currentUser.uid);
-      if (_isUserRegistered) {
+      if (isUserRegistered && state is! AuthLoggedInState) {
         print('User registered logging in');
         emit(AuthLoggedInState(currentUser));
-      } else {
+      } else if (!isUserRegistered && state is! AuthNewUserRegistrationState) {
         print('User not registered yet');
         emit(AuthNewUserRegistrationState(currentUser));
       }
-    } else {
-      emit(AuthLoggedOutState());
+    } else if (state is! AuthInitialState) {
+      emit(AuthInitialState());
     }
   }
 
   Future<void> sendCode(String phoneNumber) async {
-    emit(AuthLoadingState());
+    if (state is! AuthLoadingState) {
+      emit(AuthLoadingState());
+    }
     // User? currentUser = _auth.currentUser;
     // print("Current User: $currentUser");
     await _authRepository.sendCode(
@@ -57,17 +59,18 @@ class AuthCubit extends Cubit<AuthState> {
   }
 
   Future<void> verifyCode(String code) async {
-    emit(AuthLoadingState());
+    if (state is! AuthLoadingState) {
+      emit(AuthLoadingState());
+    }
     try {
       User? user = await _authRepository.verifyCode(verificationCode: code);
       if (user != null) {
-        _isUserRegistered =
-            await _userRepository.checkIfUserRegistered(user.uid);
-        if (!_isUserRegistered) {
-          emit(AuthNewUserRegistrationState(user));
-        } else if (_isUserRegistered) {
-          emit(AuthLoggedInState(user));
-        }
+        await checkIfUserRegistered();
+        // if (!_isUserRegistered) {
+        //   emit(AuthNewUserRegistrationState(user));
+        // } else if (_isUserRegistered) {
+        //   emit(AuthLoggedInState(user));
+        // }
       } else {
         throw FirebaseAuthException(code: "ERROR", message: "ERROR");
       }
@@ -78,9 +81,9 @@ class AuthCubit extends Cubit<AuthState> {
   }
 
   Future<void> signOut() async {
-    if (state is AuthLoggedOutState) throw Exception('Already logged out');
+    if (state is AuthInitialState) throw Exception('Already logged out');
     await _authRepository.signOut();
-    emit(AuthLoggedOutState());
+    emit(AuthInitialState());
   }
 
   String? getPhoneNumber() {
@@ -95,7 +98,8 @@ class AuthCubit extends Cubit<AuthState> {
   //   emit(AuthLoggedInState(_auth.currentUser!));
   // }
 
-  void initialState() {
+  void resetState() {
+    if (state is AuthInitialState) return;
     emit(AuthInitialState());
   }
 }

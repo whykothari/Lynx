@@ -24,13 +24,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
     _authUserSubscription = _authRepository.user.listen((authUser) {
       if (authUser != null) {
-        print("Auth bloc authUser non null");
         _userRepository.getUser(authUser.uid).listen((user) {
           if (user.id != null && user.id!.isNotEmpty) {
-            print("Auth bloc user non null");
             add(AuthUserChanged(authUser: authUser, user: user));
           } else {
-            print("Auth bloc user null");
             add(AuthUserChanged(authUser: authUser));
           }
         });
@@ -44,7 +41,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     AuthUserChanged event,
     Emitter<AuthState> emit,
   ) {
-    print("Auth bloc user changed");
     event.authUser != null
         ? emit(AuthState.authenticated(
             authUser: event.authUser!,

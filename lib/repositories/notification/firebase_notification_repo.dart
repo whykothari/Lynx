@@ -77,7 +77,6 @@ class FirebaseNotificationRepo implements NotificationRepository {
       }
     } catch (exception) {
       print(exception);
-      return null;
     }
   }
 

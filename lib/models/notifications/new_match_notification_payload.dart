@@ -14,6 +14,7 @@ class NewMatchNotificationPayload extends NotificationPayload {
     );
   }
 
+  @override
   Map<String, dynamic> toJson() {
     return {
       'matched_group_id': matchedGroupId,
@@ -21,6 +22,7 @@ class NewMatchNotificationPayload extends NotificationPayload {
     };
   }
 
+  @override
   NotificationPayload copyWith() {
     return NewMatchNotificationPayload(
       matchedGroupId: matchedGroupId,
@@ -28,7 +30,9 @@ class NewMatchNotificationPayload extends NotificationPayload {
     );
   }
 
+  @override
   void handleNotification() {}
 
+  @override
   List<Object?> get props => [matchedGroupId, matchedGroupName];
 }

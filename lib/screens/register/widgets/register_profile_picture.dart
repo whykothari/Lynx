@@ -1,5 +1,11 @@
+import 'dart:io';
+
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lynx/blocs/blocs.dart';
 
 import 'package:lynx/widgets/widgets.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
@@ -14,43 +20,68 @@ class RegisterProfilePicture extends StatefulWidget {
 
 class _RegisterProfilePictureState extends State<RegisterProfilePicture> {
   XFile? image;
+  String? imageUrl;
   final ImagePicker picker = ImagePicker();
 
-  Future getImage(ImageSource media) async {
-    var selectImage = await picker.pickImage(source: media);
+  @override
+  void initState() {
+    super.initState();
+    image = null;
+    imageUrl = context.read<RegisterBloc>().state is RegisterLoaded
+        ? (context.read<RegisterBloc>().state as RegisterLoaded)
+            .user
+            .profilePicture
+        : null;
+  }
 
-    setState(() {
-      // image = XFile(selectImage!.path);
-      image = selectImage;
-    });
+  void uploadProfilePicture(XFile? image) {
+    if (image == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Please select an image."),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+    context.read<RegisterBloc>().add(UpdateUserImages(
+        user: (context.read<RegisterBloc>().state as RegisterLoaded).user,
+        image: image));
+    print((context.read<RegisterBloc>().state as RegisterLoaded).user);
+  }
+
+  Future getImage(ImageSource media) async {
+    try {
+      XFile? selectImage =
+          await picker.pickImage(source: media, maxWidth: 30.w);
+      setState(() {
+        image = selectImage;
+      });
+    } on PlatformException catch (exc) {
+      print(exc.stacktrace);
+    }
   }
 
   void chooseImage() {
-    showDialog(
+    showCupertinoModalPopup(
       context: context,
       builder: (BuildContext context) {
-        return AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
-          title: const Text("Select image from"),
-          content: Column(
-            children: [
-              Button(
-                () => {
-                  Navigator.pop(context),
-                  getImage(ImageSource.camera),
-                },
-                "Camera",
-              ),
-              Button(
-                () => {
-                  Navigator.pop(context),
-                  getImage(ImageSource.gallery),
-                },
-                "Gallery",
-              ),
-            ],
+        return CupertinoActionSheet(
+          title: Text("Select A Profile Picture",
+              style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold)),
+          actions: <Widget>[
+            CupertinoActionSheetAction(
+              onPressed: () => getImage(ImageSource.camera),
+              child: const Text('Take Photo'),
+            ),
+            CupertinoActionSheetAction(
+              onPressed: () => getImage(ImageSource.gallery),
+              child: const Text('Choose Photo'),
+            ),
+          ],
+          cancelButton: CupertinoActionSheetAction(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
           ),
         );
       },
@@ -59,8 +90,6 @@ class _RegisterProfilePictureState extends State<RegisterProfilePicture> {
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = 100.h;
-    final screenWidth = 100.w;
     return SafeArea(
       child: Center(
         child: Column(
@@ -76,11 +105,14 @@ class _RegisterProfilePictureState extends State<RegisterProfilePicture> {
             // SizedBox(height: 3.h),
             // TODO: Make scroll_input.dart widget
             IconButton(
-              icon: Image.asset('assets/images/placeholder.png'),
+              icon: image != null
+                  ? Image.file(File(image!.path))
+                  : (imageUrl != null && imageUrl!.isNotEmpty)
+                      ? Image.network(imageUrl!)
+                      : Image.asset('assets/images/placeholder.png'),
               iconSize: 250,
               onPressed: chooseImage,
             ),
-            // RestrictedInput(length: 8, textEditController: genderController,),
             SizedBox(
               height: 4.h,
               width: 80.w,
@@ -93,6 +125,7 @@ class _RegisterProfilePictureState extends State<RegisterProfilePicture> {
                 textAlign: TextAlign.center,
               ),
             ),
+            Button(() => uploadProfilePicture(image), "Upload Picture"),
           ],
         ),
       ),

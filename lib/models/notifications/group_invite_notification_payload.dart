@@ -21,6 +21,7 @@ class GroupInviteNotificationPayload extends NotificationPayload {
     );
   }
 
+  @override
   Map<String, dynamic> toJson() {
     return {
       'group_id': groupId,
@@ -30,6 +31,7 @@ class GroupInviteNotificationPayload extends NotificationPayload {
     };
   }
 
+  @override
   NotificationPayload copyWith() {
     return GroupInviteNotificationPayload(
       groupId: groupId,
@@ -39,7 +41,9 @@ class GroupInviteNotificationPayload extends NotificationPayload {
     );
   }
 
+  @override
   void handleNotification() {}
 
+  @override
   List<Object?> get props => [groupId, groupName, inviterId, inviterName];
 }

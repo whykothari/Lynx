@@ -17,3 +17,12 @@ class RegisterLoaded extends RegisterState {
   @override
   List<Object> get props => [user];
 }
+
+class RegisterComplete extends RegisterState {
+  final User user;
+
+  const RegisterComplete({required this.user});
+
+  @override
+  List<Object> get props => [user];
+}

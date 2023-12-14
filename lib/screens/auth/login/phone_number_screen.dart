@@ -4,19 +4,22 @@ import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/widgets/widgets.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 
-class PhoneNumberScreen extends StatelessWidget {
-  PhoneNumberScreen({super.key});
-
-  final TextEditingController numberController = TextEditingController();
+class PhoneNumberScreen extends StatefulWidget {
+  final TextEditingController phoneNumberController;
+  const PhoneNumberScreen({super.key, required this.phoneNumberController});
 
   @override
+  State<PhoneNumberScreen> createState() => _PhoneNumberScreenState();
+}
+
+class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
+  @override
   Widget build(BuildContext context) {
-    final margin = 2.h;
     return SafeArea(
       child: Center(
         child: Column(
           children: [
-            SizedBox(height: 5 * margin),
+            SizedBox(height: 10.h),
             Text(
               "Phone Number",
               style: TextStyle(
@@ -24,24 +27,28 @@ class PhoneNumberScreen extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(height: 2 * margin),
+            SizedBox(height: 2.h),
             TextInput(
               inputLabel: "Enter your phone number",
-              textEditController: numberController,
+              textEditController: widget.phoneNumberController,
               keyboardType: TextInputType.number,
             ),
-            SizedBox(height: 1 * margin),
-            Text(
-              "We will send you a text with a verification code. Message and data rates may apply.",
-              style: TextStyle(
-                fontSize: 15.sp,
-                color: Colors.grey,
+            Padding(
+              padding: const EdgeInsets.only(left: 20.0, right: 20.0),
+              child: Text(
+                "We will send you a text with a verification code. Message and data rates may apply.",
+                style: TextStyle(
+                  fontSize: 15.sp,
+                  color: Colors.grey,
+                ),
+                textAlign: TextAlign.center,
               ),
-              textAlign: TextAlign.center,
             ),
-            SizedBox(height: 1 * margin),
+            SizedBox(height: 2.h),
             Button(
-              () => context.read<AuthCubit>().sendCode(numberController.text),
+              () => context
+                  .read<AuthCubit>()
+                  .sendCode(widget.phoneNumberController.text),
               "SEND CODE",
             ),
           ],

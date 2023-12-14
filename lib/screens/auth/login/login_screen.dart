@@ -1,13 +1,11 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart' as auth_cubit;
-import 'package:lynx/cubits/auth/auth_state.dart';
 import 'package:lynx/screens/auth/login/phone_number_screen.dart';
 import 'package:lynx/screens/screens.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -32,11 +30,12 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final TextEditingController numberController = TextEditingController();
+  final TextEditingController phoneNumberController = TextEditingController();
+  final TextEditingController codeConfirmController = TextEditingController();
+  final screenHeight = 100.h;
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
       backgroundColor: const Color(0xFFFFFFFF),
       extendBodyBehindAppBar: true,
@@ -44,7 +43,7 @@ class _LoginScreenState extends State<LoginScreen> {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () {
-            context.read<AuthCubit>().initialState();
+            context.read<AuthCubit>().resetState();
             Navigator.of(context).pop();
           },
         ),
@@ -67,42 +66,56 @@ class _LoginScreenState extends State<LoginScreen> {
                 content: Text('Authentication Failure'),
               ),
             );
+          } else if (state is auth_cubit.AuthNewUserRegistrationState) {
+            Navigator.of(context).pushNamedAndRemoveUntil(
+                Register.routeName, (Route<dynamic> route) => false);
+          } else if (state is auth_cubit.AuthLoggedInState) {
+            print("Here");
+            context
+                .read<ProfileBloc>()
+                .add(LoadProfile(userId: state.user.uid));
+            context.read<GroupBloc>().add(LoadGroup(
+                groupId: context.read<AuthBloc>().state.user?.groupId));
+            Navigator.of(context).pushReplacementNamed(BottomNav.routeName);
           }
         },
         builder: (context, state) {
           print("Login Screen");
           print(state);
-          if (state is AuthInitialState) {
-            return PhoneNumberScreen();
-          } else if (state is AuthCodeSentState) {
-            return const CodeScreen();
-          } else if (BlocProvider.of<AuthBloc>(context).state.status ==
-              AuthStatus.authenticated) {
-            if (state is AuthNewUserRegistrationState) {
-              Timer(
-                  const Duration(seconds: 1),
-                  () => Future.delayed(
-                      Duration.zero,
-                      () => Navigator.of(context)
-                          .pushReplacementNamed(Register.routeName)));
-            } else if (state is AuthLoggedInState) {
-              // TODO: move to listener
-              context.read<ProfileBloc>().add(LoadProfile(
-                  userId: context.read<AuthBloc>().state.authUser!.uid));
-              context.read<GroupBloc>().add(LoadGroup(
-                  groupId: context.read<AuthBloc>().state.user?.groupId));
-              Timer(
-                  const Duration(seconds: 1),
-                  () => Future.delayed(
-                      Duration.zero,
-                      () => Navigator.of(context)
-                          .pushReplacementNamed(BottomNav.routeName)));
-            }
+          if (state is auth_cubit.AuthInitialState) {
+            return PhoneNumberScreen(
+                phoneNumberController: phoneNumberController);
+          } else if (state is auth_cubit.AuthCodeSentState) {
+            return CodeScreen(codeConfirmController: codeConfirmController);
+          } else {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
           }
+          // else if (BlocProvider.of<AuthBloc>(context).state.status ==
+          //     AuthStatus.authenticated) {
+          //   if (state is auth_cubit.AuthNewUserRegistrationState) {
+          //     Timer(
+          //         const Duration(seconds: 1),
+          //         () => Future.delayed(
+          //             Duration.zero,
+          //             () => Navigator.of(context)
+          //                 .pushReplacementNamed(Register.routeName)));
+          //   } else if (state is auth_cubit.AuthLoggedInState) {
+          //     // TODO: move to listener
+          //     context.read<ProfileBloc>().add(LoadProfile(
+          //         userId: context.read<AuthBloc>().state.authUser!.uid));
+          //     context.read<GroupBloc>().add(LoadGroup(
+          //         groupId: context.read<AuthBloc>().state.user?.groupId));
+          //     Timer(
+          //         const Duration(seconds: 1),
+          //         () => Future.delayed(
+          //             Duration.zero,
+          //             () => Navigator.of(context)
+          //                 .pushReplacementNamed(BottomNav.routeName)));
+          //   }
+          // }
           // else if (state is AuthLoadingState) {
-          return const Center(
-            child: CircularProgressIndicator(),
-          );
           // }
         },
       ),

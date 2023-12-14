@@ -14,19 +14,17 @@ class Button extends StatefulWidget {
 class _ButtonState extends State<Button> {
   @override
   Widget build(BuildContext context) {
-    final buttonHeight = 100.h;
-    final buttonWidth = 77.w;
     final textSize = 2.h;
 
     return SizedBox(
-      height: buttonHeight / 15,
-      width: buttonWidth / 2,
+      height: 6.h,
+      width: 40.w,
       child: ElevatedButton(
         onPressed: widget.selectHandler,
         style: ElevatedButton.styleFrom(
           backgroundColor: const Color(0xFFA89686),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(50),
+            borderRadius: BorderRadius.circular(3.h),
           ),
         ),
         child: Align(
