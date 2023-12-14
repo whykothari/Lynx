@@ -71,11 +71,17 @@ class _RegisterProfilePictureState extends State<RegisterProfilePicture> {
               style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold)),
           actions: <Widget>[
             CupertinoActionSheetAction(
-              onPressed: () => getImage(ImageSource.camera),
+              onPressed: () {
+                getImage(ImageSource.camera);
+                Navigator.pop(context);
+              },
               child: const Text('Take Photo'),
             ),
             CupertinoActionSheetAction(
-              onPressed: () => getImage(ImageSource.gallery),
+              onPressed: () {
+                getImage(ImageSource.gallery);
+                Navigator.pop(context);
+              },
               child: const Text('Choose Photo'),
             ),
           ],
@@ -102,8 +108,6 @@ class _RegisterProfilePictureState extends State<RegisterProfilePicture> {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            // SizedBox(height: 3.h),
-            // TODO: Make scroll_input.dart widget
             IconButton(
               icon: image != null
                   ? Image.file(File(image!.path))

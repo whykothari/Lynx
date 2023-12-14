@@ -19,8 +19,6 @@ class GroupSquares extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = 100.h;
-    final screenWidth = 100.w;
     final List<Map<String, dynamic>>? members = group.members;
     return SwipeWidget(
       onSwipeRight: () =>

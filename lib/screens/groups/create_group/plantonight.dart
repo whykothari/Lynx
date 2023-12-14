@@ -108,7 +108,7 @@ class _PlanTonightState extends State<PlanTonight> {
                 style: TextStyle(fontWeight: FontWeight.w300, fontSize: 13),
               ),
               const SizedBox(height: 15),
-              Container(
+              SizedBox(
                 height: screenHeight * 0.5, // Half the screen height
                 child: Center(
                   child: Wrap(

@@ -28,7 +28,6 @@ class _RegisterBirthdayState extends State<RegisterBirthday> {
   Widget build(BuildContext context) {
     final screenHeight = 100.h;
     final screenWidth = 100.w;
-    final margin = 2.h;
     return SafeArea(
       child: Center(
         child: Column(

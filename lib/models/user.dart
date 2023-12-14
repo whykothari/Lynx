@@ -131,7 +131,7 @@ class User extends Equatable {
       'name': name,
       'age': age,
       'gender': gender,
-      'location': location!.name,
+      'location': location?.name,
       'school': school,
       'occupation': occupation,
       'profilePicture': profilePicture,

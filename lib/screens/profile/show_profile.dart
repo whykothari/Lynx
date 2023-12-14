@@ -38,10 +38,10 @@ class ShowProfileWidget extends StatelessWidget {
           bottom: const TabBar(
             tabs: [
               Tab(
-                text: 'Edit Profile',
+                text: 'View Profile',
               ),
               Tab(
-                text: 'View Profile',
+                text: 'Edit Profile',
               ),
             ],
           ),
@@ -55,8 +55,8 @@ class ShowProfileWidget extends StatelessWidget {
               if (state is ProfileLoaded) {
                 return const TabBarView(
                   children: <Widget>[
-                    EditProfileWidget(),
                     ViewProfileWidget(),
+                    EditProfileWidget(),
                   ],
                 );
               } else {

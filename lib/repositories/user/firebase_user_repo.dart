@@ -66,7 +66,7 @@ class FirebaseUserRepo implements UserRepository {
 
   @override
   Future<void> updateUser(User user) async {
-    return _firebaseFirestore
+    return await _firebaseFirestore
         .collection('users')
         .doc(user.id)
         .update(user.toMap())

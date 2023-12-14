@@ -8,7 +8,6 @@ class ViewProfileWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final margin = 2.h;
     final state = BlocProvider.of<ProfileBloc>(context).state;
     return state is ProfileLoaded
         ? Container(
@@ -16,6 +15,7 @@ class ViewProfileWidget extends StatelessWidget {
             child: SingleChildScrollView(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   SizedBox(height: 6.h),
                   Image.network(
@@ -28,58 +28,64 @@ class ViewProfileWidget extends StatelessWidget {
                   SizedBox(height: 4.h),
                   Text(
                     "${state.user.name}, ${state.user.age}",
-                    // TODO: fontSize should be proportional to screen size
                     style:
                         TextStyle(fontSize: 20.sp, fontWeight: FontWeight.w700),
                   ),
-                  SizedBox(height: 4.h),
-                  Text.rich(
-                    textAlign: TextAlign.left,
-                    TextSpan(
-                      style: const TextStyle(fontWeight: FontWeight.bold),
+                  SizedBox(height: 2.h),
+                  Container(
+                    padding: EdgeInsets.only(left: 35.w, right: 35.w),
+                    child: Column(
                       children: [
-                        const WidgetSpan(
-                          child: Icon(Icons.home, color: Colors.grey),
+                        Row(
+                          children: [
+                            const Icon(Icons.home, color: Colors.grey),
+                            SizedBox(width: 2.w),
+                            Text.rich(
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.bold),
+                              TextSpan(
+                                  text: (state.user.hometown != null &&
+                                          state.user.hometown!.isNotEmpty)
+                                      ? state.user.hometown
+                                      : 'Hometown'),
+                            ),
+                          ],
                         ),
-                        TextSpan(
-                            text:
-                                '    ${(state.user.hometown != null && (state.user.hometown)!.replaceAll(' ', '') != '') ? state.user.hometown : 'Hometown'}'),
+                        SizedBox(height: 2.h),
+                        Row(
+                          children: [
+                            const Icon(Icons.work, color: Colors.grey),
+                            SizedBox(width: 2.w),
+                            Text.rich(
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.bold),
+                              TextSpan(
+                                  text: (state.user.occupation != null &&
+                                          state.user.occupation!.isNotEmpty)
+                                      ? state.user.occupation
+                                      : 'Occupation'),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 2.h),
+                        Row(
+                          children: [
+                            const Icon(Icons.school, color: Colors.grey),
+                            SizedBox(width: 2.w),
+                            Text.rich(
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.bold),
+                              TextSpan(
+                                  text: (state.user.school != null &&
+                                          state.user.school!.isNotEmpty)
+                                      ? state.user.school
+                                      : 'School'),
+                            ),
+                          ],
+                        ),
                       ],
                     ),
                   ),
-                  SizedBox(height: margin / 3),
-                  Text.rich(
-                    textAlign: TextAlign.left,
-                    TextSpan(
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                      children: [
-                        const WidgetSpan(
-                          child: Icon(Icons.work, color: Colors.grey),
-                        ),
-                        TextSpan(
-                            text:
-                                '    ${state.user.occupation ?? 'Occupation'}'),
-                      ],
-                    ),
-                  ),
-                  SizedBox(height: margin / 3),
-                  Text.rich(
-                    textAlign: TextAlign.left,
-                    TextSpan(
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                      children: [
-                        const WidgetSpan(
-                          child: Icon(Icons.school, color: Colors.grey),
-                        ),
-                        TextSpan(text: '    ${state.user.school ?? 'School'}'),
-                      ],
-                    ),
-                  ),
-                  SizedBox(height: 7 * margin / 3),
-                  const SizedBox(
-                    height: 20,
-                    width: 300,
-                  )
                 ],
               ),
             ),

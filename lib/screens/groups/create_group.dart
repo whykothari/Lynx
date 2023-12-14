@@ -150,7 +150,7 @@ class _CreateGroupState extends State<CreateGroup> {
     }
     var chipsData = group!.places!;
     return Card(
-      color: const Color(0XFFEEEEE),
+      color: const Color(0X0FFEEEEE),
       elevation: 0,
       margin: const EdgeInsets.symmetric(
         vertical: 8.0,
@@ -226,7 +226,7 @@ class _CreateGroupState extends State<CreateGroup> {
       return Container();
     }
     return Card(
-      color: const Color(0XFFEEEEE),
+      color: const Color(0X0FFEEEEE),
       elevation: 0,
       margin: const EdgeInsets.symmetric(
         vertical: 8.0,
@@ -296,7 +296,7 @@ class _CreateGroupState extends State<CreateGroup> {
       return Container();
     }
     return Card(
-      color: const Color(0XFFEEEEE),
+      color: const Color(0X0FFEEEEE),
       elevation: 0,
       margin: const EdgeInsets.symmetric(
         vertical: 8.0,

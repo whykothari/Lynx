@@ -2,7 +2,8 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+// import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:image_picker/image_picker.dart';
 
 import 'package:lynx/models/models.dart';
 import 'package:lynx/repositories/repositories.dart';
@@ -24,7 +25,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         _userRepository = userRepository,
         super(ProfileLoading()) {
     on<LoadProfile>(_onLoadProfile);
-    on<EditProfile>(_onEditProfile);
+    // on<EditProfile>(_onEditProfile);
     on<SaveProfile>(_onSaveProfile);
     on<UpdateUserProfile>(_onUpdateUserProfile);
 
@@ -45,21 +46,15 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     emit(ProfileLoaded(user: user));
   }
 
-  void _onEditProfile(
-    EditProfile event,
-    Emitter<ProfileState> emit,
-  ) {
-    print("Profile bloc edit profile");
-    if (state is ProfileLoaded) {
-      emit(
-        ProfileLoaded(
-          user: (state as ProfileLoaded).user,
-          isEditing: event.isEditing,
-          controller: (state as ProfileLoaded).controller,
-        ),
-      );
-    }
-  }
+  // void _onEditProfile(
+  //   EditProfile event,
+  //   Emitter<ProfileState> emit,
+  // ) {
+  //   print("Profile bloc edit profile");
+  //   if (state is ProfileLoaded) {
+  //     emit(ProfileLoaded(user: event.user));
+  //   }
+  // }
 
   void _onSaveProfile(
     SaveProfile event,
@@ -68,13 +63,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     print("Profile bloc save profile");
     if (state is ProfileLoaded) {
       _userRepository.updateUser((state as ProfileLoaded).user);
-      emit(
-        ProfileLoaded(
-          user: (state as ProfileLoaded).user,
-          isEditing: false,
-          controller: (state as ProfileLoaded).controller,
-        ),
-      );
+      emit(ProfileLoaded(user: event.user));
     }
   }
 
@@ -82,15 +71,11 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     UpdateUserProfile event,
     Emitter<ProfileState> emit,
   ) async {
+    emit(ProfileLoading());
     print("Profile bloc update profile");
     if (state is ProfileLoaded) {
-      emit(
-        ProfileLoaded(
-          user: event.user,
-          isEditing: (state as ProfileLoaded).isEditing,
-          controller: (state as ProfileLoaded).controller,
-        ),
-      );
+      await _userRepository.updateUser((state as ProfileLoaded).user);
+      emit(ProfileLoaded(user: event.user));
     }
   }
 

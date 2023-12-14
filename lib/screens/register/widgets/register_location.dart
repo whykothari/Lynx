@@ -31,7 +31,6 @@ class _RegisterLocationState extends State<RegisterLocation> {
   Widget build(BuildContext context) {
     final screenHeight = 100.h;
     final screenWidth = 100.w;
-    final margin = 2.h;
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(

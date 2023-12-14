@@ -166,7 +166,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
   Widget _buildTonightsPlanChipWidget(BuildContext context) {
     var chipsData = group.places!;
     return Card(
-      color: const Color(0XFFEEEEE),
+      color: const Color(0X0FFEEEEE),
       elevation: 0,
       margin: const EdgeInsets.symmetric(
         vertical: 6.0,
@@ -182,8 +182,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
                   alignment: WrapAlignment.center, // Center align the chips
                   children: [
                     ...chipsData
-                        .map((chipText) => _buildLocationChip(chipText))
-                        .toList(),
+                        .map((chipText) => _buildLocationChip(chipText)),
                     IconButton(
                       icon: const Icon(Icons.add),
                       onPressed: _addNewLocation,
@@ -233,7 +232,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
 
   Widget _buildCityChipWidget() {
     return Card(
-      color: const Color(0XFFEEEEE),
+      color: const Color(0X0FFEEEEE),
       elevation: 0,
       margin: const EdgeInsets.symmetric(
         vertical: 8.0,
@@ -297,7 +296,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
 
   Widget _buildMembersChipWidget() {
     return Card(
-      color: const Color(0XFFEEEEE),
+      color: const Color(0X0FFEEEEE),
       elevation: 0,
       margin: const EdgeInsets.symmetric(
         vertical: 6.0,
@@ -315,8 +314,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
                   alignment: WrapAlignment.start,
                   children: [
                     ...group.members!
-                        .map((tag) => _buildMemberChip(tag['name']))
-                        .toList(),
+                        .map((tag) => _buildMemberChip(tag['name'])),
                     IconButton(
                       icon: const Icon(Icons.add),
                       onPressed: _addNewMember,

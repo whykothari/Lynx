@@ -58,15 +58,15 @@ class UpdateUserProfile extends ProfileEvent {
 //   List<Object?> get props => [location, mapController, isUpdateComplete];
 // }
 
-// class UpdateUserImages extends OnboardingEvent {
-//   final User? user;
-//   final XFile image;
+class UpdateProfilePicture extends ProfileEvent {
+  final User? user;
+  final XFile image;
 
-//   const UpdateUserImages({
-//     this.user,
-//     required this.image,
-//   });
+  const UpdateProfilePicture({
+    this.user,
+    required this.image,
+  });
 
-//   @override
-//   List<Object?> get props => [user, image];
-// } 
+  @override
+  List<Object?> get props => [user, image];
+}

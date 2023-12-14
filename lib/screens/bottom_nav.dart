@@ -1,11 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lynx/cubits/auth/auth_cubit.dart';
-import 'package:lynx/cubits/auth/auth_state.dart';
-import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/screens/screens.dart';
-
-import 'package:lynx/blocs/blocs.dart';
 
 class BottomNav extends StatefulWidget {
   const BottomNav({super.key});
@@ -35,18 +29,18 @@ class BottomNav extends StatefulWidget {
 
 class _BottomNavState extends State<BottomNav> {
   late int _selectedIndex;
-  static List<Widget> tabs = <Widget>[
-    ExploreScreen.exploreScreen(),
-    HomeScreen.homeScreen(),
-    MatchesScreen.matchesScreen(),
-    GroupsScreen.groupScreen(),
-    ProfileScreen.profileScreen(),
+  final List<Widget Function()> tabs = [
+    ExploreScreen.exploreScreen,
+    HomeScreen.homeScreen,
+    MatchesScreen.matchesScreen,
+    GroupsScreen.groupScreen,
+    ProfileScreen.profileScreen,
   ];
 
   @override
   void initState() {
     super.initState();
-    _selectedIndex = tabs.length - 1;
+    _selectedIndex = 0;
   }
 
   void _onItemTapped(int index) {
@@ -57,48 +51,35 @@ class _BottomNavState extends State<BottomNav> {
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider<ExploreBloc>(
-          create: (context) => ExploreBloc(
-            authBloc: context.read<AuthBloc>(),
-            exploreRepository: context.read<ExploreRepository>(),
-          )..add(LoadExplores()),
-        ),
-      ],
-      child: Scaffold(
-        body: IndexedStack(
-          index: _selectedIndex,
-          children: tabs,
-        ),
-        bottomNavigationBar: BottomNavigationBar(
-          items: const <BottomNavigationBarItem>[
-            BottomNavigationBarItem(
-              icon: Icon(Icons.location_city),
-              label: 'Explore',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.home),
-              label: 'Home',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.chat),
-              label: 'Chats',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.group),
-              label: 'Groups',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.person),
-              label: 'Profile',
-            ),
-          ],
-          currentIndex: _selectedIndex,
-          selectedItemColor: Colors.amber[800],
-          onTap: _onItemTapped,
-          unselectedItemColor: Colors.grey,
-        ),
+    return Scaffold(
+      body: SafeArea(child: tabs[_selectedIndex]()),
+      bottomNavigationBar: BottomNavigationBar(
+        items: const <BottomNavigationBarItem>[
+          BottomNavigationBarItem(
+            icon: Icon(Icons.location_city),
+            label: 'Explore',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.chat),
+            label: 'Chats',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.group),
+            label: 'Groups',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Profile',
+          ),
+        ],
+        currentIndex: _selectedIndex,
+        selectedItemColor: Colors.amber[800],
+        onTap: _onItemTapped,
+        unselectedItemColor: Colors.grey,
       ),
     );
   }
