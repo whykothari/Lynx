@@ -1,13 +1,13 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
+import 'package:lynx/blocs/register_group/register_group_bloc.dart';
 import 'package:lynx/models/models.dart' as models;
 import 'package:lynx/models/models.dart';
 import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/widgets/widgets.dart';
-// import 'create_group/plantonight.dart';
-// import 'create_group/groupmembers.dart';
-// import 'create_group/city.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 class CreateGroup extends StatefulWidget {
   const CreateGroup({super.key});
@@ -19,28 +19,109 @@ class CreateGroup extends StatefulWidget {
 }
 
 class _CreateGroupState extends State<CreateGroup> {
-  RegisterGroupLoaded? groupLoadedState;
-  Group? group;
+  late TextEditingController cityTagController;
+  late TextEditingController locationTagController;
+  late TextEditingController memberTagController;
+  final FocusNode focusNode = FocusNode();
   final int maxTags = 5;
 
   @override
   void initState() {
     super.initState();
-    if (BlocProvider.of<RegisterGroupBloc>(context).state
-        is RegisterGroupLoaded) {
-      groupLoadedState =
-          context.read<RegisterGroupBloc>().state as RegisterGroupLoaded;
-      group = groupLoadedState!.group;
-    } else {
-      BlocProvider.of<RegisterGroupBloc>(context)
-          .add(const StartGroupRegistration());
-    }
+    cityTagController = TextEditingController();
+    locationTagController = TextEditingController();
+    memberTagController = TextEditingController();
+    // if (BlocProvider.of<RegisterGroupBloc>(context).state
+    //     is RegisterGroupLoaded) {
+    // groupLoadedState =
+    //     context.read<RegisterGroupBloc>().state as RegisterGroupLoaded;
+    // group = groupLoadedState!.group;
+    // } else {
+    //   context.read<RegisterGroupBloc>().add(const StartGroupRegistration());
+    // }
   }
 
-  void confirmDelete(String tag) {
-    if (group == null) {
-      return;
-    }
+  @override
+  void dispose() {
+    cityTagController.dispose();
+    locationTagController.dispose();
+    memberTagController.dispose();
+    super.dispose();
+  }
+
+  void _editCity(BuildContext parentContext, Group group) {
+    showCupertinoDialog(
+      context: parentContext,
+      builder: (BuildContext dialogContext) {
+        return BlocProvider.value(
+          value: BlocProvider.of<RegisterGroupBloc>(parentContext),
+          child: BlocBuilder<RegisterGroupBloc, RegisterGroupState>(
+            builder: (context, state) {
+              return CupertinoAlertDialog(
+                title: const Text('Edit City'),
+                content: Padding(
+                  padding: const EdgeInsets.all(12.0),
+                  child: CupertinoTextField(
+                    placeholder: "Enter City",
+                    controller: cityTagController,
+                  ),
+                ),
+                actions: <Widget>[
+                  TextButton(
+                    child: const Text('Cancel'),
+                    onPressed: () {
+                      Navigator.of(dialogContext).pop();
+                    },
+                  ),
+                  TextButton(
+                    child: const Text('Save'),
+                    onPressed: () {
+                      context.read<RegisterGroupBloc>().add(
+                          ContinueGroupRegistration(
+                              group: group.copyWith(
+                                  location: cityTagController.text)));
+                      cityTagController.clear();
+                      Navigator.of(dialogContext).pop();
+                    },
+                  ),
+                ],
+              );
+            },
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildCityWidget(BuildContext context, Group group) {
+    return Card(
+      color: const Color(0X0FFEEEEE),
+      elevation: 0,
+      margin: const EdgeInsets.fromLTRB(10.0, 0.0, 0, 0.0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              const Text("City:", style: TextStyle(fontSize: 20)),
+              SizedBox(width: 5.w),
+              Text(
+                  '${group.location != null && group.location!.isNotEmpty ? group.location : ""}',
+                  style: const TextStyle(fontSize: 19)),
+            ],
+          ),
+          IconButton(
+            icon: const Icon(Icons.edit),
+            onPressed: () => _editCity(context, group),
+            tooltip: 'Edit City',
+          ),
+        ],
+      ),
+    );
+  }
+
+  void confirmDelete(Group group, String tag) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -57,10 +138,16 @@ class _CreateGroupState extends State<CreateGroup> {
             TextButton(
               child: const Text('Delete'),
               onPressed: () {
-                group!.places!.remove(tag);
-                context
-                    .read<GroupRepository>()
-                    .removePlaceFromGroup(groupLoadedState!.group, tag);
+                // group!.places!.remove(tag);
+                context.read<RegisterGroupBloc>().add(
+                      ContinueGroupRegistration(
+                        group: group.copyWith(
+                          places: [
+                            ...group.places!.where((element) => element != tag)
+                          ],
+                        ),
+                      ),
+                    );
                 Navigator.of(context).pop();
               },
             ),
@@ -70,38 +157,22 @@ class _CreateGroupState extends State<CreateGroup> {
     );
   }
 
-  Widget _buildLocationChip(String tag) {
-    if (group == null) {
-      return Container();
-    }
+  Widget _buildLocationChip(Group group, String tag) {
     return GestureDetector(
-      onTap: () => confirmDelete(tag),
+      onTap: () => confirmDelete(group, tag),
       child: Chip(
         label: Text(tag),
         backgroundColor: const Color(0xFFA89686),
-        padding: const EdgeInsetsDirectional.all(15),
+        padding: const EdgeInsetsDirectional.all(5),
         elevation: 1.0,
       ),
     );
   }
 
-  Widget _buildMemberChip(String tag) {
-    if (group == null) {
-      return Container();
-    }
-    return Chip(
-      label: Text(tag),
-      backgroundColor: const Color(0xFFA89686),
-      padding: const EdgeInsetsDirectional.all(5),
-      elevation: 1.0,
-    );
-  }
-
-  void _addNewLocation() {
-    if (group == null) {
-      return;
-    }
-    if (group!.places!.isNotEmpty && group!.places!.length == maxTags) {
+  void _addNewLocation(BuildContext parentContext, Group group) {
+    if (group.places != null &&
+        group.places!.isNotEmpty &&
+        group.places!.length == maxTags) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('You have reached the maximum number of places.'),
@@ -109,46 +180,54 @@ class _CreateGroupState extends State<CreateGroup> {
       );
       return;
     }
-    final TextEditingController tagController = TextEditingController();
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: const Text('Add New Location'),
-          content: TextField(
-            controller: tagController,
-            decoration: const InputDecoration(
-              hintText: 'Enter Location',
-            ),
+    showCupertinoDialog(
+      context: parentContext,
+      builder: (BuildContext dialogContext) {
+        return BlocProvider.value(
+          value: BlocProvider.of<RegisterGroupBloc>(parentContext),
+          child: BlocBuilder<RegisterGroupBloc, RegisterGroupState>(
+            builder: (context, state) {
+              return CupertinoAlertDialog(
+                title: const Text('Add New Location'),
+                content: CupertinoTextField(
+                  placeholder: 'Enter Location',
+                  controller: locationTagController,
+                ),
+                actions: <Widget>[
+                  TextButton(
+                    child: const Text('Cancel'),
+                    onPressed: () {
+                      Navigator.of(dialogContext).pop();
+                    },
+                  ),
+                  TextButton(
+                    child: const Text('Add'),
+                    onPressed: () {
+                      context.read<RegisterGroupBloc>().add(
+                            ContinueGroupRegistration(
+                              group: group.copyWith(
+                                places: group.places != null
+                                    ? group.places! +
+                                        [locationTagController.text]
+                                    : [locationTagController.text],
+                              ),
+                            ),
+                          );
+                      locationTagController.clear();
+                      Navigator.of(dialogContext).pop();
+                    },
+                  ),
+                ],
+              );
+            },
           ),
-          actions: <Widget>[
-            TextButton(
-              child: const Text('Cancel'),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-            TextButton(
-              child: const Text('Add'),
-              onPressed: () {
-                group!.places!.add(tagController.text);
-                context.read<GroupRepository>().addPlaceToGroup(
-                    groupLoadedState!.group, tagController.text);
-                tagController.clear();
-                Navigator.of(context).pop();
-              },
-            ),
-          ],
         );
       },
     );
   }
 
-  Widget _buildTonightsPlanChipWidget(BuildContext context) {
-    if (group == null) {
-      return Container();
-    }
-    var chipsData = group!.places!;
+  Widget _buildTonightsPlanChipWidget(BuildContext context, Group group) {
+    var chipsData = group.places ?? [];
     return Card(
       color: const Color(0X0FFEEEEE),
       elevation: 0,
@@ -162,17 +241,18 @@ class _CreateGroupState extends State<CreateGroup> {
           Expanded(
             child: Center(
               child: Wrap(
-                  spacing: 10.0, // Gap between adjacent chips
-                  alignment: WrapAlignment.center, // Center align the chips
-                  children: [
-                    ...chipsData
-                        .map((chipText) => _buildLocationChip(chipText)),
-                    IconButton(
-                      icon: const Icon(Icons.add),
-                      onPressed: _addNewLocation,
-                      tooltip: 'Add New Item',
-                    ),
-                  ]),
+                spacing: 10.0, // Gap between adjacent chips
+                alignment: WrapAlignment.center, // Center align the chips
+                children: [
+                  ...chipsData
+                      .map((chipText) => _buildLocationChip(group, chipText)),
+                  IconButton(
+                    icon: const Icon(Icons.add),
+                    onPressed: () => _addNewLocation(context, group),
+                    tooltip: 'Add New Item',
+                  ),
+                ],
+              ),
             ),
           ),
         ],
@@ -180,121 +260,59 @@ class _CreateGroupState extends State<CreateGroup> {
     );
   }
 
-  void _editCity() {
-    if (group == null) {
-      return;
-    }
-    final TextEditingController tagController = TextEditingController();
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: const Text('Edit City'),
-          content: TextField(
-            controller: tagController,
-            decoration: const InputDecoration(
-              hintText: 'Enter City',
-            ),
+  Widget _buildMemberChip(String tag) {
+    return Chip(
+      label: Text(tag),
+      backgroundColor: const Color(0xFFA89686),
+      padding: const EdgeInsetsDirectional.all(5),
+      elevation: 1.0,
+    );
+  }
+
+  void _addNewMember(BuildContext parentContext, Group group) {
+    showCupertinoDialog(
+      context: parentContext,
+      builder: (BuildContext dialogContext) {
+        return BlocProvider.value(
+          value: BlocProvider.of<RegisterGroupBloc>(parentContext),
+          child: BlocBuilder<RegisterGroupBloc, RegisterGroupState>(
+            builder: (context, state) {
+              return CupertinoAlertDialog(
+                title: const Text('Add New Member'),
+                content: CupertinoTextField(
+                  placeholder: 'Enter Phone Number',
+                  controller: memberTagController,
+                ),
+                actions: <Widget>[
+                  TextButton(
+                    child: const Text('Cancel'),
+                    onPressed: () {
+                      Navigator.of(dialogContext).pop();
+                    },
+                  ),
+                  TextButton(
+                    child: const Text('Add'),
+                    onPressed: () {
+                      context.read<RegisterGroupBloc>().add(
+                          AddToNewGroupByPhone(
+                              group: group,
+                              phoneNumber: memberTagController.text,
+                              scaffoldMessenger:
+                                  ScaffoldMessenger.of(parentContext)));
+                      memberTagController.clear();
+                      Navigator.of(dialogContext).pop();
+                    },
+                  ),
+                ],
+              );
+            },
           ),
-          actions: <Widget>[
-            TextButton(
-              child: const Text('Cancel'),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-            TextButton(
-              child: const Text('Edit'),
-              onPressed: () {
-                context.read<RegisterGroupBloc>().add(ContinueGroupRegistration(
-                    group: group!.copyWith(location: tagController.text)));
-                setState(() {
-                  group = group!.copyWith(location: tagController.text);
-                });
-                tagController.clear();
-                Navigator.of(context).pop();
-              },
-            ),
-          ],
         );
       },
     );
   }
 
-  Widget _buildCityChipWidget() {
-    if (group == null) {
-      return Container();
-    }
-    return Card(
-      color: const Color(0X0FFEEEEE),
-      elevation: 0,
-      margin: const EdgeInsets.symmetric(
-        vertical: 8.0,
-        horizontal: 0,
-      ),
-      child: Container(
-        padding: const EdgeInsetsDirectional.all(20),
-        child: Row(
-          children: [
-            const Text("City:", style: TextStyle(fontSize: 20)),
-            const SizedBox(width: 30),
-            Text('${group!.location}', style: const TextStyle(fontSize: 20)),
-            const SizedBox(width: 30),
-            IconButton(
-              icon: const Icon(Icons.edit),
-              onPressed: _editCity,
-              tooltip: 'Edit City',
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  void _addNewMember() {
-    if (group == null) {
-      return;
-    }
-    final TextEditingController tagController = TextEditingController();
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: const Text('Add New Member'),
-          content: TextField(
-            controller: tagController,
-            decoration: const InputDecoration(
-              hintText: 'Enter Number',
-            ),
-          ),
-          actions: <Widget>[
-            TextButton(
-              child: const Text('Cancel'),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-            TextButton(
-              child: const Text('Add'),
-              onPressed: () {
-                context.read<RegisterGroupBloc>().add(AddToNewGroupByPhone(
-                    group: groupLoadedState!.group,
-                    phoneNumber: tagController.text,
-                    scaffoldMessenger: ScaffoldMessenger.of(context)));
-                tagController.clear();
-                Navigator.of(context).pop();
-              },
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  Widget _buildMembersChipWidget() {
-    if (group == null) {
-      return Container();
-    }
+  Widget _buildMembersChipWidget(BuildContext context, Group group) {
     return Card(
       color: const Color(0X0FFEEEEE),
       elevation: 0,
@@ -312,11 +330,10 @@ class _CreateGroupState extends State<CreateGroup> {
                 spacing: 4.0, // Gap between adjacent chips
                 alignment: WrapAlignment.start,
                 children: [
-                  ...group!.members!
-                      .map((tag) => _buildMemberChip(tag['name'])),
+                  ...group.members!.map((tag) => _buildMemberChip(tag['name'])),
                   IconButton(
                     icon: const Icon(Icons.add),
-                    onPressed: _addNewMember,
+                    onPressed: () => _addNewMember(context, group),
                     tooltip: 'Add New Item',
                   ),
                 ],
@@ -330,72 +347,110 @@ class _CreateGroupState extends State<CreateGroup> {
 
   @override
   Widget build(BuildContext context) {
-    print("Create Group Screen");
-    print(BlocProvider.of<RegisterGroupBloc>(context).state);
-    if (BlocProvider.of<RegisterGroupBloc>(context).state
-        is RegisterGroupLoading) {
-      final user = BlocProvider.of<AuthBloc>(context).state.user;
-      if (user != null) {
-        setState(() {
-          group = models.Group.empty.copyWith(members: [user.userCard()]);
-        });
-        context
-            .read<RegisterGroupBloc>()
-            .add(StartGroupRegistration(group: group!));
-      }
-    } else {
-      return const Center(child: CircularProgressIndicator());
-    }
-    return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        backgroundColor: const Color(0xFFA89686),
-        title: const Text(
-          'CREATE A GROUP',
-        ),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(25),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            CircleAvatar(
-              radius: 50,
-              backgroundColor: const Color(0xFFA89686),
-              backgroundImage: NetworkImage(context
-                      .read<AuthBloc>()
-                      .state
-                      .user
-                      ?.profilePicture ??
-                  'https://firebasestorage.googleapis.com/v0/b/lynx-f3169.appspot.com/o/placeholder_pfp.png?alt=media&token=5b8f7fb2-df2f-4b60-b88c-ca537c22d179&_gl=1*1ag2n86*_ga*MjE3OTQxMzMyLjE2ODgzMzA4ODY.*_ga_CW55HF8NVT*MTY5NzkzNDE2Mi4xMTIuMS4xNjk3OTM0MjI2LjYwLjAuMA..'),
-            ),
-            const SizedBox(height: 30),
-            TextFormField(
-              style: const TextStyle(fontSize: 24),
-              decoration: const InputDecoration(
-                contentPadding: EdgeInsets.fromLTRB(20, 0, 20, 0),
-                labelStyle: TextStyle(fontSize: 18),
-                border: UnderlineInputBorder(),
-                labelText: 'Group Name',
+    // print("Create Group Screen");
+    // print(BlocProvider.of<RegisterGroupBloc>(context).state);
+    // if (BlocProvider.of<RegisterGroupBloc>(context).state
+    //     is RegisterGroupLoading) {
+    //   final user = BlocProvider.of<AuthBloc>(context).state.user;
+    //   if (user != null) {
+    //     setState(() {
+    //       group = models.Group.empty.copyWith(members: [user.userCard()]);
+    //     });
+    //     context
+    //         .read<RegisterGroupBloc>()
+    //         .add(StartGroupRegistration(group: group!));
+    //   }
+    // } else {
+    //   return const Center(child: CircularProgressIndicator());
+    // }
+    return BlocProvider<RegisterGroupBloc>(
+      create: (context) => RegisterGroupBloc(
+        userRepository: context.read<UserRepository>(),
+        groupRepository: context.read<GroupRepository>(),
+      )..add(StartGroupRegistration(
+          group: models.Group.empty.copyWith(
+            members: [
+              BlocProvider.of<AuthBloc>(context).state.user!.userCard()
+            ],
+          ),
+        )),
+      child: BlocConsumer<RegisterGroupBloc, RegisterGroupState>(
+        listener: (context, state) {
+          // if (state is GroupRegistered) {
+          //   context.read<GroupBloc>().add(LoadGroup(
+          //       user: BlocProvider.of<AuthBloc>(context).state.user!));
+          // }
+        },
+        builder: (context, state) {
+          if (state is RegisterGroupLoaded) {
+            final Group group = state.group;
+            return Scaffold(
+              appBar: AppBar(
+                automaticallyImplyLeading: false,
+                backgroundColor: const Color(0xFFA89686),
+                title: const Text(
+                  'CREATE A GROUP',
+                ),
               ),
-            ),
-            _buildDivider(),
-            _buildCityChipWidget(),
-            _buildDivider(),
-            _buildTonightsPlanChipWidget(context),
-            _buildDivider(),
-            _buildMembersChipWidget(),
-            const SizedBox(height: 30),
-            Button(() {
-              print("CREATING GROUP!");
-              context.read<RegisterGroupBloc>().add(CreateNewGroup(
-                  group: (context.read<RegisterGroupBloc>().state
-                          as RegisterGroupLoaded)
-                      .group));
-            }, "Create"),
-          ],
-        ),
+              body: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 30, 20, 15),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    CircleAvatar(
+                      radius: 100,
+                      backgroundColor: const Color(0xFFA89686),
+                      backgroundImage: NetworkImage(context
+                              .read<AuthBloc>()
+                              .state
+                              .user
+                              ?.profilePicture ??
+                          'https://upload.wikimedia.org/wikipedia/commons/c/cd/Portrait_Placeholder_Square.png'),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20.0, 10, 20.0, 0),
+                      child: Column(
+                        children: [
+                          TextFormField(
+                            style: const TextStyle(fontSize: 20),
+                            focusNode: focusNode,
+                            onTapOutside: (event) => focusNode.unfocus(),
+                            decoration: const InputDecoration(
+                              contentPadding: EdgeInsets.fromLTRB(15, 5, 5, 5),
+                              labelStyle: TextStyle(fontSize: 20),
+                              border: UnderlineInputBorder(),
+                              labelText: 'Group Name',
+                            ),
+                          ),
+                          // _buildDivider(),
+                          _buildCityWidget(context, group),
+                          _buildDivider(),
+                          _buildTonightsPlanChipWidget(context, group),
+                          _buildDivider(),
+                          _buildMembersChipWidget(context, group),
+                        ],
+                      ),
+                    ),
+                    Button(() {
+                      print("CREATING GROUP!");
+                      context.read<RegisterGroupBloc>().add(CreateNewGroup(
+                          group: (context.read<RegisterGroupBloc>().state
+                                  as RegisterGroupLoaded)
+                              .group));
+                      print(BlocProvider.of<AuthBloc>(context)
+                          .state
+                          .user!
+                          .groupId);
+                    }, "Create"),
+                  ],
+                ),
+              ),
+            );
+          } else {
+            return const CircularProgressIndicator.adaptive();
+          }
+        },
       ),
     );
   }
@@ -471,9 +526,6 @@ class _CreateGroupState extends State<CreateGroup> {
   // }
 
   Container _buildDivider() {
-    if (group == null) {
-      return Container();
-    }
     return Container(
       margin: const EdgeInsets.symmetric(
         horizontal: 8.0,

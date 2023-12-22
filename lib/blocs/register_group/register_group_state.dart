@@ -17,3 +17,12 @@ class RegisterGroupLoaded extends RegisterGroupState {
   @override
   List<Object> get props => [group];
 }
+
+class GroupRegistered extends RegisterGroupState {
+  final Group group;
+
+  const GroupRegistered({required this.group});
+
+  @override
+  List<Object> get props => [group];
+}

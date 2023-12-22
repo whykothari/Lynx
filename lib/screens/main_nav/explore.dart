@@ -14,27 +14,27 @@ class ExploreScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => ExploreBloc(
-        exploreRepository: context.read<ExploreRepository>(),
-        authBloc: context.read<AuthBloc>(),
+      create: (ct) => ExploreBloc(
+        exploreRepository: ct.read<ExploreRepository>(),
+        authBloc: ct.read<AuthBloc>(),
       )..add(LoadExplores()),
       child: BlocConsumer<ExploreBloc, ExploreState>(
-        listener: (context, state) {
-          if (state is ExploreError) {
-            ScaffoldMessenger.of(context).showSnackBar(
+        listener: (ct, st) {
+          if (st is ExploreError) {
+            ScaffoldMessenger.of(ct).showSnackBar(
               const SnackBar(content: Text("Error loading Explore!")),
             );
           }
         },
-        builder: (context, state) {
-          if (state is ExploreLoading) {
+        builder: (ct, st) {
+          if (st is ExploreLoading) {
             return const Center(child: CircularProgressIndicator());
-          } else if (state is ExploreUnavailable) {
+          } else if (st is ExploreUnavailable) {
             return const Center(
                 child: Text("Come back later for awesome Explores!"));
-          } else if (state is ExploreLoaded) {
+          } else if (st is ExploreLoaded) {
             // Replace this with your PageView builder.
-            return ExploresPlayer(explores: state.explores);
+            return ExploresPlayer(explores: st.explores);
           } else {
             return const SizedBox.shrink();
           }

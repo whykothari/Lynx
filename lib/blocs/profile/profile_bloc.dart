@@ -17,6 +17,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   final AuthBloc _authBloc;
   final UserRepository _userRepository;
   StreamSubscription? _authSubscription;
+  StreamSubscription? _userSubscription;
 
   ProfileBloc({
     required AuthBloc authBloc,

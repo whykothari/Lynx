@@ -5,7 +5,6 @@ import 'package:lynx/repositories/repositories.dart';
 
 import 'package:lynx/screens/home/swipes.dart';
 
-
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
   static const String routeName = '/home';

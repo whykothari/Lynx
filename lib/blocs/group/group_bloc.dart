@@ -15,6 +15,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
   final UserRepository _userRepository;
   final GroupRepository _groupRepository;
   StreamSubscription? _authSubscription;
+  StreamSubscription? _groupStreamSubscription;
 
   GroupBloc({
     required AuthBloc authBloc,
@@ -30,11 +31,25 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     on<AddUserByPhone>(_onAddUserByPhone);
     on<SignOutGroup>(_onSignOutGroup);
 
-    _authSubscription = _authBloc.stream.listen((state) {
-      print("Group bloc: ${state.user}");
-      if (state.user is AuthUserChanged && state.user != null) {
-        print("Group bloc user changed: ${state.user!.groupId}");
-        add(LoadGroup(groupId: state.user!.groupId));
+    // _authSubscription = _authBloc.stream.listen((state) {
+    //   print("Group bloc: ${state.user}");
+    //   if (state is AuthUserChanged && state.user != null) {
+    //     print("Group bloc user changed: ${state.user!.groupId}");
+    //     add(LoadGroup(groupId: state.user!.groupId));
+    //   }
+    // });
+    _authSubscription = authBloc.stream.listen((authState) {
+      if (authState.status == AuthStatus.authenticated) {
+        // User is authenticated, now listen to GroupId changes
+        _groupStreamSubscription?.cancel();
+        if (authState.user != null && authState.user!.id != null) {
+          _groupStreamSubscription = _groupRepository
+              .getGroupIdStream(authState.user!.id!)
+              .listen((groupId) => add(LoadGroup(groupId: groupId)));
+        }
+      } else {
+        // User is not authenticated or logged out, reset GroupBloc state
+        add(const SignOutGroup());
       }
     });
   }
@@ -85,7 +100,9 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
   ) async {
     print("Update group");
     if (state is GroupLoaded) {
-      _groupRepository.updateGroup(event.group);
+      Group group = event.group;
+      emit(GroupLoading());
+      _groupRepository.updateGroup(group);
       emit(GroupLoaded(group: event.group));
     }
   }

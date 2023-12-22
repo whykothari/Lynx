@@ -43,6 +43,7 @@ class _OptionsWidgetListState extends State<OptionsWidgetList> {
               toolbarHeight: 90,
             ),
             body: SafeArea(
+              // TODO Remove this redundant blocbuilder
               child: BlocBuilder<ProfileBloc, ProfileState>(
                 builder: (context, state) {
                   if (state is ProfileLoading) {

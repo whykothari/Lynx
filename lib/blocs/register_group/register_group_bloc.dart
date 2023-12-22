@@ -88,7 +88,7 @@ class RegisterGroupBloc extends Bloc<RegisterGroupEvent, RegisterGroupState> {
     Emitter<RegisterGroupState> emit,
   ) async {
     var group = await _groupRepository.createGroup(event.group);
-    emit(RegisterGroupLoaded(
+    emit(GroupRegistered(
         group: event.group.copyWith(id: group[0], chatId: group[1])));
   }
 

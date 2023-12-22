@@ -83,27 +83,27 @@ class SettingsScreen extends StatelessWidget {
                     title: const Text("Received Group Invite"),
                     onChanged: (val) {},
                   ),
-                  _buildDivider(),
-                  SwitchListTile(
-                    activeColor: Colors.black,
-                    value: true,
-                    title: const Text("Received Friend Request"),
-                    onChanged: (val) {},
-                  ),
+                  // _buildDivider(),
+                  // SwitchListTile(
+                  //   activeColor: Colors.black,
+                  //   value: true,
+                  //   title: const Text("Received Friend Request"),
+                  //   onChanged: (val) {},
+                  // ),
                 ],
               ),
             ),
-            Card(
-              margin: const EdgeInsets.symmetric(
-                vertical: 8.0,
-                horizontal: 0,
-              ),
-              child: ListTile(
-                leading: const Icon(Icons.privacy_tip_outlined),
-                title: const Text("Privacy Policy"),
-                onTap: () {},
-              ),
-            ),
+            // Card(
+            //   margin: const EdgeInsets.symmetric(
+            //     vertical: 8.0,
+            //     horizontal: 0,
+            //   ),
+            //   child: ListTile(
+            //     leading: const Icon(Icons.privacy_tip_outlined),
+            //     title: const Text("Privacy Policy"),
+            //     onTap: () {},
+            //   ),
+            // ),
             Card(
               margin: const EdgeInsets.symmetric(
                 vertical: 8.0,
@@ -173,8 +173,6 @@ class SettingsScreen extends StatelessWidget {
 
 
 
-
-//// Boolean implementation
 
 /* class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -331,59 +329,3 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 }
  */
-
-
-
-
-
-
-
-
-
-
-  /* class NotificationsScreen extends StatelessWidget {
-  const NotificationsScreen({super.key});
-  static const String routeName = '/notifications';
-
-  static Route route() => MaterialPageRoute(
-        settings: const RouteSettings(name: routeName),
-        builder: (context) => const NotificationsScreen(),
-      );
-
-  @override
-  Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
-    final screenWidth = MediaQuery.of(context).size.width;
-    final textSize = MediaQuery.of(context).size.height;
-    final margin = MediaQuery.of(context).size.height / 50;
-    return Scaffold(
-      backgroundColor: Colors.grey.shade200,
-      appBar: AppBar(
-        backgroundColor: Color(0xFFA89686),
-        title: const Text(
-          'Notifications',
-        ),
-      ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.only(left: 25, bottom: 25, right: 25, top: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-              "NEW",
-              style: Theme.of(context)
-              .textTheme
-              .titleLarge!
-                    ),
-              const SizedBox(height: 15),
-              CustomPingNotifcation(),
-              CustomFriendNotification(),
-              GroupInviteNotification(),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-} */

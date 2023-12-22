@@ -52,7 +52,7 @@ class _BottomNavState extends State<BottomNav> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(child: tabs[_selectedIndex]()),
+      body: Container(child: tabs[_selectedIndex]()),
       bottomNavigationBar: BottomNavigationBar(
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(

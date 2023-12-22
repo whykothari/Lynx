@@ -71,17 +71,11 @@ class _GroupsScreenState extends State<GroupsScreen> {
           ),
           // body: SafeArea(
           //   child: const TabBarView(
-          body: BlocProvider<RegisterGroupBloc>(
-            create: (context) => RegisterGroupBloc(
-              userRepository: context.read<UserRepository>(),
-              groupRepository: context.read<GroupRepository>(),
-            ),
-            child: state is NoActiveGroup
-                ? const create_group_screen.CreateGroup()
-                : state is GroupLoaded
-                    ? GroupLoadedScreen(groupLoadedState: state)
-                    : const CircularProgressIndicator(),
-          ),
+          body: state is NoActiveGroup
+              ? const create_group_screen.CreateGroup()
+              : state is GroupLoaded
+                  ? GroupLoadedScreen(groupLoadedState: state)
+                  : const CircularProgressIndicator(),
         );
       },
     );
