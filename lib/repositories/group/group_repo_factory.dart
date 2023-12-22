@@ -13,6 +13,8 @@ abstract class GroupRepository {
   }
 
   // Handling all groups
+  Stream<String?> getGroupIdStream(String userId);
+
   Stream<Group> getGroup(String groupId);
 
   Stream<List<Group>> getGroups(Group group);

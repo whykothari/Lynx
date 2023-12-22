@@ -1,7 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
+import 'package:lynx/models/models.dart' as lynx_models;
+import 'package:rxdart/rxdart.dart';
 
-import '/models/models.dart';
 import 'group_repo_factory.dart';
 
 class MockGroupRepo implements GroupRepository {
@@ -14,23 +15,34 @@ class MockGroupRepo implements GroupRepository {
 
   // Handling all groups
   @override
-  Stream<Group> getGroup(String groupId) {
-    Stream<Group> group = _firebaseFirestore
+  Stream<String?> getGroupIdStream(String userId) {
+    return _firebaseFirestore
+        .collection('users')
+        .doc(userId)
+        .snapshots()
+        .map((userDoc) {
+      return userDoc.data()?['groupId'] as String?;
+    });
+  }
+
+  @override
+  Stream<lynx_models.Group> getGroup(String groupId) {
+    Stream<lynx_models.Group> group = _firebaseFirestore
         .collection('groups')
         .doc(groupId)
         .snapshots()
-        .map((snap) => Group.fromSnapshot(snap));
+        .map((snap) => lynx_models.Group.fromSnapshot(snap));
     return group;
   }
 
   @override
-  Stream<List<Group>> getGroups(Group group) {
-    return _firebaseFirestore.collection('groups').snapshots().map(
-        (snaps) => snaps.docs.map((doc) => Group.fromSnapshot(doc)).toList());
+  Stream<List<lynx_models.Group>> getGroups(lynx_models.Group group) {
+    return _firebaseFirestore.collection('groups').snapshots().map((snaps) =>
+        snaps.docs.map((doc) => lynx_models.Group.fromSnapshot(doc)).toList());
   }
 
   @override
-  Future<List<String>> createGroup(Group group) async {
+  Future<List<String>> createGroup(lynx_models.Group group) async {
     // Create a document in the chat collection to store the messages.
     String chatId = await _firebaseFirestore.collection('chats').add({
       'memberGroupIds': ([group.id]).toList(),
@@ -52,7 +64,7 @@ class MockGroupRepo implements GroupRepository {
   }
 
   @override
-  Future<void> updateGroup(Group group) async {
+  Future<void> updateGroup(lynx_models.Group group) async {
     return _firebaseFirestore
         .collection('groups')
         .doc(group.id)
@@ -63,10 +75,10 @@ class MockGroupRepo implements GroupRepository {
   }
 
   @override
-  Future<void> addMemberToGroup(
-      User inviter, Group group, User invitedUser) async {
-    NotificationPayload groupInviteNotificationPayload =
-        GroupInviteNotificationPayload(
+  Future<void> addMemberToGroup(lynx_models.User inviter,
+      lynx_models.Group group, lynx_models.User invitedUser) async {
+    lynx_models.NotificationPayload groupInviteNotificationPayload =
+        lynx_models.GroupInviteNotificationPayload(
             groupId: group.id!,
             groupName: group.name,
             inviterId: inviter.id!,
@@ -79,12 +91,12 @@ class MockGroupRepo implements GroupRepository {
         .get()
         .then((value) async {
       if (value.docs.isNotEmpty) {
-        return Notification.fromSnapshot(value.docs.first);
+        return lynx_models.Notification.fromSnapshot(value.docs.first);
       } else {
         String notificationId =
             await _firebaseFirestore.collection('notifications').add({
           'user_id': invitedUser.id,
-          'type': NotificationType.groupInvite.index,
+          'type': lynx_models.NotificationType.groupInvite.index,
           'payload': groupInviteNotificationPayload.toJson(),
           'isSeen': false,
           'createdAt': DateTime.now().toIso8601String(),
@@ -96,7 +108,7 @@ class MockGroupRepo implements GroupRepository {
 
   @override
   Future<void> removeMemberFromGroup(
-      User user, Group group, String chatId) async {
+      lynx_models.User user, lynx_models.Group group, String chatId) async {
     await _firebaseFirestore.collection('groups').doc(group.id).update({
       'members': FieldValue.arrayRemove([user.userCard()])
     });
@@ -119,7 +131,7 @@ class MockGroupRepo implements GroupRepository {
   }
 
   @override
-  Future<void> addPlaceToGroup(Group group, String place) async {
+  Future<void> addPlaceToGroup(lynx_models.Group group, String place) async {
     getGroup(group.id!).listen((group) async {
       if (group.places!.length == 5) {
         print("Cant add more than 5 places");
@@ -132,7 +144,8 @@ class MockGroupRepo implements GroupRepository {
   }
 
   @override
-  Future<void> removePlaceFromGroup(Group group, String place) async {
+  Future<void> removePlaceFromGroup(
+      lynx_models.Group group, String place) async {
     getGroup(group.id!).listen((group) async {
       if (group.places!.isEmpty) {
         print("No places to remove");
@@ -145,7 +158,7 @@ class MockGroupRepo implements GroupRepository {
   }
 
   @override
-  Future<void> deleteGroup(Group group) async {
+  Future<void> deleteGroup(lynx_models.Group group) async {
     for (Map<String, dynamic> user in group.members!) {
       await _firebaseFirestore.collection('users').doc(user["id"]).update({
         'groupId': null,

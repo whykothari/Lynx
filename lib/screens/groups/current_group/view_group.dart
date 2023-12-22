@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lynx/blocs/blocs.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lynx/blocs/group/group_bloc.dart';
 import 'package:lynx/models/models.dart';
 import 'package:lynx/repositories/group/group_repo_factory.dart';
 import 'package:lynx/widgets/widgets.dart';
@@ -15,66 +16,26 @@ class ViewGroupScreen extends StatefulWidget {
 }
 
 class _ViewGroupScreenState extends State<ViewGroupScreen> {
-  late Group group;
+  late Group group = widget.groupLoadedState.group;
   final int maxTags = 5;
-  final TextEditingController locationTagController = TextEditingController();
-  final TextEditingController cityTagController = TextEditingController();
-  final TextEditingController memberTagController = TextEditingController();
+  late TextEditingController locationTagController;
+  late TextEditingController cityTagController;
+  late TextEditingController memberTagController;
 
   @override
   void initState() {
     super.initState();
-    group = widget.groupLoadedState.group;
+    locationTagController = TextEditingController();
+    cityTagController = TextEditingController();
+    memberTagController = TextEditingController();
   }
 
-  void confirmDelete(String tag) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: const Text('Confirm Delete'),
-          content: const Text('Are you sure you want to delete this tag?'),
-          actions: <Widget>[
-            TextButton(
-              child: const Text('Cancel'),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-            TextButton(
-              child: const Text('Delete'),
-              onPressed: () {
-                context
-                    .read<GroupRepository>()
-                    .removePlaceFromGroup(widget.groupLoadedState.group, tag);
-                Navigator.of(context).pop();
-              },
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  Widget _buildLocationChip(String tag) {
-    return GestureDetector(
-      onTap: () => confirmDelete(tag),
-      child: Chip(
-        label: Text(tag),
-        backgroundColor: const Color(0xFFA89686),
-        padding: const EdgeInsetsDirectional.all(5),
-        elevation: 1.0,
-      ),
-    );
-  }
-
-  Widget _buildMemberChip(String tag) {
-    return Chip(
-      label: Text(tag),
-      backgroundColor: const Color(0xFFA89686),
-      padding: const EdgeInsetsDirectional.all(5),
-      elevation: 1.0,
-    );
+  @override
+  dispose() {
+    locationTagController.dispose();
+    cityTagController.dispose();
+    memberTagController.dispose();
+    super.dispose();
   }
 
   Widget _buildGroupImage() {
@@ -120,6 +81,114 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
               ]);
   }
 
+  void _editCity() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Edit City'),
+          content: TextField(
+            controller: cityTagController,
+            decoration: const InputDecoration(
+              hintText: 'Enter City',
+            ),
+          ),
+          actions: <Widget>[
+            TextButton(
+              child: const Text('Cancel'),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+            TextButton(
+              child: const Text('Save'),
+              onPressed: () {
+                context.read<GroupBloc>().add(UpdateGroup(
+                    group: group.copyWith(location: cityTagController.text)));
+                cityTagController.clear();
+                Navigator.of(context).pop();
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildCityChipWidget() {
+    return Card(
+      color: const Color(0X0FFEEEEE),
+      elevation: 0,
+      margin: const EdgeInsets.symmetric(
+        vertical: 8.0,
+        horizontal: 0,
+      ),
+      child: Container(
+        padding: const EdgeInsetsDirectional.all(20),
+        child: Row(
+          children: [
+            const Text("City:", style: TextStyle(fontSize: 20)),
+            const SizedBox(width: 30),
+            Text('${group.location}', style: const TextStyle(fontSize: 20)),
+            const SizedBox(width: 30),
+            IconButton(
+              icon: const Icon(Icons.edit),
+              onPressed: _editCity,
+              tooltip: 'Edit City',
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void confirmDelete(String tag) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Confirm Delete'),
+          content: const Text('Are you sure you want to delete this tag?'),
+          actions: <Widget>[
+            TextButton(
+              child: const Text('Cancel'),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+            TextButton(
+              child: const Text('Delete'),
+              onPressed: () {
+                context.read<GroupBloc>().add(
+                      UpdateGroup(
+                        group: group.copyWith(
+                          places: [
+                            ...group.places!.where((element) => element != tag)
+                          ],
+                        ),
+                      ),
+                    );
+                Navigator.of(context).pop();
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildLocationChip(String tag) {
+    return GestureDetector(
+      onTap: () => confirmDelete(tag),
+      child: Chip(
+        label: Text(tag),
+        backgroundColor: const Color(0xFFA89686),
+        padding: const EdgeInsetsDirectional.all(5),
+        elevation: 1.0,
+      ),
+    );
+  }
+
   void _addNewLocation() {
     if (group.places!.isNotEmpty && group.places!.length == maxTags) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -150,9 +219,15 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
             TextButton(
               child: const Text('Add'),
               onPressed: () {
-                group.places!.add(locationTagController.text);
-                context.read<GroupRepository>().addPlaceToGroup(
-                    widget.groupLoadedState.group, locationTagController.text);
+                context.read<GroupBloc>().add(
+                      UpdateGroup(
+                        group: group.copyWith(
+                          places: group.places != null
+                              ? group.places! + [locationTagController.text]
+                              : [locationTagController.text],
+                        ),
+                      ),
+                    );
                 locationTagController.clear();
                 Navigator.of(context).pop();
               },
@@ -196,64 +271,12 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
     );
   }
 
-  void _editCity() {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: const Text('Edit City'),
-          content: TextField(
-            controller: cityTagController,
-            decoration: const InputDecoration(
-              hintText: 'Enter City',
-            ),
-          ),
-          actions: <Widget>[
-            TextButton(
-              child: const Text('Cancel'),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-            TextButton(
-              child: const Text('Edit'),
-              onPressed: () {
-                context.read<GroupBloc>().add(UpdateGroup(
-                    group: group.copyWith(location: cityTagController.text)));
-                cityTagController.clear();
-                Navigator.of(context).pop();
-              },
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  Widget _buildCityChipWidget() {
-    return Card(
-      color: const Color(0X0FFEEEEE),
-      elevation: 0,
-      margin: const EdgeInsets.symmetric(
-        vertical: 8.0,
-        horizontal: 0,
-      ),
-      child: Container(
-        padding: const EdgeInsetsDirectional.all(20),
-        child: Row(
-          children: [
-            const Text("City:", style: TextStyle(fontSize: 20)),
-            const SizedBox(width: 30),
-            Text('${group.location}', style: const TextStyle(fontSize: 20)),
-            const SizedBox(width: 30),
-            IconButton(
-              icon: const Icon(Icons.edit),
-              onPressed: _editCity,
-              tooltip: 'Edit City',
-            ),
-          ],
-        ),
-      ),
+  Widget _buildMemberChip(String tag) {
+    return Chip(
+      label: Text(tag),
+      backgroundColor: const Color(0xFFA89686),
+      padding: const EdgeInsetsDirectional.all(5),
+      elevation: 1.0,
     );
   }
 
@@ -332,6 +355,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
 
   @override
   Widget build(BuildContext context) {
+    group = widget.groupLoadedState.group;
     // final screenHeight = MediaQuery.of(context).size.height;
     final screenWidth = 100.w;
     // final textSize = MediaQuery.of(context).size.height;
@@ -375,13 +399,5 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
       height: 1.0,
       color: Colors.grey.shade300,
     );
-  }
-
-  @override
-  void dispose() {
-    locationTagController.dispose();
-    cityTagController.dispose();
-    memberTagController.dispose();
-    super.dispose();
   }
 }
