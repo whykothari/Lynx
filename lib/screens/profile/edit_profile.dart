@@ -22,14 +22,31 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
   late lynx_models.User user;
   XFile? image;
   String? imageUrl;
-  final ImagePicker picker = ImagePicker();
+  late ImagePicker picker;
+  late TextEditingController nameController;
+  late TextEditingController genderController;
+  late TextEditingController birthdayController;
+  late TextEditingController hometownController;
+  late TextEditingController occupationController;
 
   @override
   void initState() {
     super.initState();
     user = (context.read<ProfileBloc>().state as ProfileLoaded).user;
+    picker = ImagePicker();
     image = null;
     imageUrl = user.profilePicture;
+    nameController = TextEditingController();
+    genderController = TextEditingController();
+    birthdayController = TextEditingController();
+    hometownController = TextEditingController();
+    occupationController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    // Add dispose for controllers
+    super.dispose();
   }
 
   void uploadProfilePicture(XFile? image) async {
@@ -119,9 +136,9 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                       // SizedBox(height: 3.h),
                       lynx_widgets.TextInput(
                         inputLabel: "Name",
-                        // textEditController: nameController,
-                        onSubmitted: (value) => setState(
-                            () => user = user.copyWith(name: value.toString())),
+                        textEditController: nameController,
+                        //onSubmitted: (value) => setState(
+                        //    () => user = user.copyWith(name: value.toString())),
                       ),
                       // SizedBox(height: 3.h),
                       Row(
@@ -130,21 +147,21 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                             child: ListTile(
                               title: lynx_widgets.TextInput(
                                 inputLabel: "Gender",
-                                // textEditController: nameController,
-                                onSubmitted: (value) => setState(() => user =
-                                    user.copyWith(gender: value.toString())),
+                                textEditController: genderController,
+                                //onSubmitted: (value) => setState(() => user =
+                                //    user.copyWith(gender: value.toString())),
                               ),
                             ),
                           ),
                           Expanded(
                             child: ListTile(
                               title: lynx_widgets.TextInput(
-                                  inputLabel: "Birthday",
-                                  // textEditController: nameController,
-                                  onSubmitted: (value) => {}
-                                  //         setState(() => user =
-                                  // user.copyWith(birthday: value.toString())),
-                                  ),
+                                inputLabel: "Birthday",
+                                textEditController: birthdayController,
+                                //onSubmitted: (value) => {}
+                                //         setState(() => user =
+                                // user.copyWith(birthday: value.toString())),
+                              ),
                             ),
                           ),
                         ],
@@ -152,16 +169,16 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                       // SizedBox(height: 3.h),
                       lynx_widgets.TextInput(
                         inputLabel: "Hometown",
-                        // textEditController: nameController,
-                        onSubmitted: (value) => setState(() =>
-                            user = user.copyWith(hometown: value.toString())),
+                        textEditController: hometownController,
+                        //onSubmitted: (value) => setState(() =>
+                        //    user = user.copyWith(hometown: value.toString())),
                       ),
                       // SizedBox(height: 3.h),
                       lynx_widgets.TextInput(
                         inputLabel: "Occupation",
-                        // textEditController: nameController,
-                        onSubmitted: (value) => setState(() =>
-                            user = user.copyWith(occupation: value.toString())),
+                        textEditController: occupationController,
+                        //onSubmitted: (value) => setState(() =>
+                        //    user = user.copyWith(occupation: value.toString())),
                       ),
                       // SizedBox(height: 3.h),
                       ElevatedButton(
@@ -170,9 +187,15 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                 borderRadius: BorderRadius.circular(18)),
                             foregroundColor: Colors.white,
                             backgroundColor: const Color(0xFFA89686)),
-                        onPressed: () => context
-                            .read<ProfileBloc>()
-                            .add(UpdateUserProfile(user: user)),
+                        onPressed: () => {
+                          context.read<ProfileBloc>().add(UpdateUserProfile(
+                              user: user.copyWith(
+                                  name: nameController.text,
+                                  gender: genderController.text,
+                                  birthday: birthdayController.text,
+                                  hometown: hometownController.text,
+                                  occupation: occupationController.text)))
+                        },
                         child: Text(
                           "Update",
                           style: Theme.of(context)
