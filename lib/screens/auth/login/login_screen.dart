@@ -47,15 +47,16 @@ class _LoginScreenState extends State<LoginScreen> {
             Navigator.of(context).pop();
           },
         ),
+        toolbarHeight: screenHeight / 13,
         centerTitle: true,
         title: SizedBox(
           height: screenHeight / 15,
           child: Image.asset(
             'assets/images/logo_black.png',
-            fit: BoxFit.fitHeight,
+            // fit: BoxFit.fitHeight,
           ),
         ),
-        backgroundColor: Colors.black,
+        backgroundColor: Colors.white,
         elevation: 0,
       ),
       body: BlocConsumer<AuthCubit, auth_cubit.AuthState>(

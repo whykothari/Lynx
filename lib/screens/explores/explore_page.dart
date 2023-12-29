@@ -2,6 +2,7 @@
 // screens/explores_player_page.dart
 
 import 'package:flutter/material.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:video_player/video_player.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -25,14 +26,13 @@ class _ExplorePageState extends State<ExplorePage> {
   @override
   void initState() {
     super.initState();
-
-    if (widget.explore.mediaType == MediaType.video) {
-      _controller = VideoPlayerController.networkUrl(
-        Uri.parse(widget.explore.mediaUrl),
-      )..initialize().then((_) {
-          setState(() {});
-        });
-    }
+    // if (widget.explore.mediaType == MediaType.video) {
+    //   _controller = VideoPlayerController.networkUrl(
+    //     Uri.parse(widget.explore.mediaUrl),
+    //   )..initialize().then((_) {
+    //       setState(() {});
+    //     });
+    // }
   }
 
   @override
@@ -57,6 +57,7 @@ class _ExplorePageState extends State<ExplorePage> {
   }
 
   Widget _buildMediaContent() {
+    print(widget.explore.mediaType);
     if (widget.explore.mediaType == MediaType.video) {
       return _buildVideoPlayer();
     } else {
@@ -68,8 +69,8 @@ class _ExplorePageState extends State<ExplorePage> {
     return Image.network(
       widget.explore.mediaUrl,
       fit: BoxFit.cover,
-      width: double.infinity,
-      height: double.infinity,
+      width: 100.h,
+      height: 100.h,
     );
   }
 
@@ -78,8 +79,8 @@ class _ExplorePageState extends State<ExplorePage> {
       child: FittedBox(
         fit: BoxFit.cover,
         child: SizedBox(
-          width: _controller!.value.size.width,
-          height: _controller!.value.size.height,
+          width: 100.h,
+          height: 100.h,
           child: VideoPlayer(_controller!),
         ),
       ),
@@ -94,31 +95,33 @@ class _ExplorePageState extends State<ExplorePage> {
         children: [
           Column(
             children: [
-              SizedBox(height: MediaQuery.of(context).padding.top + 15),
+              SizedBox(height: 10.h),
               Text(
                 widget.explore.title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: AutofillHints.name,
-                  fontSize: 30,
+                  fontSize: 22.sp,
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              const SizedBox(height: 10),
+              SizedBox(height: 2.h),
               Text(
                 widget.explore.name,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: AutofillHints.name,
-                  fontSize: 20,
+                  fontSize: 16.sp,
                   color: Colors.white,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
               Text(
                 widget.explore.promotion,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: AutofillHints.name,
-                  fontSize: 20,
+                  fontSize: 16.sp,
                   color: Colors.white,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
             ],
@@ -131,12 +134,26 @@ class _ExplorePageState extends State<ExplorePage> {
                   // Instagram button
                   TransparentButton(
                     label: 'Instagram',
-                    onTap: () => _launchURL('https://instagram.com'),
+                    onTap: () => _launchURL(
+                        (widget.explore.links['Instagram'] as String).isEmpty
+                            ? 'https://instagram.com'
+                            : widget.explore.links['Instagram']),
+                  ),
+                  // Website button
+                  TransparentButton(
+                    label: 'Page',
+                    onTap: () => _launchURL(
+                        (widget.explore.links['Page'] as String).isEmpty
+                            ? 'https://lynxtonight.app/'
+                            : widget.explore.links['Page']),
                   ),
                   // Maps button
                   TransparentButton(
                     label: 'Maps',
-                    onTap: () => _launchURL('https://maps.google.com'),
+                    onTap: () => _launchURL(
+                        (widget.explore.links['Maps'] as String).isEmpty
+                            ? 'https://maps.google.com'
+                            : widget.explore.links['Maps']),
                   ),
                 ],
               ),
@@ -153,7 +170,7 @@ class _ExplorePageState extends State<ExplorePage> {
                       horizontal: 8.0, vertical: 8.0),
                   child: Text(
                     widget.explore.description,
-                    style: const TextStyle(color: Colors.white, fontSize: 20.0),
+                    style: const TextStyle(color: Colors.white, fontSize: 18.0),
                     maxLines: _isExpanded ? 10 : 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -188,13 +205,14 @@ class TransparentButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(8.0),
+        padding: const EdgeInsets.all(6.0),
         child: Text(
           label,
           style: const TextStyle(
             fontFamily: AutofillHints.name,
-            fontSize: 20,
+            fontSize: 18,
             color: Colors.white,
+            fontWeight: FontWeight.bold,
           ),
         ),
       ),

@@ -147,11 +147,12 @@ class _RegisterState extends State<Register> {
                   title: SizedBox(
                     height: screenHeight / 15,
                     child: Image.asset(
-                      'assets/images/logo_black.png',
+                      'assets/images/logo_app_icon.png',
                       fit: BoxFit.fitHeight,
+                      color: const Color(0xFFD7CCB5),
                     ),
                   ),
-                  backgroundColor: Colors.black,
+                  // backgroundColor: Colors.black,
                   elevation: 0,
                 ),
                 body: Column(

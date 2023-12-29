@@ -60,13 +60,16 @@ class SplashScreen extends StatelessWidget {
           }
         },
         child: Scaffold(
-          backgroundColor: const Color(0xFFD7CCB5),
+          backgroundColor: Colors.black,
           body: SafeArea(
             child: Column(
               children: [
                 Padding(
                   padding: EdgeInsets.only(top: 10.h),
-                  child: Image.asset('assets/images/logo_and_name_white.png'),
+                  child: Image.asset(
+                    'assets/images/logo_and_name_white.png',
+                    color: const Color(0xFFD7CCB5),
+                  ),
                 ),
                 SizedBox(height: 10.h),
                 Button(() {

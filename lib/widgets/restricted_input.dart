@@ -25,15 +25,21 @@ class _RestrictedInputState extends State<RestrictedInput> {
     final boxHeight = 100.h;
     final boxWidth = 100.w;
     return SizedBox(
-      height: boxHeight / 15,
-      width: boxWidth / 1.1,
+      height: 8.h,
+      width: 80.w,
       child: PinCodeFields(
+        padding: const EdgeInsets.all(5.0),
         controller: widget.textEditController,
         length: widget.length,
         focusNode: focusNode,
-        onChange: (value) {
-          print(widget.textEditController?.text);
-        },
+        borderColor: const Color(0xFFD7CCB5),
+        // activeBorderColor: Colors.blueGrey,
+        borderWidth: 2.0,
+        borderRadius: BorderRadius.circular(15),
+        fieldBorderStyle: FieldBorderStyle.square,
+        // onChange: (value) {
+        //   print(widget.textEditController?.text);
+        // },
         onComplete: (value) {
           if (widget.textEditController == null) {
             print("Controller is null");

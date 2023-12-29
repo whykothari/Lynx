@@ -10,6 +10,7 @@ class Explore extends Equatable {
   final String name;
   final String promotion;
   final String description;
+  final Map<String, dynamic> links;
 
   const Explore({
     required this.title,
@@ -18,6 +19,7 @@ class Explore extends Equatable {
     required this.name,
     required this.promotion,
     required this.description,
+    required this.links,
   });
 
   factory Explore.fromSnapshot(DocumentSnapshot snap) {
@@ -31,6 +33,7 @@ class Explore extends Equatable {
       name: data['name'],
       promotion: data['promotion'],
       description: data['description'],
+      links: data['links'] as Map<String, dynamic>,
     );
   }
 
@@ -42,6 +45,7 @@ class Explore extends Equatable {
       'name': name,
       'promotion': promotion,
       'description': description,
+      'links': links,
     };
   }
 
@@ -53,5 +57,6 @@ class Explore extends Equatable {
         name,
         promotion,
         description,
+        links,
       ];
 }

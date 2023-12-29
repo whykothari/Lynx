@@ -60,13 +60,13 @@ class LynxApp extends StatelessWidget {
       child: MultiBlocProvider(
         providers: [
           BlocProvider(
-            create: (context) => AuthCubit(
+            create: (context) => AuthBloc(
               authRepository: context.read<AuthRepository>(),
               userRepository: context.read<UserRepository>(),
             ),
           ),
           BlocProvider(
-            create: (context) => AuthBloc(
+            create: (context) => AuthCubit(
               authRepository: context.read<AuthRepository>(),
               userRepository: context.read<UserRepository>(),
             ),

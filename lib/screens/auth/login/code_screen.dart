@@ -17,27 +17,32 @@ class CodeScreen extends StatefulWidget {
 class _CodeScreenState extends State<CodeScreen> {
   @override
   Widget build(BuildContext context) {
-    final textSize = 15.sp;
-    final margin = 2.h;
     return SafeArea(
       maintainBottomViewPadding: true,
       child: Center(
         child: Column(
           children: [
-            SizedBox(height: 5 * margin),
+            SizedBox(height: 2.h),
             Text(
-              "6 Digit Code",
+              "One Time Password",
               style: TextStyle(
-                fontSize: textSize / 30,
+                fontSize: 20.sp,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(height: 2 * margin),
+            SizedBox(height: 15.h),
+            Text(
+              "Enter the 6 Digit Code sent to your phone number.",
+              style: TextStyle(
+                fontSize: 15.sp,
+              ),
+            ),
+            SizedBox(height: 4.h),
             RestrictedInput(
               length: 6,
               textEditController: widget.codeConfirmController,
             ),
-            SizedBox(height: 5 * margin),
+            SizedBox(height: 10.h),
             Button(
               () async {
                 await context
