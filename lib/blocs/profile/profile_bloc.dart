@@ -72,10 +72,10 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     UpdateUserProfile event,
     Emitter<ProfileState> emit,
   ) async {
-    emit(ProfileLoading());
     print("Profile bloc update profile");
     if (state is ProfileLoaded) {
-      await _userRepository.updateUser((state as ProfileLoaded).user);
+      emit(ProfileLoading());
+      await _userRepository.updateUser(event.user);
       emit(ProfileLoaded(user: event.user));
     }
   }
