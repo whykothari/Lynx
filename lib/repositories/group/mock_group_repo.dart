@@ -1,7 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:lynx/models/models.dart' as lynx_models;
-import 'package:rxdart/rxdart.dart';
 
 import 'group_repo_factory.dart';
 
@@ -46,7 +45,7 @@ class MockGroupRepo implements GroupRepository {
     // Create a document in the chat collection to store the messages.
     String chatId = await _firebaseFirestore.collection('chats').add({
       'memberGroupIds': ([group.id]).toList(),
-      'memberIds': group.members!.map((e) => e["id"]).toList(),
+      'memberIds': group.members.map((e) => e["id"]).toList(),
       'messages': [],
     }).then((value) => value.id);
     group = group.copyWith(chatId: chatId);
@@ -54,7 +53,7 @@ class MockGroupRepo implements GroupRepository {
     var addedGroup =
         await _firebaseFirestore.collection('groups').add(group.toMap());
     // print(addedGroup);
-    for (Map<String, dynamic> user in group.members!) {
+    for (Map<String, dynamic> user in group.members) {
       await _firebaseFirestore.collection('users').doc(user["id"]).update({
         'groupId': addedGroup.id
         //'groupIds': FieldValue.arrayUnion([addedGroup.id])
@@ -159,7 +158,7 @@ class MockGroupRepo implements GroupRepository {
 
   @override
   Future<void> deleteGroup(lynx_models.Group group) async {
-    for (Map<String, dynamic> user in group.members!) {
+    for (Map<String, dynamic> user in group.members) {
       await _firebaseFirestore.collection('users').doc(user["id"]).update({
         'groupId': null,
       });

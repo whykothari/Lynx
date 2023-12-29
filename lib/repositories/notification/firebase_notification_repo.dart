@@ -49,7 +49,7 @@ class FirebaseNotificationRepo implements NotificationRepository {
   Future<void> acceptGroupInvite(String groupId, models.User user) async {
     try {
       Group group = await _groupRepository.getGroup(groupId).first;
-      if (group.members!.length == 4) {
+      if (group.members.length == 4) {
         await _firebaseFirestore.collection('groups').doc(groupId).update({
           'isFull': true,
         });

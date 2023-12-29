@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
-import 'package:lynx/repositories/repositories.dart';
 
 import 'package:lynx/screens/groups/create_group.dart' as create_group_screen;
 import 'package:lynx/screens/groups/group_loaded.dart';

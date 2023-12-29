@@ -22,8 +22,8 @@ class MockMatchRepo implements MatchRepository {
     String chatId = await _firebaseFirestore.collection('chats').add({
       'memberGroupIds': [group.id, matchGroup.id],
       // Union of member ids from group and matchGroup
-      'memberIds': group.members!.map((e) => e["id"]).toList() +
-          matchGroup.members!.map((e) => e["id"]).toList(),
+      'memberIds': group.members.map((e) => e["id"]).toList() +
+          matchGroup.members.map((e) => e["id"]).toList(),
       'messages': [],
     }).then((value) => value.id);
 

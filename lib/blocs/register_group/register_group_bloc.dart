@@ -56,7 +56,7 @@ class RegisterGroupBloc extends Bloc<RegisterGroupEvent, RegisterGroupState> {
         } else {
           // _databaseRepository.addMemberToGroup(
           //     value, event.group, event.group.chatId);
-          event.group.members!.add(value.userCard());
+          event.group.members.add(value.userCard());
         }
       } else {
         // User does not exit -> create blank user and add to group

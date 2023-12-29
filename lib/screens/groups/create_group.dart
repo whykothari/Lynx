@@ -330,7 +330,7 @@ class _CreateGroupState extends State<CreateGroup> {
                 spacing: 4.0, // Gap between adjacent chips
                 alignment: WrapAlignment.start,
                 children: [
-                  ...group.members!.map((tag) => _buildMemberChip(tag['name'])),
+                  ...group.members.map((tag) => _buildMemberChip(tag['name'])),
                   IconButton(
                     icon: const Icon(Icons.add),
                     onPressed: () => _addNewMember(context, group),

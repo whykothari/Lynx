@@ -11,7 +11,6 @@ part 'group_event.dart';
 part 'group_state.dart';
 
 class GroupBloc extends Bloc<GroupEvent, GroupState> {
-  final AuthBloc _authBloc;
   final UserRepository _userRepository;
   final GroupRepository _groupRepository;
   StreamSubscription? _authSubscription;
@@ -21,8 +20,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     required AuthBloc authBloc,
     required UserRepository userRepository,
     required GroupRepository groupRepository,
-  })  : _authBloc = authBloc,
-        _userRepository = userRepository,
+  })  : _userRepository = userRepository,
         _groupRepository = groupRepository,
         super(GroupLoading()) {
     on<LoadGroup>(_onLoadGroup);

@@ -67,7 +67,7 @@ class MockNotificationRepo implements NotificationRepository {
   @override
   Future<void> acceptGroupInvite(String groupId, models.User user) async {
     _groupRepository.getGroup(groupId).listen((group) async {
-      if (group.members!.length == 5) {
+      if (group.members.length == 5) {
         await _firebaseFirestore.collection('groups').doc(groupId).update({
           'isFull': true,
         });

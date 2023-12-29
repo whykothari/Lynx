@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_chat_ui/flutter_chat_ui.dart' as chat_ui;
 import 'package:flutter_chat_types/flutter_chat_types.dart' as chat_ui_types;
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/models/models.dart' as lynx_models;
-import 'package:responsive_sizer/responsive_sizer.dart';
 
 class MatchesChatScreen extends StatelessWidget {
   final lynx_models.Match match;

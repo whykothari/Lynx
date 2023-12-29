@@ -39,7 +39,7 @@ class _RegisterProfilePictureState extends State<RegisterProfilePicture> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text("Please select an image."),
-          backgroundColor: Colors.red,
+          // backgroundColor: Colors.red,
         ),
       );
       return;

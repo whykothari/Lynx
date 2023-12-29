@@ -12,7 +12,6 @@ class SwipeLoadedHomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = 100.h;
     final groups = state.groups;
 
     return Scaffold(

@@ -10,8 +10,6 @@ import 'package:lynx/blocs/blocs.dart';
 
 import 'package:lynx/models/group.dart';
 
-import 'group_member_card_widget.dart';
-
 class GroupSquares extends StatelessWidget {
   final Group group;
 
