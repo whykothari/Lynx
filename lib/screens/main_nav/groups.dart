@@ -46,6 +46,7 @@ class _GroupsScreenState extends State<GroupsScreen> {
         return Scaffold(
           appBar: AppBar(
             centerTitle: true,
+            toolbarHeight: screenHeight / 14,
             automaticallyImplyLeading: false,
             title: SizedBox(
               height: screenHeight / 15,
@@ -54,7 +55,7 @@ class _GroupsScreenState extends State<GroupsScreen> {
                 fit: BoxFit.fitHeight,
               ),
             ),
-            backgroundColor: const Color(0xFFA89686),
+            backgroundColor: const Color(0xFFD7CCB5),
             elevation: 0,
             actions:
                 (BlocProvider.of<GroupBloc>(context).state is NoActiveGroup)

@@ -101,17 +101,26 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
         ? SingleChildScrollView(
             child: Column(
               children: [
+                SizedBox(height: 4.h),
                 IconButton(
                   icon: (imageUrl != null && imageUrl!.isNotEmpty)
-                      ? Image.network(imageUrl!)
+                      ? Image.network(
+                          imageUrl!,
+                          fit: BoxFit.fill,
+                          height: 30.h,
+                        )
                       : image != null
                           ? Image.file(File(image!.path))
-                          : Image.asset('assets/images/placeholder.png'),
+                          : Image.network(
+                              'https://firebasestorage.googleapis.com/v0/b/lynx-f3169.appspot.com/o/placeholder_pfp.png?alt=media&token=5b8f7fb2-df2f-4b60-b88c-ca537c22d179',
+                              fit: BoxFit.fill,
+                              height: 30.h,
+                            ),
                   iconSize: 100.w,
                   onPressed: chooseImage,
                 ),
                 Padding(
-                  padding: const EdgeInsets.all(2.0),
+                  padding: const EdgeInsets.all(18.0),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     mainAxisSize: MainAxisSize.max,
@@ -169,7 +178,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(18)),
                             foregroundColor: Colors.white,
-                            backgroundColor: const Color(0xFFA89686)),
+                            backgroundColor: const Color(0xFFD7CCB5)),
                         onPressed: () => context
                             .read<ProfileBloc>()
                             .add(UpdateUserProfile(user: user)),

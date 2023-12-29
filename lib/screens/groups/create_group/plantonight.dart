@@ -68,7 +68,7 @@ class _PlanTonightState extends State<PlanTonight> {
       onTap: () => confirmDelete(tag),
       child: Chip(
         label: Text(tag),
-        backgroundColor: const Color(0xFFA89686),
+        backgroundColor: const Color(0xFFD7CCB5),
         padding: const EdgeInsetsDirectional.all(15),
         elevation: 1.0,
       ),
@@ -88,7 +88,7 @@ class _PlanTonightState extends State<PlanTonight> {
           onPressed: () => Navigator.of(context).pop(),
         ),
         centerTitle: true,
-        backgroundColor: const Color(0xFFA89686),
+        backgroundColor: const Color(0xFFD7CCB5),
       ),
       body: Center(
         child: Expanded(

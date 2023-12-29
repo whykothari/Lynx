@@ -17,12 +17,12 @@ class _ButtonState extends State<Button> {
     final textSize = 2.h;
 
     return SizedBox(
-      height: 6.h,
+      height: 5.h,
       width: 40.w,
       child: ElevatedButton(
         onPressed: widget.selectHandler,
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFFA89686),
+          backgroundColor: const Color(0xFFD7CCB5),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(3.h),
           ),
@@ -31,7 +31,7 @@ class _ButtonState extends State<Button> {
           alignment: Alignment.center,
           child: Text(
             widget.buttonLabel,
-            style: TextStyle(color: Colors.white, fontSize: textSize),
+            style: TextStyle(color: Colors.black, fontSize: textSize),
             textAlign: TextAlign.center,
           ),
         ),

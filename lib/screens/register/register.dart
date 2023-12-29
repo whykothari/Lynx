@@ -151,7 +151,7 @@ class _RegisterState extends State<Register> {
                       fit: BoxFit.fitHeight,
                     ),
                   ),
-                  backgroundColor: const Color(0x00000000),
+                  backgroundColor: Colors.black,
                   elevation: 0,
                 ),
                 body: Column(
@@ -160,7 +160,7 @@ class _RegisterState extends State<Register> {
                     LinearProgressIndicator(
                       value: (currentStep + 1) / (registrationSteps.length + 1),
                       minHeight: 0.5.h,
-                      color: const Color(0xFFA89686),
+                      color: const Color(0xFFD7CCB5),
                     ),
                     SizedBox(height: 2.h),
                     Button(

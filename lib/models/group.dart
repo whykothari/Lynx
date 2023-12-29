@@ -7,7 +7,7 @@ class Group extends Equatable {
   final String? id;
   final String name;
   final String chatId;
-  final List<Map<String, dynamic>>? members;
+  final List<Map<String, dynamic>> members;
   final bool isFull;
 
   // Required to show

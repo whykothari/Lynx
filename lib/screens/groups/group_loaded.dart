@@ -25,14 +25,14 @@ class _GroupLoadedScreenState extends State<GroupLoadedScreen> {
           tabs: [
             Container(
               width: double.infinity,
-              color: const Color(0xFFA89686), // color same as background
+              color: const Color(0xFFD7CCB5), // color same as background
               child: const Tab(
                 text: 'Group Chat',
               ),
             ),
             Container(
               width: double.infinity,
-              color: const Color(0xFFA89686), // color same as background
+              color: const Color(0xFFD7CCB5), // color same as background
               child: const Tab(
                 text: 'View Group',
               ),

@@ -44,7 +44,7 @@ class NotificationsScreen extends StatelessWidget {
           return Scaffold(
             backgroundColor: Colors.grey.shade200,
             appBar: AppBar(
-              backgroundColor: const Color(0xFFA89686),
+              backgroundColor: const Color(0xFFD7CCB5),
               title: const Text(
                 'Notifications',
               ),
@@ -80,7 +80,7 @@ class NotificationsScreen extends StatelessWidget {
         } else {
           return const Text(
             'Something went wrong!',
-            style: TextStyle(color: Colors.red),
+            style: TextStyle(color: Color(0xFFD7CCB5)),
           );
         }
       },

@@ -51,7 +51,7 @@ class _TextInputState extends State<TextInput> {
           enabledBorder: OutlineInputBorder(
             borderSide: const BorderSide(
               width: 2,
-              color: Color(0xFFA89686),
+              color: Color(0xFFD7CCB5),
             ),
             borderRadius: BorderRadius.circular(50),
           ),

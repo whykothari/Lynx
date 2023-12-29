@@ -11,19 +11,19 @@ class ViewProfileWidget extends StatelessWidget {
     final state = BlocProvider.of<ProfileBloc>(context).state;
     return state is ProfileLoaded
         ? Container(
-            color: const Color.fromARGB(255, 192, 176, 164),
+            // color: const Color(0xFFD7CCB5),
             child: SingleChildScrollView(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  SizedBox(height: 6.h),
+                  SizedBox(height: 4.h),
                   Image.network(
                     state.user.profilePicture!.isEmpty
-                        ? "http:/https://avatars.githubusercontent.com/u/13423041?s=400&v=4"
+                        ? "https://firebasestorage.googleapis.com/v0/b/lynx-f3169.appspot.com/o/placeholder_pfp.png?alt=media&token=5b8f7fb2-df2f-4b60-b88c-ca537c22d179"
                         : state.user.profilePicture!,
+                    fit: BoxFit.fill,
                     height: 40.h,
-                    width: 100.w,
                   ),
                   SizedBox(height: 4.h),
                   Text(

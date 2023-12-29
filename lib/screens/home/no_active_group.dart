@@ -19,7 +19,7 @@ class NoActiveGroupPopup extends StatelessWidget {
             fit: BoxFit.fitHeight,
           ),
         ),
-        backgroundColor: const Color(0xFFA89686),
+        backgroundColor: const Color(0xFFD7CCB5),
         elevation: 0,
       ),
       body: const SafeArea(

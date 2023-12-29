@@ -32,7 +32,9 @@ class _MatchesScreenState extends State<MatchesScreen> {
         if (state is MatchLoading) {
           return const Scaffold(
             body: Center(
-              child: CircularProgressIndicator(),
+              child: CircularProgressIndicator(
+                backgroundColor: Colors.black,
+              ),
             ),
           );
         } else if (state is MatchLoaded) {
@@ -42,7 +44,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
         } else {
           return const Text(
             'Something went wrong!',
-            style: TextStyle(color: Colors.red),
+            style: TextStyle(color: Color(0xFFD7CCB5)),
           );
         }
       },

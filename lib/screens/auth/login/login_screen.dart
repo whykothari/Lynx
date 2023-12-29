@@ -37,7 +37,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: Colors.white,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         leading: IconButton(
@@ -55,7 +55,7 @@ class _LoginScreenState extends State<LoginScreen> {
             fit: BoxFit.fitHeight,
           ),
         ),
-        backgroundColor: const Color(0x00000000),
+        backgroundColor: Colors.black,
         elevation: 0,
       ),
       body: BlocConsumer<AuthCubit, auth_cubit.AuthState>(

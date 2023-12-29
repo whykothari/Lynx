@@ -77,7 +77,7 @@ class _CustomPingNotifcationState extends State<CustomPingNotifcation> {
                     },
                     icon: const Icon(
                       Icons.check,
-                      color: Color(0xFFA89686),
+                      color: Color(0xFFD7CCB5),
                     )))),
         Expanded(
             child: Padding(

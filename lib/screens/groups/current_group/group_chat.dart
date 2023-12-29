@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_chat_ui/flutter_chat_ui.dart' as chat_ui;
@@ -28,8 +27,26 @@ class GroupChatScreen extends StatelessWidget {
           final user = profile.user.toChatUser();
 
           return chat_ui.Chat(
-            theme: const chat_ui.DefaultChatTheme(
-                inputBackgroundColor: Color(0xFFA89686)),
+            theme: chat_ui.DefaultChatTheme(
+              sendButtonIcon: const Icon(
+                Icons.send,
+                color: Colors.black,
+              ),
+              inputTextStyle: const TextStyle(
+                color: Colors.black,
+                fontSize: 18,
+                fontStyle: FontStyle.normal,
+              ),
+              inputBackgroundColor: Colors.white,
+              inputContainerDecoration: BoxDecoration(
+                color: const Color(0xFFD7CCB5),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(25),
+                ),
+                border: Border.all(color: Colors.black, width: 1.0),
+              ),
+              inputTextColor: Colors.black,
+            ),
             // TODO: Convert our message to chat_ui_messages
             messages: state.chat.messages,
             // onAttachmentPressed: _handleAttachmentPressed,

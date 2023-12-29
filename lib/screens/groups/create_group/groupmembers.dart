@@ -26,7 +26,7 @@ class _GroupMembersState extends State<GroupMembers> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: const Color(0xFFA89686),
+        backgroundColor: const Color(0xFFD7CCB5),
         title: const Text(
           'GROUP MEMBERS',
         ),

@@ -90,7 +90,7 @@ class LynxApp extends StatelessWidget {
             title: 'Lynx',
             debugShowCheckedModeBanner: false,
             theme: ThemeData(
-              primarySwatch: Colors.blue,
+              primarySwatch: Colors.brown,
             ),
             onGenerateRoute: AppRouter.onGenerateRoute,
             initialRoute: SplashScreen.routeName,

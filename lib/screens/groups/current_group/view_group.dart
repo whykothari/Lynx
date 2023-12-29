@@ -39,13 +39,13 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
   }
 
   Widget _buildGroupImage() {
-    var members = group.members!;
+    var members = group.members;
     return Stack(
         children: members.length == 1
             ? [
                 CircleAvatar(
                   radius: 50,
-                  backgroundColor: const Color(0xFFA89686),
+                  backgroundColor: const Color(0xFFD7CCB5),
                   backgroundImage: NetworkImage((members[0]['profilePicture']
                               as String)
                           .isEmpty
@@ -57,8 +57,8 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
                 Padding(
                   padding: const EdgeInsets.only(left: 10),
                   child: CircleAvatar(
-                    radius: 45,
-                    backgroundColor: const Color(0xFFA89686),
+                    radius: 80,
+                    backgroundColor: const Color(0xFFD7CCB5),
                     backgroundImage: NetworkImage((members[0]['profilePicture']
                                 as String)
                             .isEmpty
@@ -69,8 +69,8 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
                 Positioned(
                   bottom: 10,
                   child: CircleAvatar(
-                    radius: 25,
-                    backgroundColor: const Color(0xFFA89686),
+                    radius: 40,
+                    backgroundColor: const Color(0xFFD7CCB5),
                     backgroundImage: NetworkImage((members[0]['profilePicture']
                                 as String)
                             .isEmpty
@@ -117,7 +117,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
 
   Widget _buildCityChipWidget() {
     return Card(
-      color: const Color(0X0FFEEEEE),
+      // color: const Color(0xFFD7CCB5),
       elevation: 0,
       margin: const EdgeInsets.symmetric(
         vertical: 8.0,
@@ -182,7 +182,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
       onTap: () => confirmDelete(tag),
       child: Chip(
         label: Text(tag),
-        backgroundColor: const Color(0xFFA89686),
+        backgroundColor: const Color(0xFFD7CCB5),
         padding: const EdgeInsetsDirectional.all(5),
         elevation: 1.0,
       ),
@@ -241,7 +241,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
   Widget _buildTonightsPlanChipWidget(BuildContext context) {
     var chipsData = group.places!;
     return Card(
-      color: const Color(0X0FFEEEEE),
+      // color: const Color(0X0FFEEEEE),
       elevation: 0,
       margin: const EdgeInsets.symmetric(
         vertical: 6.0,
@@ -274,7 +274,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
   Widget _buildMemberChip(String tag) {
     return Chip(
       label: Text(tag),
-      backgroundColor: const Color(0xFFA89686),
+      backgroundColor: const Color(0xFFD7CCB5),
       padding: const EdgeInsetsDirectional.all(5),
       elevation: 1.0,
     );
@@ -319,7 +319,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
 
   Widget _buildMembersChipWidget() {
     return Card(
-      color: const Color(0X0FFEEEEE),
+      // color: const Color(0X0FFEEEEE),
       elevation: 0,
       margin: const EdgeInsets.symmetric(
         vertical: 6.0,
@@ -336,7 +336,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
                   spacing: 6.0, // Gap between adjacent chips
                   alignment: WrapAlignment.start,
                   children: [
-                    ...group.members!
+                    ...group.members
                         .map((tag) => _buildMemberChip(tag['name'])),
                     IconButton(
                       icon: const Icon(Icons.add),
@@ -361,7 +361,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
     // final textSize = MediaQuery.of(context).size.height;
     final margin = 2.h;
     return SingleChildScrollView(
-        padding: EdgeInsetsDirectional.all(screenWidth / 20),
+        padding: EdgeInsetsDirectional.all(screenWidth / 50),
         child: Column(
           children: <Widget>[
             SizedBox(height: margin),
@@ -379,8 +379,6 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
             _buildTonightsPlanChipWidget(context),
             _buildDivider(),
             _buildMembersChipWidget(),
-            SizedBox(height: margin),
-            const SizedBox(height: 25),
             Button(() {
               context.read<GroupBloc>().add(DeleteGroup(
                   group: ((context.read<GroupBloc>()).state as GroupLoaded)

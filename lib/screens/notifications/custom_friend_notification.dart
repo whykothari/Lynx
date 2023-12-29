@@ -69,7 +69,7 @@ class _CustomFriendNotificationState extends State<CustomFriendNotification> {
                   },
                   icon: const Icon(
                     Icons.check,
-                    color: Color(0xFFA89686),
+                    color: Color(0xFFD7CCB5),
                   )))),
       Expanded(
           child: Padding(

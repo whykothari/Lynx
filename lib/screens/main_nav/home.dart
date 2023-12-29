@@ -50,7 +50,7 @@ class _HomeScreenState extends State<HomeScreen> {
             body: Center(
               child: Text(
                 'Something went wrong.',
-                style: TextStyle(color: Colors.red),
+                style: TextStyle(color: Color(0xFFD7CCB5)),
               ),
             ),
           );

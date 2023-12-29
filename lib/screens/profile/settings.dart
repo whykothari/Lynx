@@ -19,7 +19,7 @@ class SettingsScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () => changeOption(0),
         ),
-        backgroundColor: const Color(0xFFA89686),
+        backgroundColor: const Color(0xFFD7CCB5),
         title: const Text(
           'Settings',
         ),

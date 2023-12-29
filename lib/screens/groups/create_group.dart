@@ -95,7 +95,7 @@ class _CreateGroupState extends State<CreateGroup> {
 
   Widget _buildCityWidget(BuildContext context, Group group) {
     return Card(
-      color: const Color(0X0FFEEEEE),
+      // color: const Color(0X0FFEEEEE),
       elevation: 0,
       margin: const EdgeInsets.fromLTRB(10.0, 0.0, 0, 0.0),
       child: Row(
@@ -162,7 +162,7 @@ class _CreateGroupState extends State<CreateGroup> {
       onTap: () => confirmDelete(group, tag),
       child: Chip(
         label: Text(tag),
-        backgroundColor: const Color(0xFFA89686),
+        backgroundColor: const Color(0xFFD7CCB5),
         padding: const EdgeInsetsDirectional.all(5),
         elevation: 1.0,
       ),
@@ -229,7 +229,7 @@ class _CreateGroupState extends State<CreateGroup> {
   Widget _buildTonightsPlanChipWidget(BuildContext context, Group group) {
     var chipsData = group.places ?? [];
     return Card(
-      color: const Color(0X0FFEEEEE),
+      // color: const Color(0X0FFEEEEE),
       elevation: 0,
       margin: const EdgeInsets.symmetric(
         vertical: 8.0,
@@ -263,7 +263,7 @@ class _CreateGroupState extends State<CreateGroup> {
   Widget _buildMemberChip(String tag) {
     return Chip(
       label: Text(tag),
-      backgroundColor: const Color(0xFFA89686),
+      backgroundColor: const Color(0xFFD7CCB5),
       padding: const EdgeInsetsDirectional.all(5),
       elevation: 1.0,
     );
@@ -314,7 +314,7 @@ class _CreateGroupState extends State<CreateGroup> {
 
   Widget _buildMembersChipWidget(BuildContext context, Group group) {
     return Card(
-      color: const Color(0X0FFEEEEE),
+      // color: const Color(0X0FFEEEEE),
       elevation: 0,
       margin: const EdgeInsets.symmetric(
         vertical: 8.0,
@@ -387,7 +387,7 @@ class _CreateGroupState extends State<CreateGroup> {
             return Scaffold(
               appBar: AppBar(
                 automaticallyImplyLeading: false,
-                backgroundColor: const Color(0xFFA89686),
+                backgroundColor: const Color(0xFFD7CCB5),
                 title: const Text(
                   'CREATE A GROUP',
                 ),
@@ -400,7 +400,7 @@ class _CreateGroupState extends State<CreateGroup> {
                   children: [
                     CircleAvatar(
                       radius: 100,
-                      backgroundColor: const Color(0xFFA89686),
+                      // backgroundColor: const Color(0xFFD7CCB5),
                       backgroundImage: NetworkImage(context
                               .read<AuthBloc>()
                               .state

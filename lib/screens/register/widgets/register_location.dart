@@ -46,7 +46,7 @@ class _RegisterLocationState extends State<RegisterLocation> {
             fit: BoxFit.fitHeight,
           ),
         ),
-        backgroundColor: const Color(0x00000000),
+        backgroundColor: Colors.black,
         elevation: 0,
       ),
       body: SafeArea(

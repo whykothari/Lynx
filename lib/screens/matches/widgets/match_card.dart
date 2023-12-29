@@ -34,8 +34,6 @@ class GroupMatchCard extends StatelessWidget {
         selectMatchChat(match);
       },
       child: ChatListItem(
-        userIconUrl:
-            'https://firebasestorage.googleapis.com/v0/b/lynx-f3169.appspot.com/o/placeholder_pfp.png?alt=media&token=5b8f7fb2-df2f-4b60-b88c-ca537c22d179&_gl=1*1ag2n86*_ga*MjE3OTQxMzMyLjE2ODgzMzA4ODY.*_ga_CW55HF8NVT*MTY5NzkzNDE2Mi4xMTIuMS4xNjk3OTM0MjI2LjYwLjAuMA..',
         groupName: match.matchGroup.name,
         messagePreview: match.chat.lastMessage != null
             ? (match.chat.lastMessage!.type == types.MessageType.text
@@ -45,7 +43,7 @@ class GroupMatchCard extends StatelessWidget {
         time: match.chat.timestamp != null
             ? DateFormat('HH:mm').format(DateTime.parse(match.chat.timestamp!))
             : '',
-        members: match.matchGroup.members!,
+        members: match.matchGroup.members,
       ),
     );
   }
