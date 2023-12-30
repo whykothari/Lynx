@@ -5,6 +5,7 @@ import 'package:lynx/repositories/repositories.dart';
 
 class FirebaseNotificationRepo implements NotificationRepository {
   final GroupRepository _groupRepository = GroupRepository();
+  final ChatRepository _chatRepository = ChatRepository();
   final FirebaseFirestore _firebaseFirestore = FirebaseFirestore.instance;
 
   @override
@@ -57,20 +58,35 @@ class FirebaseNotificationRepo implements NotificationRepository {
         await _firebaseFirestore.collection('groups').doc(groupId).update({
           'members': FieldValue.arrayUnion([user.userCard()])
         });
-        await _firebaseFirestore.collection('users').doc(user.id).update({
-          'groupIds': FieldValue.arrayRemove([groupId])
-        });
+        await _firebaseFirestore
+            .collection('users')
+            .doc(user.id)
+            .update({'groupId': groupId});
+
         // Update the chat document
+        // FieldValue.arrayUnion does not support adding duplicates
+        // TODO: Change data model from having two fields "memberIds" and "memberGroupIds"
+        // perhaps to a map "members", where each entry has a memberId and memberGroupId
+        Chat chat = await _chatRepository.getChat(group.chatId).first;
+        chat.memberGroupIds.add(groupId);
+
         await _firebaseFirestore.collection('chats').doc(group.chatId).update({
-          'memberIds': FieldValue.arrayRemove([user.id])
+          'memberIds': FieldValue.arrayUnion([user.id]),
+          'memberGroupIds': chat.memberGroupIds,
         });
+
         // Update the chat document of all matches
         for (Map<String, dynamic> matchedGroup in group.matches!) {
+          // TODO: same as above for chat
+          Chat matchedChat =
+              await _chatRepository.getChat(matchedGroup['chatId']).first;
+          matchedChat.memberGroupIds.add(groupId);
           await _firebaseFirestore
               .collection('chats')
               .doc(matchedGroup['chatId'])
               .update({
-            'memberIds': FieldValue.arrayRemove([user.id])
+            'memberIds': FieldValue.arrayUnion([user.id]),
+            'memberGroupIds': matchedChat.memberGroupIds,
           });
         }
         print('User added to group.');
