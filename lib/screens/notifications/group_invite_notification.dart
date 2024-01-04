@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
+import 'package:lynx/blocs/notification/notification_bloc.dart';
 import 'package:lynx/models/models.dart' as models;
 import 'package:lynx/repositories/repositories.dart';
 
@@ -52,8 +53,13 @@ class _GroupInviteNotificationState extends State<GroupInviteNotification> {
         children: [
           IconButton(
               onPressed: () {
-                context.read<NotificationRepository>().acceptGroupInvite(
-                    payload.groupId, (context.read<AuthBloc>().state).user!);
+                context.read<NotificationBloc>().add(
+                      AcceptNotification(
+                          payload: payload,
+                          user: (context.read<AuthBloc>().state).user!),
+                    );
+                //context.read<NotificationRepository>().acceptGroupInvite(
+                //    payload.groupId, (context.read<AuthBloc>().state).user!);
               },
               icon: const Icon(
                 Icons.check,
@@ -78,36 +84,35 @@ class _GroupInviteNotificationState extends State<GroupInviteNotification> {
   }
 }
 
-
- // Expanded(
-        //   child: Padding(
-        //     padding: EdgeInsets.only(left: accept == false ? 40 : 20),
-        //     child: CustomButton(
-        //       height: 40,
-        //       color: accept == false ? Color(0xFFA89686) : Colors.white,
-        //       textColor: accept == false ? Colors.white : Colors.black,
-        //       onTap: () {
-        //         setState(() {
-        //           accept = !accept;
-        //         });
-        //       },
-        //       text: "Y",
-        //     ),
-        //   ),
-        // ),
-        // Expanded(
-        //   child: Padding(
-        //     padding: EdgeInsets.only(left: reject == false ? 40 : 20),
-        //     child: CustomButton(
-        //       height: 40,
-        //       color: reject == false ? Color(0xFFA89686) : Colors.white,
-        //       textColor: reject == false ? Colors.white : Colors.black,
-        //       onTap: () {
-        //         setState(() {
-        //           reject = !reject;
-        //         });
-        //       },
-        //       text: "N",
-        //     ),
-        //   ),
-        // )
+// Expanded(
+//   child: Padding(
+//     padding: EdgeInsets.only(left: accept == false ? 40 : 20),
+//     child: CustomButton(
+//       height: 40,
+//       color: accept == false ? Color(0xFFA89686) : Colors.white,
+//       textColor: accept == false ? Colors.white : Colors.black,
+//       onTap: () {
+//         setState(() {
+//           accept = !accept;
+//         });
+//       },
+//       text: "Y",
+//     ),
+//   ),
+// ),
+// Expanded(
+//   child: Padding(
+//     padding: EdgeInsets.only(left: reject == false ? 40 : 20),
+//     child: CustomButton(
+//       height: 40,
+//       color: reject == false ? Color(0xFFA89686) : Colors.white,
+//       textColor: reject == false ? Colors.white : Colors.black,
+//       onTap: () {
+//         setState(() {
+//           reject = !reject;
+//         });
+//       },
+//       text: "N",
+//     ),
+//   ),
+// )
