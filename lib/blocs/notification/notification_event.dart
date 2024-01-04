@@ -23,3 +23,12 @@ class UpdateNotifications extends NotificationEvent {
   @override
   List<Object> get props => [notifications];
 }
+
+class AcceptNotification extends NotificationEvent {
+  final GroupInviteNotificationPayload payload;
+  final User user;
+  const AcceptNotification({required this.payload, required this.user});
+
+  @override
+  List<Object> get props => [];
+}

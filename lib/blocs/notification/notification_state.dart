@@ -19,3 +19,5 @@ class NotificationLoaded extends NotificationState {
 }
 
 class NotificationUnavailable extends NotificationState {}
+
+class NotificationAccepted extends NotificationState {}

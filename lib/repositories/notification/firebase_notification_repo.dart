@@ -8,6 +8,10 @@ class FirebaseNotificationRepo implements NotificationRepository {
   final ChatRepository _chatRepository = ChatRepository();
   final FirebaseFirestore _firebaseFirestore = FirebaseFirestore.instance;
 
+  FirebaseNotificationRepo(bool useCaching) {
+    _firebaseFirestore.settings = Settings(persistenceEnabled: useCaching);
+  }
+
   @override
   Future<void> createNotification(models.User user,
       models.NotificationType type, models.NotificationPayload payload) async {
@@ -50,6 +54,7 @@ class FirebaseNotificationRepo implements NotificationRepository {
   Future<void> acceptGroupInvite(String groupId, models.User user) async {
     try {
       Group group = await _groupRepository.getGroup(groupId).first;
+      print(group);
       if (group.members.length == 4) {
         await _firebaseFirestore.collection('groups').doc(groupId).update({
           'isFull': true,

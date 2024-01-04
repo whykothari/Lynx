@@ -24,6 +24,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
         super(NotificationLoading()) {
     on<LoadNotifications>(_onLoadNotifications);
     on<UpdateNotifications>(_onUpdateNotifications);
+    on<AcceptNotification>(_onAcceptNotification);
 
     _authSubscription = _authBloc.stream.listen((state) {
       print("Notification bloc");
@@ -44,6 +45,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
     Emitter<NotificationState> emit,
   ) {
     if (event.user != null) {
+      emit(NotificationLoading());
       _notificationRepository
           .getNotifications(event.user!)
           .listen((notifications) {
@@ -61,6 +63,21 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
       emit(NotificationUnavailable());
     } else {
       emit(NotificationLoaded(notifications: event.notifications));
+    }
+  }
+
+  void _onAcceptNotification(
+    AcceptNotification event,
+    Emitter<NotificationState> emit,
+  ) async {
+    emit(NotificationLoading());
+    try {
+      await _notificationRepository.acceptGroupInvite(
+          event.payload.groupId, event.user);
+      emit(NotificationAccepted());
+    } catch (e) {
+      print(e);
+      add(LoadNotifications(user: event.user));
     }
   }
 

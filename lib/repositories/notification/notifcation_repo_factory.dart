@@ -8,7 +8,7 @@ abstract class NotificationRepository {
     if (globals.useMockDb == true) {
       return MockNotificationRepo();
     } else {
-      return FirebaseNotificationRepo();
+      return FirebaseNotificationRepo(false);
     }
   }
 

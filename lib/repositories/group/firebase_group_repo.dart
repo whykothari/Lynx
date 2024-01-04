@@ -7,6 +7,10 @@ import 'group_repo_factory.dart';
 class FirebaseGroupRepo implements GroupRepository {
   final FirebaseFirestore _firebaseFirestore = FirebaseFirestore.instance;
 
+  FirebaseGroupRepo(bool useCaching) {
+    _firebaseFirestore.settings = Settings(persistenceEnabled: useCaching);
+  }
+
   // Handling all groups
   @override
   Stream<String?> getGroupIdStream(String userId) {
