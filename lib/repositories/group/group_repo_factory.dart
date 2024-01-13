@@ -8,7 +8,7 @@ abstract class GroupRepository {
     if (globals.useMockDb == true) {
       return MockGroupRepo();
     } else {
-      return FirebaseGroupRepo();
+      return FirebaseGroupRepo(false);
     }
   }
 

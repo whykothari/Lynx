@@ -77,6 +77,11 @@ class NotificationsScreen extends StatelessWidget {
         } else if (state is NotificationUnavailable) {
           // TODO: Add a screen for when there are no notifications
           return const NotificationUnavailableScreen();
+        } else if (state is NotificationAccepted) {
+          // TODO: Refactor notification screen navigation
+          // Very bad practice, causes exception.
+          Navigator.of(context).pop();
+          return CircularProgressIndicator();
         } else {
           return const Text(
             'Something went wrong!',
