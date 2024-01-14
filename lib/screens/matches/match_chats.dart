@@ -7,7 +7,9 @@ import 'package:lynx/models/models.dart' as lynx_models;
 
 class MatchesChatScreen extends StatelessWidget {
   final lynx_models.Match match;
-  const MatchesChatScreen({super.key, required this.match});
+  final Function(bool) switchScreenCallback;
+  const MatchesChatScreen(
+      {super.key, required this.match, required this.switchScreenCallback});
 
   @override
   Widget build(BuildContext context) {
@@ -42,9 +44,18 @@ class MatchesChatScreen extends StatelessWidget {
                 child: AppBar(
                   // toolbarHeight: 10.h,
                   centerTitle: true,
-                  automaticallyImplyLeading: false,
+                  automaticallyImplyLeading: true,
+                  leading: IconButton(
+                    icon: const Icon(Icons.arrow_back),
+                    color: Colors.black,
+                    onPressed: () {
+                      switchScreenCallback(true);
+                    },
+                  ),
                   title: Text(
-                    match.matchGroup.name,
+                    match.matchGroup.name.isEmpty
+                        ? match.matchGroup.location ?? 'Lynx Tonight?'
+                        : match.matchGroup.name,
                     style: const TextStyle(
                       color: Colors.black,
                       fontSize: 30,
@@ -104,6 +115,8 @@ class MatchesChatScreen extends StatelessWidget {
                 // ),
                 chat_ui.Chat(
               theme: chat_ui.DefaultChatTheme(
+                primaryColor: const Color(0xFFD7CCB5),
+                secondaryColor: const Color(0xFFD7CCB5),
                 sendButtonIcon: const Icon(
                   Icons.send,
                   color: Colors.black,
@@ -114,14 +127,30 @@ class MatchesChatScreen extends StatelessWidget {
                   fontStyle: FontStyle.normal,
                 ),
                 inputBackgroundColor: Colors.white,
+                inputPadding: const EdgeInsets.fromLTRB(20, 15, 20, 15),
+                inputMargin: const EdgeInsets.fromLTRB(10, 0, 10, 5),
                 inputContainerDecoration: BoxDecoration(
-                  color: const Color(0xFFD7CCB5),
-                  borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(25),
+                  color: Colors.white,
+                  borderRadius: const BorderRadius.all(
+                    Radius.circular(35),
                   ),
-                  border: Border.all(color: Colors.black, width: 1.0),
+                  border:
+                      Border.all(color: const Color(0xFFD7CCB5), width: 2.5),
                 ),
+                inputBorderRadius: BorderRadius.circular(35),
+                messageInsetsHorizontal: 20,
+                messageInsetsVertical: 10,
                 inputTextColor: Colors.black,
+                receivedMessageBodyTextStyle: const TextStyle(
+                  color: Colors.black,
+                  fontSize: 18,
+                  fontStyle: FontStyle.normal,
+                ),
+                sentMessageBodyTextStyle: const TextStyle(
+                  color: Colors.black,
+                  fontSize: 18,
+                  fontStyle: FontStyle.normal,
+                ),
               ),
               // TODO: Convert our message to chat_ui_messages
               messages: state.chat.messages,

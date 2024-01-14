@@ -46,7 +46,8 @@ class _MatchesChatListHolderScreenState
             create: (context) => ChatBloc(
               chatRepository: context.read<ChatRepository>(),
             )..add(LoadChat(_selectedMatch.chat.id)),
-            child: MatchesChatScreen(match: _selectedMatch),
+            child: MatchesChatScreen(
+                match: _selectedMatch, switchScreenCallback: switchScreen),
           );
   }
 }

@@ -28,6 +28,8 @@ class GroupChatScreen extends StatelessWidget {
 
           return chat_ui.Chat(
             theme: chat_ui.DefaultChatTheme(
+              primaryColor: const Color(0xFFD7CCB5),
+              secondaryColor: const Color(0xFFD7CCB5),
               sendButtonIcon: const Icon(
                 Icons.send,
                 color: Colors.black,
@@ -38,14 +40,28 @@ class GroupChatScreen extends StatelessWidget {
                 fontStyle: FontStyle.normal,
               ),
               inputBackgroundColor: Colors.white,
+              inputPadding: const EdgeInsets.fromLTRB(20, 15, 20, 15),
+              inputMargin: const EdgeInsets.fromLTRB(10, 0, 10, 5),
               inputContainerDecoration: BoxDecoration(
-                color: const Color(0xFFD7CCB5),
-                borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(25),
+                color: Colors.white,
+                borderRadius: const BorderRadius.all(
+                  Radius.circular(35),
                 ),
-                border: Border.all(color: Colors.black, width: 1.0),
+                border: Border.all(color: const Color(0xFFD7CCB5), width: 2.5),
               ),
+              messageInsetsHorizontal: 20,
+              messageInsetsVertical: 10,
               inputTextColor: Colors.black,
+              receivedMessageBodyTextStyle: const TextStyle(
+                color: Colors.black,
+                fontSize: 18,
+                fontStyle: FontStyle.normal,
+              ),
+              sentMessageBodyTextStyle: const TextStyle(
+                color: Colors.black,
+                fontSize: 18,
+                fontStyle: FontStyle.normal,
+              ),
             ),
             // TODO: Convert our message to chat_ui_messages
             messages: state.chat.messages,

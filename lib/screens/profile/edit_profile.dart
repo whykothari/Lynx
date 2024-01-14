@@ -36,11 +36,11 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
     picker = ImagePicker();
     image = null;
     imageUrl = user.profilePicture;
-    nameController = TextEditingController();
-    genderController = TextEditingController();
-    birthdayController = TextEditingController();
-    hometownController = TextEditingController();
-    occupationController = TextEditingController();
+    nameController = TextEditingController(text: user.name);
+    genderController = TextEditingController(text: user.gender);
+    birthdayController = TextEditingController(text: user.birthday);
+    hometownController = TextEditingController(text: user.hometown);
+    occupationController = TextEditingController(text: user.occupation);
   }
 
   @override
