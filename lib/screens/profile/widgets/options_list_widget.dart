@@ -13,7 +13,7 @@ class OptionsWidgetList extends StatefulWidget {
 }
 
 class _OptionsWidgetListState extends State<OptionsWidgetList> {
-  bool _activeStatus = false;
+  // bool _activeStatus = false;
   @override
   Widget build(BuildContext context) {
     final screenHeight = 100.h;
@@ -84,19 +84,19 @@ class _OptionsWidgetListState extends State<OptionsWidgetList> {
                             widget.changeOption(2);
                           },
                         ),
-                        SwitchListTile(
-                          value: _activeStatus,
-                          onChanged: (bool? newValue) {
-                            setState(() {
-                              _activeStatus = newValue ?? false;
-                            }); // Handle switch onChanged event
-                          },
-                          activeColor: Colors.green,
-                          title: const Text("Active"),
-                          subtitle: const Text(
-                              "Tap here to let your friends know you're ready for Lynx",
-                              style: TextStyle(fontSize: 11)),
-                        ),
+                        // SwitchListTile(
+                        //   value: _activeStatus,
+                        //   onChanged: (bool? newValue) {
+                        //     setState(() {
+                        //       _activeStatus = newValue ?? false;
+                        //     }); // Handle switch onChanged event
+                        //   },
+                        //   activeColor: Colors.green,
+                        //   title: const Text("Active"),
+                        //   subtitle: const Text(
+                        //       "Tap here to let your friends know you're ready for Lynx",
+                        //       style: TextStyle(fontSize: 12)),
+                        // ),
                       ],
                     );
                   } else {

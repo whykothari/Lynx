@@ -47,7 +47,7 @@ class _RegisterHometownState extends State<RegisterHometown> {
               height: screenHeight / 10,
               width: screenWidth / 1.2,
               child: Text(
-                "Your age will be public.",
+                "Your hometown will be public.",
                 style: TextStyle(
                   fontSize: 2.h,
                   color: Colors.grey,

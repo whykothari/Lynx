@@ -37,6 +37,7 @@ class ExploreBloc extends Bloc<ExploreEvent, ExploreState> {
     if (_authBloc.state.status == AuthStatus.authenticated) {
       _exploreRepository.getExplores().listen((explores) {
         print('Available Explores');
+        explores.shuffle();
         add(UpdateExplores(explores: explores));
       });
     } else {

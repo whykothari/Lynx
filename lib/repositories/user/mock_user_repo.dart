@@ -96,9 +96,9 @@ class MockUserRepo implements UserRepository {
   Future<void> setupMockDatabase() async {
     await _firebaseFirestore.doc("users/${"user1"}").set({
       "additionalPictures": [],
-      "age": 0,
+      "age": 25,
       "ageRangePreference": [],
-      "birthday": "05092023",
+      // "birthday": "05092023",
       "distancePreference": 0,
       "gender": "m",
       "genderPreference": [],
@@ -116,9 +116,9 @@ class MockUserRepo implements UserRepository {
     });
     await _firebaseFirestore.doc("users/${"user2"}").set({
       "additionalPictures": [],
-      "age": 0,
+      "age": 25,
       "ageRangePreference": [],
-      "birthday": "05092023",
+      // "birthday": "05092023",
       "distancePreference": 0,
       "gender": "m",
       "genderPreference": [],
@@ -136,9 +136,9 @@ class MockUserRepo implements UserRepository {
     });
     await _firebaseFirestore.doc("users/${"user3"}").set({
       "additionalPictures": [],
-      "age": 0,
+      "age": 25,
       "ageRangePreference": [],
-      "birthday": "05092023",
+      // "birthday": "05092023",
       "distancePreference": 0,
       "gender": "m",
       "genderPreference": [],
@@ -156,9 +156,9 @@ class MockUserRepo implements UserRepository {
     });
     await _firebaseFirestore.doc("users/${"user4"}").set({
       "additionalPictures": [],
-      "age": 0,
+      "age": 25,
       "ageRangePreference": [],
-      "birthday": "05092023",
+      // "birthday": "05092023",
       "distancePreference": 0,
       "gender": "m",
       "genderPreference": [],
@@ -176,9 +176,9 @@ class MockUserRepo implements UserRepository {
     });
     await _firebaseFirestore.doc("users/${"user5"}").set({
       "additionalPictures": [],
-      "age": 0,
+      "age": 25,
       "ageRangePreference": [],
-      "birthday": "05092023",
+      // "birthday": "05092023",
       "distancePreference": 0,
       "gender": "m",
       "genderPreference": [],
@@ -196,9 +196,9 @@ class MockUserRepo implements UserRepository {
     });
     await _firebaseFirestore.doc("users/${"user6"}").set({
       "additionalPictures": [],
-      "age": 0,
+      "age": 25,
       "ageRangePreference": [],
-      "birthday": "05092023",
+      // "birthday": "05092023",
       "distancePreference": 0,
       "gender": "m",
       "genderPreference": [],
@@ -216,9 +216,9 @@ class MockUserRepo implements UserRepository {
     });
     await _firebaseFirestore.doc("users/${"user7"}").set({
       "additionalPictures": [],
-      "age": 0,
+      "age": 25,
       "ageRangePreference": [],
-      "birthday": "05092023",
+      // "birthday": "05092023",
       "distancePreference": 0,
       "gender": "m",
       "genderPreference": [],
@@ -236,9 +236,9 @@ class MockUserRepo implements UserRepository {
     });
     await _firebaseFirestore.doc("users/${"user8"}").set({
       "additionalPictures": [],
-      "age": 0,
+      "age": 25,
       "ageRangePreference": [],
-      "birthday": "05092023",
+      // "birthday": "05092023",
       "distancePreference": 0,
       "gender": "m",
       "genderPreference": [],
@@ -256,9 +256,9 @@ class MockUserRepo implements UserRepository {
     });
     await _firebaseFirestore.doc("users/${"user9"}").set({
       "additionalPictures": [],
-      "age": 0,
+      "age": 25,
       "ageRangePreference": [],
-      "birthday": "05092023",
+      // "birthday": "05092023",
       "distancePreference": 0,
       "gender": "m",
       "genderPreference": [],
@@ -276,9 +276,9 @@ class MockUserRepo implements UserRepository {
     });
     await _firebaseFirestore.doc("users/${"user10"}").set({
       "additionalPictures": [],
-      "age": 0,
+      "age": 25,
       "ageRangePreference": [],
-      "birthday": "05092023",
+      // "birthday": "05092023",
       "distancePreference": 0,
       "gender": "m",
       "genderPreference": [],
@@ -296,9 +296,9 @@ class MockUserRepo implements UserRepository {
     });
     await _firebaseFirestore.doc("users/${"user11"}").set({
       "additionalPictures": [],
-      "age": 0,
+      "age": 25,
       "ageRangePreference": [],
-      "birthday": "05092023",
+      // "birthday": "05092023",
       "distancePreference": 0,
       "gender": "m",
       "genderPreference": [],
@@ -316,9 +316,9 @@ class MockUserRepo implements UserRepository {
     });
     await _firebaseFirestore.doc("users/${"user12"}").set({
       "additionalPictures": [],
-      "age": 0,
+      "age": 25,
       "ageRangePreference": [],
-      "birthday": "05092023",
+      // "birthday": "05092023",
       "distancePreference": 0,
       "gender": "m",
       "genderPreference": [],
@@ -336,9 +336,9 @@ class MockUserRepo implements UserRepository {
     });
     await _firebaseFirestore.doc("users/${"user13"}").set({
       "additionalPictures": [],
-      "age": 0,
+      "age": 25,
       "ageRangePreference": [],
-      "birthday": "05092023",
+      // "birthday": "05092023",
       "distancePreference": 0,
       "gender": "m",
       "genderPreference": [],
@@ -356,9 +356,9 @@ class MockUserRepo implements UserRepository {
     });
     await _firebaseFirestore.doc("users/${"user14"}").set({
       "additionalPictures": [],
-      "age": 0,
+      "age": 25,
       "ageRangePreference": [],
-      "birthday": "05092023",
+      // "birthday": "05092023",
       "distancePreference": 0,
       "gender": "m",
       "genderPreference": [],
@@ -376,9 +376,9 @@ class MockUserRepo implements UserRepository {
     });
     await _firebaseFirestore.doc("users/${"user15"}").set({
       "additionalPictures": [],
-      "age": 0,
+      "age": 25,
       "ageRangePreference": [],
-      "birthday": "05092023",
+      // "birthday": "05092023",
       "distancePreference": 0,
       "gender": "m",
       "genderPreference": [],
@@ -396,9 +396,9 @@ class MockUserRepo implements UserRepository {
     });
     await _firebaseFirestore.doc("users/${"user16"}").set({
       "additionalPictures": [],
-      "age": 0,
+      "age": 25,
       "ageRangePreference": [],
-      "birthday": "05092023",
+      // "birthday": "05092023",
       "distancePreference": 0,
       "gender": "m",
       "genderPreference": [],
@@ -416,9 +416,9 @@ class MockUserRepo implements UserRepository {
     });
     await _firebaseFirestore.doc("users/${"user17"}").set({
       "additionalPictures": [],
-      "age": 0,
+      "age": 25,
       "ageRangePreference": [],
-      "birthday": "05092023",
+      // "birthday": "05092023",
       "distancePreference": 0,
       "gender": "m",
       "genderPreference": [],
@@ -436,9 +436,9 @@ class MockUserRepo implements UserRepository {
     });
     await _firebaseFirestore.doc("users/${"user18"}").set({
       "additionalPictures": [],
-      "age": 0,
+      "age": 25,
       "ageRangePreference": [],
-      "birthday": "05092023",
+      // "birthday": "05092023",
       "distancePreference": 0,
       "gender": "m",
       "genderPreference": [],
@@ -456,9 +456,9 @@ class MockUserRepo implements UserRepository {
     });
     await _firebaseFirestore.doc("users/${"user19"}").set({
       "additionalPictures": [],
-      "age": 0,
+      "age": 25,
       "ageRangePreference": [],
-      "birthday": "05092023",
+      // "birthday": "05092023",
       "distancePreference": 0,
       "gender": "m",
       "genderPreference": [],
@@ -476,9 +476,9 @@ class MockUserRepo implements UserRepository {
     });
     await _firebaseFirestore.doc("users/${"user20"}").set({
       "additionalPictures": [],
-      "age": 0,
+      "age": 25,
       "ageRangePreference": [],
-      "birthday": "05092023",
+      // "birthday": "05092023",
       "distancePreference": 0,
       "gender": "m",
       "genderPreference": [],
@@ -496,9 +496,9 @@ class MockUserRepo implements UserRepository {
     });
     await _firebaseFirestore.doc("users/${"user21"}").set({
       "additionalPictures": [],
-      "age": 0,
+      "age": 25,
       "ageRangePreference": [],
-      "birthday": "05092023",
+      // "birthday": "05092023",
       "distancePreference": 0,
       "gender": "m",
       "genderPreference": [],
@@ -516,9 +516,9 @@ class MockUserRepo implements UserRepository {
     });
     await _firebaseFirestore.doc("users/${"user22"}").set({
       "additionalPictures": [],
-      "age": 0,
+      "age": 25,
       "ageRangePreference": [],
-      "birthday": "05092023",
+      // "birthday": "05092023",
       "distancePreference": 0,
       "gender": "m",
       "genderPreference": [],

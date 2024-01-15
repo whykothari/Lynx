@@ -7,7 +7,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/models/models.dart' as lynx_models;
-import 'package:lynx/repositories/storage/storage_repository.dart';
 import 'package:lynx/widgets/widgets.dart' as lynx_widgets;
 import 'package:responsive_sizer/responsive_sizer.dart';
 
@@ -25,7 +24,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
   late ImagePicker picker;
   late TextEditingController nameController;
   late TextEditingController genderController;
-  late TextEditingController birthdayController;
+  late TextEditingController ageController;
   late TextEditingController hometownController;
   late TextEditingController occupationController;
 
@@ -38,7 +37,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
     imageUrl = user.profilePicture;
     nameController = TextEditingController(text: user.name);
     genderController = TextEditingController(text: user.gender);
-    birthdayController = TextEditingController(text: user.birthday);
+    ageController = TextEditingController(text: user.age.toString());
     hometownController = TextEditingController(text: user.hometown);
     occupationController = TextEditingController(text: user.occupation);
   }
@@ -49,7 +48,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
     super.dispose();
   }
 
-  void uploadProfilePicture(XFile? image) async {
+  void uploadUserProfilePicture(XFile? image) async {
     if (image == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -59,12 +58,13 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
       );
       return;
     }
-    String? profilePictureUrl =
-        await context.read<StorageRepository>().uploadImage(user, image);
-    setState(() {
-      user = user.copyWith(profilePicture: profilePictureUrl);
-      imageUrl = profilePictureUrl;
-    });
+    context.read<ProfileBloc>().add(UpdateUserProfilePicture(image: image));
+    // String? profilePictureUrl =
+    //     await context.read<StorageRepository>().uploadImage(user, image);
+    // setState(() {
+    //   user = user.copyWith(profilePicture: profilePictureUrl);
+    //   imageUrl = profilePictureUrl;
+    // });
   }
 
   Future getImage(ImageSource media) async {
@@ -72,7 +72,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
       XFile? selectImage =
           await picker.pickImage(source: media, maxWidth: 30.w);
       setState(() {
-        image = selectImage;
+        uploadUserProfilePicture(selectImage);
       });
     } on PlatformException catch (exc) {
       print(exc.stacktrace);
@@ -165,11 +165,12 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                           Expanded(
                             child: ListTile(
                               title: lynx_widgets.TextInput(
-                                inputLabel: "Birthday",
-                                textEditController: birthdayController,
+                                inputLabel: "Age",
+                                textEditController: ageController,
                                 //onSubmitted: (value) => {}
                                 //         setState(() => user =
-                                // user.copyWith(birthday: value.toString())),
+                                // user.copyWith(age: value.toString())),
+                                keyboardType: TextInputType.number,
                               ),
                             ),
                           ),
@@ -201,7 +202,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                 user: user.copyWith(
                                     name: nameController.text,
                                     gender: genderController.text,
-                                    birthday: birthdayController.text,
+                                    age: int.parse(ageController.text),
                                     hometown: hometownController.text,
                                     occupation: occupationController.text),
                               ),

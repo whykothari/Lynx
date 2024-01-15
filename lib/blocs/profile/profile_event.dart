@@ -17,12 +17,12 @@ class LoadProfile extends ProfileEvent {
 }
 
 class EditProfile extends ProfileEvent {
-  final bool isEditing;
+  final bool isEditingOn;
 
-  const EditProfile({required this.isEditing});
+  const EditProfile({required this.isEditingOn});
 
   @override
-  List<Object?> get props => [isEditing];
+  List<Object?> get props => [isEditingOn];
 }
 
 class SaveProfile extends ProfileEvent {
@@ -58,11 +58,11 @@ class UpdateUserProfile extends ProfileEvent {
 //   List<Object?> get props => [location, mapController, isUpdateComplete];
 // }
 
-class UpdateProfilePicture extends ProfileEvent {
+class UpdateUserProfilePicture extends ProfileEvent {
   final User? user;
   final XFile image;
 
-  const UpdateProfilePicture({
+  const UpdateUserProfilePicture({
     this.user,
     required this.image,
   });

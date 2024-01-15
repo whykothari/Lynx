@@ -39,7 +39,8 @@ class _RegisterState extends State<Register> {
   final List<Widget> registrationSteps = [
     const RegisterName(),
     const RegisterProfilePicture(),
-    const RegisterBirthday(),
+    // const RegisterBirthday(),
+    const RegisterAge(),
     const RegisterGender(),
     const RegisterHometown(),
     const RegisterOccupation(),

@@ -9,7 +9,7 @@ class User extends Equatable {
   // Required for user account
   final String? id;
   final String phoneNumber;
-  final String? birthday;
+  // final String? birthday;
 
   // Required for using app
   final String? groupId;
@@ -36,7 +36,7 @@ class User extends Equatable {
   const User({
     this.id,
     required this.phoneNumber,
-    this.birthday,
+    // this.birthday,
     this.groupId,
     required this.name,
     required this.age,
@@ -66,7 +66,7 @@ class User extends Equatable {
     school: '',
     occupation: '',
     profilePicture: '',
-    birthday: '',
+    // birthday: '',
     hometown: '',
     // genderOrientation: '',
     // additionalPictures: [],
@@ -112,7 +112,7 @@ class User extends Equatable {
       school: snap['school'],
       occupation: snap['occupation'],
       profilePicture: snap['profilePicture'],
-      birthday: data.toString().contains('birthday') ? snap['birthday'] : '',
+      // birthday: data.toString().contains('birthday') ? snap['birthday'] : '',
       // location: Location.fromJson(snap['location']),
       hometown: snap['hometown'],
       // genderOrientation: snap['genderOrientation'],
@@ -135,7 +135,7 @@ class User extends Equatable {
       'school': school,
       'occupation': occupation,
       'profilePicture': profilePicture,
-      'birthday': birthday,
+      // 'birthday': birthday,
       // 'location': location!.toMap(),
       'hometown': hometown,
       // 'genderOrientation': genderOrientation,
@@ -153,6 +153,7 @@ class User extends Equatable {
       'id': id,
       'name': name,
       'age': age,
+      // 'birthday': birthday,
       'gender': gender,
       'location': location,
       'school': school,
@@ -185,7 +186,7 @@ class User extends Equatable {
     String? phoneNumber,
     String? name,
     int? age,
-    String? birthday,
+    // String? birthday,
     String? gender,
     Location? location,
     String? hometown,
@@ -210,7 +211,7 @@ class User extends Equatable {
       school: school ?? this.school,
       occupation: occupation ?? this.occupation,
       profilePicture: profilePicture ?? this.profilePicture,
-      birthday: birthday ?? this.birthday,
+      // birthday: birthday ?? this.birthday,
       hometown: hometown ?? this.hometown,
       // genderOrientation: genderOrientation ?? this.genderOrientation,
       // additionalPictures: additionalPictures ?? this.additionalPictures,
@@ -235,7 +236,7 @@ class User extends Equatable {
         school,
         occupation,
         profilePicture,
-        birthday,
+        // birthday,
         hometown,
         // genderOrientation,
         // additionalPictures,

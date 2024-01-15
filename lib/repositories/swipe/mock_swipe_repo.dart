@@ -80,16 +80,17 @@ class MockSwipeRepo implements SwipeRepository {
         .doc("users/${"QPym0607ClVekJn42rwbAktoJGF3"}")
         .set({
       "additionalPictures": [],
-      "age": 0,
-      "ageRangePreference": [],
-      "birthday": "05092023",
-      "distancePreference": 0,
+      "age": 25,
+      // "ageRangePreference": [],
+      // "birthday": "25",
+      // "distancePreference": 0,
       "gender": "m",
-      "genderPreference": [],
+      // "genderPreference": [],
       "groupId": "3dmqnI0k9YTOUYqEOzrR",
       "hometown": "",
       "location": "Boston",
-      "interests": [],
+      "places": [],
+      // "interests": [],
       "name": "Yash",
       "occupation": "Lynx CTO",
       "phoneNumber": "+15555550100",
@@ -100,11 +101,12 @@ class MockSwipeRepo implements SwipeRepository {
     });
 
     await _firebaseFirestore.doc("groups/${"3dmqnI0k9YTOUYqEOzrR"}").set({
-      "ageRangePreference": [],
+      // "ageRangePreference": [],
       "chatId": "kxZRlnNjXvkkc8bplRwI",
-      "distancePreference": 0,
-      "genderPreference": [],
-      "interests": [],
+      // "distancePreference": 0,
+      // "genderPreference": [],
+      // "interests": [],
+      "places": [],
       "matches": [
         {
           "chatId": "0wtCaMzkdC1eWwQMzBrI",
@@ -121,7 +123,7 @@ class MockSwipeRepo implements SwipeRepository {
       ],
       "members": [
         {
-          "age": 0,
+          "age": 25,
           "id": "QPym0607ClVekJn42rwbAktoJGF3",
           "name": "Yash",
           "occupation": "Lynx CTO",
@@ -195,11 +197,12 @@ class MockSwipeRepo implements SwipeRepository {
     });
 
     await _firebaseFirestore.doc("groups/${"XXVho87rBhS5peZmj42g"}").set({
-      "ageRangePreference": [],
+      // "ageRangePreference": [],
       "chatId": "7Ov8BC37uwaL1Gs6tZBd",
-      "distancePreference": 0,
-      "genderPreference": [],
-      "interests": [],
+      // "distancePreference": 0,
+      // "genderPreference": [],
+      // "interests": [],
+      "places": [],
       "matches": [
         {
           "chatId": "VuF9di5HHaxbJSIcAE8K",

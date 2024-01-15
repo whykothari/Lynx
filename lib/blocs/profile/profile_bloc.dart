@@ -16,16 +16,20 @@ part 'profile_state.dart';
 class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   final AuthBloc _authBloc;
   final UserRepository _userRepository;
+  final StorageRepository _storageRepository;
   StreamSubscription? _authSubscription;
 
   ProfileBloc({
     required AuthBloc authBloc,
     required UserRepository userRepository,
+    required StorageRepository storageRepository,
   })  : _authBloc = authBloc,
         _userRepository = userRepository,
+        _storageRepository = storageRepository,
         super(ProfileLoading()) {
     on<LoadProfile>(_onLoadProfile);
-    // on<EditProfile>(_onEditProfile);
+    on<EditProfile>(_onEditProfile);
+    on<UpdateUserProfilePicture>(_onUpdateUserProfilePicture);
     on<SaveProfile>(_onSaveProfile);
     on<UpdateUserProfile>(_onUpdateUserProfile);
 
@@ -46,15 +50,19 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     emit(ProfileLoaded(user: user));
   }
 
-  // void _onEditProfile(
-  //   EditProfile event,
-  //   Emitter<ProfileState> emit,
-  // ) {
-  //   print("Profile bloc edit profile");
-  //   if (state is ProfileLoaded) {
-  //     emit(ProfileLoaded(user: event.user));
-  //   }
-  // }
+  void _onEditProfile(
+    EditProfile event,
+    Emitter<ProfileState> emit,
+  ) {
+    if (state is ProfileLoaded) {
+      emit(
+        ProfileLoaded(
+          user: (state as ProfileLoaded).user,
+          isEditingOn: event.isEditingOn,
+        ),
+      );
+    }
+  }
 
   void _onSaveProfile(
     SaveProfile event,
@@ -64,6 +72,20 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     if (state is ProfileLoaded) {
       _userRepository.updateUser((state as ProfileLoaded).user);
       emit(ProfileLoaded(user: event.user));
+    }
+  }
+
+  void _onUpdateUserProfilePicture(
+    UpdateUserProfilePicture event,
+    Emitter<ProfileState> emit,
+  ) async {
+    if (state is ProfileLoaded) {
+      User user = (state as ProfileLoaded).user;
+      emit(ProfileLoading());
+      String? profilePictureUrl =
+          await _storageRepository.uploadImage(user, event.image);
+      emit(ProfileLoaded(
+          user: user.copyWith(profilePicture: profilePictureUrl)));
     }
   }
 

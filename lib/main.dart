@@ -75,6 +75,7 @@ class LynxApp extends StatelessWidget {
             create: (context) => ProfileBloc(
               authBloc: context.read<AuthBloc>(),
               userRepository: context.read<UserRepository>(),
+              storageRepository: context.read<StorageRepository>(),
             ),
           ),
           BlocProvider(
