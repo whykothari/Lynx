@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:lynx/log.dart';
 
 import '../screens/groups/groups.dart';
 import '/screens/screens.dart';
 
 class AppRouter {
   static Route onGenerateRoute(RouteSettings settings) {
-    print('The Route is: ${settings.name}');
+    logger.i('The Route is: ${settings.name}');
     switch (settings.name) {
       case '/':
         return SplashScreen.route();

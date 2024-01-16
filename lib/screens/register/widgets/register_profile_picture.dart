@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
+import 'package:lynx/log.dart';
 
 import 'package:lynx/widgets/widgets.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
@@ -47,7 +48,7 @@ class _RegisterProfilePictureState extends State<RegisterProfilePicture> {
     context.read<RegisterBloc>().add(UpdateUserImages(
         user: (context.read<RegisterBloc>().state as RegisterLoaded).user,
         image: image));
-    print((context.read<RegisterBloc>().state as RegisterLoaded).user);
+    logger.i((context.read<RegisterBloc>().state as RegisterLoaded).user);
   }
 
   Future getImage(ImageSource media) async {
@@ -58,7 +59,7 @@ class _RegisterProfilePictureState extends State<RegisterProfilePicture> {
         image = selectImage;
       });
     } on PlatformException catch (exc) {
-      print(exc.stacktrace);
+      loggerWS.e(exc.stacktrace);
     }
   }
 

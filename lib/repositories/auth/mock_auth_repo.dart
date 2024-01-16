@@ -1,3 +1,4 @@
+import 'package:lynx/log.dart';
 import 'package:lynx/repositories/auth/auth_repo_factory.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
@@ -9,13 +10,13 @@ class MockAuthRepo implements AuthRepository {
   MockAuthRepo({MockFirebaseAuth? firebaseAuth})
       : _firebaseAuth = MockFirebaseAuth(
             mockUser: MockUser(uid: "user1", phoneNumber: "+15555550100")) {
-    print('Instantiating Mock auth DB');
+    logger.i('Instantiating Mock auth DB');
   }
 
   @override
   Future<User?> verifyCode({required String verificationCode}) async {
     // Return auth user after checking code in fake DB
-    print("Mock DB verifying code...");
+    logger.i("Mock DB verifying code...");
     try {
       final userCredential =
           await _firebaseAuth.signInWithCredential(PhoneAuthProvider.credential(
@@ -33,7 +34,7 @@ class MockAuthRepo implements AuthRepository {
   Future<void> sendCode(
       {required String phoneNumber, required Function codeSentCallback}) async {
     // Check if phone number is valid
-    print("Mock DB sending code...");
+    logger.i("Mock DB sending code...");
     try {
       await _firebaseAuth.verifyPhoneNumber(
           phoneNumber: '+1$phoneNumber',
@@ -47,9 +48,9 @@ class MockAuthRepo implements AuthRepository {
           },
           verificationFailed: (FirebaseAuthException e) {
             if (e.code == 'invalid-phone-number') {
-              print('The provided phone number is not valid.');
+              logger.i('The provided phone number is not valid.');
             } else {
-              print(e.message);
+              loggerWS.e(e.message);
             }
             // Handle other errors
           },
@@ -65,8 +66,15 @@ class MockAuthRepo implements AuthRepository {
   @override
   Stream<User?> get user {
     // Return auth user stream from fake DB
-    print("Mock DB getting user...");
+    logger.i("Mock DB getting user...");
     return _firebaseAuth.userChanges();
+  }
+
+  @override
+  Future<void> deleteAccount() async {
+    // Delete account from fake DB
+    logger.i("Mock DB deleting account...");
+    await _firebaseAuth.currentUser!.delete();
   }
 
   // Signing out works on the auth side,
@@ -75,7 +83,7 @@ class MockAuthRepo implements AuthRepository {
   @override
   Future<void> signOut() async {
     // Sign out
-    print("Mock DB Signing out...");
+    logger.i("Mock DB Signing out...");
     await _firebaseAuth.signOut();
   }
 }

@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:lynx/log.dart';
 import 'package:lynx/models/models.dart' as models;
 import 'package:lynx/models/models.dart';
 import 'package:lynx/repositories/repositories.dart';
@@ -21,7 +22,7 @@ class FirebaseNotificationRepo implements NotificationRepository {
       'type': type.toString(),
       'payload': payload.toJson(),
     }).then((value) => value.id);
-    print("New notification created with ID: $notificationId");
+    logger.i("New notification created with ID: $notificationId");
   }
 
   @override
@@ -46,7 +47,7 @@ class FirebaseNotificationRepo implements NotificationRepository {
         .doc(notification.id)
         .update(notification.toMap())
         .then(
-          (value) => print('Notification marked seen.'),
+          (value) => logger.i('Notification marked seen.'),
         );
   }
 
@@ -54,7 +55,7 @@ class FirebaseNotificationRepo implements NotificationRepository {
   Future<void> acceptGroupInvite(String groupId, models.User user) async {
     try {
       Group group = await _groupRepository.getGroup(groupId).first;
-      print(group);
+      logger.i('Accepting group invitation from: $group');
       if (group.members.length == 4) {
         await _firebaseFirestore.collection('groups').doc(groupId).update({
           'isFull': true,
@@ -94,10 +95,10 @@ class FirebaseNotificationRepo implements NotificationRepository {
             'memberGroupIds': matchedChat.memberGroupIds,
           });
         }
-        print('User added to group.');
+        logger.i('User added to group.');
       }
     } catch (exception) {
-      print(exception);
+      loggerWS.e(exception);
     }
   }
 
@@ -109,7 +110,7 @@ class FirebaseNotificationRepo implements NotificationRepository {
         .doc(notification.id)
         .update(notification.toMap())
         .then(
-          (value) => print('Notification marked seen.'),
+          (value) => logger.i('Notification marked seen.'),
         );
   }
 }

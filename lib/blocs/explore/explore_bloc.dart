@@ -3,6 +3,8 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:lynx/log.dart';
+
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/models/models.dart';
 import 'package:lynx/repositories/repositories.dart';
@@ -36,7 +38,7 @@ class ExploreBloc extends Bloc<ExploreEvent, ExploreState> {
   ) async {
     if (_authBloc.state.status == AuthStatus.authenticated) {
       _exploreRepository.getExplores().listen((explores) {
-        print('Available Explores');
+        logger.i('Available Explores');
         explores.shuffle();
         add(UpdateExplores(explores: explores));
       });

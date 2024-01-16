@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lynx/log.dart';
 
 import 'package:lynx/widgets/widgets.dart';
 import 'package:lynx/blocs/register/register_bloc.dart';
@@ -21,7 +22,7 @@ class _RegisterSchoolState extends State<RegisterSchool> {
         user: (context.read<RegisterBloc>().state as RegisterLoaded)
             .user
             .copyWith(school: value)));
-    print((context.read<RegisterBloc>().state as RegisterLoaded).user);
+    logger.i((context.read<RegisterBloc>().state as RegisterLoaded).user);
   }
 
   @override

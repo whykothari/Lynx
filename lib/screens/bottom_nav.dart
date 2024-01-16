@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lynx/log.dart';
 import 'package:lynx/screens/screens.dart';
 
 class BottomNav extends StatefulWidget {
@@ -7,7 +8,7 @@ class BottomNav extends StatefulWidget {
   static const String routeName = '/bottom_nav';
 
   static Route route() {
-    print('BottomNav route');
+    logger.i('BottomNav route');
     return MaterialPageRoute(
       settings: const RouteSettings(name: routeName),
       builder: (context) {

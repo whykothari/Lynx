@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
+import 'package:lynx/log.dart';
 import 'package:lynx/repositories/repositories.dart';
 
 import '/models/models.dart' as models;
@@ -35,7 +36,7 @@ class MockNotificationRepo implements NotificationRepository {
           'type': type.toString(),
           'payload': payload.toJson(),
         }).then((value) => value.id);
-        print("New notification created with ID: $notificationId");
+        logger.i("New notification created with ID: $notificationId");
       }
     });
   }
@@ -60,7 +61,7 @@ class MockNotificationRepo implements NotificationRepository {
         .doc(notification.id)
         .update(notification.toMap())
         .then(
-          (value) => print('Notification marked seen.'),
+          (value) => logger.i('Notification marked seen.'),
         );
   }
 
@@ -103,7 +104,7 @@ class MockNotificationRepo implements NotificationRepository {
         .doc(notification.id)
         .update(notification.toMap())
         .then(
-          (value) => print('Notification marked seen.'),
+          (value) => logger.i('Notification marked seen.'),
         );
   }
 

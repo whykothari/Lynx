@@ -1,6 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
+import 'package:lynx/log.dart';
 import 'package:lynx/models/models.dart';
 import 'package:lynx/repositories/repositories.dart';
 
@@ -29,7 +30,7 @@ class RegisterGroupBloc extends Bloc<RegisterGroupEvent, RegisterGroupState> {
     StartGroupRegistration event,
     Emitter<RegisterGroupState> emit,
   ) async {
-    print("START CREATE GROUP CALLED");
+    logger.i("START CREATE GROUP CALLED");
     emit(RegisterGroupLoaded(group: event.group));
   }
 
@@ -37,7 +38,7 @@ class RegisterGroupBloc extends Bloc<RegisterGroupEvent, RegisterGroupState> {
     ContinueGroupRegistration event,
     Emitter<RegisterGroupState> emit,
   ) async {
-    print('CONTINUE CREATE GROUP CALLED');
+    logger.i('CONTINUE CREATE GROUP CALLED');
     emit(RegisterGroupLoaded(group: event.group));
   }
 
@@ -49,7 +50,7 @@ class RegisterGroupBloc extends Bloc<RegisterGroupEvent, RegisterGroupState> {
       if (value != null) {
         // Use copywith back to create_group.dart, find better way of appending to dynamic list
         if (value.groupId != null) {
-          print("${event.phoneNumber} is  already part of a group");
+          logger.i("${event.phoneNumber} is  already part of a group");
           event.scaffoldMessenger.showSnackBar(
             SnackBar(content: Text("${value.name} is already part of a group")),
           );

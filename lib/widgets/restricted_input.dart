@@ -1,6 +1,7 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
 import 'package:flutter_pin_code_fields/flutter_pin_code_fields.dart';
+import 'package:lynx/log.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 
 class RestrictedInput extends StatefulWidget {
@@ -22,8 +23,6 @@ class _RestrictedInputState extends State<RestrictedInput> {
   FocusNode focusNode = FocusNode();
   @override
   Widget build(BuildContext context) {
-    final boxHeight = 100.h;
-    final boxWidth = 100.w;
     return SizedBox(
       height: 8.h,
       width: 80.w,
@@ -42,7 +41,7 @@ class _RestrictedInputState extends State<RestrictedInput> {
         // },
         onComplete: (value) {
           if (widget.textEditController == null) {
-            print("Controller is null");
+            logger.i("Controller is null");
           }
         },
         keyboardType: TextInputType.number,

@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
-import 'package:lynx/blocs/register_group/register_group_bloc.dart';
+import 'package:lynx/log.dart';
 import 'package:lynx/models/models.dart' as models;
 import 'package:lynx/models/models.dart';
 import 'package:lynx/repositories/repositories.dart';
@@ -433,15 +433,13 @@ class _CreateGroupState extends State<CreateGroup> {
                       ),
                     ),
                     Button(() {
-                      print("CREATING GROUP!");
+                      logger.i("CREATING GROUP!");
                       context.read<RegisterGroupBloc>().add(CreateNewGroup(
                           group: (context.read<RegisterGroupBloc>().state
                                   as RegisterGroupLoaded)
                               .group));
-                      print(BlocProvider.of<AuthBloc>(context)
-                          .state
-                          .user!
-                          .groupId);
+                      logger.i(
+                          'Created group with groupId: ${BlocProvider.of<AuthBloc>(context).state.user!.groupId}');
                     }, "Create"),
                   ],
                 ),

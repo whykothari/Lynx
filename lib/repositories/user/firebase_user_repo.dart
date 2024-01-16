@@ -1,6 +1,7 @@
 // import 'package:rxdart/rxdart.dart';
 // import 'package:geolocator/geolocator.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:lynx/log.dart';
 
 import '/repositories/repositories.dart';
 import '/models/models.dart';
@@ -24,7 +25,7 @@ class FirebaseUserRepo implements UserRepository {
 
   @override
   Future<bool> checkIfUserRegistered(String uid) async {
-    print("User reg check ID: $uid");
+    logger.i("User reg check ID: $uid");
     bool isRegistered = false;
     await _firebaseFirestore.collection('users').doc(uid).get().then((value) {
       if (value.exists) {
@@ -71,7 +72,7 @@ class FirebaseUserRepo implements UserRepository {
         .doc(user.id)
         .update(user.toMap())
         .then(
-          (value) => print('User document updated.'),
+          (value) => logger.i('User document updated.'),
         );
   }
 
@@ -83,5 +84,16 @@ class FirebaseUserRepo implements UserRepository {
     return _firebaseFirestore.collection('users').doc(user.id).update({
       'imageUrls': FieldValue.arrayUnion([downloadUrl])
     });
+  }
+
+  @override
+  Future<void> deleteUser(String userId) async {
+    return await _firebaseFirestore
+        .collection('users')
+        .doc(userId)
+        .delete()
+        .then(
+          (value) => logger.i('User document deleted.'),
+        );
   }
 }

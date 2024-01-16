@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lynx/blocs/blocs.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lynx/blocs/group/group_bloc.dart';
 import 'package:lynx/models/models.dart';
 import 'package:lynx/widgets/widgets.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
@@ -379,9 +378,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
             _buildDivider(),
             _buildMembersChipWidget(),
             Button(() {
-              context.read<GroupBloc>().add(DeleteGroup(
-                  group: ((context.read<GroupBloc>()).state as GroupLoaded)
-                      .group));
+              context.read<GroupBloc>().add(const DeleteGroup());
             }, "Delete Group"),
           ],
         ));

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lynx/log.dart';
 
 import 'package:lynx/widgets/widgets.dart';
 import 'package:lynx/blocs/register/register_bloc.dart';
@@ -24,7 +25,7 @@ class _RegisterLocationState extends State<RegisterLocation> {
             .copyWith(
                 location: const Location(latitude: 0, longitude: 0)
                     .copyWith(name: value))));
-    print((context.read<RegisterBloc>().state as RegisterLoaded).user);
+    logger.i((context.read<RegisterBloc>().state as RegisterLoaded).user);
   }
 
   @override

@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:lynx/blocs/blocs.dart';
+import 'package:lynx/log.dart';
 import 'package:lynx/models/models.dart' as lynx_models;
 import 'package:lynx/widgets/widgets.dart' as lynx_widgets;
 import 'package:responsive_sizer/responsive_sizer.dart';
@@ -75,7 +76,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
         uploadUserProfilePicture(selectImage);
       });
     } on PlatformException catch (exc) {
-      print(exc.stacktrace);
+      loggerWS.e(exc.stacktrace);
     }
   }
 

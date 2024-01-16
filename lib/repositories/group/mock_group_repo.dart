@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
+import 'package:lynx/log.dart';
 import 'package:lynx/models/models.dart' as lynx_models;
 
 import 'group_repo_factory.dart';
@@ -69,7 +70,7 @@ class MockGroupRepo implements GroupRepository {
         .doc(group.id)
         .update(group.toMap())
         .then(
-          (value) => print('Group document updated.'),
+          (value) => logger.i('Group document updated.'),
         );
   }
 
@@ -100,7 +101,7 @@ class MockGroupRepo implements GroupRepository {
           'isSeen': false,
           'createdAt': DateTime.now().toIso8601String(),
         }).then((value) => value.id);
-        print("New notification created with ID: $notificationId");
+        logger.i("New notification created with ID: $notificationId");
       }
     });
   }
@@ -133,7 +134,7 @@ class MockGroupRepo implements GroupRepository {
   Future<void> addPlaceToGroup(lynx_models.Group group, String place) async {
     getGroup(group.id!).listen((group) async {
       if (group.places!.length == 5) {
-        print("Cant add more than 5 places");
+        logger.i("Cant add more than 5 places");
       } else {
         await _firebaseFirestore.collection('groups').doc(group.id).update({
           'places': FieldValue.arrayUnion([place])
@@ -147,7 +148,7 @@ class MockGroupRepo implements GroupRepository {
       lynx_models.Group group, String place) async {
     getGroup(group.id!).listen((group) async {
       if (group.places!.isEmpty) {
-        print("No places to remove");
+        logger.i("No places to remove");
       } else {
         await _firebaseFirestore.collection('groups').doc(group.id).update({
           'places': FieldValue.arrayRemove([place])

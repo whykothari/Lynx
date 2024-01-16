@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:lynx/log.dart';
 
 import '/models/models.dart';
 
@@ -18,7 +19,7 @@ class StorageRepository {
           )
           .then((image) => image.ref.getDownloadURL());
     } catch (err) {
-      print(err);
+      loggerWS.e(err);
       return null;
     }
   }

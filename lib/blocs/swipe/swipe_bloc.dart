@@ -4,6 +4,7 @@ import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
 import 'package:lynx/blocs/blocs.dart';
+import 'package:lynx/log.dart';
 import '/models/models.dart';
 import '/repositories/repositories.dart';
 
@@ -43,7 +44,7 @@ class SwipeBloc extends Bloc<SwipeEvent, SwipeState> {
     if (_groupBloc.state is GroupLoaded) {
       Group currentGroup = (_groupBloc.state as GroupLoaded).group;
       _swipeRepository.getGroupsToSwipe(currentGroup).listen((groups) {
-        print('Loading groups in Swipe bloc');
+        logger.i('Loading groups in Swipe bloc');
         add(UpdateHome(groups: groups));
       });
     }
@@ -53,7 +54,7 @@ class SwipeBloc extends Bloc<SwipeEvent, SwipeState> {
     UpdateHome event,
     Emitter<SwipeState> emit,
   ) {
-    print('Updating Home');
+    logger.i('Updating Home');
     if (event.groups!.isNotEmpty) {
       emit(SwipeLoaded(groups: event.groups!));
     } else {

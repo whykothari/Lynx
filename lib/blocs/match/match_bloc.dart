@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:lynx/blocs/blocs.dart';
+import 'package:lynx/log.dart';
 
 import '../../models/models.dart';
 import '../../repositories/repositories.dart';
@@ -35,7 +36,7 @@ class MatchBloc extends Bloc<MatchEvent, MatchState> {
     LoadMatches event,
     Emitter<MatchState> emit,
   ) {
-    print('Matched Groups');
+    logger.i('Matched Groups');
     if (_groupBloc.state is GroupLoaded) {
       Group currentGroup = (_groupBloc.state as GroupLoaded).group;
       _matchRepository.getMatches(currentGroup).listen((matchedGroups) {

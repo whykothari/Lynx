@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/register/register_bloc.dart';
+import 'package:lynx/log.dart';
 
 import 'package:lynx/widgets/text_input.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
@@ -19,7 +20,7 @@ class _RegisterAgeState extends State<RegisterAge> {
         user: (context.read<RegisterBloc>().state as RegisterLoaded)
             .user
             .copyWith(age: value as int)));
-    print((context.read<RegisterBloc>().state as RegisterLoaded).user);
+    logger.i((context.read<RegisterBloc>().state as RegisterLoaded).user);
   }
 
   @override

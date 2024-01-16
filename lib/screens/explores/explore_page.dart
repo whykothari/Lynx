@@ -2,6 +2,7 @@
 // screens/explores_player_page.dart
 
 import 'package:flutter/material.dart';
+import 'package:lynx/log.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:video_player/video_player.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -57,7 +58,7 @@ class _ExplorePageState extends State<ExplorePage> {
   }
 
   Widget _buildMediaContent() {
-    print(widget.explore.mediaType);
+    logger.i('Media type for current explore: ${widget.explore.mediaType}');
     if (widget.explore.mediaType == MediaType.video) {
       return _buildVideoPlayer();
     } else {

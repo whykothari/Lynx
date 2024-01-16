@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lynx/log.dart';
 
 import 'package:lynx/repositories/repositories.dart';
 
@@ -24,10 +25,10 @@ class AuthCubit extends Cubit<AuthState> {
       isUserRegistered =
           await _userRepository.checkIfUserRegistered(currentUser.uid);
       if (isUserRegistered && state is! AuthLoggedInState) {
-        print('User registered logging in');
+        logger.i('User registered logging in');
         emit(AuthLoggedInState(currentUser));
       } else if (!isUserRegistered && state is! AuthNewUserRegistrationState) {
-        print('User not registered yet');
+        logger.i('User not registered yet');
         emit(AuthNewUserRegistrationState(currentUser));
       }
     } else if (state is! AuthInitialState) {
@@ -47,7 +48,7 @@ class AuthCubit extends Cubit<AuthState> {
           if (message == 'Success') {
             emit(AuthCodeSentState());
           } else {
-            print(message);
+            logger.i(message);
           }
         });
     // Removed because we only need to check when the code is getting verified
@@ -75,7 +76,7 @@ class AuthCubit extends Cubit<AuthState> {
         throw FirebaseAuthException(code: "ERROR", message: "ERROR");
       }
     } on FirebaseAuthException catch (ex) {
-      print(ex.message.toString());
+      loggerWS.e(ex.message.toString());
       emit(AuthErrorState(ex.message.toString()));
     }
   }
@@ -83,6 +84,13 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> signOut() async {
     if (state is AuthInitialState) throw Exception('Already logged out');
     await _authRepository.signOut();
+    emit(AuthInitialState());
+  }
+
+  Future<void> deleteAccount() async {
+    if (state is AuthInitialState) throw Exception('Logged out');
+    await _userRepository.deleteUser(_auth.currentUser!.uid);
+    await _authRepository.deleteAccount();
     emit(AuthInitialState());
   }
 

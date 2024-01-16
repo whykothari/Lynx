@@ -81,7 +81,7 @@ class NotificationsScreen extends StatelessWidget {
           // TODO: Refactor notification screen navigation
           // Very bad practice, causes exception.
           Navigator.of(context).pop();
-          return CircularProgressIndicator();
+          return const CircularProgressIndicator();
         } else {
           return const Text(
             'Something went wrong!',

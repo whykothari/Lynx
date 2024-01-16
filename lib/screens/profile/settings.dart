@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/blocs/group/group_bloc.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
+// import 'package:lynx/models/models.dart';
 import 'package:lynx/screens/auth/login/splash_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -29,81 +31,81 @@ class SettingsScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text("ACCOUNT", style: Theme.of(context).textTheme.titleLarge!),
-            const SizedBox(height: 10.0),
-            Card(
-              elevation: 0.5,
-              margin: const EdgeInsets.symmetric(
-                vertical: 4.0,
-                horizontal: 0,
-              ),
-              child: Column(
-                children: <Widget>[
-                  ListTile(
-                    leading: const Icon(Icons.phone),
-                    title: const Text("user_phonenumber"),
-                    onTap: () {},
-                  ),
-                  _buildDivider(),
-                  ListTile(
-                    leading: const Icon(Icons.email),
-                    title: const Text("user_email"),
-                    onTap: () {},
-                  ),
-                  _buildDivider(),
-                  SwitchListTile(
-                    activeColor: Colors.black,
-                    value: false,
-                    title: const Text("Pause Account"),
-                    onChanged: (val) {},
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 20.0),
-            Text("NOTIFICATIONS",
-                style: Theme.of(context).textTheme.titleLarge!),
-            Card(
-              margin: const EdgeInsets.symmetric(
-                vertical: 8.0,
-                horizontal: 0,
-              ),
-              child: Column(
-                children: <Widget>[
-                  SwitchListTile(
-                    activeColor: Colors.black,
-                    value: true,
-                    title: const Text("Received Ping Request"),
-                    onChanged: (val) {},
-                  ),
-                  _buildDivider(),
-                  SwitchListTile(
-                    activeColor: Colors.black,
-                    value: false,
-                    title: const Text("Received Group Invite"),
-                    onChanged: (val) {},
-                  ),
-                  // _buildDivider(),
-                  // SwitchListTile(
-                  //   activeColor: Colors.black,
-                  //   value: true,
-                  //   title: const Text("Received Friend Request"),
-                  //   onChanged: (val) {},
-                  // ),
-                ],
-              ),
-            ),
+            // Text("ACCOUNT", style: Theme.of(context).textTheme.titleLarge!),
+            // const SizedBox(height: 10.0),
+            // Card(
+            //   elevation: 0.5,
+            //   margin: const EdgeInsets.symmetric(
+            //     vertical: 4.0,
+            //     horizontal: 0,
+            //   ),
+            //   child: Column(
+            //     children: <Widget>[
+            //       ListTile(
+            //         leading: const Icon(Icons.phone),
+            //         title: const Text("user_phonenumber"),
+            //         onTap: () {},
+            //       ),
+            //       _buildDivider(),
+            //       ListTile(
+            //         leading: const Icon(Icons.email),
+            //         title: const Text("user_email"),
+            //         onTap: () {},
+            //       ),
+            //       _buildDivider(),
+            //       SwitchListTile(
+            //         activeColor: Colors.black,
+            //         value: false,
+            //         title: const Text("Pause Account"),
+            //         onChanged: (val) {},
+            //       ),
+            //     ],
+            //   ),
+            // ),
+            // const SizedBox(height: 20.0),
+            // Text("NOTIFICATIONS",
+            //     style: Theme.of(context).textTheme.titleLarge!),
             // Card(
             //   margin: const EdgeInsets.symmetric(
             //     vertical: 8.0,
             //     horizontal: 0,
             //   ),
-            //   child: ListTile(
-            //     leading: const Icon(Icons.privacy_tip_outlined),
-            //     title: const Text("Privacy Policy"),
-            //     onTap: () {},
+            //   child: Column(
+            //     children: <Widget>[
+            //       SwitchListTile(
+            //         activeColor: Colors.black,
+            //         value: true,
+            //         title: const Text("Received Ping Request"),
+            //         onChanged: (val) {},
+            //       ),
+            //       _buildDivider(),
+            //       SwitchListTile(
+            //         activeColor: Colors.black,
+            //         value: false,
+            //         title: const Text("Received Group Invite"),
+            //         onChanged: (val) {},
+            //       ),
+            //       // _buildDivider(),
+            //       // SwitchListTile(
+            //       //   activeColor: Colors.black,
+            //       //   value: true,
+            //       //   title: const Text("Received Friend Request"),
+            //       //   onChanged: (val) {},
+            //       // ),
+            //     ],
             //   ),
             // ),
+            // // Card(
+            // //   margin: const EdgeInsets.symmetric(
+            // //     vertical: 8.0,
+            // //     horizontal: 0,
+            // //   ),
+            // //   child: ListTile(
+            // //     leading: const Icon(Icons.privacy_tip_outlined),
+            // //     title: const Text("Privacy Policy"),
+            // //     onTap: () {},
+            // //   ),
+            // // ),
             Card(
               margin: const EdgeInsets.symmetric(
                 vertical: 8.0,
@@ -129,7 +131,18 @@ class SettingsScreen extends StatelessWidget {
               child: ListTile(
                 leading: const Icon(Icons.delete_outline),
                 title: const Text("Delete Account"),
-                onTap: () {},
+                onTap: () {
+                  context.read<GroupBloc>().add(const DeleteGroup());
+                  context.read<AuthCubit>().deleteAccount().then((ctx) =>
+                      Navigator.of(context).pushNamedAndRemoveUntil(
+                          SplashScreen.routeName,
+                          (Route<dynamic> route) => false));
+                  // context.read<GroupBloc>().add(const SignOutGroup());
+                  // context.read<AuthCubit>().signOut().then((ctx) =>
+                  //     Navigator.of(context).pushNamedAndRemoveUntil(
+                  //         SplashScreen.routeName,
+                  //         (Route<dynamic> route) => false));
+                },
               ),
             ),
             const SizedBox(height: 60.0),
@@ -139,16 +152,16 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
-  Container _buildDivider() {
-    return Container(
-      margin: const EdgeInsets.symmetric(
-        horizontal: 8.0,
-      ),
-      width: double.infinity,
-      height: 1.0,
-      color: Colors.grey.shade300,
-    );
-  }
+  // Container _buildDivider() {
+  //   return Container(
+  //     margin: const EdgeInsets.symmetric(
+  //       horizontal: 8.0,
+  //     ),
+  //     width: double.infinity,
+  //     height: 1.0,
+  //     color: Colors.grey.shade300,
+  //   );
+  // }
 }
 
 

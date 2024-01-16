@@ -71,7 +71,6 @@ class _LoginScreenState extends State<LoginScreen> {
             Navigator.of(context).pushNamedAndRemoveUntil(
                 Register.routeName, (Route<dynamic> route) => false);
           } else if (state is auth_cubit.AuthLoggedInState) {
-            print("Here");
             context
                 .read<ProfileBloc>()
                 .add(LoadProfile(userId: state.user.uid));
@@ -81,8 +80,6 @@ class _LoginScreenState extends State<LoginScreen> {
           }
         },
         builder: (context, state) {
-          print("Login Screen");
-          print(state);
           if (state is auth_cubit.AuthInitialState) {
             return PhoneNumberScreen(
                 phoneNumberController: phoneNumberController);

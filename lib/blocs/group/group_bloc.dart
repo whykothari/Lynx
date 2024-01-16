@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
+import "package:lynx/log.dart";
 import 'package:lynx/blocs/auth/auth_bloc.dart';
 import 'package:lynx/models/models.dart';
 import 'package:lynx/repositories/repositories.dart';
@@ -74,10 +75,10 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     LoadGroup event,
     Emitter<GroupState> emit,
   ) async {
-    print("TRY LOAD GROUP: ${event.groupId}");
+    logger.i("TRY LOAD GROUP: ${event.groupId}");
     if (event.groupId != null && event.groupId!.isNotEmpty) {
       Group? group = await _groupRepository.getGroup(event.groupId!).first;
-      print("LOAD GROUP: ${event.groupId}");
+      logger.i("LOAD GROUP: ${event.groupId}");
       if (group.id != null && group.id!.isNotEmpty) {
         emit(GroupLoaded(group: group));
       } else {
@@ -96,7 +97,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     UpdateGroup event,
     Emitter<GroupState> emit,
   ) async {
-    print("Update group");
+    logger.i("Update group");
     if (state is GroupLoaded) {
       Group group = event.group;
       emit(GroupLoading());
@@ -109,13 +110,13 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     AddUserByPhone event,
     Emitter<GroupState> emit,
   ) async {
-    print("Add user to group by phone");
+    logger.i("Add user to group by phone");
     await _userRepository.getUserByPhoneNumber(event.phoneNumber).then((value) {
       if (value != null) {
         // Use copywith back to create_group.dart, find better way of appending to dynamic list
         if (value.groupId != null && value.groupId!.isNotEmpty) {
-          print("${value.groupId!.isEmpty}");
-          print(
+          logger.i("${value.groupId!.isEmpty}");
+          logger.i(
               "${event.phoneNumber} is  already part of a group ${value.groupId}.");
           event.scaffoldMessenger.showSnackBar(
             SnackBar(content: Text("${value.name} is already part of a group")),
@@ -144,16 +145,22 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     DeleteGroup event,
     Emitter<GroupState> emit,
   ) async {
-    print("Delete group");
-    _groupRepository.deleteGroup(event.group);
-    emit(NoActiveGroup());
+    if (state is GroupLoaded) {
+      logger.i("Deleting group");
+      _groupRepository.deleteGroup((state as GroupLoaded).group);
+      emit(GroupLoading());
+      // _groupRepository.deleteGroup(event.group);
+      emit(NoActiveGroup());
+    } else {
+      logger.i("No group to delete");
+    }
   }
 
   void _onSignOutGroup(
     SignOutGroup event,
     Emitter<GroupState> emit,
   ) async {
-    print("Sign out group");
+    logger.i("Sign out group");
     emit(GroupLoading());
   }
 

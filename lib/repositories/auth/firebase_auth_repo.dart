@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:lynx/log.dart';
 import 'package:lynx/repositories/auth/auth_repo_factory.dart';
 
 class FirebaseAuthRepo implements AuthRepository {
@@ -36,9 +37,9 @@ class FirebaseAuthRepo implements AuthRepository {
           },
           verificationFailed: (FirebaseAuthException e) {
             if (e.code == 'invalid-phone-number') {
-              print('The provided phone number is not valid.');
+              logger.i('The provided phone number is not valid.');
             } else {
-              print(e.message);
+              loggerWS.e(e.message);
             }
             // Handle other errors
           },
@@ -69,6 +70,11 @@ class FirebaseAuthRepo implements AuthRepository {
   @override
   Stream<User?> get user {
     return _firebaseAuth.userChanges();
+  }
+
+  @override
+  Future<void> deleteAccount() async {
+    await _firebaseAuth.currentUser!.delete();
   }
 
   @override

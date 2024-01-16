@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
+import 'package:lynx/log.dart';
 
 import '/models/models.dart';
 import '/repositories/repositories.dart';
@@ -28,7 +29,7 @@ class MockUserRepo implements UserRepository {
 
   @override
   Future<bool> checkIfUserRegistered(String uid) async {
-    print("User reg check ID: $uid");
+    logger.i("User reg check ID: $uid");
 
     // Added here as workaround
     // await setupMockDatabase();
@@ -79,7 +80,7 @@ class MockUserRepo implements UserRepository {
         .doc(user.id)
         .update(user.toMap())
         .then(
-          (value) => print('User document updated.'),
+          (value) => logger.i('User document updated.'),
         );
   }
 
@@ -91,6 +92,15 @@ class MockUserRepo implements UserRepository {
     return _firebaseFirestore.collection('users').doc(user.id).update({
       'imageUrls': FieldValue.arrayUnion([downloadUrl])
     });
+  }
+
+  @override
+  Future<void> deleteUser(String userId) async {
+    return _firebaseFirestore
+        .collection('users')
+        .doc(userId)
+        .delete()
+        .then((value) => logger.i('User deleted.'));
   }
 
   Future<void> setupMockDatabase() async {

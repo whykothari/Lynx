@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart' as auth_cubit;
+import 'package:lynx/log.dart';
 import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/models/models.dart' as models;
 import 'package:lynx/screens/register/widgets/register_widgets.dart';
@@ -121,7 +122,7 @@ class _RegisterState extends State<Register> {
             listener: (BuildContext context, auth_cubit.AuthState state) {
               // BlocProvider.of<AuthCubit>(context).checkIfUserRegistered();
               // print(BlocProvider.of<AuthBloc>(context).state);
-              print(state.runtimeType.toString());
+              logger.i(state.runtimeType.toString());
               if (state is auth_cubit.AuthLoggedInState) {
                 context
                     .read<ProfileBloc>()

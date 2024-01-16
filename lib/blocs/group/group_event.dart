@@ -44,13 +44,7 @@ class UpdateGroup extends GroupEvent {
 }
 
 class DeleteGroup extends GroupEvent {
-  final Group group;
-  const DeleteGroup({
-    required this.group,
-  });
-
-  @override
-  List<Object> get props => [group];
+  const DeleteGroup();
 }
 
 class SignOutGroup extends GroupEvent {

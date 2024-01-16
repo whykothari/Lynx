@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:lynx/blocs/blocs.dart';
+import 'package:lynx/log.dart';
 import 'package:lynx/models/models.dart';
 import 'package:lynx/repositories/notification/notifcation_repo_factory.dart';
 
@@ -27,7 +28,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
     on<AcceptNotification>(_onAcceptNotification);
 
     _authSubscription = _authBloc.stream.listen((state) {
-      print("Notification bloc");
+      logger.i("Notification bloc");
       if (state is AuthUserChanged && state.user != null) {
         add(LoadNotifications(user: state.user!));
       }
@@ -49,7 +50,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
       _notificationRepository
           .getNotifications(event.user!)
           .listen((notifications) {
-        print('Group Notifications : $notifications');
+        logger.i('Group Notifications : $notifications');
         add(UpdateNotifications(notifications: notifications));
       });
     }
@@ -76,7 +77,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
           event.payload.groupId, event.user);
       emit(NotificationAccepted());
     } catch (e) {
-      print(e);
+      loggerWS.e(e);
       add(LoadNotifications(user: event.user));
     }
   }

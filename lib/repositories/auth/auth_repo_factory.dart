@@ -14,8 +14,13 @@ abstract class AuthRepository {
   }
 
   Future<User?> verifyCode({required String verificationCode});
+
   Future<void> sendCode(
       {required String phoneNumber, required Function codeSentCallback});
+
   Stream<User?> get user;
+
+  Future<void> deleteAccount();
+
   Future<void> signOut();
 }
