@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/repositories/repositories.dart';
+import 'package:lynx/widgets/widgets.dart';
 import '../matches/match_chat_list_holder.dart';
 import '../matches/match_unavailable.dart';
 
@@ -30,13 +31,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
     return BlocBuilder<MatchBloc, MatchState>(
       builder: (context, state) {
         if (state is MatchLoading) {
-          return const Scaffold(
-            body: Center(
-              child: CircularProgressIndicator(
-                backgroundColor: Colors.black,
-              ),
-            ),
-          );
+          return LoadingWidget.white;
         } else if (state is MatchLoaded) {
           return MatchesChatListHolderScreen(state: state);
         } else if (state is MatchUnavailable) {

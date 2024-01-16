@@ -4,6 +4,7 @@ import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/repositories/repositories.dart';
 
 import 'package:lynx/screens/home/swipes.dart';
+import 'package:lynx/widgets/widgets.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -31,11 +32,7 @@ class _HomeScreenState extends State<HomeScreen> {
       builder: (context, state) {
         // final state = BlocProvider.of<SwipeBloc>(context).state;
         if (state is SwipeLoading) {
-          return const Scaffold(
-            body: Center(
-              child: CircularProgressIndicator(),
-            ),
-          );
+          return LoadingWidget.black;
         }
         if (state is SwipeLoaded) {
           return SwipeLoadedHomeScreen(state: state);

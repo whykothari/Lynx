@@ -65,6 +65,7 @@ dependencies:
   url_launcher: ^6.2.1
   responsive_sizer: ^3.2.0
   logger: ^2.0.2+1
+  cached_network_image: ^3.3.1
 
 dev_dependencies:
   flutter_launcher_icons: "^0.13.1"

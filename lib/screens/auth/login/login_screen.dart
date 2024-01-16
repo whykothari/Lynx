@@ -5,6 +5,7 @@ import 'package:lynx/cubits/auth/auth_cubit.dart';
 import 'package:lynx/cubits/auth/auth_state.dart' as auth_cubit;
 import 'package:lynx/screens/auth/login/phone_number_screen.dart';
 import 'package:lynx/screens/screens.dart';
+import 'package:lynx/widgets/widgets.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -86,9 +87,7 @@ class _LoginScreenState extends State<LoginScreen> {
           } else if (state is auth_cubit.AuthCodeSentState) {
             return CodeScreen(codeConfirmController: codeConfirmController);
           } else {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+            return LoadingWidget.white;
           }
           // else if (BlocProvider.of<AuthBloc>(context).state.status ==
           //     AuthStatus.authenticated) {

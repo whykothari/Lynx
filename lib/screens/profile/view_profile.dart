@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
+import 'package:lynx/widgets/widgets.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 
 class ViewProfileWidget extends StatelessWidget {
@@ -84,6 +85,6 @@ class ViewProfileWidget extends StatelessWidget {
               ],
             ),
           )
-        : const CircularProgressIndicator();
+        : LoadingWidget.white;
   }
 }

@@ -177,7 +177,7 @@ class _RegisterState extends State<Register> {
                 ),
               );
             } else {
-              return const CircularProgressIndicator();
+              return LoadingWidget.white;
             }
           },
         ),

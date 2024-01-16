@@ -6,6 +6,7 @@ import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/screens/notifications/group_invite_notification.dart';
 import 'package:lynx/screens/notifications/notification_unavailable.dart';
 import 'package:lynx/models/models.dart' as models;
+import 'package:lynx/widgets/widgets.dart';
 
 class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});
@@ -33,10 +34,8 @@ class NotificationsScreen extends StatelessWidget {
     return BlocBuilder<NotificationBloc, NotificationState>(
       builder: (context, state) {
         if (state is NotificationLoading) {
-          return const Scaffold(
-            body: Center(
-              child: CircularProgressIndicator(),
-            ),
+          return Scaffold(
+            body: LoadingWidget.white,
           );
         } else if (state is NotificationLoaded) {
           final List<models.Notification> notifications = state.notifications;
@@ -81,7 +80,7 @@ class NotificationsScreen extends StatelessWidget {
           // TODO: Refactor notification screen navigation
           // Very bad practice, causes exception.
           Navigator.of(context).pop();
-          return const CircularProgressIndicator();
+          return LoadingWidget.white;
         } else {
           return const Text(
             'Something went wrong!',

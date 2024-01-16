@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/repositories/explore/explore_repo_factory.dart';
 import 'package:lynx/screens/explores/explores.dart';
+import 'package:lynx/widgets/widgets.dart';
 
 class ExploreScreen extends StatelessWidget {
   const ExploreScreen({super.key});
@@ -28,7 +29,7 @@ class ExploreScreen extends StatelessWidget {
         },
         builder: (ct, st) {
           if (st is ExploreLoading) {
-            return const Center(child: CircularProgressIndicator());
+            return LoadingWidget.black;
           } else if (st is ExploreUnavailable) {
             return const Center(
                 child: Text("Come back later for awesome Explores!"));

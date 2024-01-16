@@ -1,8 +1,7 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
-// screens/explores_player_page.dart
-
 import 'package:flutter/material.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:lynx/log.dart';
+import 'package:lynx/widgets/widgets.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:video_player/video_player.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -67,11 +66,13 @@ class _ExplorePageState extends State<ExplorePage> {
   }
 
   Widget _buildImageDisplay() {
-    return Image.network(
-      widget.explore.mediaUrl,
+    return CachedNetworkImage(
+      imageUrl: widget.explore.mediaUrl,
       fit: BoxFit.cover,
       width: 100.h,
       height: 100.h,
+      placeholder: (context, url) => LoadingWidget.black,
+      errorWidget: (context, url, error) => const Icon(Icons.error),
     );
   }
 

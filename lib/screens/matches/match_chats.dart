@@ -4,6 +4,7 @@ import 'package:flutter_chat_ui/flutter_chat_ui.dart' as chat_ui;
 import 'package:flutter_chat_types/flutter_chat_types.dart' as chat_ui_types;
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/models/models.dart' as lynx_models;
+import 'package:lynx/widgets/widgets.dart';
 
 class MatchesChatScreen extends StatelessWidget {
   final lynx_models.Match match;
@@ -21,9 +22,7 @@ class MatchesChatScreen extends StatelessWidget {
       },
       builder: (context, state) {
         if (state is ChatLoading) {
-          return const Center(
-            child: CircularProgressIndicator(),
-          );
+          return LoadingWidget.white;
         }
         final profile = BlocProvider.of<ProfileBloc>(context).state;
         if (state is ChatLoaded && profile is ProfileLoaded) {

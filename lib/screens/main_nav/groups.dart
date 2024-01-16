@@ -5,6 +5,7 @@ import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/screens/groups/create_group.dart' as create_group_screen;
 import 'package:lynx/screens/groups/group_loaded.dart';
 import 'package:lynx/screens/screens.dart';
+import 'package:lynx/widgets/widgets.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 
 class GroupsScreen extends StatefulWidget {
@@ -75,7 +76,7 @@ class _GroupsScreenState extends State<GroupsScreen> {
               ? const create_group_screen.CreateGroup()
               : state is GroupLoaded
                   ? GroupLoadedScreen(groupLoadedState: state)
-                  : const CircularProgressIndicator(),
+                  : LoadingWidget.white,
         );
       },
     );

@@ -446,7 +446,7 @@ class _CreateGroupState extends State<CreateGroup> {
               ),
             );
           } else {
-            return const CircularProgressIndicator.adaptive();
+            return LoadingWidget.white;
           }
         },
       ),

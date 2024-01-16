@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_chat_ui/flutter_chat_ui.dart' as chat_ui;
 import 'package:flutter_chat_types/flutter_chat_types.dart' as chat_ui_types;
 import 'package:lynx/blocs/blocs.dart';
+import 'package:lynx/widgets/widgets.dart';
 
 class ChatsScreen extends StatelessWidget {
   const ChatsScreen({super.key});
@@ -17,9 +18,7 @@ class ChatsScreen extends StatelessWidget {
       },
       builder: (context, state) {
         if (state is ChatLoading) {
-          return const Center(
-            child: CircularProgressIndicator(),
-          );
+          return LoadingWidget.white;
         }
         final profile = BlocProvider.of<ProfileBloc>(context).state;
         if (state is ChatLoaded && profile is ProfileLoaded) {

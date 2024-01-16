@@ -9,6 +9,7 @@ import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/log.dart';
 import 'package:lynx/models/models.dart' as lynx_models;
 import 'package:lynx/widgets/widgets.dart' as lynx_widgets;
+import 'package:lynx/widgets/widgets.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 
 class EditProfileWidget extends StatefulWidget {
@@ -223,6 +224,6 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
               ],
             ),
           )
-        : const CircularProgressIndicator();
+        : LoadingWidget.white;
   }
 }
