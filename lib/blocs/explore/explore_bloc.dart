@@ -3,8 +3,8 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:lynx/log.dart';
 
+import 'package:rxdart/rxdart.dart';
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/models/models.dart';
 import 'package:lynx/repositories/repositories.dart';
@@ -37,10 +37,35 @@ class ExploreBloc extends Bloc<ExploreEvent, ExploreState> {
     Emitter<ExploreState> emit,
   ) async {
     if (_authBloc.state.status == AuthStatus.authenticated) {
-      _exploreRepository.getExplores().listen((explores) {
-        logger.i('Available Explores');
-        explores.shuffle();
-        add(UpdateExplores(explores: explores));
+      emit(ExploreLoading());
+      final exploresStream = _exploreRepository.getExplores();
+      final advertizedExploresStream =
+          _exploreRepository.getAdvertizedExplores();
+
+      final combinedStream = Rx.combineLatest2(
+        exploresStream,
+        advertizedExploresStream,
+        (List<Explore> explores, List<Explore> advertizedExplores) {
+          explores.shuffle();
+          advertizedExplores.shuffle();
+          final List<Explore> combinedList = [];
+          for (int i = 0, exploreIndex = 0, advertizedIndex = 0;
+              exploreIndex < explores.length;
+              i++) {
+            if (i % 3 == 0) {
+              combinedList.add(advertizedExplores[advertizedIndex]);
+              advertizedIndex =
+                  (advertizedIndex + 1) % advertizedExplores.length;
+            } else {
+              combinedList.add(explores[exploreIndex]);
+              exploreIndex++;
+            }
+          }
+          return combinedList;
+        },
+      );
+      combinedStream.listen((exploreList) {
+        add(UpdateExplores(explores: exploreList));
       });
     } else {
       emit(ExploreUnavailable());

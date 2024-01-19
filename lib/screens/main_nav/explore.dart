@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart';
-import 'package:lynx/repositories/explore/explore_repo_factory.dart';
+import 'package:lynx/repositories/repositories.dart';
 import 'package:lynx/screens/explores/explores.dart';
 import 'package:lynx/widgets/widgets.dart';
 

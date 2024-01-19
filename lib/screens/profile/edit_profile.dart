@@ -71,8 +71,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
 
   Future getImage(ImageSource media) async {
     try {
-      XFile? selectImage =
-          await picker.pickImage(source: media, maxWidth: 30.w);
+      XFile? selectImage = await picker.pickImage(source: media);
       setState(() {
         uploadUserProfilePicture(selectImage);
       });

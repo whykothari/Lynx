@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
+import 'package:get/utils.dart';
 import 'package:lynx/log.dart';
 import 'package:lynx/widgets/widgets.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
@@ -66,14 +68,58 @@ class _ExplorePageState extends State<ExplorePage> {
   }
 
   Widget _buildImageDisplay() {
-    return CachedNetworkImage(
-      imageUrl: widget.explore.mediaUrl,
-      fit: BoxFit.cover,
-      width: 100.h,
-      height: 100.h,
-      placeholder: (context, url) => LoadingWidget.black,
-      errorWidget: (context, url, error) => const Icon(Icons.error),
+    return Container(
+      decoration: !widget.explore.promotion.isBlank!
+          ? BoxDecoration(
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(55), // Adjust radius as needed
+                topRight: Radius.circular(55), // Adjust radius as needed
+              ),
+              // Gold-colored border
+              border: Border.all(
+                color: Colors
+                    .amber.shade500, // Adjust the shade for desired gold effect
+                width: 5, // Adjust border thickness
+              ),
+              // Glossy effect
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.amber.shade100
+                      .withOpacity(0.5), // Adjust color and opacity for gloss
+                  spreadRadius: 2,
+                  blurRadius: 8,
+                  offset: const Offset(0, 3), // changes position of shadow
+                ),
+              ],
+            )
+          : null,
+      child: ClipRRect(
+        // Clip it to match the rounded border
+        borderRadius: !widget.explore.promotion.isBlank!
+            ? const BorderRadius.only(
+                topLeft: Radius.circular(47), // Adjust radius as needed
+                topRight: Radius.circular(47), // Adjust radius as needed
+              )
+            : BorderRadius.zero,
+        child: CachedNetworkImage(
+          imageUrl: widget.explore.mediaUrl,
+          fit: BoxFit.cover,
+          width: 100.h,
+          height: 100.h,
+          placeholder: (context, url) => LoadingWidget.black,
+          errorWidget: (context, url, error) => const Icon(Icons.error),
+          cacheManager: CacheManager(
+            Config(
+              "explore",
+              // TODO: Change duration here
+              stalePeriod: const Duration(days: 5),
+              //one week cache period
+            ),
+          ),
+        ),
+      ),
     );
+    // return Image.network(widget.explore.mediaUrl);
   }
 
   Widget _buildVideoPlayer() {
@@ -99,31 +145,45 @@ class _ExplorePageState extends State<ExplorePage> {
             children: [
               SizedBox(height: 10.h),
               Text(
-                widget.explore.title,
+                widget.explore.name,
                 style: TextStyle(
                   fontFamily: AutofillHints.name,
                   fontSize: 22.sp,
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
+                  shadows: <Shadow>[
+                    Shadow(
+                      offset: const Offset(1.0, 1.0),
+                      blurRadius: 5.0,
+                      color: Colors.black.withOpacity(0.8),
+                    ),
+                  ],
                 ),
               ),
               SizedBox(height: 2.h),
-              Text(
-                widget.explore.name,
-                style: TextStyle(
-                  fontFamily: AutofillHints.name,
-                  fontSize: 16.sp,
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+              // Text(
+              //   widget.explore.name,
+              //   style: TextStyle(
+              //     fontFamily: AutofillHints.name,
+              //     fontSize: 16.sp,
+              //     color: Colors.white,
+              //     fontWeight: FontWeight.bold,
+              //   ),
+              // ),
               Text(
                 widget.explore.promotion,
                 style: TextStyle(
                   fontFamily: AutofillHints.name,
-                  fontSize: 16.sp,
+                  fontSize: 18.sp,
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
+                  shadows: <Shadow>[
+                    Shadow(
+                      offset: const Offset(1.0, 1.0),
+                      blurRadius: 5.0,
+                      color: Colors.black.withOpacity(0.8),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -172,7 +232,18 @@ class _ExplorePageState extends State<ExplorePage> {
                       horizontal: 8.0, vertical: 8.0),
                   child: Text(
                     widget.explore.description,
-                    style: const TextStyle(color: Colors.white, fontSize: 18.0),
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 16.0,
+                      fontWeight: FontWeight.w600,
+                      shadows: <Shadow>[
+                        Shadow(
+                          offset: const Offset(1.0, 1.0),
+                          blurRadius: 5.0,
+                          color: Colors.black.withOpacity(0.5),
+                        ),
+                      ],
+                    ),
                     maxLines: _isExpanded ? 10 : 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -195,11 +266,13 @@ class _ExplorePageState extends State<ExplorePage> {
 class TransparentButton extends StatelessWidget {
   final String label;
   final VoidCallback onTap;
+  final TextStyle? textStyle;
 
   const TransparentButton({
     super.key,
     required this.label,
     required this.onTap,
+    this.textStyle,
   });
 
   @override
@@ -210,11 +283,18 @@ class TransparentButton extends StatelessWidget {
         padding: const EdgeInsets.all(6.0),
         child: Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: AutofillHints.name,
-            fontSize: 18,
+            fontSize: 19,
             color: Colors.white,
             fontWeight: FontWeight.bold,
+            shadows: <Shadow>[
+              Shadow(
+                offset: const Offset(1.0, 1.0),
+                blurRadius: 5.0,
+                color: Colors.black.withOpacity(0.8),
+              ),
+            ],
           ),
         ),
       ),

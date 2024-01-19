@@ -14,4 +14,5 @@ abstract class ExploreRepository {
 
   // Get all explores
   Stream<List<Explore>> getExplores();
+  Stream<List<Explore>> getAdvertizedExplores();
 }

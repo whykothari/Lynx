@@ -1,25 +1,54 @@
 import 'dart:io';
 
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:image_picker/image_picker.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:lynx/log.dart';
 
 import '/models/models.dart';
 
 class StorageRepository {
   final FirebaseStorage storage = FirebaseStorage.instance;
+  final Reference ref = FirebaseStorage.instance.ref();
 
   // Upload images for user profile and chats
   Future<String?> uploadImage(User user, XFile image) async {
     try {
-      return await storage
-          .ref('${user.id}/${image.name}')
-          .putFile(
-            File(image.path),
-          )
-          .then((image) => image.ref.getDownloadURL());
-    } catch (err) {
+      File img = File(image.path);
+      // Get temporary directory
+      final dir = await getTemporaryDirectory();
+      final targetPath = "${dir.absolute.path}/temp.jpg";
+
+      // Resize and compress the image
+      XFile? compressedImage = await FlutterImageCompress.compressAndGetFile(
+        img.absolute.path,
+        targetPath,
+        quality: 70, // Adjust the quality as needed
+        minWidth: 900,
+        minHeight: 900,
+      );
+
+      if (compressedImage != null) {
+        // Upload to Firebase Storage
+        try {
+          var task = storage
+              .ref('${user.id}/${image.name}')
+              .putFile(File(compressedImage.path));
+          var snapshot = await task.whenComplete(() {});
+          String downloadUrl = await snapshot.ref.getDownloadURL();
+          return downloadUrl; // Return the URL of the uploaded image
+        } catch (err) {
+          logger.i('Error uploading image: ${image.name}');
+          loggerWS.e(err);
+          return null;
+        }
+      } else {
+        return null;
+      }
+    } catch (err, stackTrace) {
+      logger.i('Error converting image: ${image.name}');
       loggerWS.e(err);
+      loggerWS.e(stackTrace);
       return null;
     }
   }
@@ -44,5 +73,17 @@ class StorageRepository {
     String downloadURL =
         await storage.ref('${user.id}/$imageName').getDownloadURL();
     return downloadURL;
+  }
+
+  Future<String?> loadExploreImageUrl(String imageName) async {
+    try {
+      String downloadURL =
+          await ref.child('explores').child(imageName).getDownloadURL();
+      return downloadURL;
+    } catch (err) {
+      logger.i('Error loading explore image url: $imageName');
+      loggerWS.e(err);
+    }
+    return null;
   }
 }
