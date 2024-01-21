@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/blocs/blocs.dart' as blocs;
@@ -23,12 +24,36 @@ class SplashScreen extends StatelessWidget {
     return PopScope(
       canPop: false,
       child: BlocListener<blocs.AuthBloc, blocs.AuthState>(
-        listenWhen: (previos, current) {
-          return previos.authUser != current.authUser ||
-              current.authUser == null;
-        },
         listener: (context, state) {
-          if (state.status == blocs.AuthStatus.unauthenticated) {
+          FirebaseAuth.instance.userChanges().listen((User? user) async {
+            if (user != null) {
+              if (context.read<AuthCubit>().state is! AuthLoggedInState) {
+                await context
+                    .read<AuthCubit>()
+                    .checkIfUserRegistered()
+                    .then((value) => null);
+              }
+
+              if (context.mounted) {
+                if (context.read<AuthCubit>().state is AuthLoggedInState) {
+                  context.read<blocs.ProfileBloc>().add(blocs.LoadProfile(
+                      userId:
+                          context.read<blocs.AuthBloc>().state.authUser!.uid));
+                  context.read<blocs.GroupBloc>().add(blocs.LoadGroup(
+                      groupId:
+                          context.read<blocs.AuthBloc>().state.user?.groupId));
+                  Navigator.of(context).pushNamed(BottomNav.routeName);
+                } else {
+                  context.read<AuthCubit>().resetState();
+                  nextScreenRouteName = LoginScreen.routeName;
+                }
+              }
+            } else {
+              nextScreenRouteName = LoginScreen.routeName;
+            }
+          });
+          /*if (state.status == blocs.AuthStatus.unauthenticated) {
+            print("BLOC - UNAUTHENTICATED");
             nextScreenRouteName = LoginScreen.routeName;
             // Timer(
             //   const Duration(seconds: 1),
@@ -57,7 +82,7 @@ class SplashScreen extends StatelessWidget {
               //       () => Navigator.of(context).pushNamed(BottomNav.routeName));
               // });
             }
-          }
+          }*/
         },
         child: Scaffold(
           backgroundColor: Colors.black,
