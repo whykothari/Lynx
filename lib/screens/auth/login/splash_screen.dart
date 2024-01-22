@@ -28,10 +28,7 @@ class SplashScreen extends StatelessWidget {
           FirebaseAuth.instance.userChanges().listen((User? user) async {
             if (user != null) {
               if (context.read<AuthCubit>().state is! AuthLoggedInState) {
-                await context
-                    .read<AuthCubit>()
-                    .checkIfUserRegistered()
-                    .then((value) => null);
+                await context.read<AuthCubit>().checkIfUserRegistered();
               }
 
               if (context.mounted) {
