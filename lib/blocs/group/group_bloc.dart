@@ -126,9 +126,13 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
           // event.group.members!.add(value.userCard());
         }
       } else {
+        event.scaffoldMessenger.showSnackBar(
+          SnackBar(
+              content: Text("${event.phoneNumber} has not signed up for Lynx")),
+        );
         // User does not exit -> create blank user and add to group
-        _userRepository
-            .createUser(User.empty.copyWith(phoneNumber: event.phoneNumber));
+        //_userRepository
+        //    .createUser(User.empty.copyWith(phoneNumber: event.phoneNumber));
         // TODO: Add user to group, how to get user ID?
         // First add user to auth database, then use that ID and add it
         // as the ID for the user in the user database

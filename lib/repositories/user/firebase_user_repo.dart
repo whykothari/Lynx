@@ -53,6 +53,11 @@ class FirebaseUserRepo implements UserRepository {
   @override
   Future<User?> getUserByPhoneNumber(String phoneNumber) async {
     User? user;
+
+    if (phoneNumber.startsWith('+1')) {
+      phoneNumber = phoneNumber.substring(2);
+    }
+
     await _firebaseFirestore
         .collection('users')
         .where('phoneNumber', isEqualTo: "+1$phoneNumber")
@@ -62,6 +67,7 @@ class FirebaseUserRepo implements UserRepository {
         user = User.fromSnapshot(value.docs.first);
       }
     });
+
     return user;
   }
 

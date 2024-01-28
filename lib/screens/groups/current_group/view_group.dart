@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lynx/models/models.dart';
 import 'package:lynx/widgets/widgets.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:lynx/utils/phone_utils.dart';
 
 class ViewGroupScreen extends StatefulWidget {
   final GroupLoaded groupLoadedState;
@@ -303,7 +304,8 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
                 context.read<GroupBloc>().add(AddUserByPhone(
                     inviter: context.read<AuthBloc>().state.user!,
                     group: widget.groupLoadedState.group,
-                    phoneNumber: memberTagController.text,
+                    phoneNumber:
+                        PhoneUtils.formatPhoneNumber(memberTagController.text),
                     scaffoldMessenger: ScaffoldMessenger.of(context)));
                 memberTagController.clear();
                 Navigator.of(context).pop();
