@@ -4,8 +4,9 @@ import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/log.dart';
-import 'package:lynx/models/models.dart';
+import 'package:lynx/models/models.dart' as models;
 import 'package:lynx/repositories/notification/notifcation_repo_factory.dart';
+import 'package:flutter/material.dart';
 
 part 'notification_event.dart';
 part 'notification_state.dart';
@@ -75,6 +76,14 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
     try {
       await _notificationRepository.acceptGroupInvite(
           event.payload.groupId, event.user);
+      _notificationRepository.deleteNotifications(event.notification);
+      // NOTE: Could get rid of snackbar but is helpful in the event
+      // that popping the notification screen does not happen automatically.
+      event.scaffoldMessenger.showSnackBar(
+        SnackBar(
+            content:
+                Text("Accepted ${event.payload.inviterName}'s group invite")),
+      );
       emit(NotificationAccepted());
     } catch (e) {
       loggerWS.e(e);

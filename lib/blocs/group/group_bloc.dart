@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import "package:lynx/log.dart";
 import 'package:lynx/blocs/auth/auth_bloc.dart';
 import 'package:lynx/models/models.dart';
+import 'package:lynx/repositories/notification/notifcation_repo_factory.dart';
 import 'package:lynx/repositories/repositories.dart';
 
 part 'group_event.dart';
@@ -14,6 +15,7 @@ part 'group_state.dart';
 class GroupBloc extends Bloc<GroupEvent, GroupState> {
   final UserRepository _userRepository;
   final GroupRepository _groupRepository;
+  final NotificationRepository _notificationRepository;
   StreamSubscription? _authSubscription;
   StreamSubscription? _groupStreamSubscription;
 
@@ -21,8 +23,10 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     required AuthBloc authBloc,
     required UserRepository userRepository,
     required GroupRepository groupRepository,
+    required NotificationRepository notificationRepository,
   })  : _userRepository = userRepository,
         _groupRepository = groupRepository,
+        _notificationRepository = notificationRepository,
         super(GroupLoading()) {
     on<LoadGroup>(_onLoadGroup);
     on<UpdateGroup>(_onUpdateGroup);
@@ -122,7 +126,25 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
             SnackBar(content: Text("${value.name} is already part of a group")),
           );
         } else {
-          _groupRepository.addMemberToGroup(event.inviter, event.group, value);
+          // Send invite
+          try {
+            _notificationRepository.createNotification(
+                value,
+                NotificationType.groupInvite,
+                GroupInviteNotificationPayload(
+                    groupId: event.group.id!,
+                    groupName: event.group.name,
+                    inviterId: event.inviter.id!,
+                    inviterName: event.inviter.name));
+          } catch (e) {
+            event.scaffoldMessenger.showSnackBar(
+              SnackBar(content: Text("Oops! Something went wrong.")),
+            );
+          }
+          event.scaffoldMessenger.showSnackBar(
+            SnackBar(content: Text("Invited ${value.name} to join your group")),
+          );
+          //_groupRepository.addMemberToGroup(event.inviter, event.group, value);
           // event.group.members!.add(value.userCard());
         }
       } else {

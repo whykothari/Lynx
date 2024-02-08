@@ -83,6 +83,7 @@ class LynxApp extends StatelessWidget {
               authBloc: context.read<AuthBloc>(),
               userRepository: context.read<UserRepository>(),
               groupRepository: context.read<GroupRepository>(),
+              notificationRepository: context.read<NotificationRepository>(),
             ),
           ),
         ],

@@ -40,7 +40,9 @@ class _GroupInviteNotificationState extends State<GroupInviteNotification> {
       title: Transform(
         transform: Matrix4.translationValues(-13, 0.0, 0.0),
         child: Text(
-            payload.groupName != '' ? payload.groupName : "Midtown Links",
+            payload.groupName != ''
+                ? payload.groupName
+                : "${payload.inviterName}'s Group",
             style: const TextStyle(fontSize: 20, color: Colors.black)),
       ),
       subtitle: Transform(
@@ -55,8 +57,10 @@ class _GroupInviteNotificationState extends State<GroupInviteNotification> {
               onPressed: () {
                 context.read<NotificationBloc>().add(
                       AcceptNotification(
+                          notification: widget.notification,
                           payload: payload,
-                          user: (context.read<AuthBloc>().state).user!),
+                          user: (context.read<AuthBloc>().state).user!,
+                          scaffoldMessenger: ScaffoldMessenger.of(context)),
                     );
                 //context.read<NotificationRepository>().acceptGroupInvite(
                 //    payload.groupId, (context.read<AuthBloc>().state).user!);
