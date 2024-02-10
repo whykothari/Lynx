@@ -19,3 +19,14 @@ class AuthUserChanged extends AuthEvent {
   @override
   List<Object?> get props => [authUser];
 }
+
+class LoadFirebaseUser extends AuthEvent {
+  final auth.User authUser;
+
+  const LoadFirebaseUser({
+    required this.authUser,
+  });
+
+  @override
+  List<Object?> get props => [authUser];
+}

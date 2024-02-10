@@ -21,7 +21,7 @@ class CreateGroup extends StatefulWidget {
 class _CreateGroupState extends State<CreateGroup> {
   late TextEditingController cityTagController;
   late TextEditingController locationTagController;
-  late TextEditingController memberTagController;
+  //late TextEditingController memberTagController;
   final FocusNode focusNode = FocusNode();
   final int maxTags = 5;
 
@@ -30,7 +30,7 @@ class _CreateGroupState extends State<CreateGroup> {
     super.initState();
     cityTagController = TextEditingController();
     locationTagController = TextEditingController();
-    memberTagController = TextEditingController();
+    //memberTagController = TextEditingController();
     // if (BlocProvider.of<RegisterGroupBloc>(context).state
     //     is RegisterGroupLoaded) {
     // groupLoadedState =
@@ -45,7 +45,7 @@ class _CreateGroupState extends State<CreateGroup> {
   void dispose() {
     cityTagController.dispose();
     locationTagController.dispose();
-    memberTagController.dispose();
+    //memberTagController.dispose();
     super.dispose();
   }
 
@@ -274,6 +274,7 @@ class _CreateGroupState extends State<CreateGroup> {
     );
   }
 
+/*
   Widget _buildMemberChip(String tag) {
     return Chip(
       label: Text(tag),
@@ -361,7 +362,7 @@ class _CreateGroupState extends State<CreateGroup> {
       ),
     );
   }
-
+*/
   @override
   Widget build(BuildContext context) {
     // print("Create Group Screen");
@@ -457,7 +458,7 @@ class _CreateGroupState extends State<CreateGroup> {
                           _buildDivider(),
                           _buildTonightsPlanChipWidget(context, group),
                           _buildDivider(),
-                          _buildMembersChipWidget(context, group),
+                          //_buildMembersChipWidget(context, group),
                         ],
                       ),
                     ),

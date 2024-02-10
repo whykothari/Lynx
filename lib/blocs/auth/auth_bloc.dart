@@ -21,6 +21,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         _userRepository = userRepository,
         super(const AuthState.unknown()) {
     on<AuthUserChanged>(_onAuthUserChanged);
+    on<LoadFirebaseUser>(_onLoadFirebaseUser);
 
     _authUserSubscription = _authRepository.user.listen((authUser) {
       if (authUser != null) {
@@ -35,6 +36,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         add(AuthUserChanged(authUser: authUser));
       }
     });
+  }
+
+  void _onLoadFirebaseUser(
+    LoadFirebaseUser event,
+    Emitter<AuthState> emit,
+  ) async {
+    User user = await _userRepository.getUser(event.authUser.uid).first;
+    emit(AuthState.authenticated(authUser: event.authUser, user: user));
   }
 
   void _onAuthUserChanged(

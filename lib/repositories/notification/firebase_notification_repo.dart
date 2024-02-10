@@ -19,8 +19,10 @@ class FirebaseNotificationRepo implements NotificationRepository {
     String notificationId =
         await _firebaseFirestore.collection('notifications').add({
       'user_id': user.id,
-      'type': type.toString(),
+      'type': type.index,
       'payload': payload.toJson(),
+      'isSeen': false,
+      'createdAt': DateTime.now().toIso8601String(),
     }).then((value) => value.id);
     logger.i("New notification created with ID: $notificationId");
   }

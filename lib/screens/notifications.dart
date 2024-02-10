@@ -79,7 +79,9 @@ class NotificationsScreen extends StatelessWidget {
         } else if (state is NotificationAccepted) {
           // TODO: Refactor notification screen navigation
           // Very bad practice, causes exception.
-          Navigator.of(context).pop();
+
+          WidgetsBinding.instance
+              .addPostFrameCallback((_) => Navigator.of(context).pop());
           return LoadingWidget.white;
         } else {
           return const Text(

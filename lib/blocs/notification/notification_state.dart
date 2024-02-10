@@ -10,9 +10,10 @@ abstract class NotificationState extends Equatable {
 class NotificationLoading extends NotificationState {}
 
 class NotificationLoaded extends NotificationState {
-  final List<Notification> notifications;
+  final List<models.Notification> notifications;
 
-  const NotificationLoaded({this.notifications = const <Notification>[]});
+  const NotificationLoaded(
+      {this.notifications = const <models.Notification>[]});
 
   @override
   List<Object> get props => [notifications];

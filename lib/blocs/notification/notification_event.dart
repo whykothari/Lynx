@@ -8,7 +8,7 @@ abstract class NotificationEvent extends Equatable {
 }
 
 class LoadNotifications extends NotificationEvent {
-  final User? user;
+  final models.User? user;
   const LoadNotifications({required this.user});
 
   @override
@@ -16,7 +16,7 @@ class LoadNotifications extends NotificationEvent {
 }
 
 class UpdateNotifications extends NotificationEvent {
-  final List<Notification> notifications;
+  final List<models.Notification> notifications;
 
   const UpdateNotifications({required this.notifications});
 
@@ -25,9 +25,16 @@ class UpdateNotifications extends NotificationEvent {
 }
 
 class AcceptNotification extends NotificationEvent {
-  final GroupInviteNotificationPayload payload;
-  final User user;
-  const AcceptNotification({required this.payload, required this.user});
+  final models.Notification notification;
+  final models.GroupInviteNotificationPayload payload;
+  final models.User user;
+  final ScaffoldMessengerState scaffoldMessenger;
+
+  const AcceptNotification(
+      {required this.notification,
+      required this.payload,
+      required this.user,
+      required this.scaffoldMessenger});
 
   @override
   List<Object> get props => [];

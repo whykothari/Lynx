@@ -20,7 +20,7 @@ class RegisterGroupBloc extends Bloc<RegisterGroupEvent, RegisterGroupState> {
         super(RegisterGroupLoading()) {
     on<StartGroupRegistration>(_onStartGroupRegistration);
     on<ContinueGroupRegistration>(_onContinueGroupRegistration);
-    on<AddToNewGroupByPhone>(_onAddUserByPhone);
+    //on<AddToNewGroupByPhone>(_onAddUserByPhone);
     on<CreateNewGroup>(_onCreateNewGroup);
     on<UpdateNewGroup>(_onUpdateNewGroup);
     // on<DeleteGroup>(_onDeleteGroup);
@@ -41,7 +41,7 @@ class RegisterGroupBloc extends Bloc<RegisterGroupEvent, RegisterGroupState> {
     logger.i('CONTINUE CREATE GROUP CALLED');
     emit(RegisterGroupLoaded(group: event.group));
   }
-
+/*
   void _onAddUserByPhone(
     AddToNewGroupByPhone event,
     Emitter<RegisterGroupState> emit,
@@ -73,7 +73,7 @@ class RegisterGroupBloc extends Bloc<RegisterGroupEvent, RegisterGroupState> {
       }
     });
     emit(RegisterGroupLoaded(group: event.group));
-  }
+  }*/
 
   void _onUpdateNewGroup(
     UpdateNewGroup event,

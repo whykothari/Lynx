@@ -28,7 +28,7 @@ class ContinueGroupRegistration extends RegisterGroupEvent {
   @override
   List<Object> get props => [group];
 }
-
+/*
 class AddToNewGroupByPhone extends RegisterGroupEvent {
   final Group group;
   final String phoneNumber;
@@ -42,7 +42,7 @@ class AddToNewGroupByPhone extends RegisterGroupEvent {
 
   @override
   List<Object> get props => [group];
-}
+}*/
 
 class UpdateNewGroup extends RegisterGroupEvent {
   final Group group;
