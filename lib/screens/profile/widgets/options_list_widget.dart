@@ -43,67 +43,72 @@ class _OptionsWidgetListState extends State<OptionsWidgetList> {
               elevation: 0,
               toolbarHeight: 90,
             ),
-            body: SafeArea(
-              // TODO Remove this redundant blocbuilder
-              child: BlocBuilder<ProfileBloc, ProfileState>(
-                builder: (context, state) {
-                  if (state is ProfileLoading) {
-                    return LoadingWidget.white;
-                  } else if (state is ProfileLoaded) {
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: SingleChildScrollView(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Image.network(
-                                  state.user.profilePicture!.isEmpty
-                                      ? "https://firebasestorage.googleapis.com/v0/b/lynx-f3169.appspot.com/o/placeholder_pfp.png?alt=media&token=5b8f7fb2-df2f-4b60-b88c-ca537c22d179&_gl=1*1ag2n86*_ga*MjE3OTQxMzMyLjE2ODgzMzA4ODY.*_ga_CW55HF8NVT*MTY5NzkzNDE2Mi4xMTIuMS4xNjk3OTM0MjI2LjYwLjAuMA.."
-                                      : state.user.profilePicture!,
-                                  width: double.infinity,
-                                  height: screenHeight / 1.5,
-                                  fit: BoxFit.cover,
-                                ),
-                                const SizedBox(height: 16),
-                              ],
+            body: Scaffold(
+              backgroundColor: Colors.black,
+              body: SafeArea(
+                // TODO Remove this redundant blocbuilder
+                child: BlocBuilder<ProfileBloc, ProfileState>(
+                  builder: (context, state) {
+                    if (state is ProfileLoading) {
+                      return LoadingWidget.black;
+                    } else if (state is ProfileLoaded) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: SingleChildScrollView(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Image.network(
+                                    state.user.profilePicture!.isEmpty
+                                        ? "https://firebasestorage.googleapis.com/v0/b/lynx-f3169.appspot.com/o/placeholder_pfp.png?alt=media&token=5b8f7fb2-df2f-4b60-b88c-ca537c22d179&_gl=1*1ag2n86*_ga*MjE3OTQxMzMyLjE2ODgzMzA4ODY.*_ga_CW55HF8NVT*MTY5NzkzNDE2Mi4xMTIuMS4xNjk3OTM0MjI2LjYwLjAuMA.."
+                                        : state.user.profilePicture!,
+                                    width: double.infinity,
+                                    height: screenHeight / 1.5,
+                                    fit: BoxFit.cover,
+                                  ),
+                                  const SizedBox(height: 16),
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                        ListTile(
-                          title: const Text('View Profile'),
-                          trailing: const Icon(Icons.arrow_forward),
-                          onTap: () {
-                            widget.changeOption(1);
-                          },
-                        ),
-                        ListTile(
-                          title: const Text('Settings'),
-                          trailing: const Icon(Icons.arrow_forward),
-                          onTap: () {
-                            widget.changeOption(2);
-                          },
-                        ),
-                        // SwitchListTile(
-                        //   value: _activeStatus,
-                        //   onChanged: (bool? newValue) {
-                        //     setState(() {
-                        //       _activeStatus = newValue ?? false;
-                        //     }); // Handle switch onChanged event
-                        //   },
-                        //   activeColor: Colors.green,
-                        //   title: const Text("Active"),
-                        //   subtitle: const Text(
-                        //       "Tap here to let your friends know you're ready for Lynx",
-                        //       style: TextStyle(fontSize: 12)),
-                        // ),
-                      ],
-                    );
-                  } else {
-                    return const Center(child: Text("Something went wrong"));
-                  }
-                },
+                          ListTile(
+                            title: const Text('View Profile',
+                                style: TextStyle(color: Colors.white)),
+                            trailing: const Icon(Icons.arrow_forward),
+                            onTap: () {
+                              widget.changeOption(1);
+                            },
+                          ),
+                          ListTile(
+                            title: const Text('Settings',
+                                style: TextStyle(color: Colors.white)),
+                            trailing: const Icon(Icons.arrow_forward),
+                            onTap: () {
+                              widget.changeOption(2);
+                            },
+                          ),
+                          // SwitchListTile(
+                          //   value: _activeStatus,
+                          //   onChanged: (bool? newValue) {
+                          //     setState(() {
+                          //       _activeStatus = newValue ?? false;
+                          //     }); // Handle switch onChanged event
+                          //   },
+                          //   activeColor: Colors.green,
+                          //   title: const Text("Active"),
+                          //   subtitle: const Text(
+                          //       "Tap here to let your friends know you're ready for Lynx",
+                          //       style: TextStyle(fontSize: 12)),
+                          // ),
+                        ],
+                      );
+                    } else {
+                      return const Center(child: Text("Something went wrong"));
+                    }
+                  },
+                ),
               ),
             ),
           );

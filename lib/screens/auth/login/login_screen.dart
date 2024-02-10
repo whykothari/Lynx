@@ -61,6 +61,7 @@ class _LoginScreenState extends State<LoginScreen> {
         elevation: 0,
       ),
       body: BlocConsumer<AuthCubit, auth_cubit.AuthState>(
+        listenWhen: (previous, current) => previous != current,
         listener: (context, state) {
           if (state is auth_cubit.AuthErrorState) {
             ScaffoldMessenger.of(context).showSnackBar(

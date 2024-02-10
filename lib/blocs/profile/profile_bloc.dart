@@ -59,7 +59,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       emit(
         ProfileLoaded(
           user: (state as ProfileLoaded).user,
-          isEditingOn: event.isEditingOn,
+          // isEditingOn: event.isEditingOn,
         ),
       );
     }

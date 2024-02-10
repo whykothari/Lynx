@@ -13,6 +13,18 @@ abstract class ExploreRepository {
   }
 
   // Get all explores
-  Stream<List<Explore>> getExplores();
-  Stream<List<Explore>> getAdvertizedExplores();
+  Future<Explore> getExplore(String exploreId);
+
+  Future<List<Explore>> getExplores();
+
+  Future<List<Explore>> getAdvertizedExplores();
+
+  Future<List<Explore>> getFavorites(String userId);
+
+  // Future<List<Explore>> getBookmarks(String userId);
+
+  Future<void> updateFavorite(String userId, String exploreId, bool isFavorite);
+
+//   Future<void> bookmarkExplore(
+//       String userId, String exploreId, bool isbookmark);
 }

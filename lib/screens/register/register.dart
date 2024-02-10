@@ -119,6 +119,7 @@ class _RegisterState extends State<Register> {
             },
           ),
           BlocListener<AuthCubit, auth_cubit.AuthState>(
+            listenWhen: (previous, current) => previous != current,
             listener: (BuildContext context, auth_cubit.AuthState state) {
               // BlocProvider.of<AuthCubit>(context).checkIfUserRegistered();
               // print(BlocProvider.of<AuthBloc>(context).state);
@@ -167,10 +168,10 @@ class _RegisterState extends State<Register> {
                     ),
                     SizedBox(height: 2.h),
                     Button(
-                      () => _nextStep(context),
-                      currentStep == registrationSteps.length - 1
+                      buttonLabel: currentStep == registrationSteps.length - 1
                           ? 'Submit'
                           : 'Next',
+                      selectHandler: () => _nextStep(context),
                     ),
                     SizedBox(height: 4.h),
                   ],

@@ -24,6 +24,10 @@ class User extends Equatable {
   final Location? location;
   final String? hometown;
 
+  // Users' explore
+  final List<String>? favorites;
+  // final List<String>? bookmarkedExplores;
+
   // Maybe we'll use later
   // final List<dynamic>? additionalPictures;
   // final String? genderOrientation;
@@ -46,6 +50,8 @@ class User extends Equatable {
     this.occupation,
     this.profilePicture,
     this.hometown,
+    this.favorites,
+    // this.bookmarkedExplores,
     // this.genderOrientation,
     // this.additionalPictures,
     // this.interests,
@@ -68,6 +74,8 @@ class User extends Equatable {
     profilePicture: '',
     // birthday: '',
     hometown: '',
+    favorites: [],
+    // bookmarkedExplores: [],
     // genderOrientation: '',
     // additionalPictures: [],
     // interests: [],
@@ -101,6 +109,18 @@ class User extends Equatable {
     //       ? userDistancePreference
     //       : data['distancePreference'];
     // }
+    List<String> favorites = [];
+    favorites = (data['favorites'] == null)
+        ? favorites
+        : (data['favorites'] as List)
+            .map((favorite) => favorite as String)
+            .toList();
+    // List<String> bookmarkedExplores = [];
+    // favorites = (data['bookmarkedExplores'] == null)
+    //     ? favorites
+    //     : (data['bookmarkedExplores'] as List)
+    //         .map((explore) => explore as String)
+    //         .toList();
 
     User user = User(
       id: snap.id,
@@ -115,6 +135,8 @@ class User extends Equatable {
       // birthday: data.toString().contains('birthday') ? snap['birthday'] : '',
       // location: Location.fromJson(snap['location']),
       hometown: snap['hometown'],
+      favorites: favorites,
+      // bookmarkedExplores: bookmarkedExplores,
       // genderOrientation: snap['genderOrientation'],
       // additionalPictures: snap['additionalPictures'],
       // interests: snap['interests'],
@@ -138,6 +160,8 @@ class User extends Equatable {
       // 'birthday': birthday,
       // 'location': location!.toMap(),
       'hometown': hometown,
+      'favorites': favorites,
+      // 'bookmarkedExplores': bookmarkedExplores,
       // 'genderOrientation': genderOrientation,
       // 'additionalPictures': additionalPictures,
       // 'interests': interests,
@@ -193,6 +217,8 @@ class User extends Equatable {
     String? school,
     String? occupation,
     String? profilePicture,
+    List<String>? favorites,
+    List<String>? bookmarkedExplores,
     // String? genderOrientation,
     // List<dynamic>? additionalPictures,
     // List<dynamic>? interests,
@@ -213,6 +239,8 @@ class User extends Equatable {
       profilePicture: profilePicture ?? this.profilePicture,
       // birthday: birthday ?? this.birthday,
       hometown: hometown ?? this.hometown,
+      favorites: favorites ?? this.favorites,
+      // bookmarkedExplores: bookmarkedExplores ?? this.bookmarkedExplores,
       // genderOrientation: genderOrientation ?? this.genderOrientation,
       // additionalPictures: additionalPictures ?? this.additionalPictures,
       // interests: interests ?? this.interests,
@@ -230,14 +258,14 @@ class User extends Equatable {
         groupId,
         phoneNumber,
         name,
-        age,
-        gender,
-        location,
-        school,
-        occupation,
-        profilePicture,
+        // age,
+        // gender,
+        // location,
+        // school,
+        // occupation,
+        // profilePicture,
         // birthday,
-        hometown,
+        // hometown,
         // genderOrientation,
         // additionalPictures,
         // interests,

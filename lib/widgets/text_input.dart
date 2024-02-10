@@ -39,25 +39,27 @@ class _TextInputState extends State<TextInput> {
         focusNode: focusNode,
 
         //Text style
-        style: const TextStyle(color: Colors.black),
+        style: const TextStyle(color: Colors.white),
 
         //Input field style
         decoration: InputDecoration(
           contentPadding: EdgeInsets.fromLTRB(boxHeight / 50, 0, 0, 0),
           filled: true,
-          fillColor: Colors.white,
+          fillColor: Colors.black,
           prefixIcon: widget.prefixIcon,
           suffixIcon: widget.suffixIcon,
           enabledBorder: OutlineInputBorder(
             borderSide: const BorderSide(
-              width: 2,
+              width: 3,
               color: Color(0xFFD7CCB5),
             ),
             borderRadius: BorderRadius.circular(50),
           ),
           // hintText: widget.inputLabel,
           labelText: widget.inputLabel,
-          hintStyle: const TextStyle(color: Colors.grey),
+          labelStyle: const TextStyle(
+              color: Color(0xFFD7CCB5), fontWeight: FontWeight.bold),
+          hintStyle: const TextStyle(color: Colors.white),
         ),
         onChanged: widget.onChanged,
         onSubmitted: widget.onSubmitted,

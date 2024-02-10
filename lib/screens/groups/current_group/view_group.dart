@@ -379,9 +379,12 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
             _buildTonightsPlanChipWidget(context),
             _buildDivider(),
             _buildMembersChipWidget(),
-            Button(() {
-              context.read<GroupBloc>().add(const DeleteGroup());
-            }, "Delete Group"),
+            Button(
+              buttonLabel: "Delete Group",
+              selectHandler: () {
+                context.read<GroupBloc>().add(const DeleteGroup());
+              },
+            ),
           ],
         ));
   }

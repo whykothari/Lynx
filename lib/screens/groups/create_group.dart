@@ -95,24 +95,32 @@ class _CreateGroupState extends State<CreateGroup> {
 
   Widget _buildCityWidget(BuildContext context, Group group) {
     return Card(
-      // color: const Color(0X0FFEEEEE),
+      color: Colors.black,
       elevation: 0,
       margin: const EdgeInsets.fromLTRB(10.0, 0.0, 0, 0.0),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              const Text("City:", style: TextStyle(fontSize: 20)),
+              const Text("City:",
+                  style: TextStyle(
+                      fontSize: 20,
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold)),
               SizedBox(width: 5.w),
               Text(
                   '${group.location != null && group.location!.isNotEmpty ? group.location : ""}',
-                  style: const TextStyle(fontSize: 19)),
+                  style: const TextStyle(
+                      fontSize: 19,
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold)),
             ],
           ),
           IconButton(
             icon: const Icon(Icons.edit),
+            color: Colors.white,
             onPressed: () => _editCity(context, group),
             tooltip: 'Edit City',
           ),
@@ -121,7 +129,7 @@ class _CreateGroupState extends State<CreateGroup> {
     );
   }
 
-  void confirmDelete(Group group, String tag) {
+  void confirmDelete(BuildContext context, Group group, String tag) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -159,7 +167,7 @@ class _CreateGroupState extends State<CreateGroup> {
 
   Widget _buildLocationChip(Group group, String tag) {
     return GestureDetector(
-      onTap: () => confirmDelete(group, tag),
+      onTap: () => confirmDelete(context, group, tag),
       child: Chip(
         label: Text(tag),
         backgroundColor: const Color(0xFFD7CCB5),
@@ -229,25 +237,31 @@ class _CreateGroupState extends State<CreateGroup> {
   Widget _buildTonightsPlanChipWidget(BuildContext context, Group group) {
     var chipsData = group.places ?? [];
     return Card(
-      // color: const Color(0X0FFEEEEE),
+      color: Colors.black,
       elevation: 0,
       margin: const EdgeInsets.symmetric(
         vertical: 8.0,
-        horizontal: 0,
+        horizontal: 10.0,
       ),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          const Text('Tonights Plan: ', style: TextStyle(fontSize: 18)),
+          const Text('Tonights Plan: ',
+              style: TextStyle(
+                  fontSize: 18,
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold)),
           Expanded(
             child: Center(
               child: Wrap(
-                spacing: 10.0, // Gap between adjacent chips
+                spacing: 5.0, // Gap between adjacent chips
                 alignment: WrapAlignment.center, // Center align the chips
                 children: [
                   ...chipsData
                       .map((chipText) => _buildLocationChip(group, chipText)),
                   IconButton(
                     icon: const Icon(Icons.add),
+                    color: Colors.white,
                     onPressed: () => _addNewLocation(context, group),
                     tooltip: 'Add New Item',
                   ),
@@ -314,33 +328,36 @@ class _CreateGroupState extends State<CreateGroup> {
 
   Widget _buildMembersChipWidget(BuildContext context, Group group) {
     return Card(
-      // color: const Color(0X0FFEEEEE),
+      color: Colors.black,
       elevation: 0,
       margin: const EdgeInsets.symmetric(
         vertical: 8.0,
-        horizontal: 0,
+        horizontal: 10.0,
       ),
-      child: Container(
-        padding: const EdgeInsetsDirectional.all(10),
-        child: Row(
-          children: [
-            const Text('Group Members: ', style: TextStyle(fontSize: 18)),
-            Center(
-              child: Wrap(
-                spacing: 4.0, // Gap between adjacent chips
-                alignment: WrapAlignment.start,
-                children: [
-                  ...group.members.map((tag) => _buildMemberChip(tag['name'])),
-                  IconButton(
-                    icon: const Icon(Icons.add),
-                    onPressed: () => _addNewMember(context, group),
-                    tooltip: 'Add New Item',
-                  ),
-                ],
-              ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          const Text('Group Members: ',
+              style: TextStyle(
+                  fontSize: 18,
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold)),
+          Center(
+            child: Wrap(
+              spacing: 4.0, // Gap between adjacent chips
+              alignment: WrapAlignment.start,
+              children: [
+                ...group.members.map((tag) => _buildMemberChip(tag['name'])),
+                IconButton(
+                  icon: const Icon(Icons.add),
+                  color: Colors.white,
+                  onPressed: () => _addNewMember(context, group),
+                  tooltip: 'Add New Item',
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -392,6 +409,7 @@ class _CreateGroupState extends State<CreateGroup> {
                   'CREATE A GROUP',
                 ),
               ),
+              backgroundColor: Colors.black,
               body: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(20, 30, 20, 15),
                 child: Column(
@@ -409,21 +427,32 @@ class _CreateGroupState extends State<CreateGroup> {
                           'https://upload.wikimedia.org/wikipedia/commons/c/cd/Portrait_Placeholder_Square.png'),
                     ),
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(20.0, 10, 20.0, 0),
+                      padding: const EdgeInsets.fromLTRB(20.0, 10, 20.0, 20),
                       child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           TextFormField(
-                            style: const TextStyle(fontSize: 20),
+                            style: const TextStyle(
+                                fontSize: 20,
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold),
                             focusNode: focusNode,
                             onTapOutside: (event) => focusNode.unfocus(),
+                            onChanged: (value) => context
+                                .read<RegisterGroupBloc>()
+                                .add(ContinueGroupRegistration(
+                                    group: group.copyWith(name: value))),
                             decoration: const InputDecoration(
                               contentPadding: EdgeInsets.fromLTRB(15, 5, 5, 5),
-                              labelStyle: TextStyle(fontSize: 20),
+                              labelStyle: TextStyle(
+                                  fontSize: 20,
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold),
                               border: UnderlineInputBorder(),
                               labelText: 'Group Name',
                             ),
                           ),
-                          // _buildDivider(),
+                          const SizedBox(height: 5),
                           _buildCityWidget(context, group),
                           _buildDivider(),
                           _buildTonightsPlanChipWidget(context, group),
@@ -432,15 +461,18 @@ class _CreateGroupState extends State<CreateGroup> {
                         ],
                       ),
                     ),
-                    Button(() {
-                      logger.i("CREATING GROUP!");
-                      context.read<RegisterGroupBloc>().add(CreateNewGroup(
-                          group: (context.read<RegisterGroupBloc>().state
-                                  as RegisterGroupLoaded)
-                              .group));
-                      logger.i(
-                          'Created group with groupId: ${BlocProvider.of<AuthBloc>(context).state.user!.groupId}');
-                    }, "Create"),
+                    Button(
+                      buttonLabel: "Create",
+                      selectHandler: () {
+                        logger.i("CREATING GROUP!");
+                        context.read<RegisterGroupBloc>().add(CreateNewGroup(
+                            group: (context.read<RegisterGroupBloc>().state
+                                    as RegisterGroupLoaded)
+                                .group));
+                        logger.i(
+                            'Created group with groupId: ${BlocProvider.of<AuthBloc>(context).state.user!.groupId}');
+                      },
+                    ),
                   ],
                 ),
               ),

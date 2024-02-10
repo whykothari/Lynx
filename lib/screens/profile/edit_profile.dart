@@ -116,111 +116,114 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
   Widget build(BuildContext context) {
     final state = context.read<ProfileBloc>().state;
     return state is ProfileLoaded
-        ? SingleChildScrollView(
-            child: Column(
-              children: [
-                SizedBox(height: 4.h),
-                IconButton(
-                  icon: (imageUrl != null && imageUrl!.isNotEmpty)
-                      ? Image.network(
-                          imageUrl!,
-                          fit: BoxFit.fill,
-                          height: 30.h,
-                        )
-                      : image != null
-                          ? Image.file(File(image!.path))
-                          : Image.network(
-                              'https://firebasestorage.googleapis.com/v0/b/lynx-f3169.appspot.com/o/placeholder_pfp.png?alt=media&token=5b8f7fb2-df2f-4b60-b88c-ca537c22d179',
-                              fit: BoxFit.fill,
-                              height: 30.h,
-                            ),
-                  iconSize: 100.w,
-                  onPressed: chooseImage,
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(18.0),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      // SizedBox(height: 3.h),
-                      lynx_widgets.TextInput(
-                        inputLabel: "Name",
-                        textEditController: nameController,
-                        //onSubmitted: (value) => setState(
-                        //    () => user = user.copyWith(name: value.toString())),
-                      ),
-                      // SizedBox(height: 3.h),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: ListTile(
-                              title: lynx_widgets.TextInput(
-                                inputLabel: "Gender",
-                                textEditController: genderController,
-                                //onSubmitted: (value) => setState(() => user =
-                                //    user.copyWith(gender: value.toString())),
+        ? Scaffold(
+            backgroundColor: Colors.black,
+            body: SingleChildScrollView(
+              child: Column(
+                children: [
+                  SizedBox(height: 4.h),
+                  IconButton(
+                    icon: (imageUrl != null && imageUrl!.isNotEmpty)
+                        ? Image.network(
+                            imageUrl!,
+                            fit: BoxFit.fill,
+                            height: 30.h,
+                          )
+                        : image != null
+                            ? Image.file(File(image!.path))
+                            : Image.network(
+                                'https://firebasestorage.googleapis.com/v0/b/lynx-f3169.appspot.com/o/placeholder_pfp.png?alt=media&token=5b8f7fb2-df2f-4b60-b88c-ca537c22d179',
+                                fit: BoxFit.fill,
+                                height: 30.h,
                               ),
-                            ),
-                          ),
-                          Expanded(
-                            child: ListTile(
-                              title: lynx_widgets.TextInput(
-                                inputLabel: "Age",
-                                textEditController: ageController,
-                                //onSubmitted: (value) => {}
-                                //         setState(() => user =
-                                // user.copyWith(age: value.toString())),
-                                keyboardType: TextInputType.number,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      // SizedBox(height: 3.h),
-                      lynx_widgets.TextInput(
-                        inputLabel: "Hometown",
-                        textEditController: hometownController,
-                        //onSubmitted: (value) => setState(() =>
-                        //    user = user.copyWith(hometown: value.toString())),
-                      ),
-                      // SizedBox(height: 3.h),
-                      lynx_widgets.TextInput(
-                        inputLabel: "Occupation",
-                        textEditController: occupationController,
-                        //onSubmitted: (value) => setState(() =>
-                        //    user = user.copyWith(occupation: value.toString())),
-                      ),
-                      // SizedBox(height: 3.h),
-                      ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(18)),
-                            foregroundColor: Colors.white,
-                            backgroundColor: const Color(0xFFD7CCB5)),
-                        onPressed: () => context.read<ProfileBloc>().add(
-                              UpdateUserProfile(
-                                user: user.copyWith(
-                                    name: nameController.text,
-                                    gender: genderController.text,
-                                    age: int.parse(ageController.text),
-                                    hometown: hometownController.text,
-                                    occupation: occupationController.text),
-                              ),
-                            ),
-                        child: Text(
-                          "Update",
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleMedium!
-                              .copyWith(color: Colors.white),
-                          textAlign: TextAlign.left,
-                        ),
-                      ),
-                    ],
+                    iconSize: 100.w,
+                    onPressed: chooseImage,
                   ),
-                )
-              ],
+                  Padding(
+                    padding: const EdgeInsets.all(18.0),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      mainAxisSize: MainAxisSize.max,
+                      children: [
+                        // SizedBox(height: 3.h),
+                        lynx_widgets.TextInput(
+                          inputLabel: "Name",
+                          textEditController: nameController,
+                          //onSubmitted: (value) => setState(
+                          //    () => user = user.copyWith(name: value.toString())),
+                        ),
+                        // SizedBox(height: 3.h),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: ListTile(
+                                title: lynx_widgets.TextInput(
+                                  inputLabel: "Gender",
+                                  textEditController: genderController,
+                                  //onSubmitted: (value) => setState(() => user =
+                                  //    user.copyWith(gender: value.toString())),
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: ListTile(
+                                title: lynx_widgets.TextInput(
+                                  inputLabel: "Age",
+                                  textEditController: ageController,
+                                  //onSubmitted: (value) => {}
+                                  //         setState(() => user =
+                                  // user.copyWith(age: value.toString())),
+                                  keyboardType: TextInputType.number,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        // SizedBox(height: 3.h),
+                        lynx_widgets.TextInput(
+                          inputLabel: "Hometown",
+                          textEditController: hometownController,
+                          //onSubmitted: (value) => setState(() =>
+                          //    user = user.copyWith(hometown: value.toString())),
+                        ),
+                        // SizedBox(height: 3.h),
+                        lynx_widgets.TextInput(
+                          inputLabel: "Occupation",
+                          textEditController: occupationController,
+                          //onSubmitted: (value) => setState(() =>
+                          //    user = user.copyWith(occupation: value.toString())),
+                        ),
+                        // SizedBox(height: 3.h),
+                        ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(18)),
+                              foregroundColor: Colors.white,
+                              backgroundColor: const Color(0xFFD7CCB5)),
+                          onPressed: () => context.read<ProfileBloc>().add(
+                                UpdateUserProfile(
+                                  user: user.copyWith(
+                                      name: nameController.text,
+                                      gender: genderController.text,
+                                      age: int.parse(ageController.text),
+                                      hometown: hometownController.text,
+                                      occupation: occupationController.text),
+                                ),
+                              ),
+                          child: Text(
+                            "Update",
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium!
+                                .copyWith(color: Colors.white),
+                            textAlign: TextAlign.left,
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                ],
+              ),
             ),
           )
         : LoadingWidget.white;

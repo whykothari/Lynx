@@ -26,9 +26,9 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
         super(GroupLoading()) {
     on<LoadGroup>(_onLoadGroup);
     on<UpdateGroup>(_onUpdateGroup);
-    on<DeleteGroup>(_onDeleteGroup);
     on<AddUserByPhone>(_onAddUserByPhone);
     on<SignOutGroup>(_onSignOutGroup);
+    on<DeleteGroup>(_onDeleteGroup);
 
     // _authSubscription = _authBloc.stream.listen((state) {
     //   print("Group bloc: ${state.user}");
@@ -40,7 +40,6 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
     _authSubscription = authBloc.stream.listen((authState) {
       if (authState.status == AuthStatus.authenticated) {
         // User is authenticated, now listen to GroupId changes
-        _groupStreamSubscription?.cancel();
         if (authState.user != null && authState.user!.id != null) {
           _groupStreamSubscription = _groupRepository
               .getGroupIdStream(authState.user!.id!)
@@ -48,6 +47,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
         }
       } else {
         // User is not authenticated or logged out, reset GroupBloc state
+        _groupStreamSubscription?.cancel();
         add(const SignOutGroup());
       }
     });

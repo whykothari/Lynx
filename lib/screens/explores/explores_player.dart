@@ -145,10 +145,10 @@ import 'explore_page.dart';
 // }
 
 class ExploresPlayer extends StatefulWidget {
-  // final List<Location> explores;
+  final int index;
   final List<Explore> explores;
 
-  const ExploresPlayer({super.key, required this.explores});
+  const ExploresPlayer({super.key, required this.explores, this.index = 0});
 
   @override
   State<ExploresPlayer> createState() => _ExploresPlayerState();
@@ -161,9 +161,8 @@ class _ExploresPlayerState extends State<ExploresPlayer> {
       itemCount: widget.explores.length,
       scrollDirection: Axis.vertical,
       itemBuilder: (context, index) {
-        return ExplorePage(
-          explore: widget.explores[index],
-        );
+        index = widget.index + index;
+        return ExplorePage.explorePage(explore: widget.explores[index]);
       },
     );
   }

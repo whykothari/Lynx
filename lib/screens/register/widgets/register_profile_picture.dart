@@ -130,7 +130,10 @@ class _RegisterProfilePictureState extends State<RegisterProfilePicture> {
                 textAlign: TextAlign.center,
               ),
             ),
-            Button(() => uploadProfilePicture(image), "Upload Picture"),
+            Button(
+              buttonLabel: "Upload Picture",
+              selectHandler: () => uploadProfilePicture(image),
+            ),
           ],
         ),
       ),

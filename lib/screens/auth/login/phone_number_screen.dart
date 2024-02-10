@@ -46,10 +46,10 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
             ),
             SizedBox(height: 2.h),
             Button(
-              () => context
+              buttonLabel: "SEND CODE",
+              selectHandler: () => context
                   .read<AuthCubit>()
                   .sendCode(widget.phoneNumberController.text),
-              "SEND CODE",
             ),
           ],
         ),

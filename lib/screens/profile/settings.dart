@@ -15,7 +15,7 @@ class SettingsScreen extends StatelessWidget {
     // bool accept = false;
     // bool reject = false;
     return Scaffold(
-      backgroundColor: Colors.grey.shade200,
+      backgroundColor: Colors.black87,
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
@@ -106,14 +106,18 @@ class SettingsScreen extends StatelessWidget {
             // //     onTap: () {},
             // //   ),
             // // ),
+            const SizedBox(height: 12.0),
             Card(
+              color: Colors.grey.shade200,
+              shadowColor: Colors.black26,
               margin: const EdgeInsets.symmetric(
-                vertical: 8.0,
+                vertical: 12.0,
                 horizontal: 0,
               ),
               child: ListTile(
                 leading: const Icon(Icons.exit_to_app),
-                title: const Text("Logout"),
+                title: const Text("Logout",
+                    style: TextStyle(color: Colors.black, fontSize: 18.0)),
                 onTap: () {
                   context.read<GroupBloc>().add(const SignOutGroup());
                   context.read<AuthCubit>().signOut().then((ctx) =>
@@ -124,13 +128,16 @@ class SettingsScreen extends StatelessWidget {
               ),
             ),
             Card(
+              color: Colors.grey.shade200,
+              shadowColor: Colors.black26,
               margin: const EdgeInsets.symmetric(
-                vertical: 8.0,
+                vertical: 12.0,
                 horizontal: 0,
               ),
               child: ListTile(
                 leading: const Icon(Icons.delete_outline),
-                title: const Text("Delete Account"),
+                title: const Text("Delete Account",
+                    style: TextStyle(color: Colors.black, fontSize: 18.0)),
                 onTap: () {
                   context.read<GroupBloc>().add(const DeleteGroup());
                   context.read<AuthCubit>().deleteAccount().then((ctx) =>

@@ -24,31 +24,32 @@ class SplashScreen extends StatelessWidget {
     return PopScope(
       canPop: false,
       child: BlocListener<blocs.AuthBloc, blocs.AuthState>(
-        listener: (context, state) {
-          FirebaseAuth.instance.userChanges().listen((User? user) async {
-            if (user != null) {
-              if (context.read<AuthCubit>().state is! AuthLoggedInState) {
-                await context.read<AuthCubit>().checkIfUserRegistered();
-              }
-
-              if (context.mounted) {
-                if (context.read<AuthCubit>().state is AuthLoggedInState) {
-                  context.read<blocs.ProfileBloc>().add(blocs.LoadProfile(
-                      userId:
-                          context.read<blocs.AuthBloc>().state.authUser!.uid));
-                  context.read<blocs.GroupBloc>().add(blocs.LoadGroup(
-                      groupId:
-                          context.read<blocs.AuthBloc>().state.user?.groupId));
-                  Navigator.of(context).pushNamed(BottomNav.routeName);
-                } else {
-                  context.read<AuthCubit>().resetState();
-                  nextScreenRouteName = LoginScreen.routeName;
-                }
-              }
-            } else {
-              nextScreenRouteName = LoginScreen.routeName;
+        listenWhen: (previous, current) =>
+            previous.status != current.status &&
+            current.status == blocs.AuthStatus.authenticated,
+        listener: (context, state) async {
+          if (state.user != null) {
+            if (context.read<AuthCubit>().state is! AuthLoggedInState) {
+              await context.read<AuthCubit>().checkIfUserRegistered();
             }
-          });
+
+            if (context.mounted) {
+              if (context.read<AuthCubit>().state is AuthLoggedInState) {
+                context.read<blocs.ProfileBloc>().add(blocs.LoadProfile(
+                    userId:
+                        context.read<blocs.AuthBloc>().state.authUser!.uid));
+                context.read<blocs.GroupBloc>().add(blocs.LoadGroup(
+                    groupId:
+                        context.read<blocs.AuthBloc>().state.user?.groupId));
+                Navigator.of(context).pushNamed(BottomNav.routeName);
+              } else {
+                context.read<AuthCubit>().resetState();
+                nextScreenRouteName = LoginScreen.routeName;
+              }
+            }
+          } else {
+            nextScreenRouteName = LoginScreen.routeName;
+          }
           /*if (state.status == blocs.AuthStatus.unauthenticated) {
             print("BLOC - UNAUTHENTICATED");
             nextScreenRouteName = LoginScreen.routeName;
@@ -94,23 +95,25 @@ class SplashScreen extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: 10.h),
-                Button(() {
-                  if (nextScreenRouteName == BottomNav.routeName) {
-                    context.read<blocs.ProfileBloc>().add(blocs.LoadProfile(
-                        userId: context
-                            .read<blocs.AuthBloc>()
-                            .state
-                            .authUser!
-                            .uid));
-                    context.read<blocs.GroupBloc>().add(blocs.LoadGroup(
-                        groupId: context
-                            .read<blocs.AuthBloc>()
-                            .state
-                            .user
-                            ?.groupId));
-                  }
-                  Navigator.of(context).pushNamed(nextScreenRouteName);
-                }, "Continue"),
+                Button(
+                    buttonLabel: "Continue",
+                    selectHandler: () {
+                      if (nextScreenRouteName == BottomNav.routeName) {
+                        context.read<blocs.ProfileBloc>().add(blocs.LoadProfile(
+                            userId: context
+                                .read<blocs.AuthBloc>()
+                                .state
+                                .authUser!
+                                .uid));
+                        context.read<blocs.GroupBloc>().add(blocs.LoadGroup(
+                            groupId: context
+                                .read<blocs.AuthBloc>()
+                                .state
+                                .user
+                                ?.groupId));
+                      }
+                      Navigator.of(context).pushNamed(nextScreenRouteName);
+                    }),
               ],
             ),
           ),

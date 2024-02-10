@@ -44,7 +44,8 @@ class _CodeScreenState extends State<CodeScreen> {
             ),
             SizedBox(height: 10.h),
             Button(
-              () async {
+              buttonLabel: "CONTINUE",
+              selectHandler: () async {
                 await context
                     .read<AuthCubit>()
                     .verifyCode(widget.codeConfirmController.text);
@@ -73,7 +74,6 @@ class _CodeScreenState extends State<CodeScreen> {
                 //   },
                 // );
               },
-              "CONTINUE",
             ),
           ],
         ),

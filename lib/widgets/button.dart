@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 
 class Button extends StatefulWidget {
-  const Button(this.selectHandler, this.buttonLabel, {super.key});
-
   final VoidCallback selectHandler;
   final String buttonLabel;
+
+  const Button(
+      {super.key, required this.selectHandler, required this.buttonLabel});
 
   @override
   State<Button> createState() => _ButtonState();

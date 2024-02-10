@@ -7,3 +7,4 @@ export 'chat/chat_bloc.dart';
 export 'match/match_bloc.dart';
 export 'swipe/swipe_bloc.dart';
 export 'explore/explore_bloc.dart';
+export 'explore_page/explore_page_bloc.dart';
