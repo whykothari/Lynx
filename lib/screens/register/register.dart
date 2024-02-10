@@ -125,6 +125,9 @@ class _RegisterState extends State<Register> {
               logger.i(state.runtimeType.toString());
               if (state is auth_cubit.AuthLoggedInState) {
                 context
+                    .read<AuthBloc>()
+                    .add(LoadFirebaseUser(authUser: state.user));
+                context
                     .read<ProfileBloc>()
                     .add(LoadProfile(userId: state.user.uid));
                 context.read<GroupBloc>().add(LoadGroup(
