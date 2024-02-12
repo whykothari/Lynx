@@ -27,10 +27,11 @@ class NoActiveGroupPopup extends StatelessWidget {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                Text('No Active Groups'),
-                Text(
-                    'You must create a group to start swiping to Lynx tonight!'),
-                Text('Till then you ca explore whats going around you!'),
+                Text('You must be in a group with'),
+                Text('at least 1 person to start swiping'),
+                Padding(padding: EdgeInsets.only(top: 15)),
+                Text("For now, you can explore what's going"),
+                Text("on around you!"),
               ],
             ),
           ),

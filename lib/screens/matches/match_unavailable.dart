@@ -32,6 +32,9 @@ class MatchUnavailableScreen extends StatelessWidget {
                 children: [
                   Text('No matches to show'),
                   Text('Keep swiping to match with other groups'),
+                  Padding(padding: EdgeInsets.only(top: 30)),
+                  Text('Note: You must be in a group with'),
+                  Text('at least 1 other person to swipe'),
                 ],
               ),
               //     Blurry.info(

@@ -40,6 +40,9 @@ class _HomeScreenState extends State<HomeScreen> {
         if (state is SwipeMatched) {
           return SwipeMatchedHomeScreen(state: state);
         }
+        if (state is SwipeNoGroup) {
+          return const NoActiveGroupPopup();
+        }
         if (state is SwipeError) {
           return const SwipeUnavailableScreen();
         } else {
