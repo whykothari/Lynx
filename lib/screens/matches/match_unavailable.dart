@@ -45,6 +45,21 @@ class MatchUnavailableScreen extends StatelessWidget {
                       fontSize: 20,
                     ),
                   ),
+                  Padding(padding: EdgeInsets.only(top: 30)),
+                  Text(
+                    'Note: You must be in a group with',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                    ),
+                  ),
+                  Text(
+                    'at least 1 other person to swipe',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                    ),
+                  ),
                 ],
               ),
               //     Blurry.info(

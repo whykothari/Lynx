@@ -43,10 +43,16 @@ class SwipeBloc extends Bloc<SwipeEvent, SwipeState> {
   ) {
     if (_groupBloc.state is GroupLoaded) {
       Group currentGroup = (_groupBloc.state as GroupLoaded).group;
+      if (currentGroup.members.length < 2) {
+        emit(SwipeNoGroup());
+        return;
+      }
       _swipeRepository.getGroupsToSwipe(currentGroup).listen((groups) {
         logger.i('Loading groups in Swipe bloc');
         add(UpdateHome(groups: groups));
       });
+    } else if (_groupBloc.state is NoActiveGroup) {
+      emit(SwipeNoGroup());
     }
   }
 

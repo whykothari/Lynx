@@ -32,3 +32,5 @@ class SwipeMatched extends SwipeState {
 }
 
 class SwipeError extends SwipeState {}
+
+class SwipeNoGroup extends SwipeState {}

@@ -39,9 +39,15 @@ class MatchBloc extends Bloc<MatchEvent, MatchState> {
     logger.i('Matched Groups');
     if (_groupBloc.state is GroupLoaded) {
       Group currentGroup = (_groupBloc.state as GroupLoaded).group;
+      if (currentGroup.members.length < 2) {
+        emit(MatchUnavailable());
+        return;
+      }
       _matchRepository.getMatches(currentGroup).listen((matchedGroups) {
         add(UpdateMatches(matchedGroups: matchedGroups));
       });
+    } else if (_groupBloc.state is NoActiveGroup) {
+      emit(MatchUnavailable());
     }
   }
 
