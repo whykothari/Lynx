@@ -90,8 +90,12 @@ class ExploreBloc extends Bloc<ExploreEvent, ExploreState> {
     if (_authBloc.state.status == AuthStatus.authenticated) {
       emit(ExploreLoading());
       String userId = _authBloc.state.user!.id!;
-      List<Explore> explore = await _exploreRepository.getFavorites(userId);
-      emit(FavoritesLoaded(explores: explore));
+      List<Explore> explores = await _exploreRepository.getFavorites(userId);
+      if (explores.isNotEmpty) {
+        emit(FavoritesLoaded(explores: explores));
+      } else {
+        emit(FavoritesUnavailable());
+      }
       // _exploreRepository.getFavorites(userId).listen((exploreList) {
       //   add(UpdateFavorites(explores: exploreList));
       // });

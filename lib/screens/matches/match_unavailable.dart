@@ -17,21 +17,34 @@ class MatchUnavailableScreen extends StatelessWidget {
           height: screenHeight / 15,
           child: Image.asset(
             'assets/images/logo_black.png',
+            color: const Color(0xFFD7CCB5),
             fit: BoxFit.fitHeight,
           ),
         ),
-        backgroundColor: const Color(0xFFD7CCB5),
+        backgroundColor: Colors.black,
         elevation: 0,
       ),
       body: SafeArea(
         child: Container(
-          color: const Color(0xFFD7CCB5),
+          color: Colors.black,
           child: const Center(
             child: SingleChildScrollView(
               child: Column(
                 children: [
-                  Text('No matches to show'),
-                  Text('Keep swiping to match with other groups'),
+                  Text(
+                    'No matches to show',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                    ),
+                  ),
+                  Text(
+                    'Keep swiping to match with other groups',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                    ),
+                  ),
                 ],
               ),
               //     Blurry.info(

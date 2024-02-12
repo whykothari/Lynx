@@ -39,7 +39,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
         } else {
           return const Text(
             'Something went wrong!',
-            style: TextStyle(color: Color(0xFFD7CCB5)),
+            style: TextStyle(color: Colors.black),
           );
         }
       },
