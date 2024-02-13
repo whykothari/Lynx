@@ -31,10 +31,11 @@ class _RegisterHometownState extends State<RegisterHometown> {
       child: Center(
         child: Column(
           children: [
-            SizedBox(height: 8.h),
+            SizedBox(height: 15.h),
             Text(
-              "Hometown",
+              "Home",
               style: TextStyle(
+                color: const Color(0xFFD7CCB5),
                 fontSize: 5.h,
                 fontWeight: FontWeight.bold,
               ),

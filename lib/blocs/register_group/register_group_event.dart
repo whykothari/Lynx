@@ -44,16 +44,16 @@ class AddToNewGroupByPhone extends RegisterGroupEvent {
   List<Object> get props => [group];
 }*/
 
-class UpdateNewGroup extends RegisterGroupEvent {
-  final Group group;
+// class UpdateNewGroup extends RegisterGroupEvent {
+//   final Group group;
 
-  const UpdateNewGroup({
-    required this.group,
-  });
+//   const UpdateNewGroup({
+//     required this.group,
+//   });
 
-  @override
-  List<Object> get props => [group];
-}
+//   @override
+//   List<Object> get props => [group];
+// }
 
 class CreateNewGroup extends RegisterGroupEvent {
   final Group group;

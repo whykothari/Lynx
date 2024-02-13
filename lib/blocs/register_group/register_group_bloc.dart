@@ -22,7 +22,7 @@ class RegisterGroupBloc extends Bloc<RegisterGroupEvent, RegisterGroupState> {
     on<ContinueGroupRegistration>(_onContinueGroupRegistration);
     //on<AddToNewGroupByPhone>(_onAddUserByPhone);
     on<CreateNewGroup>(_onCreateNewGroup);
-    on<UpdateNewGroup>(_onUpdateNewGroup);
+    // on<UpdateNewGroup>(_onUpdateNewGroup);
     // on<DeleteGroup>(_onDeleteGroup);
   }
 
@@ -75,13 +75,13 @@ class RegisterGroupBloc extends Bloc<RegisterGroupEvent, RegisterGroupState> {
     emit(RegisterGroupLoaded(group: event.group));
   }*/
 
-  void _onUpdateNewGroup(
-    UpdateNewGroup event,
-    Emitter<RegisterGroupState> emit,
-  ) async {
-    _groupRepository.updateGroup(event.group);
-    emit(RegisterGroupLoaded(group: event.group));
-  }
+  // void _onUpdateNewGroup(
+  //   UpdateNewGroup event,
+  //   Emitter<RegisterGroupState> emit,
+  // ) async {
+  //   _groupRepository.updateGroup(event.group);
+  //   emit(RegisterGroupLoaded(group: event.group));
+  // }
 
   // Creates the group on the database
   void _onCreateNewGroup(

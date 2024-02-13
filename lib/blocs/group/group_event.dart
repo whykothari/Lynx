@@ -43,6 +43,17 @@ class UpdateGroup extends GroupEvent {
   List<Object> get props => [group];
 }
 
+class UpdateUserCard extends GroupEvent {
+  final User user;
+
+  const UpdateUserCard({
+    required this.user,
+  });
+
+  @override
+  List<Object> get props => [user];
+}
+
 class DeleteGroup extends GroupEvent {
   const DeleteGroup();
 }

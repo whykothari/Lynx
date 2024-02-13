@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/models/models.dart' as lynx_models;
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 import 'widgets/match_card.dart';
 
@@ -20,29 +21,30 @@ class MatchListScreen extends StatelessWidget {
     final List<lynx_models.Match> matches = state.matches;
     return Scaffold(
       extendBodyBehindAppBar: true,
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.black,
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
         child: Container(
           decoration: const BoxDecoration(
-            // color: Color(0xFFA89686),
+            color: Color(0xFFD7CCB5),
             border: Border(
               bottom: BorderSide(
-                color: Colors.black, // Color of the bottom border
+                color: Color(0xFFD7CCB5), // Color of the bottom border
                 // width: 2.0, // Thickness of the border
               ),
             ),
           ),
           child: AppBar(
-            // toolbarHeight: 10.h,
+            // toolbarHeight: 20.h,
             centerTitle: true,
+            backgroundColor: Colors.black,
             automaticallyImplyLeading: false,
             title: const Text(
               'Matches',
               style: TextStyle(
-                color: Colors.black,
+                color: Colors.white,
                 fontSize: 30,
-                // fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.bold,
               ),
             ),
             // actions: <Widget>[
@@ -54,19 +56,44 @@ class MatchListScreen extends StatelessWidget {
             //     },
             //   ),
             // ],
-            backgroundColor: const Color(0xFFD7CCB5),
           ),
         ),
       ),
-      body: ListView.builder(
-        itemCount: matches.length,
-        itemBuilder: (context, index) {
-          return GroupMatchCard(
-            match: matches[index],
-            switchScreen: switchScreen,
-            selectMatchChat: selectMatchChat,
-          );
-        },
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          Expanded(
+            child: ListView.builder(
+              itemCount: matches.length,
+              itemBuilder: (context, index) {
+                return GroupMatchCard(
+                  match: matches[index],
+                  switchScreen: switchScreen,
+                  selectMatchChat: selectMatchChat,
+                );
+              },
+            ),
+          ),
+          if (matches.length < 3)
+            SizedBox(
+              height: 30.h,
+              child: Column(
+                children: [
+                  const Icon(Icons.swipe_right,
+                      color: Colors.white38, size: 60),
+                  SizedBox(height: 1.h),
+                  const Text(
+                    'Swipe More',
+                    style: TextStyle(
+                      color: Colors.white60,
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
       ),
     );
     // return Scaffold(
@@ -122,7 +149,7 @@ class MatchListScreen extends StatelessWidget {
     //       //       fillColor: headerColor.withOpacity(0.1),
     //       //       border: OutlineInputBorder(
     //       //         borderRadius: BorderRadius.circular(30),
-    //       //         borderSide: const BorderSide(color: Color(0xFFA89686)),
+    //       //         borderSide: const BorderSide(color: Color(0xFFD7CCB5)),
     //       //       ),
     //       //     ),
     //       //   ),

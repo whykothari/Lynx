@@ -210,7 +210,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return Scaffold(
       backgroundColor: Colors.grey.shade200,
       appBar: AppBar(
-        backgroundColor: Color(0xFFA89686),
+        backgroundColor: Color(0xFFD7CCB5),
         title: const Text(
           'Settings',
         ),

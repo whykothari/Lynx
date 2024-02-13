@@ -21,18 +21,32 @@ class _GroupLoadedScreenState extends State<GroupLoadedScreen> {
       length: 2,
       child: Scaffold(
         appBar: TabBar(
+          indicatorColor: const Color(0xFFD7CCB5),
+          dividerColor: Colors.black,
+          automaticIndicatorColorAdjustment: false,
+          indicatorWeight: 2.5,
+          labelColor: const Color(0xFFD7CCB5),
+          labelStyle: const TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+          ),
+          unselectedLabelColor: Colors.white,
+          unselectedLabelStyle: const TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.normal,
+          ),
           labelPadding: EdgeInsets.zero, // this one make 0
           tabs: [
             Container(
               width: double.infinity,
-              color: const Color(0xFFD7CCB5), // color same as background
+              color: Colors.black, // color same as background
               child: const Tab(
                 text: 'Group Chat',
               ),
             ),
             Container(
               width: double.infinity,
-              color: const Color(0xFFD7CCB5), // color same as background
+              color: Colors.black, // color same as background
               child: const Tab(
                 text: 'View Group',
               ),

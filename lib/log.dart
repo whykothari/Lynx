@@ -6,7 +6,9 @@ Logger get loggerWS => LogWS.instance;
 
 class LogWS extends Logger {
   LogWS._()
-      : super(printer: PrettyPrinter(printTime: true), level: Level.error);
+      : super(
+            printer: PrettyPrinter(printTime: true, lineLength: 200),
+            level: Level.error);
   static final instance = Log._();
 }
 

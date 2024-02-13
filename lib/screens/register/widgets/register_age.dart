@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get/utils.dart';
 import 'package:lynx/blocs/register/register_bloc.dart';
 import 'package:lynx/log.dart';
 
@@ -19,8 +20,8 @@ class _RegisterAgeState extends State<RegisterAge> {
     context.read<RegisterBloc>().add(ContinueRegistration(
         user: (context.read<RegisterBloc>().state as RegisterLoaded)
             .user
-            .copyWith(age: value as int)));
-    logger.i((context.read<RegisterBloc>().state as RegisterLoaded).user);
+            .copyWith(age: int.parse(value))));
+    logger.i((context.read<RegisterBloc>().state as RegisterLoaded).user.age);
   }
 
   @override
@@ -31,10 +32,11 @@ class _RegisterAgeState extends State<RegisterAge> {
       child: Center(
         child: Column(
           children: [
-            SizedBox(height: 8.h),
+            SizedBox(height: 15.h),
             Text(
               "Age",
               style: TextStyle(
+                color: const Color(0xFFD7CCB5),
                 fontSize: 5.h,
                 fontWeight: FontWeight.bold,
               ),

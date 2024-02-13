@@ -95,7 +95,7 @@ class _CustomFriendNotificationState extends State<CustomFriendNotification> {
         //     padding: EdgeInsets.only(left: accept == false ? 40 : 20),
         //     child: CustomButton(
         //       height: 40,
-        //       color: accept == false ? Color(0xFFA89686) : Colors.white,
+        //       color: accept == false ? Color(0xFFD7CCB5) : Colors.white,
         //       textColor: accept == false ? Colors.white : Colors.black,
         //       onTap: () {
         //         setState(() {
@@ -111,7 +111,7 @@ class _CustomFriendNotificationState extends State<CustomFriendNotification> {
         //     padding: EdgeInsets.only(left: reject == false ? 40 : 20),
         //     child: CustomButton(
         //       height: 40,
-        //       color: reject == false ? Color(0xFFA89686) : Colors.white,
+        //       color: reject == false ? Color(0xFFD7CCB5) : Colors.white,
         //       textColor: reject == false ? Colors.white : Colors.black,
         //       onTap: () {
         //         setState(() {

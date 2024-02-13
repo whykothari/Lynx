@@ -101,10 +101,11 @@ class _RegisterProfilePictureState extends State<RegisterProfilePicture> {
       child: Center(
         child: Column(
           children: [
-            SizedBox(height: 1.5.h),
+            SizedBox(height: 15.h),
             Text(
               "Profile Picture",
               style: TextStyle(
+                color: const Color(0xFFD7CCB5),
                 fontSize: 4.h,
                 fontWeight: FontWeight.bold,
               ),
@@ -114,24 +115,27 @@ class _RegisterProfilePictureState extends State<RegisterProfilePicture> {
                   ? Image.file(File(image!.path))
                   : (imageUrl != null && imageUrl!.isNotEmpty)
                       ? Image.network(imageUrl!)
-                      : Image.asset('assets/images/placeholder.png'),
-              iconSize: 250,
+                      : const Icon(
+                          Icons.image_search_rounded,
+                          color: Colors.white70,
+                        ),
+              iconSize: 200,
               onPressed: chooseImage,
             ),
             SizedBox(
               height: 4.h,
               width: 80.w,
-              child: Text(
+              child: const Text(
                 "Your picture will be public.",
                 style: TextStyle(
-                  fontSize: 2.3.h,
-                  color: Colors.grey,
+                  fontSize: 16,
+                  color: Color(0xFFD7CCB5),
                 ),
                 textAlign: TextAlign.center,
               ),
             ),
             Button(
-              buttonLabel: "Upload Picture",
+              buttonLabel: "Upload",
               selectHandler: () => uploadProfilePicture(image),
             ),
           ],

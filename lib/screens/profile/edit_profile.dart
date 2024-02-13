@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:lynx/blocs/blocs.dart';
+import 'package:lynx/blocs/group/group_bloc.dart';
 import 'package:lynx/log.dart';
 import 'package:lynx/models/models.dart' as lynx_models;
 import 'package:lynx/widgets/widgets.dart' as lynx_widgets;
@@ -200,22 +201,36 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                   borderRadius: BorderRadius.circular(18)),
                               foregroundColor: Colors.white,
                               backgroundColor: const Color(0xFFD7CCB5)),
-                          onPressed: () => context.read<ProfileBloc>().add(
-                                UpdateUserProfile(
-                                  user: user.copyWith(
-                                      name: nameController.text,
-                                      gender: genderController.text,
-                                      age: int.parse(ageController.text),
-                                      hometown: hometownController.text,
-                                      occupation: occupationController.text),
-                                ),
-                              ),
+                          onPressed: () {
+                            context.read<ProfileBloc>().add(
+                                  UpdateUserProfile(
+                                    user: user.copyWith(
+                                        name: nameController.text,
+                                        gender: genderController.text,
+                                        age: int.parse(ageController.text),
+                                        hometown: hometownController.text,
+                                        occupation: occupationController.text),
+                                  ),
+                                );
+                            context.read<GroupBloc>().add(
+                                  UpdateUserCard(
+                                    user: user.copyWith(
+                                        name: nameController.text,
+                                        gender: genderController.text,
+                                        age: int.parse(ageController.text),
+                                        hometown: hometownController.text,
+                                        occupation: occupationController.text),
+                                  ),
+                                );
+                          },
                           child: Text(
                             "Update",
                             style: Theme.of(context)
                                 .textTheme
                                 .titleMedium!
-                                .copyWith(color: Colors.white),
+                                .copyWith(
+                                    color: Colors.black,
+                                    fontWeight: FontWeight.bold),
                             textAlign: TextAlign.left,
                           ),
                         ),

@@ -33,18 +33,18 @@ class _RegisterOccupationState extends State<RegisterOccupation> {
       child: Center(
         child: Column(
           children: [
-            SizedBox(height: 8.h),
+            SizedBox(height: 15.h),
             Text(
-              "Occupation",
+              "Work",
               style: TextStyle(
+                color: const Color(0xFFD7CCB5),
                 fontSize: 5.h,
                 fontWeight: FontWeight.bold,
               ),
             ),
             SizedBox(height: 3.h),
-            // TODO: Make scroll_input.dart widget
             TextInput(
-              inputLabel: "Enter your occupation",
+              inputLabel: "Enter where you work",
               onChanged: (value) => updateOccupation(context, value),
             ),
             // RestrictedInput(length: 8, textEditController: occupationController,),
@@ -52,7 +52,7 @@ class _RegisterOccupationState extends State<RegisterOccupation> {
               height: screenHeight / 10,
               width: screenWidth / 1.2,
               child: Text(
-                "Your occupation will appear on Lynx.",
+                "Your work will appear on Lynx.",
                 style: TextStyle(
                   fontSize: 2.h,
                   color: Colors.grey,

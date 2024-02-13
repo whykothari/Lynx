@@ -35,7 +35,7 @@ class _MatchesChatListHolderScreenState
 
   @override
   Widget build(BuildContext context) {
-    // const headerColor = Color(0xFFA89686);
+    // const headerColor = Color(0xFFD7CCB5);
     return _isListScreen
         ? MatchListScreen(
             state: widget.state,

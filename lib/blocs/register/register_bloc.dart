@@ -57,11 +57,18 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
     CreateUser event,
     Emitter<RegisterState> emit,
   ) async {
-    emit(RegisterLoading());
-    logger.i("Creating new user.");
-    await _userRepository.createUser(event.user);
-    logger.i("New user created.");
-    emit(RegisterComplete(user: event.user));
+    if (state is RegisterLoaded) {
+      User user = (state as RegisterLoaded).user;
+      if (user.id == null) {
+        logger.e("User id is null.");
+        return;
+      }
+      emit(RegisterLoading());
+      logger.i("Creating new user.");
+      await _userRepository.createUser(user);
+      logger.i("New user created.");
+      emit(RegisterComplete(user: user));
+    }
   }
 
   void _onUpdateUserImages(
@@ -70,13 +77,12 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
   ) async {
     if (state is RegisterLoaded) {
       User user = (state as RegisterLoaded).user;
+      emit(RegisterLoading());
       String? profilePictureUrl =
           await _storageRepository.uploadImage(user, event.image);
+      logger.i("Profile picture uploaded.: $profilePictureUrl");
       emit(RegisterLoaded(
           user: user.copyWith(profilePicture: profilePictureUrl)));
-      // _userRepository.getUser(user.id!).listen((user) {
-      //   add(UpdateUser(user: user));
-      // });
     }
   }
 }

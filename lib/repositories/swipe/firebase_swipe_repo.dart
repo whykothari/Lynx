@@ -24,6 +24,7 @@ class FirebaseSwipeRepo implements SwipeRepository {
         Set<String> placesCurrent = Set.from(currentGroup.places!);
         List<Group> listGroups = groups.where(
           (group) {
+            bool hasMoreThanOneMember = group.members.length > 1;
             bool isCurrentGroup = group.id == currentGroup.id;
             bool wasSwipedLeft = currentGroup.swipeLeft!.contains(group.id);
             bool wasSwipedRight = currentGroup.swipeRight!.contains(group.id);
@@ -37,6 +38,7 @@ class FirebaseSwipeRepo implements SwipeRepository {
             // bool isWithinDistance = _getDistance(currentGroup, user) <=
             //     currentGroup.distancePreference;
 
+            if (!hasMoreThanOneMember) return false;
             if (isCurrentGroup) return false;
             if (wasSwipedLeft) return false;
             if (wasSwipedRight) return false;

@@ -22,7 +22,7 @@ class MatchesChatScreen extends StatelessWidget {
       },
       builder: (context, state) {
         if (state is ChatLoading) {
-          return LoadingWidget.white;
+          return LoadingWidget.black;
         }
         final profile = BlocProvider.of<ProfileBloc>(context).state;
         if (state is ChatLoaded && profile is ProfileLoaded) {
@@ -32,10 +32,10 @@ class MatchesChatScreen extends StatelessWidget {
               preferredSize: const Size.fromHeight(kToolbarHeight),
               child: Container(
                 decoration: const BoxDecoration(
-                  // color: Color(0xFFA89686),
+                  // color: Color(0xFFD7CCB5),
                   border: Border(
                     bottom: BorderSide(
-                      color: Colors.black, // Color of the bottom border
+                      color: Color(0xFFD7CCB5), // Color of the bottom border
                       // width: 2.0, // Thickness of the border
                     ),
                   ),
@@ -44,6 +44,7 @@ class MatchesChatScreen extends StatelessWidget {
                   // toolbarHeight: 10.h,
                   centerTitle: true,
                   automaticallyImplyLeading: true,
+                  backgroundColor: const Color(0xFFD7CCB5),
                   leading: IconButton(
                     icon: const Icon(Icons.arrow_back),
                     color: Colors.black,
@@ -51,95 +52,76 @@ class MatchesChatScreen extends StatelessWidget {
                       switchScreenCallback(true);
                     },
                   ),
-                  title: Text(
-                    match.matchGroup.name.isEmpty
-                        ? match.matchGroup.location ?? 'Lynx Tonight?'
-                        : match.matchGroup.name,
-                    style: const TextStyle(
-                      color: Colors.black,
-                      fontSize: 30,
-                      // fontWeight: FontWeight.bold,
-                    ),
+                  title: Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 18,
+                        // backgroundColor: const Color(0xFFD7CCB5),
+                        backgroundImage: NetworkImage(
+                          match.matchGroup.members[0]['profilePicture']
+                                  .toString()
+                                  .isEmpty
+                              ? 'https://firebasestorage.googleapis.com/v0/b/lynx-f3169.appspot.com/o/placeholder_pfp.png?alt=media&token=5b8f7fb2-df2f-4b60-b88c-ca537c22d179&_gl=1*1ag2n86*_ga*MjE3OTQxMzMyLjE2ODgzMzA4ODY.*_ga_CW55HF8NVT*MTY5NzkzNDE2Mi4xMTIuMS4xNjk3OTM0MjI2LjYwLjAuMA..'
+                              : match.matchGroup.members[0]['profilePicture'],
+                        ),
+                      ),
+                      const SizedBox(
+                        width: 10,
+                      ),
+                      Text(
+                        match.matchGroup.name.isNotEmpty
+                            ? match.matchGroup.name
+                            : match.matchGroup.members.length == 1
+                                ? match.matchGroup.members[0]['name']
+                                : match.matchGroup.members[0]['name'] +
+                                    ' & ' +
+                                    match.matchGroup.members[1]['name'],
+                        style: const TextStyle(
+                          color: Colors.black,
+                          fontSize: 30,
+                          // fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
                   ),
-                  actions: <Widget>[
-                    IconButton(
-                      icon: const Icon(Icons.menu),
-                      color: Colors.black,
-                      onPressed: () {
-                        // Handle the menu button action
-                      },
-                    ),
-                  ],
-                  backgroundColor: const Color(0xFFD7CCB5),
                 ),
               ),
             ),
-            body:
-                // Column(
-                //   children: [
-                // Container(
-                //   height: 13.h,
-                //   color: headerColor,
-                //   padding: const EdgeInsets.symmetric(horizontal: 16),
-                //   child: Stack(
-                //     alignment: Alignment.center,
-                //     children: [
-                //       // TODO: Use hamburger icon button instead
-                //       const Row(
-                //         mainAxisAlignment: MainAxisAlignment.end,
-                //         children: [
-                //           Text(
-                //             '...',
-                //             style: TextStyle(
-                //               color: Colors.white,
-                //               fontSize: 40,
-                //               fontWeight: FontWeight.bold,
-                //             ),
-                //           ),
-                //         ],
-                //       ),
-                //       Align(
-                //         alignment: const Alignment(0, 0.6),
-                //         child: Text(
-                //           match.matchGroup.name,
-                //           style: const TextStyle(
-                //             color: Colors.white,
-                //             fontSize: 38.85,
-                //             fontWeight: FontWeight.bold,
-                //           ),
-                //         ),
-                //       ),
-                //     ],
-                //   ),
-                // ),
-                chat_ui.Chat(
+            body: chat_ui.Chat(
               theme: chat_ui.DefaultChatTheme(
+                backgroundColor: Colors.black,
                 primaryColor: const Color(0xFFD7CCB5),
                 secondaryColor: const Color(0xFFD7CCB5),
                 sendButtonIcon: const Icon(
                   Icons.send,
-                  color: Colors.black,
+                  color: Color(0xFFD7CCB5),
                 ),
                 inputTextStyle: const TextStyle(
                   color: Colors.black,
                   fontSize: 18,
                   fontStyle: FontStyle.normal,
                 ),
-                inputBackgroundColor: Colors.white,
+                inputBackgroundColor: Colors.black,
                 inputPadding: const EdgeInsets.fromLTRB(20, 15, 20, 15),
                 inputMargin: const EdgeInsets.fromLTRB(10, 0, 10, 5),
                 inputContainerDecoration: BoxDecoration(
-                  color: Colors.white,
+                  color: Colors.black,
                   borderRadius: const BorderRadius.all(
                     Radius.circular(35),
                   ),
-                  border:
-                      Border.all(color: const Color(0xFFD7CCB5), width: 2.5),
+                  border: Border.all(color: const Color(0xFFD7CCB5), width: 2),
                 ),
-                inputBorderRadius: BorderRadius.circular(35),
                 messageInsetsHorizontal: 20,
                 messageInsetsVertical: 10,
-                inputTextColor: Colors.black,
+                inputTextColor: Colors.white,
+                userAvatarNameColors: const [
+                  Colors.black,
+                ],
+                userNameTextStyle: const TextStyle(
+                  fontSize: 16,
+                  fontStyle: FontStyle.italic,
+                  // fontWeight: FontWeight.bold,
+                ),
                 receivedMessageBodyTextStyle: const TextStyle(
                   color: Colors.black,
                   fontSize: 18,

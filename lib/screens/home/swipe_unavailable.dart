@@ -17,23 +17,30 @@ class SwipeUnavailableScreen extends StatelessWidget {
           height: screenHeight / 15,
           child: Image.asset(
             'assets/images/logo_black.png',
+            color: const Color(0xFFD7CCB5),
             fit: BoxFit.fitHeight,
           ),
         ),
-        backgroundColor: const Color(0xFFD7CCB5),
+        backgroundColor: Colors.black,
         elevation: 0,
       ),
       body: SafeArea(
         child: Container(
-          color: const Color(0xFFD7CCB5),
+          color: Colors.black,
+          padding: EdgeInsets.symmetric(
+            horizontal: 10.w,
+          ),
           child: const Center(
             child: SingleChildScrollView(
               child: Column(
                 children: [
-                  Text('There aren\'t any groups near you currently.'),
                   Text(
-                      'We are constantly onboarding new users to the platform.'),
-                  Text('We\'ll be back soon with more groups to lynx tonight!'),
+                    'There aren\'t any groups near you currently. We are constantly onboarding new users to the platform. We\'ll be back soon with more groups to lynx tonight!',
+                    style: TextStyle(
+                      color: Colors.white60,
+                      fontSize: 18,
+                    ),
+                  ),
                 ],
               ),
             ),

@@ -42,33 +42,33 @@ class _GroupsScreenState extends State<GroupsScreen> {
 
     return BlocBuilder<GroupBloc, GroupState>(
       builder: (context, state) {
-        // print(state);
         return Scaffold(
           appBar: AppBar(
             centerTitle: true,
-            toolbarHeight: screenHeight / 14,
+            toolbarHeight: screenHeight / 12,
             automaticallyImplyLeading: false,
             title: SizedBox(
               height: screenHeight / 15,
               child: Image.asset(
                 'assets/images/logo_black.png',
+                color: const Color(0xFFD7CCB5),
                 fit: BoxFit.fitHeight,
               ),
             ),
-            backgroundColor: const Color(0xFFD7CCB5),
+            backgroundColor: Colors.black,
             elevation: 0,
-            actions:
-                (BlocProvider.of<GroupBloc>(context).state is NoActiveGroup)
-                    ? <Widget>[
-                        IconButton(
-                          icon: const Icon(Icons.notifications),
-                          iconSize: screenHeight / 22,
-                          onPressed: () => Navigator.of(context).pushNamed(
-                            NotificationsScreen.routeName,
-                          ),
-                        ),
-                      ]
-                    : null,
+            actions: (state is NoActiveGroup)
+                ? <Widget>[
+                    IconButton(
+                      icon: const Icon(Icons.notifications),
+                      iconSize: screenHeight / 25,
+                      color: Colors.white54,
+                      onPressed: () => Navigator.of(context).pushNamed(
+                        NotificationsScreen.routeName,
+                      ),
+                    ),
+                  ]
+                : null,
           ),
           // body: SafeArea(
           //   child: const TabBarView(

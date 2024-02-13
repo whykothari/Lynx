@@ -50,37 +50,6 @@ class SplashScreen extends StatelessWidget {
           } else {
             nextScreenRouteName = LoginScreen.routeName;
           }
-          /*if (state.status == blocs.AuthStatus.unauthenticated) {
-            print("BLOC - UNAUTHENTICATED");
-            nextScreenRouteName = LoginScreen.routeName;
-            // Timer(
-            //   const Duration(seconds: 1),
-            //   () => Future.delayed(Duration.zero,
-            //       () => Navigator.of(context).pushNamed(LoginScreen.routeName)),
-            // );
-          } else if (state.status == blocs.AuthStatus.authenticated) {
-            if (context.read<AuthCubit>().state
-                is AuthNewUserRegistrationState) {
-              nextScreenRouteName = Register.routeName;
-              // Timer(
-              //   const Duration(seconds: 1),
-              //   () => Future.delayed(Duration.zero,
-              //       () => Navigator.of(context).pushNamed(Register.routeName)),
-              // );
-            } else if (context.read<AuthCubit>().state is AuthLoggedInState) {
-              nextScreenRouteName = BottomNav.routeName;
-              // Timer(const Duration(seconds: 1), () {
-              //   context.read<blocs.ProfileBloc>().add(blocs.LoadProfile(
-              //       userId:
-              //           context.read<blocs.AuthBloc>().state.authUser!.uid));
-              //   context.read<blocs.GroupBloc>().add(blocs.LoadGroup(
-              //       groupId:
-              //           context.read<blocs.AuthBloc>().state.user?.groupId));
-              //   Future.delayed(Duration.zero,
-              //       () => Navigator.of(context).pushNamed(BottomNav.routeName));
-              // });
-            }
-          }*/
         },
         child: Scaffold(
           backgroundColor: Colors.black,

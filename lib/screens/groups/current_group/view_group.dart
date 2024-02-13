@@ -40,10 +40,23 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
   Widget _buildGroupImage() {
     var members = group.members;
     return Stack(
-        children: members.length == 1
-            ? [
-                CircleAvatar(
-                  radius: 50,
+      children: members.length == 1
+          ? [
+              CircleAvatar(
+                radius: 80,
+                backgroundColor: const Color(0xFFD7CCB5),
+                backgroundImage: NetworkImage((members[0]['profilePicture']
+                            as String)
+                        .isEmpty
+                    ? 'https://firebasestorage.googleapis.com/v0/b/lynx-f3169.appspot.com/o/placeholder_pfp.png?alt=media&token=5b8f7fb2-df2f-4b60-b88c-ca537c22d179&_gl=1*1ag2n86*_ga*MjE3OTQxMzMyLjE2ODgzMzA4ODY.*_ga_CW55HF8NVT*MTY5NzkzNDE2Mi4xMTIuMS4xNjk3OTM0MjI2LjYwLjAuMA..'
+                    : members[0]['profilePicture']),
+              ),
+            ]
+          : [
+              Padding(
+                padding: const EdgeInsets.only(left: 10),
+                child: CircleAvatar(
+                  radius: 80,
                   backgroundColor: const Color(0xFFD7CCB5),
                   backgroundImage: NetworkImage((members[0]['profilePicture']
                               as String)
@@ -51,33 +64,22 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
                       ? 'https://firebasestorage.googleapis.com/v0/b/lynx-f3169.appspot.com/o/placeholder_pfp.png?alt=media&token=5b8f7fb2-df2f-4b60-b88c-ca537c22d179&_gl=1*1ag2n86*_ga*MjE3OTQxMzMyLjE2ODgzMzA4ODY.*_ga_CW55HF8NVT*MTY5NzkzNDE2Mi4xMTIuMS4xNjk3OTM0MjI2LjYwLjAuMA..'
                       : members[0]['profilePicture']),
                 ),
-              ]
-            : [
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: CircleAvatar(
-                    radius: 80,
-                    backgroundColor: const Color(0xFFD7CCB5),
-                    backgroundImage: NetworkImage((members[0]['profilePicture']
-                                as String)
-                            .isEmpty
-                        ? 'https://firebasestorage.googleapis.com/v0/b/lynx-f3169.appspot.com/o/placeholder_pfp.png?alt=media&token=5b8f7fb2-df2f-4b60-b88c-ca537c22d179&_gl=1*1ag2n86*_ga*MjE3OTQxMzMyLjE2ODgzMzA4ODY.*_ga_CW55HF8NVT*MTY5NzkzNDE2Mi4xMTIuMS4xNjk3OTM0MjI2LjYwLjAuMA..'
-                        : members[0]['profilePicture']),
-                  ),
+              ),
+              Positioned(
+                bottom: 0,
+                right: 0,
+                child: CircleAvatar(
+                  radius: 40,
+                  backgroundColor: const Color(0xFFD7CCB5),
+                  backgroundImage: NetworkImage((members[1]['profilePicture']
+                              as String)
+                          .isEmpty
+                      ? 'https://firebasestorage.googleapis.com/v0/b/lynx-f3169.appspot.com/o/placeholder_pfp.png?alt=media&token=5b8f7fb2-df2f-4b60-b88c-ca537c22d179&_gl=1*1ag2n86*_ga*MjE3OTQxMzMyLjE2ODgzMzA4ODY.*_ga_CW55HF8NVT*MTY5NzkzNDE2Mi4xMTIuMS4xNjk3OTM0MjI2LjYwLjAuMA..'
+                      : members[1]['profilePicture']),
                 ),
-                Positioned(
-                  bottom: 10,
-                  child: CircleAvatar(
-                    radius: 40,
-                    backgroundColor: const Color(0xFFD7CCB5),
-                    backgroundImage: NetworkImage((members[0]['profilePicture']
-                                as String)
-                            .isEmpty
-                        ? 'https://firebasestorage.googleapis.com/v0/b/lynx-f3169.appspot.com/o/placeholder_pfp.png?alt=media&token=5b8f7fb2-df2f-4b60-b88c-ca537c22d179&_gl=1*1ag2n86*_ga*MjE3OTQxMzMyLjE2ODgzMzA4ODY.*_ga_CW55HF8NVT*MTY5NzkzNDE2Mi4xMTIuMS4xNjk3OTM0MjI2LjYwLjAuMA..'
-                        : members[0]['profilePicture']),
-                  ),
-                )
-              ]);
+              )
+            ],
+    );
   }
 
   void _editCity() {
@@ -123,12 +125,22 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
         horizontal: 0,
       ),
       child: Container(
-        padding: const EdgeInsetsDirectional.all(20),
+        color: Colors.black,
+        // padding: const EdgeInsetsDirectional.fromSTEB(0, 5, 0, 5),
         child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text("City:", style: TextStyle(fontSize: 20)),
+            const Text("City:",
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold)),
             const SizedBox(width: 30),
-            Text('${group.location}', style: const TextStyle(fontSize: 20)),
+            Text('${group.location}',
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold)),
             const SizedBox(width: 30),
             IconButton(
               icon: const Icon(Icons.edit),
@@ -242,13 +254,18 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
     return Card(
       // color: const Color(0X0FFEEEEE),
       elevation: 0,
+      color: Colors.black,
       margin: const EdgeInsets.symmetric(
         vertical: 6.0,
         horizontal: 0,
       ),
       child: Row(
         children: [
-          const Text('Tonights Plan: ', style: TextStyle(fontSize: 18)),
+          const Text('Tonights Plan: ',
+              style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold)),
           Expanded(
             child: Center(
               child: Wrap(
@@ -319,7 +336,7 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
 
   Widget _buildMembersChipWidget() {
     return Card(
-      // color: const Color(0X0FFEEEEE),
+      color: Colors.black,
       elevation: 0,
       margin: const EdgeInsets.symmetric(
         vertical: 6.0,
@@ -329,7 +346,11 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
         padding: const EdgeInsetsDirectional.all(10),
         child: Row(
           children: [
-            const Text('Group Members: ', style: TextStyle(fontSize: 18)),
+            const Text('Group Members: ',
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold)),
             Expanded(
               child: Center(
                 child: Wrap(
@@ -357,36 +378,44 @@ class _ViewGroupScreenState extends State<ViewGroupScreen> {
   Widget build(BuildContext context) {
     group = widget.groupLoadedState.group;
     // final screenHeight = MediaQuery.of(context).size.height;
-    final screenWidth = 100.w;
+    // final screenWidth = 100.w;
     // final textSize = MediaQuery.of(context).size.height;
     final margin = 2.h;
-    return SingleChildScrollView(
-        padding: EdgeInsetsDirectional.all(screenWidth / 50),
-        child: Column(
-          children: <Widget>[
-            SizedBox(height: margin),
-            _buildGroupImage(),
-            SizedBox(height: margin),
-            Text(
-              group.name,
-              style: const TextStyle(fontSize: 24),
-              textAlign: TextAlign.center,
-            ),
-            SizedBox(height: margin),
-            _buildDivider(),
-            _buildCityChipWidget(),
-            _buildDivider(),
-            _buildTonightsPlanChipWidget(context),
-            _buildDivider(),
-            _buildMembersChipWidget(),
-            Button(
-              buttonLabel: "Delete Group",
-              selectHandler: () {
-                context.read<GroupBloc>().add(const DeleteGroup());
-              },
-            ),
-          ],
-        ));
+    return Container(
+      color: Colors.black,
+      child: SingleChildScrollView(
+          padding:
+              EdgeInsetsDirectional.symmetric(horizontal: 10.w, vertical: 2.h),
+          child: Column(
+            children: <Widget>[
+              SizedBox(height: margin),
+              _buildGroupImage(),
+              SizedBox(height: margin),
+              Text(
+                group.name,
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 28,
+                    fontWeight: FontWeight.bold),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: margin),
+              // _buildDivider(),
+              _buildCityChipWidget(),
+              _buildDivider(),
+              _buildTonightsPlanChipWidget(context),
+              _buildDivider(),
+              _buildMembersChipWidget(),
+              SizedBox(height: 4.h),
+              Button(
+                buttonLabel: "Delete Group",
+                selectHandler: () {
+                  context.read<GroupBloc>().add(const DeleteGroup());
+                },
+              ),
+            ],
+          )),
+    );
   }
 
   Container _buildDivider() {

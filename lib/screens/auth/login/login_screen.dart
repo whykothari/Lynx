@@ -38,11 +38,12 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.black,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
+        backgroundColor: Colors.black,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          icon: const Icon(Icons.arrow_back, color: Color(0xFFD7CCB5)),
           onPressed: () {
             context.read<AuthCubit>().resetState();
             Navigator.of(context).pop();
@@ -54,10 +55,10 @@ class _LoginScreenState extends State<LoginScreen> {
           height: screenHeight / 15,
           child: Image.asset(
             'assets/images/logo_black.png',
+            color: const Color(0xFFD7CCB5),
             // fit: BoxFit.fitHeight,
           ),
         ),
-        backgroundColor: Colors.white,
         elevation: 0,
       ),
       body: BlocConsumer<AuthCubit, auth_cubit.AuthState>(
@@ -66,7 +67,8 @@ class _LoginScreenState extends State<LoginScreen> {
           if (state is auth_cubit.AuthErrorState) {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
-                content: Text('Authentication Failure'),
+                content: Text('Authentication Failure',
+                    style: TextStyle(color: Colors.red)),
               ),
             );
           } else if (state is auth_cubit.AuthNewUserRegistrationState) {
@@ -88,7 +90,7 @@ class _LoginScreenState extends State<LoginScreen> {
           } else if (state is auth_cubit.AuthCodeSentState) {
             return CodeScreen(codeConfirmController: codeConfirmController);
           } else {
-            return LoadingWidget.white;
+            return LoadingWidget.black;
           }
           // else if (BlocProvider.of<AuthBloc>(context).state.status ==
           //     AuthStatus.authenticated) {

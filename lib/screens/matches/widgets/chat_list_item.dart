@@ -18,13 +18,14 @@ class ChatListItem extends StatelessWidget {
       decoration: const BoxDecoration(
         border: Border(
           bottom: BorderSide(
-            color: Colors.black, // Color of the bottom border
+            color: Color(0xFFD7CCB5), // Color of the bottom border
             // width: 2.0, // Thickness of the border
           ),
         ),
-        color: Colors.white,
+        color: Colors.black,
       ),
       child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
         leading: Stack(
             children: members.length == 1
                 ? [
@@ -43,7 +44,7 @@ class ChatListItem extends StatelessWidget {
                       padding: const EdgeInsets.only(left: 10),
                       child: CircleAvatar(
                         radius: 25,
-                        // backgroundColor: const Color(0xFFA89686),
+                        // backgroundColor: const Color(0xFFD7CCB5),
                         backgroundImage: NetworkImage((members[0]
                                     ['profilePicture'] as String)
                                 .isEmpty
@@ -55,7 +56,7 @@ class ChatListItem extends StatelessWidget {
                       bottom: 10,
                       child: CircleAvatar(
                         radius: 25,
-                        // backgroundColor: const Color(0xFFA89686),
+                        // backgroundColor: const Color(0xFFD7CCB5),
                         backgroundImage: NetworkImage((members[0]
                                     ['profilePicture'] as String)
                                 .isEmpty
@@ -67,7 +68,7 @@ class ChatListItem extends StatelessWidget {
         title: Text(
           groupName,
           style: const TextStyle(
-            color: Colors.black,
+            color: Colors.white,
             fontSize: 18,
             fontWeight: FontWeight.w400,
           ),
@@ -75,7 +76,7 @@ class ChatListItem extends StatelessWidget {
         subtitle: Text(
           messagePreview,
           style: const TextStyle(
-            color: Colors.black54,
+            color: Colors.white,
             fontSize: 16,
           ),
         ),
@@ -85,14 +86,14 @@ class ChatListItem extends StatelessWidget {
             Text(
               time,
               style: const TextStyle(
-                color: Colors.black54,
+                color: Colors.white,
                 fontSize: 16,
               ),
             ),
             const SizedBox(height: 4),
             const Icon(
               Icons.arrow_forward_ios,
-              color: Colors.black54,
+              color: Colors.white,
             ),
           ],
         ),

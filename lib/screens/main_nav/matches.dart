@@ -31,7 +31,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
     return BlocBuilder<MatchBloc, MatchState>(
       builder: (context, state) {
         if (state is MatchLoading) {
-          return LoadingWidget.white;
+          return LoadingWidget.black;
         } else if (state is MatchLoaded) {
           return MatchesChatListHolderScreen(state: state);
         } else if (state is MatchUnavailable) {
@@ -62,7 +62,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
 //             fit: BoxFit.fitHeight,
 //           ),
 //         ),
-//         backgroundColor: const Color(0xFFA89686),
+//         backgroundColor: const Color(0xFFD7CCB5),
 //         elevation: 0,
 //       ),
 //       body: SafeArea(

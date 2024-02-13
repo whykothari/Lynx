@@ -31,8 +31,13 @@ class _RestrictedInputState extends State<RestrictedInput> {
         controller: widget.textEditController,
         length: widget.length,
         focusNode: focusNode,
+
+        textStyle: TextStyle(
+          color: const Color(0xFFD7CCB5),
+          fontSize: 20.sp,
+        ),
         borderColor: const Color(0xFFD7CCB5),
-        // activeBorderColor: Colors.blueGrey,
+        activeBorderColor: Colors.white,
         borderWidth: 2.0,
         borderRadius: BorderRadius.circular(15),
         fieldBorderStyle: FieldBorderStyle.square,

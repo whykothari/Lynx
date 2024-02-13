@@ -34,7 +34,13 @@ class GroupMatchCard extends StatelessWidget {
         selectMatchChat(match);
       },
       child: ChatListItem(
-        groupName: match.matchGroup.name,
+        groupName: match.matchGroup.name.isNotEmpty
+            ? match.matchGroup.name
+            : match.matchGroup.members.length == 1
+                ? match.matchGroup.members[0]['name']
+                : match.matchGroup.members[0]['name'] +
+                    ' & ' +
+                    match.matchGroup.members[1]['name'],
         messagePreview: match.chat.lastMessage != null
             ? (match.chat.lastMessage!.type == types.MessageType.text
                 ? (match.chat.lastMessage as types.TextMessage).text

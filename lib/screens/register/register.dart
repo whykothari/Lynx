@@ -26,7 +26,20 @@ class Register extends StatefulWidget {
   static Route route() {
     return MaterialPageRoute(
       settings: const RouteSettings(name: routeName),
-      builder: (context) => const Register(),
+      builder: (context) => BlocProvider(
+        create: (context) => RegisterBloc(
+          userRepository: context.read<UserRepository>(),
+          storageRepository: context.read<StorageRepository>(),
+        )..add(
+            StartRegisteration(
+              user: models.User.empty.copyWith(
+                id: context.read<AuthCubit>().getUserID(),
+                phoneNumber: context.read<AuthCubit>().getPhoneNumber(),
+              ),
+            ),
+          ),
+        child: const Register(),
+      ),
     );
   }
 
@@ -65,21 +78,6 @@ class _RegisterState extends State<Register> {
       context.read<RegisterBloc>().add(CreateUser(
           user: (context.read<RegisterBloc>().state as RegisterLoaded).user));
       await context.read<AuthCubit>().checkIfUserRegistered();
-      // print("Register Screen");
-      // context.read<AuthCubit>().checkIfUserRegistered().then(
-      //   (value) {
-      //     print(context.read<AuthCubit>().state.runtimeType.toString());
-      //     if (context.read<AuthBloc>().state is AuthUserChanged &&
-      //         BlocProvider.of<AuthCubit>(context).state is AuthLoggedInState) {
-      //       context.read<ProfileBloc>().add(LoadProfile(
-      //           userId: context.read<AuthBloc>().state.authUser!.uid));
-      //       context.read<GroupBloc>().add(LoadGroup(
-      //           groupId: context.read<AuthBloc>().state.user?.groupId));
-      //       Navigator.of(context).pushNamedAndRemoveUntil(
-      //           BottomNav.routeName, (Route<dynamic> route) => false);
-      //     }
-      //   },
-      // );
     }
   }
 
@@ -97,72 +95,64 @@ class _RegisterState extends State<Register> {
   @override
   Widget build(BuildContext context) {
     final screenHeight = 100.h;
-    return BlocProvider(
-      create: (context) => RegisterBloc(
-        userRepository: context.read<UserRepository>(),
-        storageRepository: context.read<StorageRepository>(),
-      )..add(
-          StartRegisteration(
-            user: models.User.empty.copyWith(
-              id: context.read<AuthCubit>().getUserID(),
-              phoneNumber: context.read<AuthCubit>().getPhoneNumber(),
-            ),
-          ),
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<RegisterBloc, RegisterState>(
+          listener: (BuildContext context, RegisterState state) {
+            if (state is RegisterComplete) {
+              context.read<AuthCubit>().checkIfUserRegistered();
+            }
+          },
         ),
-      child: MultiBlocListener(
-        listeners: [
-          BlocListener<RegisterBloc, RegisterState>(
-            listener: (BuildContext context, RegisterState state) {
-              if (state is RegisterComplete) {
-                context.read<AuthCubit>().checkIfUserRegistered();
-              }
-            },
-          ),
-          BlocListener<AuthCubit, auth_cubit.AuthState>(
-            listenWhen: (previous, current) => previous != current,
-            listener: (BuildContext context, auth_cubit.AuthState state) {
-              // BlocProvider.of<AuthCubit>(context).checkIfUserRegistered();
-              // print(BlocProvider.of<AuthBloc>(context).state);
-              logger.i(state.runtimeType.toString());
-              if (state is auth_cubit.AuthLoggedInState) {
-                context
-                    .read<AuthBloc>()
-                    .add(LoadFirebaseUser(authUser: state.user));
-                context
-                    .read<ProfileBloc>()
-                    .add(LoadProfile(userId: state.user.uid));
-                context.read<GroupBloc>().add(LoadGroup(
-                    groupId: context.read<AuthBloc>().state.user?.groupId));
-                Navigator.of(context).pushNamedAndRemoveUntil(
-                    BottomNav.routeName, (Route<dynamic> route) => false);
-              }
-            },
-          ),
-        ],
-        child: BlocBuilder<RegisterBloc, RegisterState>(
-          builder: (BuildContext context, RegisterState state) {
-            if (state is RegisterLoaded) {
-              return Scaffold(
-                extendBodyBehindAppBar: true,
-                appBar: AppBar(
-                  leading: IconButton(
-                    icon: const Icon(Icons.arrow_back, color: Colors.black),
-                    onPressed: () => _backStep(),
-                  ),
-                  centerTitle: true,
-                  title: SizedBox(
-                    height: screenHeight / 15,
-                    child: Image.asset(
-                      'assets/images/logo_app_icon.png',
-                      fit: BoxFit.fitHeight,
-                      color: const Color(0xFFD7CCB5),
-                    ),
-                  ),
-                  // backgroundColor: Colors.black,
-                  elevation: 0,
+        BlocListener<AuthCubit, auth_cubit.AuthState>(
+          listenWhen: (previous, current) => previous != current,
+          listener: (BuildContext context, auth_cubit.AuthState state) {
+            // BlocProvider.of<AuthCubit>(context).checkIfUserRegistered();
+            // print(BlocProvider.of<AuthBloc>(context).state);
+            logger.i(state.runtimeType.toString());
+            if (state is auth_cubit.AuthLoggedInState) {
+              context
+                  .read<AuthBloc>()
+                  .add(LoadFirebaseUser(authUser: state.user));
+              context
+                  .read<ProfileBloc>()
+                  .add(LoadProfile(userId: state.user.uid));
+              context.read<GroupBloc>().add(LoadGroup(
+                  groupId: context.read<AuthBloc>().state.user?.groupId));
+              Navigator.of(context).pushNamedAndRemoveUntil(
+                  BottomNav.routeName, (Route<dynamic> route) => false);
+            }
+          },
+        ),
+      ],
+      child: BlocBuilder<RegisterBloc, RegisterState>(
+        builder: (BuildContext context, RegisterState state) {
+          if (state is RegisterLoaded) {
+            return Scaffold(
+              extendBodyBehindAppBar: true,
+              appBar: AppBar(
+                leading: IconButton(
+                  icon: const Icon(Icons.arrow_back, color: Color(0xFFD7CCB5)),
+                  onPressed: () => _backStep(),
                 ),
-                body: Column(
+                centerTitle: true,
+                title: SizedBox(
+                  height: screenHeight / 15,
+                  child: Image.asset(
+                    'assets/images/logo_black.png',
+                    fit: BoxFit.fitHeight,
+                    color: const Color(0xFFD7CCB5),
+                  ),
+                ),
+                backgroundColor: Colors.black,
+                toolbarHeight: screenHeight / 12,
+                elevation: 0,
+              ),
+              body: Container(
+                color: Colors.black,
+                child: Column(
                   children: [
+                    SizedBox(height: 2.h),
                     Expanded(child: registrationSteps[currentStep]),
                     LinearProgressIndicator(
                       value: (currentStep + 1) / (registrationSteps.length + 1),
@@ -179,12 +169,12 @@ class _RegisterState extends State<Register> {
                     SizedBox(height: 4.h),
                   ],
                 ),
-              );
-            } else {
-              return LoadingWidget.white;
-            }
-          },
-        ),
+              ),
+            );
+          } else {
+            return LoadingWidget.black;
+          }
+        },
       ),
       // BlocConsumer<RegisterBloc, RegisterState>(
       //   listener: (BuildContext context, RegisterState state) {
@@ -237,7 +227,7 @@ class _RegisterState extends State<Register> {
       //             LinearProgressIndicator(
       //               value: (currentStep + 1) / (registrationSteps.length + 1),
       //               minHeight: 0.5.h,
-      //               color: const Color(0xFFA89686),
+      //               color: const Color(0xFFD7CCB5),
       //               backgroundColor: const Color.fromARGB(255, 0, 0, 0),
       //             ),
       //             SizedBox(height: 2.h),

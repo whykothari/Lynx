@@ -30,7 +30,7 @@
 //             SizedBox(height: margin),
 //             CircleAvatar(
 //               radius: 50,
-//               backgroundColor: const Color(0xFFA89686),
+//               backgroundColor: const Color(0xFFD7CCB5),
 //               backgroundImage: NetworkImage(((BlocProvider.of<ProfileBloc>(
 //                                   context)
 //                               .state as ProfileLoaded)

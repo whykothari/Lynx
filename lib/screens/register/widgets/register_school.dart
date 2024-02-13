@@ -33,10 +33,11 @@ class _RegisterSchoolState extends State<RegisterSchool> {
       child: Center(
         child: Column(
           children: [
-            SizedBox(height: 8.h),
+            SizedBox(height: 15.h),
             Text(
               "School",
               style: TextStyle(
+                color: const Color(0xFFD7CCB5),
                 fontSize: 5.h,
                 fontWeight: FontWeight.bold,
               ),
@@ -52,7 +53,7 @@ class _RegisterSchoolState extends State<RegisterSchool> {
               height: screenHeight / 10,
               width: screenWidth / 1.2,
               child: Text(
-                "Your school will appear on Lynx. (optional)",
+                "Your school will appear on Lynx",
                 style: TextStyle(
                   fontSize: 2.h,
                   color: Colors.grey,

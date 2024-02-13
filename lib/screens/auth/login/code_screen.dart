@@ -22,19 +22,22 @@ class _CodeScreenState extends State<CodeScreen> {
       child: Center(
         child: Column(
           children: [
-            SizedBox(height: 2.h),
+            SizedBox(height: 15.h),
             Text(
               "One Time Password",
               style: TextStyle(
+                color: const Color(0xFFD7CCB5),
                 fontSize: 20.sp,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(height: 15.h),
+            SizedBox(height: 2.h),
             Text(
               "Enter the 6 Digit Code sent to your phone number.",
               style: TextStyle(
+                color: const Color(0xFFD7CCB5),
                 fontSize: 15.sp,
+                fontWeight: FontWeight.normal,
               ),
             ),
             SizedBox(height: 4.h),
@@ -42,7 +45,7 @@ class _CodeScreenState extends State<CodeScreen> {
               length: 6,
               textEditController: widget.codeConfirmController,
             ),
-            SizedBox(height: 10.h),
+            SizedBox(height: 15.h),
             Button(
               buttonLabel: "CONTINUE",
               selectHandler: () async {

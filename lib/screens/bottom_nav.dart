@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/log.dart';
 import 'package:lynx/screens/screens.dart';
 
@@ -44,7 +46,12 @@ class _BottomNavState extends State<BottomNav> {
     _selectedIndex = 0;
   }
 
-  void _onItemTapped(int index) {
+  void _onItemTapped(int index, BuildContext context) {
+    if (index == 4) {
+      print("HERE");
+      context.read<GroupBloc>().add(
+          LoadGroup(groupId: context.read<AuthBloc>().state.user!.groupId));
+    }
     setState(() {
       _selectedIndex = index;
     });
@@ -87,7 +94,7 @@ class _BottomNavState extends State<BottomNav> {
           ],
           currentIndex: _selectedIndex,
           selectedItemColor: const Color(0xFFD7CCB5),
-          onTap: _onItemTapped,
+          onTap: (index) => _onItemTapped(index, context),
           unselectedItemColor: Colors.grey,
         ),
       ),

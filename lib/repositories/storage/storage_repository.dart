@@ -36,6 +36,7 @@ class StorageRepository {
               .putFile(File(compressedImage.path));
           var snapshot = await task.whenComplete(() {});
           String downloadUrl = await snapshot.ref.getDownloadURL();
+          logger.i('Image uploaded: $downloadUrl');
           return downloadUrl; // Return the URL of the uploaded image
         } catch (err) {
           logger.i('Error uploading image: ${image.name}');
@@ -43,6 +44,7 @@ class StorageRepository {
           return null;
         }
       } else {
+        logger.e('Error compressing image: ${image.name}');
         return null;
       }
     } catch (err, stackTrace) {

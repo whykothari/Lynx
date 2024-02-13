@@ -33,10 +33,11 @@ class _RegisterGenderState extends State<RegisterGender> {
       child: Center(
         child: Column(
           children: [
-            SizedBox(height: 8.h),
+            SizedBox(height: 15.h),
             Text(
               "Gender",
               style: TextStyle(
+                color: const Color(0xFFD7CCB5),
                 fontSize: 5.h,
                 fontWeight: FontWeight.bold,
               ),

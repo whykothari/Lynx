@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
+import 'package:lynx/blocs/register/register_bloc.dart';
 import "package:lynx/log.dart";
 import 'package:lynx/blocs/auth/auth_bloc.dart';
 import 'package:lynx/models/models.dart';
@@ -30,6 +31,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
         super(GroupLoading()) {
     on<LoadGroup>(_onLoadGroup);
     on<UpdateGroup>(_onUpdateGroup);
+    on<UpdateUserCard>(_onUpdateUserCard);
     on<AddUserByPhone>(_onAddUserByPhone);
     on<SignOutGroup>(_onSignOutGroup);
     on<DeleteGroup>(_onDeleteGroup);
@@ -107,6 +109,22 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
       emit(GroupLoading());
       _groupRepository.updateGroup(group);
       emit(GroupLoaded(group: event.group));
+    }
+  }
+
+  void _onUpdateUserCard(
+    UpdateUserCard event,
+    Emitter<GroupState> emit,
+  ) async {
+    logger.i("Update group");
+    if (state is GroupLoaded) {
+      User user = event.user;
+      Group group = (state as GroupLoaded).group;
+      group.members.removeWhere((element) => element['id'] == user.id);
+      group.members.add(user.userCard());
+      emit(GroupLoading());
+      _groupRepository.updateGroup(group);
+      emit(GroupLoaded(group: group));
     }
   }
 

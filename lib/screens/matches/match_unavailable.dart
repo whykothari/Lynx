@@ -35,14 +35,14 @@ class MatchUnavailableScreen extends StatelessWidget {
                     'No matches to show',
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 20,
+                      fontSize: 16,
                     ),
                   ),
                   Text(
                     'Keep swiping to match with other groups',
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 20,
+                      fontSize: 16,
                     ),
                   ),
                   Padding(padding: EdgeInsets.only(top: 30)),
@@ -50,14 +50,14 @@ class MatchUnavailableScreen extends StatelessWidget {
                     'Note: You must be in a group with',
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 20,
+                      fontSize: 16,
                     ),
                   ),
                   Text(
                     'at least 1 other person to swipe',
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 20,
+                      fontSize: 16,
                     ),
                   ),
                 ],

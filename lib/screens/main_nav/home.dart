@@ -38,7 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
           return SwipeLoadedHomeScreen(state: state);
         }
         if (state is SwipeMatched) {
-          return SwipeMatchedHomeScreen(state: state);
+          return const SwipeMatchedHomeScreen();
         }
         if (state is SwipeNoGroup) {
           return const NoActiveGroupPopup();
@@ -47,6 +47,7 @@ class _HomeScreenState extends State<HomeScreen> {
           return const SwipeUnavailableScreen();
         } else {
           return const Scaffold(
+            backgroundColor: Colors.black,
             body: Center(
               child: Text(
                 'Something went wrong.',
