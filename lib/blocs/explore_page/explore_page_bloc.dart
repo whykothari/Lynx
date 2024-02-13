@@ -5,8 +5,6 @@ import 'dart:math';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
-import 'package:rxdart/rxdart.dart';
-import 'package:lynx/blocs/blocs.dart';
 import 'package:lynx/models/models.dart';
 import 'package:lynx/repositories/repositories.dart';
 

@@ -43,7 +43,6 @@ class _RegisterSchoolState extends State<RegisterSchool> {
               ),
             ),
             SizedBox(height: 3.h),
-            // TODO: Make scroll_input.dart widget
             TextInput(
               inputLabel: "Enter your school",
               onChanged: (value) => updateSchool(context, value),

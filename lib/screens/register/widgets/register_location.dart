@@ -63,7 +63,6 @@ class _RegisterLocationState extends State<RegisterLocation> {
                 ),
               ),
               SizedBox(height: 3.h),
-              // TODO: Make scroll_input.dart widget
               TextInput(
                 inputLabel: "Enter your location",
                 onChanged: (value) {

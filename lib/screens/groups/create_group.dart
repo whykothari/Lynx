@@ -365,25 +365,8 @@ class _CreateGroupState extends State<CreateGroup> {
 */
   @override
   Widget build(BuildContext context) {
-    // print("Create Group Screen");
-    // print(BlocProvider.of<RegisterGroupBloc>(context).state);
-    // if (BlocProvider.of<RegisterGroupBloc>(context).state
-    //     is RegisterGroupLoading) {
-    //   final user = BlocProvider.of<AuthBloc>(context).state.user;
-    //   if (user != null) {
-    //     setState(() {
-    //       group = models.Group.empty.copyWith(members: [user.userCard()]);
-    //     });
-    //     context
-    //         .read<RegisterGroupBloc>()
-    //         .add(StartGroupRegistration(group: group!));
-    //   }
-    // } else {
-    //   return const Center(child: CircularProgressIndicator());
-    // }
     return BlocProvider<RegisterGroupBloc>(
       create: (context) => RegisterGroupBloc(
-        userRepository: context.read<UserRepository>(),
         groupRepository: context.read<GroupRepository>(),
       )..add(StartGroupRegistration(
           group: models.Group.empty.copyWith(
@@ -393,12 +376,7 @@ class _CreateGroupState extends State<CreateGroup> {
           ),
         )),
       child: BlocConsumer<RegisterGroupBloc, RegisterGroupState>(
-        listener: (context, state) {
-          // if (state is GroupRegistered) {
-          //   context.read<GroupBloc>().add(LoadGroup(
-          //       user: BlocProvider.of<AuthBloc>(context).state.user!));
-          // }
-        },
+        listener: (context, state) {},
         builder: (context, state) {
           if (state is RegisterGroupLoaded) {
             final Group group = state.group;

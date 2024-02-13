@@ -1,6 +1,5 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
 import 'package:lynx/log.dart';
 import 'package:lynx/models/models.dart';
 import 'package:lynx/repositories/repositories.dart';
@@ -9,14 +8,11 @@ part 'register_group_event.dart';
 part 'register_group_state.dart';
 
 class RegisterGroupBloc extends Bloc<RegisterGroupEvent, RegisterGroupState> {
-  final UserRepository _userRepository;
   final GroupRepository _groupRepository;
 
   RegisterGroupBloc({
-    required UserRepository userRepository,
     required GroupRepository groupRepository,
-  })  : _userRepository = userRepository,
-        _groupRepository = groupRepository,
+  })  : _groupRepository = groupRepository,
         super(RegisterGroupLoading()) {
     on<StartGroupRegistration>(_onStartGroupRegistration);
     on<ContinueGroupRegistration>(_onContinueGroupRegistration);

@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
-import 'package:lynx/blocs/register/register_bloc.dart';
 import "package:lynx/log.dart";
 import 'package:lynx/blocs/auth/auth_bloc.dart';
 import 'package:lynx/models/models.dart';

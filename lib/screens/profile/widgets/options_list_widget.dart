@@ -28,7 +28,6 @@ class _OptionsWidgetListState extends State<OptionsWidgetList> {
     // Convert the Mailto instance into a string.
     // Use either Dart's string interpolation
     // or the toString() method.
-    print(mailtoLink.toString());
     await launchUrl(Uri.parse(mailtoLink.toString()));
   }
 

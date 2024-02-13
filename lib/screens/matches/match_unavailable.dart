@@ -12,7 +12,7 @@ class MatchUnavailableScreen extends StatelessWidget {
       appBar: AppBar(
         centerTitle: true,
         automaticallyImplyLeading: false,
-        toolbarHeight: screenHeight / 10,
+        toolbarHeight: screenHeight / 12,
         title: SizedBox(
           height: screenHeight / 15,
           child: Image.asset(

@@ -43,7 +43,6 @@ class _RegisterGenderState extends State<RegisterGender> {
               ),
             ),
             SizedBox(height: 3.h),
-            // TODO: Make scroll_input.dart widget
             TextInput(
               inputLabel: "Enter your gender",
               onChanged: (value) {
